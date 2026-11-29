@@ -83,6 +83,10 @@ export default function CinematicHero({ onPortfolioClick, onCvClick, onWhatsAppC
     if (el) el.style.display = 'none';
   }, []);
 
+  // El fade se agota antes de que el hero deje de ocupar pantalla; sin tope,
+  // el parallax alcanzaba opacidad 0 y brightness negativos a mitad del bloque.
+  const parallaxScroll = Math.min(scrollY, 500);
+
   const heroContent = {
     es: {
       badge: 'Premio Eduardo Abaroa 2017',
@@ -127,8 +131,8 @@ export default function CinematicHero({ onPortfolioClick, onCvClick, onWhatsAppC
       <div
         className="absolute inset-0 z-0"
         style={{
-          transform: `translateY(${scrollY * 0.5}px) scale3d(${1 + scrollY * 0.0001}, ${1 + scrollY * 0.0001}, 1) translate(${mousePosition.x * -10}px, ${mousePosition.y * -10}px)`,
-          filter: `brightness(${0.3 - scrollY * 0.001}) saturate(${1 - scrollY * 0.001})`
+          transform: `translateY(${parallaxScroll * 0.5}px) scale3d(${1 + parallaxScroll * 0.0001}, ${1 + parallaxScroll * 0.0001}, 1) translate(${mousePosition.x * -10}px, ${mousePosition.y * -10}px)`,
+          filter: `brightness(${Math.max(0.55, 0.3 - parallaxScroll * 0.0006)}) saturate(${Math.max(0.7, 1 - parallaxScroll * 0.0006)})`
         }}
       >
         {heroPhotos.map((photo, index) => (
@@ -157,8 +161,8 @@ export default function CinematicHero({ onPortfolioClick, onCvClick, onWhatsAppC
       <div
         className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-8"
         style={{
-          transform: `translateY(${scrollY * 0.3}px)`,
-          opacity: 1 - scrollY * 0.002
+          transform: `translateY(${parallaxScroll * 0.3}px)`,
+          opacity: Math.max(0, 1 - parallaxScroll * 0.0015)
         }}
       >
         {/* Award Badge con efecto pulsante */}
@@ -169,7 +173,7 @@ export default function CinematicHero({ onPortfolioClick, onCvClick, onWhatsAppC
 
         {/* Título principal con efecto de entrada escalonado */}
         <div className="space-y-4">
-          <h1 className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-extrabold tracking-tight text-white font-display">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-white font-display">
             <span className="inline-block" style={{
               animation: 'slideInLeft 0.8s ease-out forwards',
               opacity: 0,
@@ -197,6 +201,34 @@ export default function CinematicHero({ onPortfolioClick, onCvClick, onWhatsAppC
             </span>
         </div>
 
+        {/* CTA principal visible desde el primer render, delante de logos y servicios */}
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4">
+          {onWhatsAppClick && (
+            <button
+              onClick={onWhatsAppClick}
+              className="inline-flex items-center justify-center gap-2 px-3 py-2 bg-[#25D366] hover:bg-[#1FB855] text-black font-bold rounded-sm text-sm transition-colors duration-300"
+            >
+              <MessageCircle className="w-4 h-4" />
+              {content.ctaWhatsApp}
+            </button>
+          )}
+
+          <button
+            onClick={onPortfolioClick}
+            className="inline-flex items-center justify-center gap-2 px-3 py-2 bg-white/[0.04] hover:bg-white/[0.08] text-white font-semibold rounded-sm text-sm border border-white/10 hover:border-gold/40 transition-colors duration-300"
+          >
+            <Play className="w-4 h-4 fill-current" />
+            {content.ctaPortfolio}
+          </button>
+
+          <button
+            onClick={onCvClick}
+            className="inline-flex items-center justify-center px-3 py-2 text-stone-300 hover:text-gold font-semibold rounded-sm text-sm underline underline-offset-4 decoration-white/20 hover:decoration-gold/60 transition-colors duration-300"
+          >
+            {content.ctaCv}
+          </button>
+        </div>
+
         {/* Trusted By Logos: en móvil la etiqueta va sola y los logos se envuelven */}
         <div
           className="flex flex-col items-center justify-center gap-3 pt-4 hover:opacity-60 transition-opacity sm:flex-row sm:gap-6"
@@ -206,7 +238,7 @@ export default function CinematicHero({ onPortfolioClick, onCvClick, onWhatsAppC
             animationDelay: '1.2s'
           }}
         >
-          <span className="text-center text-[11px] font-mono tracking-widest text-stone-500 uppercase">{lang === 'es' ? 'Certificado por' : 'Certified by'}</span>
+          <span className="text-center text-xs font-mono tracking-widest text-stone-500 uppercase">{lang === 'es' ? 'Certificado por' : 'Certified by'}</span>
           <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-3 sm:gap-x-6">
             <SizedImg src="/images/cisco-logo.svg" alt="Cisco" className="h-5 w-auto max-w-[70px] object-contain brightness-0 invert sm:h-6" />
             <SizedImg src="/images/alura-logo.svg" alt="Alura Latam" className="h-5 w-auto max-w-[70px] object-contain" />
@@ -225,7 +257,7 @@ export default function CinematicHero({ onPortfolioClick, onCvClick, onWhatsAppC
             animationDelay: '1.1s'
           }}
         >
-          <span className="text-[10px] font-mono uppercase tracking-widest text-stone-500 mr-1">
+          <span className="text-xs font-mono uppercase tracking-widest text-stone-500 mr-1">
             {lang === 'es' ? 'Servicios' : 'Services'}
           </span>
           {heroServices.map(service => (
@@ -234,10 +266,10 @@ export default function CinematicHero({ onPortfolioClick, onCvClick, onWhatsAppC
               href={`/servicios/${service.id}`}
               className="flex items-center gap-2 px-2.5 py-1.5 rounded-sm bg-black/40 border border-white/10 backdrop-blur-sm hover:border-gold/40 transition-colors"
             >
-              <span className="text-[10px] sm:text-[11px] text-stone-200">
+              <span className="text-xs text-stone-200">
                 {lang === 'es' ? service.nameEs : service.nameEn}
               </span>
-              <span className="text-[10px] sm:text-[11px] font-mono font-bold text-gold">
+              <span className="text-xs font-mono font-bold text-gold">
                 {service.currency === 'BOB' ? `Bs ${service.basePrice}` : `${service.currency} ${service.basePrice}`}
               </span>
             </a>
@@ -256,43 +288,6 @@ export default function CinematicHero({ onPortfolioClick, onCvClick, onWhatsAppC
           {content.slogan}
         </p>
 
-        {/* Call To Action Buttons con hover effects mejorados */}
-        <div
-          className="flex flex-col sm:flex-row items-center justify-center gap-4 max-w-sm sm:max-w-none mx-auto pt-2"
-          style={{
-            animation: 'fadeIn 1s ease-out forwards',
-            opacity: 0,
-            animationDelay: '1s'
-          }}
-        >
-          <button
-            onClick={onPortfolioClick}
-            className="group relative px-8 py-4 bg-gold text-black font-bold rounded-sm text-xs uppercase tracking-widest overflow-hidden transition-all duration-300 hover:shadow-[0_0_40px_-10px_rgba(212,175,55,0.5)] hover:scale-105"
-          >
-            <span className="relative z-10 flex items-center gap-2">
-              <Play className="w-4 h-4 fill-current" />
-              {content.ctaPortfolio}
-            </span>
-            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:animate-shine" />
-          </button>
-
-          {onWhatsAppClick && (
-            <button
-              onClick={onWhatsAppClick}
-              className="flex items-center gap-2 px-8 py-4 bg-[#25D366] hover:bg-[#1FB855] text-black font-bold rounded-sm text-xs uppercase tracking-widest transition-all duration-300 hover:scale-105 hover:shadow-[0_0_40px_-10px_rgba(37,211,102,0.6)]"
-            >
-              <MessageCircle className="w-4 h-4" />
-              {content.ctaWhatsApp}
-            </button>
-          )}
-
-          <button
-            onClick={onCvClick}
-            className="px-8 py-4 bg-white/[0.02] hover:bg-white/[0.08] text-white font-bold rounded-sm text-xs uppercase tracking-widest border border-white/5 hover:border-gold/50 transition-all duration-300 hover:scale-105"
-          >
-            {content.ctaCv}
-          </button>
-        </div>
       </div>
 
       {/* Scroll indicator animado */}
@@ -304,7 +299,7 @@ export default function CinematicHero({ onPortfolioClick, onCvClick, onWhatsAppC
           animationDelay: '1.5s'
         }}
       >
-        <span className="text-[11px] font-mono tracking-widest text-stone-500 uppercase">
+        <span className="text-xs font-mono tracking-widest text-stone-500 uppercase">
           {content.explore}
         </span>
         <div className="relative w-6 h-10 border-2 border-gold/30 rounded-full flex justify-center pt-2">

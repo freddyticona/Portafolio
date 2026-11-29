@@ -29,6 +29,9 @@ export default function Lightbox({ images, initialIndex = 0, isOpen, onClose }: 
   const [fullscreen, setFullscreen] = useState(false);
   const controlsTimer = useRef<ReturnType<typeof setTimeout>>();
   const touchStartX = useRef(0);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const previouslyFocused = useRef<HTMLElement | null>(null);
 
   // Reset on open
   useEffect(() => {
@@ -52,42 +55,79 @@ export default function Lightbox({ images, initialIndex = 0, isOpen, onClose }: 
     return () => { if (controlsTimer.current) clearTimeout(controlsTimer.current); };
   }, [isOpen, currentIndex, resetControlsTimer]);
 
+  // Navegación con actualizaciones funcionales: nunca captura un currentIndex viejo.
+  const nextImage = useCallback(() => {
+    setCurrentIndex(c => Math.min(c + 1, images.length - 1));
+    setZoom(1);
+    setPosition({ x: 0, y: 0 });
+  }, [images.length]);
+
+  const prevImage = useCallback(() => {
+    setCurrentIndex(c => Math.max(c - 1, 0));
+    setZoom(1);
+    setPosition({ x: 0, y: 0 });
+  }, []);
+
+  // El estado de fullscreen sigue al navegador, no solo al icono.
+  useEffect(() => {
+    const syncFullscreen = () => setFullscreen(Boolean(document.fullscreenElement));
+    document.addEventListener('fullscreenchange', syncFullscreen);
+    return () => document.removeEventListener('fullscreenchange', syncFullscreen);
+  }, []);
+
+  const toggleFullscreen = useCallback(async () => {
+    try {
+      if (document.fullscreenElement) {
+        await document.exitFullscreen();
+      } else if (containerRef.current?.requestFullscreen) {
+        await containerRef.current.requestFullscreen();
+      }
+    } catch {
+      // Sin soporte o sin permiso: el estado se sincroniza con el evento del navegador.
+    }
+  }, []);
+
   // Keyboard + fullscreen
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') { onClose(); return; }
       if (e.key === 'ArrowRight') { nextImage(); resetControlsTimer(); return; }
       if (e.key === 'ArrowLeft') { prevImage(); resetControlsTimer(); return; }
-      if (e.key === 'f') setFullscreen(f => !f);
+      if (e.key === 'f' || e.key === 'F') { toggleFullscreen(); resetControlsTimer(); return; }
+      if (e.key === 'Tab') {
+        const focusables = containerRef.current?.querySelectorAll<HTMLElement>('button:not([disabled])');
+        if (!focusables?.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        return;
+      }
       resetControlsTimer();
     };
     if (isOpen) {
+      const previousOverflow = document.body.style.overflow;
       window.addEventListener('keydown', handleKey);
       document.body.style.overflow = 'hidden';
       return () => {
         window.removeEventListener('keydown', handleKey);
-        document.body.style.overflow = '';
+        document.body.style.overflow = previousOverflow;
       };
     }
-  }, [isOpen, resetControlsTimer]);
+  }, [isOpen, onClose, nextImage, prevImage, resetControlsTimer, toggleFullscreen]);
+
+  // Foco al abrir y devolución al control que lo abrió al cerrar.
+  useEffect(() => {
+    if (!isOpen) return;
+    previouslyFocused.current = document.activeElement as HTMLElement | null;
+    const frame = requestAnimationFrame(() => closeButtonRef.current?.focus());
+    return () => {
+      cancelAnimationFrame(frame);
+      previouslyFocused.current?.focus();
+    };
+  }, [isOpen]);
 
   const currentImage = images[currentIndex];
-
-  const nextImage = useCallback(() => {
-    if (currentIndex < images.length - 1) {
-      setCurrentIndex(c => c + 1);
-      setZoom(1);
-      setPosition({ x: 0, y: 0 });
-    }
-  }, [currentIndex, images.length]);
-
-  const prevImage = useCallback(() => {
-    if (currentIndex > 0) {
-      setCurrentIndex(c => c - 1);
-      setZoom(1);
-      setPosition({ x: 0, y: 0 });
-    }
-  }, [currentIndex]);
 
   const handleZoomIn = () => setZoom(z => Math.min(z * 1.25, 3));
   const handleZoomOut = () => {
@@ -134,6 +174,10 @@ export default function Lightbox({ images, initialIndex = 0, isOpen, onClose }: 
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.25 }}
+          ref={containerRef}
+          role="dialog"
+          aria-modal="true"
+          aria-label={currentImage.title || currentImage.alt}
           className="fixed inset-0 z-50 bg-black flex items-center justify-center"
           onMouseMove={resetControlsTimer}
         >
@@ -142,8 +186,9 @@ export default function Lightbox({ images, initialIndex = 0, isOpen, onClose }: 
 
           {/* Close button */}
           <button
+            ref={closeButtonRef}
             onClick={onClose}
-            className={`absolute top-4 right-4 z-50 p-2.5 bg-black/60 backdrop-blur-sm hover:bg-gold hover:text-black rounded-full transition-all duration-300 ${showControls ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
+            className={`absolute top-4 right-4 z-50 p-2.5 bg-black/60 backdrop-blur-sm hover:bg-gold hover:text-black focus-visible:ring-2 focus-visible:ring-gold rounded-full transition-all duration-300 ${showControls ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
             aria-label="Cerrar"
           >
             <X className="w-5 h-5" />
@@ -158,9 +203,10 @@ export default function Lightbox({ images, initialIndex = 0, isOpen, onClose }: 
 
           {/* Fullscreen toggle */}
           <button
-            onClick={() => setFullscreen(f => !f)}
-            className={`absolute top-4 left-1/2 -translate-x-1/2 z-50 p-2 bg-black/60 backdrop-blur-sm hover:bg-gold hover:text-black rounded-full transition-all duration-300 ${showControls ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
+            onClick={toggleFullscreen}
+            className={`absolute top-4 left-1/2 -translate-x-1/2 z-50 p-2 bg-black/60 backdrop-blur-sm hover:bg-gold hover:text-black focus-visible:ring-2 focus-visible:ring-gold rounded-full transition-all duration-300 ${showControls ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
             aria-label={fullscreen ? 'Salir de pantalla completa' : 'Pantalla completa'}
+            aria-pressed={fullscreen}
           >
             {fullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
           </button>
@@ -235,14 +281,16 @@ export default function Lightbox({ images, initialIndex = 0, isOpen, onClose }: 
             className="absolute bottom-4 right-4 z-40 flex items-center gap-2"
           >
             <button onClick={handleZoomOut} disabled={zoom <= 1}
-              className="p-2 bg-black/60 backdrop-blur-sm hover:bg-white/20 rounded-full transition-all disabled:opacity-30 disabled:cursor-not-allowed">
+              aria-label="Alejar"
+              className="p-2 bg-black/60 backdrop-blur-sm hover:bg-white/20 focus-visible:ring-2 focus-visible:ring-gold rounded-full transition-all disabled:opacity-30 disabled:cursor-not-allowed">
               <ZoomOut className="w-4 h-4 text-white" />
             </button>
             <span className="text-white/80 text-xs font-mono bg-black/60 backdrop-blur-sm px-2.5 py-1.5 rounded-full min-w-[3rem] text-center tabular-nums">
               {Math.round(zoom * 100)}%
             </span>
             <button onClick={handleZoomIn} disabled={zoom >= 3}
-              className="p-2 bg-black/60 backdrop-blur-sm hover:bg-white/20 rounded-full transition-all disabled:opacity-30 disabled:cursor-not-allowed">
+              aria-label="Acercar"
+              className="p-2 bg-black/60 backdrop-blur-sm hover:bg-white/20 focus-visible:ring-2 focus-visible:ring-gold rounded-full transition-all disabled:opacity-30 disabled:cursor-not-allowed">
               <ZoomIn className="w-4 h-4 text-white" />
             </button>
             <button onClick={() => { setZoom(1); setPosition({ x: 0, y: 0 }); }}
@@ -260,7 +308,9 @@ export default function Lightbox({ images, initialIndex = 0, isOpen, onClose }: 
             >
               {images.map((image, i) => (
                 <button key={i} onClick={() => { setCurrentIndex(i); setZoom(1); setPosition({ x: 0, y: 0 }); resetControlsTimer(); }}
-                  className={`w-12 h-12 rounded overflow-hidden border-2 transition-all duration-200 shrink-0 ${
+                  aria-label={`Ver imagen ${i + 1} de ${images.length}`}
+                  aria-pressed={i === currentIndex}
+                  className={`w-12 h-12 rounded overflow-hidden border-2 focus-visible:ring-2 focus-visible:ring-gold transition-all duration-200 shrink-0 ${
                     i === currentIndex ? 'border-gold scale-110 shadow-lg shadow-gold/20' : 'border-white/20 hover:border-white/50 opacity-60 hover:opacity-100'
                   }`}>
                   <SizedImg src={image.src} alt="" className="w-full h-full object-cover" draggable={false} />

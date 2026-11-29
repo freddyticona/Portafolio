@@ -37,8 +37,14 @@ export default function LazyImage({
   eager = false,
 }: LazyImageProps) {
   const [isLoaded, setIsLoaded] = useState(false);
+  const [hasError, setHasError] = useState(false);
   const [isInView, setIsInView] = useState(eager);
   const imgRef = useRef<HTMLImageElement>(null);
+
+  useEffect(() => {
+    setIsLoaded(false);
+    setHasError(false);
+  }, [src]);
 
   const fallbackWidth = Array.isArray(widths) ? widths[0] ?? 800 : 800;
   const fallbackSrc = getCdnUrl(src, { width: fallbackWidth, quality } as ResizeOptions);
@@ -47,6 +53,10 @@ export default function LazyImage({
 
   useEffect(() => {
     if (eager) {
+      setIsInView(true);
+      return;
+    }
+    if (typeof IntersectionObserver === 'undefined') {
       setIsInView(true);
       return;
     }
@@ -86,6 +96,7 @@ export default function LazyImage({
           sizes={sizes}
           alt={alt}
           onLoad={handleLoad}
+          onError={() => setHasError(true)}
           decoding="async"
           fetchPriority={eager ? 'high' : 'auto'}
           loading={eager ? 'eager' : 'lazy'}
@@ -94,8 +105,15 @@ export default function LazyImage({
           }`}
         />
       )}
-      {!isLoaded && (
-        <div className="absolute inset-0 bg-gradient-to-r from-gray-800 via-gray-700 to-gray-800 animate-shimmer pointer-events-none" />
+      {hasError && (
+        <div role="img" aria-label={alt} className="absolute inset-0 flex items-center justify-center bg-[#181818] px-4 text-center">
+          <span className="text-xs font-mono text-stone-500">
+            {alt || 'Imagen no disponible'}
+          </span>
+        </div>
+      )}
+      {!isLoaded && !hasError && (
+        <div className="absolute inset-0 bg-white/5 pointer-events-none" aria-hidden="true" />
       )}
     </div>
   );

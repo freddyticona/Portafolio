@@ -5,6 +5,27 @@
 
 import React from 'react';
 
+// Un único <style> para todo el módulo (en vez de uno por botón).
+let rippleStyleInjected = false;
+function ensureRippleStyle() {
+  if (rippleStyleInjected || typeof document === 'undefined') return;
+  const style = document.createElement('style');
+  style.setAttribute('data-micro-interactions', 'ripple');
+  style.textContent = `
+    @keyframes ripple {
+      to {
+        transform: scale(4);
+        opacity: 0;
+      }
+    }
+    .animate-ripple {
+      animation: ripple 0.6s ease-out;
+    }
+  `;
+  document.head.appendChild(style);
+  rippleStyleInjected = true;
+}
+
 /**
  * Botón con micro-interacciones mejoradas
  */
@@ -33,9 +54,16 @@ export function MicroButton({
   ...props
 }: MicroButtonProps) {
   const [rippleElements, setRippleElements] = React.useState<React.ReactNode[]>([]);
+  const rippleTimers = React.useRef<ReturnType<typeof setTimeout>[]>([]);
+
+  React.useEffect(() => () => {
+    rippleTimers.current.forEach(clearTimeout);
+    rippleTimers.current = [];
+  }, []);
 
   const createRipple = (event: React.MouseEvent<HTMLButtonElement>) => {
     if (!ripple) return;
+    ensureRippleStyle();
 
     const button = event.currentTarget;
     const rect = button.getBoundingClientRect();
@@ -59,9 +87,11 @@ export function MicroButton({
 
     setRippleElements(prev => [...prev, rippleElement]);
 
-    setTimeout(() => {
+    const timer = setTimeout(() => {
       setRippleElements(prev => prev.filter(r => r.key !== rippleId));
+      rippleTimers.current = rippleTimers.current.filter(t => t !== timer);
     }, 600);
+    rippleTimers.current.push(timer);
   };
 
   const sizes = {
@@ -80,7 +110,7 @@ export function MicroButton({
   return (
     <>
       <button
-        className={`relative overflow-hidden rounded-sm font-medium transition-all duration-200 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed ${sizes[size]} ${variants[variant]} ${className}`}
+        className={`relative overflow-hidden rounded-sm font-medium transition-all duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-black disabled:opacity-50 disabled:cursor-not-allowed ${sizes[size]} ${variants[variant]} ${className}`}
         disabled={disabled || loading}
         onClick={(e) => {
           createRipple(e);
@@ -105,18 +135,6 @@ export function MicroButton({
           </span>
         )}
       </button>
-
-      <style>{`
-        @keyframes ripple {
-          to {
-            transform: scale(4);
-            opacity: 0;
-          }
-        }
-        .animate-ripple {
-          animation: ripple 0.6s ease-out;
-        }
-      `}</style>
     </>
   );
 }
@@ -155,6 +173,7 @@ export function MicroInput({ label, error, icon, className = '', ...props }: Mic
           className={`w-full bg-transparent text-white placeholder-stone-500 outline-none transition-all ${
             icon ? 'pl-10' : 'pl-4'
           } pr-4 py-3`}
+          aria-invalid={error ? true : undefined}
           onFocus={() => setIsFocused(true)}
           onBlur={() => setIsFocused(false)}
           {...props}
@@ -185,7 +204,7 @@ export function HoverCard({ children, className = '', onClick }: HoverCardProps)
 
   return (
     <div
-      className={`relative bg-[#0a0a0a] border border-white/5 rounded-sm p-4 transition-all duration-300 ${
+      className={`relative bg-[#0a0a0a] border border-white/5 rounded-sm p-4 transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-black ${
         isHovered ? 'border-gold/30 shadow-lg shadow-gold/10 -translate-y-1' : 'shadow-sm'
       } ${isPressed ? 'scale-95' : ''} ${onClick ? 'cursor-pointer' : ''} ${className}`}
       onMouseEnter={() => setIsHovered(true)}
@@ -226,10 +245,13 @@ export function IconButton({
   return (
     <div className="relative inline-block">
       <button
-        className={`p-2 rounded-full hover:bg-white/10 transition-all duration-200 active:scale-95 ${className}`}
+        className={`p-2 rounded-full hover:bg-white/10 active:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold transition-all duration-200 active:scale-95 ${className}`}
         onClick={onClick}
+        aria-label={tooltip}
         onMouseEnter={() => setShowTooltip(true)}
         onMouseLeave={() => setShowTooltip(false)}
+        onFocus={() => setShowTooltip(true)}
+        onBlur={() => setShowTooltip(false)}
       >
         {icon}
       </button>
@@ -257,11 +279,11 @@ interface ChipProps {
 export function Chip({ label, selected = false, onClick, onDelete }: ChipProps) {
   return (
     <div
-      className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-sm font-medium transition-all ${
+      className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-sm font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
         selected
           ? 'bg-gold text-black'
           : 'bg-white/5 text-stone-400 hover:bg-white/10'
-      } ${onClick ? 'cursor-pointer' : ''}`}
+      } ${onClick ? 'cursor-pointer active:scale-95' : ''}`}
       onClick={onClick}
       onKeyDown={onClick ? (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onClick(); } } : undefined}
       role={onClick ? 'button' : undefined}
@@ -270,11 +292,13 @@ export function Chip({ label, selected = false, onClick, onDelete }: ChipProps) 
       <span>{label}</span>
       {onDelete && (
         <button
+          type="button"
           onClick={(e) => {
             e.stopPropagation();
             onDelete();
           }}
-          className="hover:text-white/70 transition-colors"
+          aria-label={`Quitar ${label}`}
+          className="hover:text-white/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-sm transition-colors"
         >
           ×
         </button>
@@ -330,11 +354,11 @@ export function Toggle({ checked, onChange, label, disabled = false }: TogglePro
       <div className="relative">
         <input
           type="checkbox"
-          className="sr-only"
+          className="peer sr-only"
           checked={checked}
           onChange={(e) => !disabled && onChange(e.target.checked)}
         />
-        <div className={`w-12 h-6 rounded-full transition-all duration-300 ${
+        <div className={`w-12 h-6 rounded-full transition-all duration-300 peer-focus-visible:ring-2 peer-focus-visible:ring-gold peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-black ${
           checked ? 'bg-gold' : 'bg-stone-700'
         }`}>
           <div className={`absolute top-1 left-1 w-4 h-4 bg-white rounded-full transition-all duration-300 shadow-md ${

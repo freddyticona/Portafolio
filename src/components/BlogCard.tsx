@@ -5,7 +5,7 @@
 
 import React from 'react';
 import { BlogPost, ContentType } from '../types';
-import { Calendar, Clock, ArrowRight, BookOpen } from 'lucide-react';
+import { Calendar, Clock, ArrowRight } from 'lucide-react';
 import LazyImage from './LazyImage';
 import { formatPostDate, isRecentPostDate } from '../lib/date';
 
@@ -52,7 +52,7 @@ export default function BlogCard({ post, lang, t, onClick }: BlogCardProps) {
   return (
     <a
       href={href}
-      className="card-3d-light group cursor-pointer bg-white/[0.02] border border-white/5 rounded-sm overflow-hidden hover:border-gold/30 transition-all duration-300 hover:shadow-xl hover:shadow-gold/2 flex flex-col justify-between animate-fade-in-up"
+      className="card-3d-light group cursor-pointer bg-white/[0.02] border border-white/5 rounded-sm overflow-hidden hover:border-gold/30 active:scale-[0.99] focus-visible:ring-2 focus-visible:ring-gold transition-all duration-300 hover:shadow-xl hover:shadow-gold/2 flex flex-col justify-between animate-fade-in-up"
       onClick={handleClick}
       aria-label={lang === 'es' ? post.titleEs : post.titleEn}
       id={`blog-post-card-${post.id}`}
@@ -66,17 +66,17 @@ export default function BlogCard({ post, lang, t, onClick }: BlogCardProps) {
             className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-500"
           />
           <div className="absolute top-3 left-3 flex gap-1.5">
-            <span className="bg-[#050505]/90 backdrop-blur-sm border border-white/10 text-[11px] font-mono tracking-wider font-bold uppercase text-gold px-2.5 py-1 rounded-sm">
+            <span className="bg-[#050505]/90 backdrop-blur-sm border border-white/10 text-xs font-mono tracking-wider font-bold uppercase text-gold px-2.5 py-1 rounded-sm">
               {lang === 'es' ? post.categoryEs : post.categoryEn}
             </span>
             {post.contentType && (
-              <span className={`bg-[#050505]/90 backdrop-blur-sm text-[11px] font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded-sm border ${contentTypeColors[post.contentType]}`}>
+              <span className={`bg-[#050505]/90 backdrop-blur-sm text-xs font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded-sm border ${contentTypeColors[post.contentType]}`}>
                 {lang === 'es' ? contentTypeLabels[post.contentType].es : contentTypeLabels[post.contentType].en}
               </span>
             )}
           </div>
           {isNew && (
-            <span className="absolute top-3 right-3 bg-gold text-black text-[11px] font-mono font-bold uppercase tracking-widest px-2 py-0.5 rounded-sm shadow-md">
+            <span className="absolute top-3 right-3 bg-gold text-black text-xs font-mono font-bold uppercase tracking-widest px-2 py-0.5 rounded-sm shadow-md">
               {lang === 'es' ? 'NUEVO' : 'NEW'}
             </span>
           )}
@@ -85,7 +85,7 @@ export default function BlogCard({ post, lang, t, onClick }: BlogCardProps) {
         {/* Post content */}
         <div className="px-5 text-left space-y-2">
           {/* Metadata */}
-          <div className="flex items-center gap-4 text-[11px] font-mono text-stone-500">
+          <div className="flex items-center gap-4 text-xs font-mono text-stone-500">
             <span className="flex items-center gap-1">
               <Calendar className="w-3.5 h-3.5" />
               {post.date}

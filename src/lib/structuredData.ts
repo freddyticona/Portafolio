@@ -163,6 +163,19 @@ const BUSINESS_DATA = {
 };
 
 /**
+ * Identidad del sitio, enlazada al perfil y al negocio para que motores de
+ * búsqueda y agentes distingan la web del profesional.
+ */
+const WEBSITE_DATA = {
+  '@type': 'WebSite',
+  '@id': `${BASE_URL}/#website`,
+  name: 'Freddy Ticona | Camarógrafo en La Paz, Bolivia',
+  url: BASE_URL,
+  inLanguage: 'es',
+  publisher: { '@id': `${BASE_URL}/#business` }
+};
+
+/**
  * Genera structured data para la página de inicio
  */
 export function generateHomeStructuredData(): object {
@@ -170,7 +183,8 @@ export function generateHomeStructuredData(): object {
     '@context': 'https://schema.org',
     '@graph': [
       PERSON_DATA,
-      BUSINESS_DATA
+      BUSINESS_DATA,
+      WEBSITE_DATA
     ]
   };
 }

@@ -21,13 +21,14 @@ import React, { useState, useEffect, useRef, useCallback, lazy, Suspense } from 
 import { PageId, BlogPost, PortfolioItem, QuoteRequestContext } from './types';
 import { portfolioItems, translations } from './translations';
 import { loadBlogPosts } from './data/loader';
-import type { FilterState } from './components/PortfolioFilters';
+import { EMPTY_FILTERS, type FilterState } from './components/PortfolioFilters';
 
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
 import { CONTACT_INFO, SERVICES_PRICING } from './config';
 import { STORE_PRODUCTS } from './data/storeProducts';
 import { updateMetaTags } from './lib/seo';
+import { scrollToTop } from './lib/scroll';
 import { PortfolioEvents } from './lib/analytics';
 import { useGsapAnimations } from './hooks/useGsapAnimations';
 import { useScrollTracking } from './hooks/useScrollTracking';
@@ -38,6 +39,7 @@ import ScrollProgressBtn from './components/ScrollProgressBtn';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import SkipLink from './components/SkipLink';
+import ErrorBoundary from './components/ErrorBoundary';
 import CookieConsent from './components/CookieConsent';
 import PrivacyModal from './components/PrivacyModal';
 import NotFoundPage from './pages/NotFoundPage';
@@ -187,14 +189,10 @@ export default function App() {
   // Posts del blog — se cargan en un chunk aparte para no bloquear el primer render
   const [blogPosts, setBlogPosts] = useState<BlogPost[]>([]);
   const [postsReady, setPostsReady] = useState(false);
+  const [postsError, setPostsError] = useState(false);
 
-  // Filtros del portafolio
-  const [portfolioFilters, setPortfolioFilters] = useState<FilterState>({
-    category: 'all',
-    year: 'Todos',
-    status: 'all',
-    searchTerm: '',
-  });
+  // Filtros del portafolio — estado único compartido por panel y grilla
+  const [portfolioFilters, setPortfolioFilters] = useState<FilterState>(EMPTY_FILTERS);
 
   // Firebase no se carga en inicio — solo en AdminPanel (lazy load)
 
@@ -213,6 +211,7 @@ export default function App() {
         setBlogPosts(posts);
       } catch (err) {
         console.error('No se pudo cargar la base de artículos', err);
+        if (alive) setPostsError(true);
       }
       if (alive) setPostsReady(true);
     };
@@ -321,7 +320,7 @@ export default function App() {
   const handleNavToTab = (pageId: PageId) => {
     setActivePage(pageId);
     window.history.pushState(null, '', pageId === 'inicio' ? '/' : `/${pageId}`);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    scrollToTop();
     setActiveCaseStudyId(null);
     setActiveBlogPostId(null);
     setActiveServiceId(null);
@@ -338,7 +337,7 @@ export default function App() {
     setActivePage(route);
     setActiveBlogPostId(post.id);
     window.history.pushState(null, '', `/${route}/${post.slug}`);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    scrollToTop();
     setActiveCaseStudyId(null);
     setActiveServiceId(null);
     setActiveProductId(null);
@@ -535,11 +534,33 @@ export default function App() {
 
       {/* Main Page Area */}
       <main id="main-content" className="flex-grow" tabIndex={-1}>
-        <Suspense fallback={<PageSkeleton variant={pageSkeleton} />}>
-          {!postsReady && (activePage === 'blog' || activePage === 'guias')
-            ? <PageSkeleton variant="blog" />
-            : renderPage()}
-        </Suspense>
+        <ErrorBoundary lang={lang}>
+          <Suspense fallback={<PageSkeleton variant={pageSkeleton} />}>
+            {postsError && (activePage === 'blog' || activePage === 'guias') ? (
+              <section role="alert" className="mx-auto max-w-xl px-4 py-24 text-center">
+                <h1 className="font-display text-2xl font-bold text-white">
+                  {lang === 'es' ? 'No se pudieron cargar los artículos' : 'Posts could not be loaded'}
+                </h1>
+                <p className="mt-4 text-sm text-stone-400">
+                  {lang === 'es'
+                    ? 'Revisa tu conexión e inténtalo de nuevo.'
+                    : 'Check your connection and try again.'}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => window.location.reload()}
+                  className="mt-8 inline-flex items-center justify-center rounded-sm bg-gold px-3 py-2 text-sm font-semibold text-black transition-colors duration-300 hover:bg-gold-hover"
+                >
+                  {lang === 'es' ? 'Reintentar' : 'Retry'}
+                </button>
+              </section>
+            ) : !postsReady && (activePage === 'blog' || activePage === 'guias') ? (
+              <PageSkeleton variant="blog" />
+            ) : (
+              renderPage()
+            )}
+          </Suspense>
+        </ErrorBoundary>
       </main>
 
       {/* Persistent Footer */}
@@ -555,7 +576,7 @@ export default function App() {
 
       {/* Efectos visuales globales */}
       <CustomCursor />
-      <ScrollProgressBtn />
+      <ScrollProgressBtn lang={lang} />
 
       {/* PWA */}
       <OnlineStatus lang={lang} />

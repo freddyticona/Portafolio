@@ -6,6 +6,10 @@ gsap.registerPlugin(ScrollTrigger);
 
 export function useGsapAnimations() {
   useEffect(() => {
+    // Sin animaciones cuando el sistema pide movimiento reducido:
+    // el contenido se muestra en su estado final desde el primer render.
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return undefined;
+
     const ctx = gsap.context(() => {
 
       // 1. Fade-in sections on scroll
@@ -51,7 +55,7 @@ export function useGsapAnimations() {
           {
             opacity: 1, scale: 1,
             duration: 0.8,
-            ease: 'back.out(1.4)',
+            ease: 'power2.out',
             scrollTrigger: {
               trigger: el,
               start: 'top 85%',

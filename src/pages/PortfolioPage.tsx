@@ -8,8 +8,9 @@ import { Clapperboard, Palette } from 'lucide-react';
 import { PageId } from '../types';
 import { TranslationT } from '../types.translation';
 import { portfolioItems, caseStudies } from '../translations';
-import PortfolioFilters, { FilterState } from '../components/PortfolioFilters';
+import PortfolioFilters, { EMPTY_FILTERS, FilterState } from '../components/PortfolioFilters';
 import PortfolioShowcase from '../components/PortfolioShowcase';
+import { scrollToTop } from '../lib/scroll';
 
 const PortfolioGrid = lazy(() => import('../components/PortfolioGrid'));
 const CaseStudyDetail = lazy(() => import('../components/CaseStudyDetail'));
@@ -63,7 +64,7 @@ export default function PortfolioPage({
       '',
       siguiente === 'diseno' ? '/portafolio?seccion=diseno' : '/portafolio'
     );
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    scrollToTop();
   };
 
   const botonTab = (activo: boolean) =>
@@ -84,7 +85,7 @@ export default function PortfolioPage({
             t={t}
             onBack={() => {
               setActiveCaseStudyId(null);
-              window.scrollTo({ top: 0, behavior: 'smooth' });
+              scrollToTop();
             }}
           />
         </Suspense>
@@ -147,9 +148,14 @@ export default function PortfolioPage({
           <div id="panel-audiovisual" role="tabpanel" aria-labelledby="tab-audiovisual" hidden={seccion !== 'audiovisual'}>
             {seccion === 'audiovisual' && (
               <div className="space-y-10 md:space-y-12">
+                <h2 className="text-xl font-bold text-white font-display tracking-tight">
+                  {lang === 'es' ? 'Proyectos audiovisuales' : 'Audiovisual projects'}
+                </h2>
                 <PortfolioFilters
                   lang={lang}
-                  onFilterChange={(filters) => setPortfolioFilters(filters)}
+                  items={portfolioItems}
+                  filters={portfolioFilters}
+                  onFilterChange={setPortfolioFilters}
                 />
 
                 <Suspense fallback={<LoadingFallback />}>
@@ -157,9 +163,11 @@ export default function PortfolioPage({
                     items={portfolioItems}
                     lang={lang}
                     t={t}
+                    filters={portfolioFilters}
+                    onFilterChange={setPortfolioFilters}
                     onViewCaseStudy={(id) => {
                       setActiveCaseStudyId(id);
-                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                      scrollToTop();
                     }}
                   />
                 </Suspense>

@@ -49,8 +49,21 @@ export default function HomePage({
     .filter((service) => homePackageIds.includes(service.id))
     .sort((a, b) => a.basePrice - b.basePrice);
 
-  // Intersection Observer for reveal animations
+  // Reveal animations, con salida inmediata si no hay observer o se prefiere menos movimiento.
   useEffect(() => {
+    const revealElements = document.querySelectorAll<HTMLElement>('.reveal');
+    const showAll = () => revealElements.forEach((el) => el.classList.add('reveal-visible'));
+
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (typeof IntersectionObserver === 'undefined' || prefersReducedMotion) {
+      showAll();
+      return;
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -62,7 +75,7 @@ export default function HomePage({
       { threshold: 0.1 }
     );
 
-    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+    revealElements.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
   }, []);
 
@@ -90,36 +103,31 @@ export default function HomePage({
 
       {/* 2. BENTO GRID EXPERIENCE */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 gsap-fade">
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-4 md:gap-6">
-          
-          {/* Main Content - Left (2 cols) */}
-          <div className="lg:col-span-4 bento-card p-8 md:p-12 flex flex-col justify-center reveal reveal-left">
-            <div className="space-y-6">
-              <div className="space-y-2">
-                <span className="text-gold font-mono text-xs font-bold uppercase tracking-widest block">
-                  {lang === 'es' ? 'Presentación' : 'Introduction'}
-                </span>
-                <h2 className="text-3xl md:text-4xl font-extrabold text-white tracking-tight font-display leading-tight">
-                  {lang === 'es' ? 'Fidelidad Visual e Impacto Humano' : 'Visual Fidelity & Human Connection'}
-                </h2>
-              </div>
-              <p className="text-stone-400 text-sm md:text-base leading-relaxed font-light">
-                {lang === 'es'
-                  ? 'Freddy Ticona Guzmán cuenta con más de una década y media recorriendo las laderas, valles, selvas y el Altiplano boliviano. Su lente no solo filma; documenta la riqueza social y las realidades políticas de Bolivia con la precisión técnica requerida por las principales televisoras nacionales.'
-                  : 'Freddy Ticona Guzmán has spent over a decade and a half traversing Bolivia\'s steep mountain slopes and high plains. His lens documents the rich social identity and complex political scenes of Bolivia with the technical rigor expected by major national networks.'}
-              </p>
-              <button
-                onClick={() => handleNavToTab('sobre-mi')}
-                className="inline-flex items-center gap-1 text-sm font-mono font-bold text-gold hover:text-gold-hover hover:translate-x-1 transition-all duration-300 cursor-pointer group"
-              >
-                <span>{lang === 'es' ? 'Saber más sobre su trayectoria' : 'Read more about his journey'}</span>
-                <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </button>
+        <div className="bento-card p-8 md:p-12 flex flex-col justify-center reveal reveal-left">
+          <div className="space-y-6">
+            <div className="space-y-2">
+              <span className="text-gold font-mono text-xs font-bold uppercase tracking-widest block">
+                {lang === 'es' ? 'Presentación' : 'Introduction'}
+              </span>
+              <h2 className="text-3xl md:text-4xl font-extrabold text-white tracking-tight font-display leading-tight">
+                {lang === 'es' ? 'Fidelidad Visual e Impacto Humano' : 'Visual Fidelity & Human Connection'}
+              </h2>
             </div>
+            <p className="text-stone-400 text-sm md:text-base leading-relaxed font-light">
+              {lang === 'es'
+                ? 'Freddy Ticona Guzmán cuenta con más de una década y media recorriendo las laderas, valles, selvas y el Altiplano boliviano. Su lente no solo filma; documenta la riqueza social y las realidades políticas de Bolivia con la precisión técnica requerida por las principales televisoras nacionales.'
+                : 'Freddy Ticona Guzmán has spent over a decade and a half traversing Bolivia\'s steep mountain slopes and high plains. His lens documents the rich social identity and complex political scenes of Bolivia with the technical rigor expected by major national networks.'}
+            </p>
+            <button
+              onClick={() => handleNavToTab('sobre-mi')}
+              className="inline-flex items-center gap-1 text-sm font-mono font-bold text-gold hover:text-gold-hover hover:translate-x-1 transition-all duration-300 cursor-pointer group"
+            >
+              <span>{lang === 'es' ? 'Saber más sobre su trayectoria' : 'Read more about his journey'}</span>
+              <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            </button>
           </div>
-
-      </div>
-    </section>
+        </div>
+      </section>
 
       {/* 3. QUICK HIGHLIGHTS / STATS COUNTERS */}
       <section className="bg-white/[0.01] border-y border-white/5 py-12 gsap-fade">
@@ -243,7 +251,7 @@ export default function HomePage({
             id="view-all-blog-posts-button"
             className="px-6 py-3.5 border border-white/5 hover:border-gold bg-white/[0.02] hover:bg-gold text-stone-300 hover:text-black rounded-sm text-xs font-mono font-bold tracking-widest uppercase transition-all duration-300 cursor-pointer"
           >
-            {lang === 'es' ? 'Ver Todos los Artículos' : 'View All Articles'}
+            {lang === 'es' ? 'Ver todos los artículos' : 'View all articles'}
           </button>
         </div>
       </section>
@@ -270,7 +278,12 @@ export default function HomePage({
               onClick={() => handleNavToTab('portafolio')}
               role="button"
               tabIndex={0}
-              onKeyDown={(e) => { if (e.key === 'Enter') handleNavToTab('portafolio'); }}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  if (e.key === ' ') e.preventDefault();
+                  handleNavToTab('portafolio');
+                }
+              }}
               className="group cursor-pointer bg-white/[0.02] border border-white/5 rounded-sm overflow-hidden hover:border-gold/30 transition-all duration-300 tilt-card"
             >
               <div className="aspect-video overflow-hidden bg-[#0a0a0a] relative">
@@ -395,7 +408,12 @@ export default function HomePage({
               onClick={() => handleArticleClick(post)}
               role="button"
               tabIndex={0}
-              onKeyDown={(e) => { if (e.key === 'Enter') handleArticleClick(post); }}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  if (e.key === ' ') e.preventDefault();
+                  handleArticleClick(post);
+                }
+              }}
               className="group cursor-pointer bg-white/[0.02] border border-white/5 rounded-sm overflow-hidden hover:border-gold/30 transition-all duration-300 tilt-card"
             >
               <div className="aspect-[16/10] overflow-hidden bg-[#0a0a0a] relative">
@@ -421,14 +439,6 @@ export default function HomePage({
               </div>
             </div>
           ))}
-        </div>
-        <div className="text-center pt-2">
-          <button
-            onClick={() => handleNavToTab('blog')}
-            className="px-6 py-3.5 border border-white/5 hover:border-gold bg-white/[0.02] hover:bg-gold text-stone-300 hover:text-black rounded-sm text-xs font-mono font-bold tracking-widest uppercase transition-all duration-300 cursor-pointer"
-          >
-            {lang === 'es' ? 'Ver todos los artículos' : 'Read all articles'}
-          </button>
         </div>
       </section>
 

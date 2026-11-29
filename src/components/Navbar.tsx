@@ -22,6 +22,9 @@ export default function Navbar({ activePage, handleNavToTab, lang, setLang, t, d
   const [scrolled, setScrolled] = useState(false);
   const [contentOpen, setContentOpen] = useState(false);
   const contentRef = useRef<HTMLDivElement>(null);
+  const mobileMenuRef = useRef<HTMLDivElement>(null);
+  const mobileToggleRef = useRef<HTMLButtonElement>(null);
+  const mobileFocusRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -29,8 +32,11 @@ export default function Navbar({ activePage, handleNavToTab, lang, setLang, t, d
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Cerrar el desplegable al navegar, con Escape o al hacer clic fuera.
-  useEffect(() => setContentOpen(false), [activePage]);
+  // Cerrar los menús al navegar.
+  useEffect(() => {
+    setContentOpen(false);
+    setMobileMenuOpen(false);
+  }, [activePage]);
 
   useEffect(() => {
     if (!contentOpen) return;
@@ -49,6 +55,43 @@ export default function Navbar({ activePage, handleNavToTab, lang, setLang, t, d
       document.removeEventListener('keydown', onKeyDown);
     };
   }, [contentOpen]);
+
+  // El panel móvil se cierra con Escape o clic fuera, bloquea el scroll y restaura el foco.
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+
+    mobileFocusRef.current = document.activeElement as HTMLElement | null;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const onPointerDown = (e: MouseEvent) => {
+      const target = e.target as Node;
+      if (mobileMenuRef.current?.contains(target) || mobileToggleRef.current?.contains(target)) return;
+      setMobileMenuOpen(false);
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false);
+    };
+    // Si se pasa a escritorio con el panel abierto, hay que liberar el scroll.
+    const desktopQuery = window.matchMedia('(min-width: 1280px)');
+    const onDesktop = (e: MediaQueryListEvent) => {
+      if (e.matches) setMobileMenuOpen(false);
+    };
+
+    document.addEventListener('mousedown', onPointerDown);
+    document.addEventListener('keydown', onKeyDown);
+    desktopQuery.addEventListener('change', onDesktop);
+    return () => {
+      document.removeEventListener('mousedown', onPointerDown);
+      document.removeEventListener('keydown', onKeyDown);
+      desktopQuery.removeEventListener('change', onDesktop);
+      document.body.style.overflow = previousOverflow;
+      const focusTarget = mobileFocusRef.current && mobileFocusRef.current !== document.body
+        ? mobileFocusRef.current
+        : mobileToggleRef.current;
+      if (focusTarget?.isConnected) focusTarget.focus();
+    };
+  }, [mobileMenuOpen]);
 
   const primaryItems: { id: PageId; label: string }[] = [
     { id: 'inicio', label: t.navHome },
@@ -124,6 +167,7 @@ export default function Navbar({ activePage, handleNavToTab, lang, setLang, t, d
               const isActive = activePage === item.id;
               return (
                 <button
+                  type="button"
                   key={item.id}
                   id={`nav-item-${item.id}`}
                   onClick={() => handleNavClick(item.id)}
@@ -142,6 +186,7 @@ export default function Navbar({ activePage, handleNavToTab, lang, setLang, t, d
             {/* Desplegable: Blog / Guías */}
             <div className="relative" ref={contentRef}>
               <button
+                type="button"
                 id="nav-content-toggle"
                 onClick={() => setContentOpen((v) => !v)}
                 aria-haspopup="menu"
@@ -168,6 +213,7 @@ export default function Navbar({ activePage, handleNavToTab, lang, setLang, t, d
                     const isActive = activePage === item.id;
                     return (
                       <button
+                        type="button"
                         key={item.id}
                         id={`nav-item-${item.id}`}
                         onClick={() => handleNavClick(item.id)}
@@ -190,6 +236,7 @@ export default function Navbar({ activePage, handleNavToTab, lang, setLang, t, d
               const isActive = activePage === item.id;
               return (
                 <button
+                  type="button"
                   key={item.id}
                   id={`nav-item-${item.id}`}
                   onClick={() => handleNavClick(item.id)}
@@ -209,6 +256,7 @@ export default function Navbar({ activePage, handleNavToTab, lang, setLang, t, d
           {/* Language Switcher and Actions */}
           <div className="hidden xl:flex items-center gap-2">
             <button
+              type="button"
               onClick={() => setDimmed?.(!dimmed)}
               id="dimming-toggle-desktop"
               aria-label={dimmed ? (lang === 'es' ? 'Desactivar modo cine' : 'Disable cinema mode') : (lang === 'es' ? 'Activar modo cine' : 'Enable cinema mode')}
@@ -221,6 +269,7 @@ export default function Navbar({ activePage, handleNavToTab, lang, setLang, t, d
               </svg>
             </button>
             <button
+              type="button"
               onClick={toggleLanguage}
               id="language-toggle-desktop"
               aria-label={lang === 'es' ? 'EN — Cambiar a inglés' : 'ES — Switch to Spanish'}
@@ -234,6 +283,7 @@ export default function Navbar({ activePage, handleNavToTab, lang, setLang, t, d
           {/* Mobile menu button */}
           <div className="flex xl:hidden items-center gap-2">
             <button
+              type="button"
               onClick={() => setDimmed?.(!dimmed)}
               id="dimming-toggle-mobile"
               aria-label={dimmed ? (lang === 'es' ? 'Desactivar modo cine' : 'Disable cinema mode') : (lang === 'es' ? 'Activar modo cine' : 'Enable cinema mode')}
@@ -246,6 +296,7 @@ export default function Navbar({ activePage, handleNavToTab, lang, setLang, t, d
               </svg>
             </button>
             <button
+              type="button"
               onClick={toggleLanguage}
               id="language-toggle-mobile"
               aria-label={lang === 'es' ? 'EN — Cambiar a inglés' : 'ES — Switch to Spanish'}
@@ -255,6 +306,8 @@ export default function Navbar({ activePage, handleNavToTab, lang, setLang, t, d
               <span>{lang === 'es' ? 'EN' : 'ES'}</span>
             </button>
             <button
+              type="button"
+              ref={mobileToggleRef}
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               id="mobile-menu-toggle"
               aria-expanded={mobileMenuOpen}
@@ -271,8 +324,9 @@ export default function Navbar({ activePage, handleNavToTab, lang, setLang, t, d
       {/* Mobile Menu, show/hide based on menu state. */}
       {mobileMenuOpen && (
         <div
+          ref={mobileMenuRef}
           id="mobile-menu"
-          className="xl:hidden bg-[#050505] border-b border-white/5 py-3 px-4 animate-fadeIn"
+          className="xl:hidden bg-[#050505] border-b border-white/5 py-3 px-4 animate-fadeIn max-h-[calc(100vh-5rem)] overflow-y-auto"
           role="menu"
           aria-label={lang === 'es' ? 'Menú de navegación móvil' : 'Mobile navigation menu'}
         >
@@ -288,6 +342,7 @@ export default function Navbar({ activePage, handleNavToTab, lang, setLang, t, d
                     </p>
                   )}
                   <button
+                    type="button"
                     id={`nav-item-mobile-${item.id}`}
                     onClick={() => handleNavClick(item.id)}
                     role="menuitem"

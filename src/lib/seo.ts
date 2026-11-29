@@ -35,6 +35,13 @@ const SITE_CONFIG = {
   ogImageDefault: 'https://freddydev.net/images/OG/OG_HOME.webp',
 };
 
+/** Open Graph/Twitter exigen URLs absolutas incluso si la imagen viene como /images/... */
+function absoluteImageUrl(image?: string): string {
+  if (!image) return SITE_CONFIG.ogImageDefault;
+  if (/^https?:\/\//i.test(image)) return image;
+  return `${SITE_CONFIG.url}${image.startsWith('/') ? image : `/${image}`}`;
+}
+
 /**
  * Recorta un título a máximo 60 caracteres sin partir palabras.
  */
@@ -218,7 +225,7 @@ export function updateMetaTags(pageId: string, lang: 'es' | 'en', additionalData
   // Límites estrictos: título <= 60, descripción 140-155 con gancho comercial.
   const title = fitTitle(metadata.title);
   const description = fitDescription(metadata.description);
-  const ogImage = OG_BY_PAGE[pageId] || metadata.ogImage || SITE_CONFIG.ogImageDefault;
+  const ogImage = absoluteImageUrl(OG_BY_PAGE[pageId] || metadata.ogImage);
 
   // Actualizar título
   document.title = title;
@@ -296,7 +303,7 @@ export function updateArticleMetaTags(
   const rawDescription = lang === 'es' ? post.excerptEs : post.excerptEn;
   const title = fitTitle(`${rawTitle} | Freddy Ticona`);
   const description = fitDescription(rawDescription);
-  const ogImage = post.imageUrl || SITE_CONFIG.ogImageDefault;
+  const ogImage = absoluteImageUrl(post.imageUrl);
   const route = primaryRoute(post);
   const canonicalUrl = `${SITE_CONFIG.url}/${route}/${post.slug}`;
 

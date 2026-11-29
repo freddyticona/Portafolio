@@ -222,7 +222,8 @@ export default function GlobalSearch({ lang = 'es', onNavigate }: GlobalSearchPr
                 {query && (
                   <button
                     onClick={() => setQuery('')}
-                    className="p-1 hover:bg-white/5 rounded-sm transition-colors"
+                    aria-label={lang === 'es' ? 'Limpiar búsqueda' : 'Clear search'}
+                    className="p-1 hover:bg-white/5 active:bg-white/10 focus-visible:ring-2 focus-visible:ring-gold rounded-sm transition-colors"
                   >
                     <X className="w-4 h-4 text-stone-500" />
                   </button>

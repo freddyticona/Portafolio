@@ -42,6 +42,7 @@ test-results/
 
 # Local IA / context workspace
 .opencode/
+.opencode/skills/
 .zcode/
 
 # Reportes Lighthouse generados localmente

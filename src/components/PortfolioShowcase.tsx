@@ -30,6 +30,7 @@ export default function PortfolioShowcase() {
   const [open, setOpen] = useState<Project | null>(null);
   const [idx, setIdx] = useState(0);
   const [zoomed, setZoomed] = useState(false);
+  const [copyFeedback, setCopyFeedback] = useState<{ hex: string; ok: boolean } | null>(null);
   const overlayRef = useRef<HTMLDivElement>(null);
   const scrollGuardado = useRef<number | null>(null);
 
@@ -85,11 +86,20 @@ export default function PortfolioShowcase() {
   // Limpia el overflow del body si el componente se desmonta con el modal abierto
   useEffect(() => () => { document.body.style.overflow = ''; }, []);
 
+  // El aviso de copiado se retira solo y se cancela si se copia otro HEX.
+  useEffect(() => {
+    if (!copyFeedback) return;
+    const timer = setTimeout(() => setCopyFeedback(null), 2000);
+    return () => clearTimeout(timer);
+  }, [copyFeedback]);
+
   const copyHex = async (hex: string) => {
     try {
       await navigator.clipboard.writeText(hex);
+      setCopyFeedback({ hex, ok: true });
     } catch {
-      // clipboard no disponible (HTTP): se ignora
+      // clipboard no disponible (HTTP)
+      setCopyFeedback({ hex, ok: false });
     }
   };
 
@@ -112,7 +122,7 @@ export default function PortfolioShowcase() {
           <button
             key={f}
             onClick={() => setFilter(f)}
-            className={`px-4 py-2 rounded-full text-xs font-mono font-bold uppercase tracking-widest transition-all duration-300 cursor-pointer border ${
+            className={`px-4 py-2 rounded-full text-xs font-mono font-bold uppercase tracking-widest transition-all duration-300 active:scale-95 focus-visible:ring-2 focus-visible:ring-gold cursor-pointer border ${
               filter === f
                 ? 'bg-gold text-black border-gold'
                 : 'bg-white/[0.02] text-stone-400 border-white/10 hover:border-gold/50 hover:text-gold'
@@ -123,7 +133,20 @@ export default function PortfolioShowcase() {
         ))}
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+      {filtered.length === 0 ? (
+        <div role="status" className="rounded-lg border border-white/10 bg-white/[0.02] p-10 text-center space-y-3">
+          <p className="text-white font-bold">No hay proyectos en esta categoría</p>
+          <p className="text-sm text-stone-400">Prueba con otro filtro para ver el catálogo completo.</p>
+          <button
+            type="button"
+            onClick={() => setFilter('all')}
+            className="px-5 py-2 bg-gold hover:bg-gold-hover active:scale-[0.98] text-black font-bold rounded-sm text-xs font-mono uppercase tracking-widest cursor-pointer"
+          >
+            Ver todo
+          </button>
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
         {filtered.map((p, i) => (
           <article
             key={p.id}
@@ -183,7 +206,8 @@ export default function PortfolioShowcase() {
             </div>
           </article>
         ))}
-      </div>
+        </div>
+      )}
 
       {/* Portal al body: evita que los transforms de .page-transition / .animate-fadeIn
           conviertan al modal en fixed relativo a la página en vez del viewport. */}
@@ -237,6 +261,17 @@ export default function PortfolioShowcase() {
                 <div>
                   <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-stone-500">
                     Paleta (clic para copiar HEX)
+                    {copyFeedback && (
+                      <span
+                        role="status"
+                        aria-live="polite"
+                        className={`ml-2 normal-case tracking-normal ${copyFeedback.ok ? 'text-gold' : 'text-red-400'}`}
+                      >
+                        {copyFeedback.ok
+                          ? `Copiado ${copyFeedback.hex}`
+                          : `No se pudo copiar ${copyFeedback.hex}`}
+                      </span>
+                    )}
                   </span>
                   <div className="flex flex-wrap gap-2 mt-2">
                     {open.paleta_colores.map((c) => (

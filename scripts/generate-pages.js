@@ -779,17 +779,15 @@ for (const article of articles) {
     ...(route === 'noticias' ? { dateline: 'La Paz, Bolivia', inLanguage: 'es' } : {}),
   };
 
-  const articleSchema = JSON.stringify(schemaObj);
-  html = html.replace('</head>', `    <script type="application/ld+json">${articleSchema}</script>\n  </head>`);
-  // Las guías de trámites añaden un FAQPage con preguntas reales del cuerpo
-  // (H2/H3 + primer párrafo), también en el HTML estático que lee Googlebot.
+  // Un único bloque JSON-LD por página: las guías añaden el FAQPage al array
+  // para cumplir la convención de un solo script también en el HTML estático.
+  const schemas = [schemaObj];
   if (route === 'guias') {
     const body = loadArticleBody(article.id);
-    if (body) {
-      const faq = JSON.stringify(buildGuideFaq(article.title, body));
-      html = html.replace('</head>', `    <script type="application/ld+json">${faq}</script>\n  </head>`);
-    }
+    if (body) schemas.push(buildGuideFaq(article.title, body));
   }
+  const articleSchema = JSON.stringify(schemas.length === 1 ? schemas[0] : schemas);
+  html = html.replace('</head>', `    <script type="application/ld+json">${articleSchema}</script>\n  </head>`);
   // Meta tags de artículo (Google News, Facebook, X leen HTML estático)
   const articleMeta = `
     <meta property="article:published_time" content="${published}" />

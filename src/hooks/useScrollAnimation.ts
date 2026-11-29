@@ -167,6 +167,7 @@ export function useParallax(speed: number = 0.5) {
   useEffect(() => {
     const element = ref.current;
     if (!element) return;
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return undefined;
 
     const handleScroll = () => {
       const rect = element.getBoundingClientRect();

@@ -30,7 +30,7 @@ export default function WhatsAppButton({
     const encodedMessage = encodeURIComponent(message || defaultMessage);
     const whatsappUrl = `https://wa.me/${phoneNumber.replace(/\D/g, '')}?text=${encodedMessage}`;
     PortfolioEvents.whatsappClick();
-    window.open(whatsappUrl, '_blank');
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
     setIsOpen(false);
   };
 
@@ -59,8 +59,10 @@ export default function WhatsAppButton({
               </div>
             </div>
             <button
+              type="button"
+              aria-label={lang === 'es' ? 'Minimizar chat' : 'Minimize chat'}
               onClick={() => setIsMinimized(true)}
-              className="p-1 hover:bg-white/10 rounded-sm transition-colors"
+              className="p-1 hover:bg-white/10 rounded-sm transition-colors duration-300"
             >
               <Minimize2 className="w-4 h-4 text-white" />
             </button>
@@ -99,8 +101,10 @@ export default function WhatsAppButton({
             {lang === 'es' ? 'Chat disponible' : 'Chat available'}
           </span>
           <button
+            type="button"
+            aria-label={lang === 'es' ? 'Restaurar chat' : 'Restore chat'}
             onClick={() => setIsMinimized(false)}
-            className="ml-auto text-stone-400 hover:text-white transition-colors"
+            className="ml-auto text-stone-400 hover:text-white transition-colors duration-300"
           >
             <MessageCircle className="w-3 h-3" />
           </button>
@@ -109,8 +113,13 @@ export default function WhatsAppButton({
 
       {/* Main button */}
       <button
+        type="button"
         onClick={() => setIsOpen(!isOpen)}
-        aria-label={lang === 'es' ? 'Abrir chat de WhatsApp' : 'Open WhatsApp chat'}
+        aria-expanded={isOpen}
+        lang={lang}
+        aria-label={isOpen
+          ? (lang === 'es' ? 'Cerrar chat de WhatsApp' : 'Close WhatsApp chat')
+          : (lang === 'es' ? 'Abrir chat de WhatsApp' : 'Open WhatsApp chat')}
         className={`relative w-14 h-14 bg-[#25d366] hover:bg-[#128c7e] text-white rounded-full shadow-lg flex items-center justify-center transition-all duration-300 hover:scale-110 ${
           showPulse ? 'animate-pulse-slow' : ''
         }`}

@@ -93,11 +93,11 @@ export const YOUTUBE_VIDEOS = {
 export const SITE_CONFIG = {
   domain: 'https://freddydev.net',
   name: 'Freddy Dev',
-  title: 'Freddy Ticona Guzmán | Camarógrafo y Realizador Audiovisual'
+  title: 'Freddy Ticona | Camarógrafo en La Paz, Bolivia'
 } as const;
 
 export const SEO = {
-  title: 'Freddy Ticona Guzmán | Camarógrafo y Realizador Audiovisual - La Paz, Bolivia',
+  title: 'Freddy Ticona | Camarógrafo en La Paz, Bolivia',
   description: 'Portafolio profesional de Freddy Ticona Guzmán, camarógrafo y realizador audiovisual con más de 15 años de experiencia en televisión, documentales y cobertura periodística en Bolivia.',
   keywords: ['camarógrafo', 'realizador audiovisual', 'video editor', 'documentales', 'Bolivia', 'La Paz', 'televisión', 'periodismo']
 } as const;

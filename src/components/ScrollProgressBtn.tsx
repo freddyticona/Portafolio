@@ -1,7 +1,11 @@
 import { useEffect, useState } from 'react';
 import { ArrowUp } from 'lucide-react';
 
-export default function ScrollProgressBtn() {
+interface ScrollProgressBtnProps {
+  lang?: 'es' | 'en';
+}
+
+export default function ScrollProgressBtn({ lang = 'es' }: ScrollProgressBtnProps) {
   const [progress, setProgress] = useState(0);
   const [visible, setVisible] = useState(false);
 
@@ -13,12 +17,15 @@ export default function ScrollProgressBtn() {
       setProgress(pct);
       setVisible(scrollTop > 300);
     };
+    // Sincronizar también al montar (scroll restaurado por el navegador)
+    onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
   };
 
   const radius = 18;
@@ -27,11 +34,13 @@ export default function ScrollProgressBtn() {
 
   return (
     <button
+      type="button"
       onClick={scrollToTop}
-      aria-label="Scroll to top"
+      aria-label={lang === 'es' ? 'Volver arriba' : 'Scroll to top'}
+      lang={lang}
       className={`scroll-progress-btn ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 pointer-events-none'}`}
     >
-      <svg width="44" height="44" viewBox="0 0 44 44" className="scroll-progress-svg">
+      <svg width="44" height="44" viewBox="0 0 44 44" className="scroll-progress-svg" aria-hidden="true">
         <circle
           cx="22" cy="22" r={radius}
           fill="none"

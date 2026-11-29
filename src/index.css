@@ -4,7 +4,7 @@
    la app React monta (main.tsx añade .js al <html>) para evitar duplicados. */
 .js #prerender-guias { display: none; }
 .js #seo-content { display: none; }
-#prerender-guias h1 { font-size: 2rem; font-weight: 800; color: #fff; margin-bottom: 1rem; }
+#prerender-guias h1 { font-size: 2rem; font-weight: 700; color: #fff; margin-bottom: 1rem; }
 #prerender-guias h2 { font-size: 1.25rem; font-weight: 700; color: #D4AF37; margin: 2rem 0 0.75rem; }
 #prerender-guias p { color: #a8a29e; line-height: 1.6; }
 #prerender-guias li { margin: 0.35rem 0; }
@@ -20,6 +20,14 @@
   --color-gold-hover: #c9a52f;
   --color-gold-light: #e8c847;
   --color-gold-dark: #a68f2d;
+
+  /* Tokens de motion: una sola curva para todo el sitio */
+  --ease-base: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-move: 500ms;
+  --duration-color: 300ms;
+
+  /* Carril reservado para la pila flotante (botón de 56px + margen). */
+  --float-rail: 96px;
 }
 
 @layer utilities {
@@ -36,8 +44,72 @@
     font-family: var(--font-mono);
   }
 
-  .cinematic-gradient {
-    background: linear-gradient(180deg, rgba(5,5,5,0) 0%, rgba(5,5,5,0.9) 100%);
+  /* Tokens tipográficos con nombre: evita repetir size/peso en cada componente. */
+  .heading-1 {
+    font-family: var(--font-display);
+    font-size: clamp(36px, 6vw, 60px);
+    line-height: 1.1;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .heading-2 {
+    font-family: var(--font-display);
+    font-size: clamp(24px, 4vw, 30px);
+    line-height: 1.2;
+    font-weight: 700;
+  }
+  .heading-3 {
+    font-family: var(--font-display);
+    font-size: 20px;
+    line-height: 28px;
+    font-weight: 600;
+  }
+  .title-1 {
+    font-family: var(--font-sans);
+    font-size: 18px;
+    line-height: 28px;
+    font-weight: 600;
+  }
+  .title-2 {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 600;
+  }
+  .body-1 {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 400;
+  }
+  .body-2 {
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 400;
+  }
+  .caption-1 {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .button-md {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 12px;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 600;
+    border-radius: 2px;
+    transition: color var(--duration-color) var(--ease-base),
+                background-color var(--duration-color) var(--ease-base),
+                border-color var(--duration-color) var(--ease-base);
   }
 
   /* Mejorar contraste de texto */
@@ -55,43 +127,6 @@
   }
   .border-gold {
     border-color: var(--color-gold);
-  }
-
-  /* Efecto de brillo en hover */
-  .shine-effect {
-    position: relative;
-    overflow: hidden;
-  }
-  .shine-effect::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(
-      90deg,
-      transparent,
-      rgba(212, 175, 55, 0.1),
-      transparent
-    );
-    transition: left 0.5s ease;
-  }
-  .shine-effect:hover::before {
-    left: 100%;
-  }
-
-  /* Efecto de pulso suave */
-  .pulse-soft {
-    animation: pulseSoft 3s ease-in-out infinite;
-  }
-  @keyframes pulseSoft {
-    0%, 100% {
-      opacity: 1;
-    }
-    50% {
-      opacity: 0.7;
-    }
   }
 
   /* Glass morphism */
@@ -118,16 +153,10 @@
 /* Base custom background scroll styles */
 html {
   scroll-behavior: smooth;
+  /* Superficie plana: los antiguos brillos radiales y el degradado vertical
+     eran ruido decorativo. La textura de grano se aplica solo donde aporta. */
   background-color: #050505;
-  /* Fondo con dos brillos dorados muy tenues, una rejilla de puntos y un
-     degradado vertical. Solo CSS: sin imágenes ni animación, coste cero. */
-  background-image:
-    radial-gradient(ellipse 60% 45% at 12% 0%, rgba(212, 175, 55, 0.10), transparent 70%),
-    radial-gradient(ellipse 45% 35% at 88% 40%, rgba(212, 175, 55, 0.055), transparent 70%),
-    radial-gradient(circle, rgba(255, 255, 255, 0.04) 1px, transparent 1.5px),
-    linear-gradient(180deg, #070707 0%, #050505 55%, #030303 100%);
-  background-size: auto, auto, 46px 46px, auto;
-  color: #d4d4d4; /* Mejorado de #e0e0e0 para mejor contraste WCAG AA (4.5:1) */
+  color: #d4d4d4;
   /* Evita scroll horizontal por elementos que sobresalen (menú, decoraciones) */
   overflow-x: clip;
 }
@@ -204,7 +233,7 @@ button:focus-visible,
 }
 
 .animate-fadeIn {
-  animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: fadeIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @keyframes slideInLeft {
@@ -213,7 +242,7 @@ button:focus-visible,
 }
 
 .animate-slideInLeft {
-  animation: slideInLeft 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: slideInLeft 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @keyframes slideInRight {
@@ -222,7 +251,7 @@ button:focus-visible,
 }
 
 .animate-slideInRight {
-  animation: slideInRight 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: slideInRight 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @keyframes scaleIn {
@@ -231,7 +260,7 @@ button:focus-visible,
 }
 
 .animate-scaleIn {
-  animation: scaleIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: scaleIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @keyframes shimmer {
@@ -252,7 +281,7 @@ button:focus-visible,
 
 /* Page transition */
 .page-transition {
-  animation: pageFadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: pageFadeIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @keyframes pageFadeIn {
@@ -263,7 +292,7 @@ button:focus-visible,
 /* Scroll-triggered animations */
 .animate-fade-in-up {
   opacity: 0;
-  animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: fadeInUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @keyframes fadeInUp {
@@ -273,7 +302,7 @@ button:focus-visible,
 
 .animate-fade-in-left {
   opacity: 0;
-  animation: fadeInLeft 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: fadeInLeft 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @keyframes fadeInLeft {
@@ -299,8 +328,8 @@ button:focus-visible,
 .article-content h2 {
   font-family: var(--font-display);
   color: #ffffff;
-  font-size: 1.65rem;
-  font-weight: 800;
+  font-size: 1.875rem;
+  font-weight: 700;
   margin-top: 2rem;
   margin-bottom: 1rem;
   line-height: 1.3;
@@ -312,7 +341,7 @@ button:focus-visible,
 .article-content h3 {
   font-family: var(--font-display);
   color: #ffffff;
-  font-size: 1.35rem;
+  font-size: 1.25rem;
   font-weight: 700;
   margin-top: 1.75rem;
   margin-bottom: 0.75rem;
@@ -322,7 +351,7 @@ button:focus-visible,
 .article-content h4 {
   font-family: var(--font-mono);
   color: var(--color-gold);
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -332,7 +361,7 @@ button:focus-visible,
 
 .article-content p {
   color: #d4d4d4;
-  font-size: 1.05rem;
+  font-size: 1rem;
   line-height: 1.85;
   margin-bottom: 1.25rem;
   font-weight: 300;
@@ -348,7 +377,7 @@ button:focus-visible,
   color: var(--color-gold);
   text-decoration: underline;
   text-underline-offset: 4px;
-  transition: color 0.2s ease;
+  transition: color 0.2s var(--ease-base);
 }
 
 .article-content a:hover {
@@ -405,7 +434,7 @@ button:focus-visible,
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 12px;
   overflow: hidden;
-  font-size: 0.9rem;
+  font-size: 0.875rem;
 }
 .article-content table.spec-table th,
 .article-content table.spec-table td {
@@ -419,7 +448,7 @@ button:focus-visible,
 .article-content table.spec-table th {
   color: #D4AF37;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   background: rgba(212, 175, 55, 0.06);
@@ -469,7 +498,7 @@ blockquote.twitter-tweet::after {
 
 blockquote.twitter-tweet p {
   color: #e7e9ea;
-  font-size: 1.05rem;
+  font-size: 1rem;
   line-height: 1.5;
   margin: 0 0 0.75rem;
 }
@@ -525,7 +554,7 @@ blockquote.twitter-tweet a:hover {
   border-radius: 12px;
   padding: 1rem 1.25rem;
   color: #e7e9ea;
-  transition: border-color 0.2s ease;
+  transition: border-color 0.2s var(--ease-base);
 }
 .tweet-card:hover {
   border-color: #3e4144;
@@ -544,7 +573,7 @@ blockquote.twitter-tweet a:hover {
   align-items: center;
   justify-content: center;
   font-weight: 700;
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   color: #fff;
   flex-shrink: 0;
 }
@@ -555,21 +584,21 @@ blockquote.twitter-tweet a:hover {
 }
 .tweet-card-name {
   font-weight: 700;
-  font-size: 0.95rem;
+  font-size: 1rem;
   display: flex;
   align-items: center;
   gap: 0.3rem;
 }
 .tweet-card-verified {
   color: #1d9bf0;
-  font-size: 0.85rem;
+  font-size: 0.875rem;
 }
 .tweet-card-handle {
   color: #71767b;
-  font-size: 0.85rem;
+  font-size: 0.875rem;
 }
 .tweet-card-body {
-  font-size: 1.02rem;
+  font-size: 1rem;
   line-height: 1.5;
   margin: 0 0 0.75rem;
 }
@@ -578,7 +607,7 @@ blockquote.twitter-tweet a:hover {
   align-items: center;
   justify-content: space-between;
   color: #71767b;
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   border-top: 1px solid #2f3336;
   padding-top: 0.65rem;
 }
@@ -603,7 +632,7 @@ blockquote.twitter-tweet a:hover {
 }
 .alerta-verificacion p {
   margin: 0;
-  font-size: 0.92rem;
+  font-size: 0.875rem;
   color: #f0dcae;
   line-height: 1.55;
 }
@@ -619,7 +648,7 @@ blockquote.twitter-tweet a:hover {
   padding: 1.25rem 1.5rem;
 }
 .expert-quote-text {
-  font-size: 1.08rem;
+  font-size: 1.125rem;
   line-height: 1.6;
   font-style: italic;
   color: #e5e5e5;
@@ -644,12 +673,12 @@ blockquote.twitter-tweet a:hover {
 }
 .expert-quote-name {
   font-weight: 700;
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   color: #fff;
   line-height: 1.25;
 }
 .expert-quote-role {
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   color: #a3a3a3;
   line-height: 1.3;
 }
@@ -668,15 +697,15 @@ blockquote.twitter-tweet a:hover {
   border-radius: 12px;
   padding: 1rem 0.9rem;
   text-align: center;
-  transition: transform 0.2s ease, border-color 0.2s ease;
+  transition: transform 0.2s var(--ease-base), border-color 0.2s var(--ease-base);
 }
 .stat-card:hover {
   transform: translateY(-3px);
   border-color: rgba(212, 175, 55, 0.5);
 }
 .stat-value {
-  font-size: 1.6rem;
-  font-weight: 800;
+  font-size: 1.5rem;
+  font-weight: 700;
   color: #D4AF37;
   line-height: 1.1;
   margin-bottom: 0.35rem;
@@ -699,7 +728,7 @@ blockquote.twitter-tweet a:hover {
   border-radius: 12px;
   padding: 1rem 1.25rem;
   text-decoration: none;
-  transition: border-color 0.2s ease, background 0.2s ease;
+  transition: border-color 0.2s var(--ease-base), background 0.2s var(--ease-base);
 }
 .doc-card:hover {
   border-color: rgba(212, 175, 55, 0.5);
@@ -714,8 +743,8 @@ blockquote.twitter-tweet a:hover {
   align-items: center;
   justify-content: center;
   color: #fff;
-  font-size: 0.65rem;
-  font-weight: 800;
+  font-size: 0.75rem;
+  font-weight: 700;
   letter-spacing: 0.05em;
   flex-shrink: 0;
 }
@@ -723,13 +752,13 @@ blockquote.twitter-tweet a:hover {
 .doc-card-icon.green { background: linear-gradient(135deg, #e8c847, #a68f2d); }
 .doc-card-title {
   font-weight: 700;
-  font-size: 0.92rem;
+  font-size: 0.875rem;
   color: #fff;
   line-height: 1.3;
   margin-bottom: 0.2rem;
 }
 .doc-card-desc {
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   color: #a3a3a3;
   line-height: 1.35;
 }
@@ -794,14 +823,14 @@ blockquote.twitter-tweet a:hover {
 .timeline-time {
   display: block;
   font-size: 0.75rem;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: #D4AF37;
   margin-bottom: 0.25rem;
 }
 .timeline-text {
-  font-size: 0.95rem;
+  font-size: 1rem;
   line-height: 1.55;
   color: #d4d4d4;
   margin: 0;
@@ -830,7 +859,7 @@ blockquote.twitter-tweet a:hover {
 .compare-title {
   margin: 0 0 0.7rem;
   font-size: 1rem;
-  font-weight: 800;
+  font-weight: 700;
   color: #fff;
 }
 .compare-col:first-child .compare-title { color: #60a5fa; }
@@ -843,7 +872,7 @@ blockquote.twitter-tweet a:hover {
   gap: 0.5rem;
 }
 .compare-list li {
-  font-size: 0.88rem;
+  font-size: 0.875rem;
   line-height: 1.45;
   color: #d4d4d4;
 }
@@ -886,8 +915,8 @@ blockquote.twitter-tweet a:hover {
 
 /* Card 3D tilt con borde glow */
 .card-3d {
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-              box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
 }
 
@@ -899,7 +928,7 @@ blockquote.twitter-tweet a:hover {
 }
 
 .card-3d-light {
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: transform 0.3s var(--ease-base), box-shadow 0.3s var(--ease-base);
 }
 
 .card-3d-light:hover {
@@ -928,7 +957,7 @@ blockquote.twitter-tweet a:hover {
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   opacity: 0;
-  transition: opacity 0.4s ease;
+  transition: opacity 0.4s var(--ease-base);
 }
 
 .border-glow:hover::before {
@@ -963,7 +992,7 @@ blockquote.twitter-tweet a:hover {
   height: 40px;
   background: linear-gradient(to bottom, var(--color-gold), transparent);
   opacity: 0.5;
-  animation: scrollPulse 2s ease-in-out infinite;
+  animation: scrollPulse 2s var(--ease-base) infinite;
 }
 
 @keyframes scrollPulse {
@@ -974,7 +1003,7 @@ blockquote.twitter-tweet a:hover {
 /* Contador animado estilo cinema */
 .cinema-counter {
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   letter-spacing: 0.15em;
   color: var(--color-gold);
   display: inline-flex;
@@ -997,7 +1026,7 @@ blockquote.twitter-tweet a:hover {
   inset: 0;
   background: linear-gradient(to top, rgba(5, 5, 5, 0.95) 0%, rgba(5, 5, 5, 0.2) 50%, transparent 100%);
   transform: translateY(100%);
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .overlay-slide-parent:hover .overlay-slide {
@@ -1020,7 +1049,7 @@ blockquote.twitter-tweet a:hover {
   height: 0;
   border-radius: 50%;
   background: radial-gradient(circle, rgba(212, 175, 55, 0.15) 0%, transparent 70%);
-  transition: width 0.6s ease, height 0.6s ease;
+  transition: width 0.6s var(--ease-base), height 0.6s var(--ease-base);
 }
 
 .btn-glow:hover::before {
@@ -1032,7 +1061,7 @@ blockquote.twitter-tweet a:hover {
 .cinema-dim main,
 .cinema-dim > section {
   filter: brightness(0.7) saturate(0.8);
-  transition: filter 0.5s ease;
+  transition: filter 0.5s var(--ease-base);
 }
 
 /* Skeleton shimmer */
@@ -1044,7 +1073,7 @@ blockquote.twitter-tweet a:hover {
     rgba(255, 255, 255, 0.03) 75%
   );
   background-size: 200% 100%;
-  animation: shimmer 1.5s ease-in-out infinite;
+  animation: shimmer 1.5s var(--ease-base) infinite;
 }
 
 @keyframes shimmer {
@@ -1065,7 +1094,7 @@ blockquote.twitter-tweet a:hover {
   left: -12px;
   pointer-events: none;
   z-index: 99999;
-  transition: width 0.3s ease, height 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+  transition: width 0.3s var(--ease-base), height 0.3s var(--ease-base), border-color 0.3s var(--ease-base), background 0.3s var(--ease-base);
   mix-blend-mode: difference;
 }
 
@@ -1101,11 +1130,22 @@ blockquote.twitter-tweet a:hover {
 /* ==========================================
    SCROLL PROGRESS BUTTON
    ========================================== */
+/* Tercera posición de la pila flotante: WhatsApp 24px, chatbot 96px,
+   progreso 160px. Así ningún botón tapa a otro al hacer scroll. */
+
+/* La pila vive en un carril fijo a la derecha. Reservamos ese ancho en los
+   contenedores principales (solo el más externo, para no duplicar padding)
+   para que no cubra texto, tarjetas, paginación ni enlaces del footer. */
+main .max-w-7xl:not(.max-w-7xl .max-w-7xl),
+footer .max-w-7xl:not(.max-w-7xl .max-w-7xl) {
+  padding-right: calc(1rem + var(--float-rail));
+}
+
 .scroll-progress-btn {
   position: fixed;
   right: 24px;
-  bottom: 24px;
-  z-index: 9998;
+  bottom: 160px;
+  z-index: 40;
   width: 44px;
   height: 44px;
   border: none;
@@ -1117,7 +1157,7 @@ blockquote.twitter-tweet a:hover {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: opacity 0.4s ease, transform 0.4s ease, border-color 0.3s ease;
+  transition: opacity 300ms cubic-bezier(0.22, 1, 0.36, 1), transform 500ms cubic-bezier(0.22, 1, 0.36, 1), border-color 300ms cubic-bezier(0.22, 1, 0.36, 1);
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
 }
 
@@ -1141,7 +1181,7 @@ blockquote.twitter-tweet a:hover {
 .scroll-progress-icon {
   color: #D4AF37;
   z-index: 1;
-  transition: transform 0.3s ease;
+  transition: transform 0.3s var(--ease-base);
 }
 
 .scroll-progress-btn:hover .scroll-progress-icon {
@@ -1152,8 +1192,8 @@ blockquote.twitter-tweet a:hover {
    CARD 3D TILT IMPROVED
    ========================================== */
 .tilt-card {
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-              box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
 }
 
@@ -1182,7 +1222,7 @@ blockquote.twitter-tweet a:hover {
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   opacity: 0;
-  transition: opacity 0.4s ease;
+  transition: opacity 0.4s var(--ease-base);
 }
 
 .glow-border:hover::before {
@@ -1212,7 +1252,7 @@ blockquote.twitter-tweet a:hover {
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  animation: shimmerGold 4s ease-in-out infinite;
+  animation: shimmerGold 4s var(--ease-base) infinite;
 }
 
 @keyframes shimmerGold {
@@ -1225,7 +1265,7 @@ blockquote.twitter-tweet a:hover {
    ========================================== */
 .img-reveal {
   clip-path: inset(0);
-  transition: clip-path 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: clip-path 1.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .img-reveal.revealed {
@@ -1251,13 +1291,13 @@ blockquote.twitter-tweet a:hover {
 .blog-tag {
   display: inline-block;
   padding: 0.25rem 0.625rem;
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   font-family: 'JetBrains Mono', ui-monospace, monospace;
   border: 1px solid rgba(255, 255, 255, 0.05);
   border-radius: 2px;
   color: #a3a3a3;
   background: rgba(255, 255, 255, 0.03);
-  transition: all 0.2s ease;
+  transition: all 0.2s var(--ease-base);
   cursor: pointer;
 }
 
@@ -1323,7 +1363,7 @@ blockquote.twitter-tweet a:hover {
   pointer-events: none;
 }
 .letter-unfold {
-  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 1s ease;
+  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 1s var(--ease-base);
   transform: rotateX(-18deg) translateY(-2%);
   opacity: 0.96;
 }
@@ -1347,7 +1387,7 @@ blockquote.twitter-tweet a:hover {
 /* Cabecera tipo "portada de revista" */
 .cover-kicker {
   font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 0.42em;
   text-transform: uppercase;
 }
@@ -1386,7 +1426,7 @@ blockquote.twitter-tweet a:hover {
   cursor: pointer;
   opacity: 0.55;
   transform: translateX(0);
-  transition: opacity 0.35s ease, transform 0.35s ease, background 0.35s ease;
+  transition: opacity 0.35s var(--ease-base), transform 0.35s var(--ease-base), background 0.35s var(--ease-base);
   border-radius: 6px;
   padding: 0.75rem 0.9rem;
 }
@@ -1408,7 +1448,7 @@ blockquote.twitter-tweet a:hover {
 .messi-pullquote {
   font-family: 'Playfair Display', Georgia, serif;
   font-style: italic;
-  font-size: 1.6rem;
+  font-size: 1.5rem;
   line-height: 1.4;
   color: #f3edda;
   text-align: center;

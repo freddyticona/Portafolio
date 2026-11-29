@@ -4,7 +4,7 @@
  */
 
 import React from 'react';
-import { motion } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 import { PortfolioEvents } from '../lib/analytics';
 import SizedImg from './SizedImg';
 import SpotlightCard from './SpotlightCard';
@@ -29,7 +29,6 @@ import {
   Heart,
   Wrench,
   Film,
-  Send,
   Newspaper,
   FileText
 } from 'lucide-react';
@@ -46,6 +45,7 @@ interface ServiceLandingProps {
 }
 
 export default function ServiceLanding({ lang, t, onContact, onBooking }: ServiceLandingProps) {
+  const reduceMotion = useReducedMotion();
   const waNumber = CONTACT_INFO.phoneNumber.replace(/\D/g, '');
   const quoteLink = (serviceName: string, price: number) =>
     `https://wa.me/${waNumber}?text=${encodeURIComponent(
@@ -194,7 +194,7 @@ export default function ServiceLanding({ lang, t, onContact, onBooking }: Servic
           {lang === 'es' ? 'Servicios Premium' : 'Premium Services'}
         </div>
 
-        <h1 className="text-4xl md:text-6xl font-extrabold text-white tracking-tight font-display">
+        <h1 className="text-4xl md:text-6xl font-bold text-white tracking-tight font-display">
           {st.title}
         </h1>
 
@@ -205,14 +205,14 @@ export default function ServiceLanding({ lang, t, onContact, onBooking }: Servic
         <div className="flex items-center justify-center gap-4">
           <button
             onClick={onBooking}
-            className="px-8 py-4 bg-gold hover:bg-gold-hover text-black font-bold rounded-sm text-sm font-mono tracking-widest uppercase transition-all duration-300 cursor-pointer"
+            className="px-8 py-4 bg-gold hover:bg-gold-hover active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-gold text-black font-bold rounded-sm text-sm font-mono tracking-widest uppercase transition-all duration-300 cursor-pointer"
           >
             <Calendar className="w-4 h-4 inline mr-2" />
             {lang === 'es' ? 'Agendar' : 'Book Now'}
           </button>
           <button
             onClick={onContact}
-            className="px-8 py-4 bg-white/5 hover:bg-white/10 border border-white/10 text-white rounded-sm text-sm font-mono tracking-widest uppercase transition-all duration-300 cursor-pointer"
+            className="px-8 py-4 bg-white/5 hover:bg-white/10 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-gold border border-white/10 text-white rounded-sm text-sm font-mono tracking-widest uppercase transition-all duration-300 cursor-pointer"
           >
             <Mail className="w-4 h-4 inline mr-2" />
             {lang === 'es' ? 'Consultar' : 'Inquire'}
@@ -222,7 +222,7 @@ export default function ServiceLanding({ lang, t, onContact, onBooking }: Servic
 
       {/* Why Choose Us */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="text-2xl md:text-3xl font-extrabold text-white text-center mb-12 font-display">
+        <h2 className="text-2xl md:text-3xl font-bold text-white text-center mb-12 font-display">
           {st.whyChooseUs}
         </h2>
 
@@ -232,7 +232,7 @@ export default function ServiceLanding({ lang, t, onContact, onBooking }: Servic
             return (
               <motion.div
                 key={idx}
-                initial={{ opacity: 0, y: 20 }}
+                initial={reduceMotion ? false : { opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: idx * 0.1 }}
                 className="bg-white/[0.02] border border-white/10 rounded-lg p-6 space-y-4 hover:border-gold/20 transition-all duration-300"
@@ -253,10 +253,10 @@ export default function ServiceLanding({ lang, t, onContact, onBooking }: Servic
       {/* Casos reales: prueba antes de los precios */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <div className="text-center space-y-3">
-          <p className="text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-gold">
+          <p className="text-xs font-mono font-bold uppercase tracking-[0.2em] text-gold">
             {lang === 'es' ? 'Trabajo real' : 'Real work'}
           </p>
-          <h2 className="text-2xl md:text-3xl font-extrabold text-white font-display">
+          <h2 className="text-2xl md:text-3xl font-bold text-white font-display">
             {lang === 'es' ? 'Casos que respaldan el servicio' : 'Work that backs the service'}
           </h2>
           <p className="text-stone-400 max-w-2xl mx-auto text-sm">
@@ -270,7 +270,7 @@ export default function ServiceLanding({ lang, t, onContact, onBooking }: Servic
             <a
               key={item.image}
               href="/portafolio"
-              className="group bg-white/[0.02] border border-white/10 hover:border-gold/40 rounded-lg overflow-hidden transition-all duration-300 flex flex-col"
+              className="group bg-white/[0.02] border border-white/10 hover:border-gold/40 active:scale-[0.99] focus-visible:ring-2 focus-visible:ring-gold rounded-lg overflow-hidden transition-all duration-300 flex flex-col"
             >
               <div className="aspect-[16/10] overflow-hidden bg-[#0b0b0b]">
                 <SizedImg
@@ -281,7 +281,7 @@ export default function ServiceLanding({ lang, t, onContact, onBooking }: Servic
                 />
               </div>
               <div className="p-5 space-y-2 flex-1 flex flex-col">
-                <p className="text-[10px] font-mono uppercase tracking-widest text-gold">
+                <p className="text-xs font-mono uppercase tracking-widest text-gold">
                   {lang === 'es' ? item.metaEs : item.metaEn}
                 </p>
                 <h3 className="text-base font-bold text-white font-display">
@@ -290,7 +290,7 @@ export default function ServiceLanding({ lang, t, onContact, onBooking }: Servic
                 <p className="text-xs text-stone-400 leading-relaxed flex-1">
                   {lang === 'es' ? item.resultEs : item.resultEn}
                 </p>
-                <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-stone-400 group-hover:text-gold transition-colors">
+                <span className="text-xs font-mono font-bold uppercase tracking-widest text-stone-400 group-hover:text-gold transition-colors">
                   {lang === 'es' ? 'Ver en portafolio' : 'View in portfolio'} →
                 </span>
               </div>
@@ -302,7 +302,7 @@ export default function ServiceLanding({ lang, t, onContact, onBooking }: Servic
       {/* Services Grid */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <div className="text-center space-y-4">
-          <h2 className="text-2xl md:text-3xl font-extrabold text-white font-display">
+          <h2 className="text-2xl md:text-3xl font-bold text-white font-display">
             {lang === 'es' ? 'Catálogo de Servicios' : 'Services Catalog'}
           </h2>
           <p className="text-stone-400 max-w-2xl mx-auto">
@@ -315,7 +315,7 @@ export default function ServiceLanding({ lang, t, onContact, onBooking }: Servic
               <a
                 key={group.id}
                 href={`#servicios-${group.id}`}
-                className="px-3 py-1.5 text-[11px] font-mono uppercase tracking-widest text-stone-400 hover:text-gold border border-white/10 hover:border-gold/40 rounded-sm transition-colors"
+                className="px-3 py-1.5 text-xs font-mono uppercase tracking-widest text-stone-400 hover:text-gold active:text-gold focus-visible:ring-2 focus-visible:ring-gold border border-white/10 hover:border-gold/40 rounded-sm transition-colors"
               >
                 {lang === 'es' ? group.labelEs : group.labelEn}
               </a>
@@ -327,14 +327,34 @@ export default function ServiceLanding({ lang, t, onContact, onBooking }: Servic
           const items = SERVICES_PRICING
             .filter(service => group.types.includes(service.type))
             .sort((a, b) => a.basePrice - b.basePrice);
-          if (!items.length) return null;
+          if (!items.length) {
+            return (
+              <div key={group.id} id={`servicios-${group.id}`} className="scroll-mt-24 bg-white/[0.02] border border-white/10 rounded-lg p-6 text-center space-y-3">
+                <h3 className="text-lg font-bold text-white font-display">
+                  {lang === 'es' ? group.labelEs : group.labelEn}
+                </h3>
+                <p className="text-sm text-stone-400 max-w-xl mx-auto">
+                  {lang === 'es'
+                    ? 'Todavía no hay opciones publicadas en esta categoría. Puedo preparar una propuesta a medida.'
+                    : 'There are no published options in this category yet. I can prepare a custom proposal.'}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => onContact()}
+                  className="px-6 py-2.5 bg-gold hover:bg-gold-hover active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-gold text-black font-bold rounded-sm text-xs font-mono uppercase tracking-widest transition-all cursor-pointer"
+                >
+                  {lang === 'es' ? 'Consultar disponibilidad' : 'Ask about availability'}
+                </button>
+              </div>
+            );
+          }
           return (
             <div key={group.id} id={`servicios-${group.id}`} className="space-y-5 scroll-mt-24">
               <div className="flex items-center gap-3 border-b border-white/10 pb-3">
                 <h3 className="text-lg font-bold text-white font-display">
                   {lang === 'es' ? group.labelEs : group.labelEn}
                 </h3>
-                <span className="text-[11px] font-mono text-stone-500">{items.length}</span>
+                <span className="text-xs font-mono text-stone-500">{items.length}</span>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 {items.map((service, idx) => {
@@ -343,7 +363,7 @@ export default function ServiceLanding({ lang, t, onContact, onBooking }: Servic
             return (
               <motion.div
                 key={service.id}
-                initial={{ opacity: 0, y: 20 }}
+                initial={reduceMotion ? false : { opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: idx * 0.05 }}
                 className="h-full"
@@ -373,7 +393,7 @@ export default function ServiceLanding({ lang, t, onContact, onBooking }: Servic
                       <Icon className="w-8 h-8 text-gold" />
                     </div>
                     <div className="text-right">
-                      <div className="text-2xl font-black text-gold">
+                      <div className="text-2xl font-bold text-gold">
                         {service.basePrice === 0
                           ? (isEs ? 'Gratis' : 'Free')
                           : `${service.currency === 'BOB' ? 'Bs.' : '$'}${service.basePrice}`}
@@ -403,7 +423,7 @@ export default function ServiceLanding({ lang, t, onContact, onBooking }: Servic
                   <div className="pt-4 border-t border-stone-800 space-y-2">
                     <a
                       href={`/servicios/${service.id}`}
-                      className="inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-widest text-gold hover:text-gold-hover transition-colors"
+                      className="inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-widest text-gold hover:text-gold-hover active:text-gold-hover transition-colors"
                     >
                       {isEs ? 'Ver detalles y precios' : 'View details and pricing'} →
                     </a>
@@ -418,7 +438,7 @@ export default function ServiceLanding({ lang, t, onContact, onBooking }: Servic
                           service.basePrice
                         );
                       }}
-                      className="w-full px-6 py-3 bg-[#25D366] hover:bg-[#1FB855] text-black font-bold rounded-sm transition-all flex items-center justify-center gap-2"
+                      className="w-full px-6 py-3 bg-[#25D366] hover:bg-[#1FB855] active:scale-[0.98] text-black font-bold rounded-sm transition-all flex items-center justify-center gap-2"
                     >
                       <MessageCircle className="w-5 h-5" />
                       {service.basePrice === 0
@@ -437,7 +457,7 @@ export default function ServiceLanding({ lang, t, onContact, onBooking }: Servic
                           price: service.basePrice
                         });
                       }}
-                      className="w-full px-6 py-2 text-stone-400 hover:text-gold text-xs font-mono font-bold uppercase tracking-widest transition-colors cursor-pointer"
+                      className="w-full px-6 py-2 text-stone-400 hover:text-gold active:text-gold text-xs font-mono font-bold uppercase tracking-widest transition-colors cursor-pointer"
                     >
                       {isEs ? 'Solicitar cotización formal' : 'Request a formal quote'}
                     </button>}
@@ -455,7 +475,7 @@ export default function ServiceLanding({ lang, t, onContact, onBooking }: Servic
         {/* Service Contact Card */}
         <div className="mt-12">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={reduceMotion ? false : { opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3 }}
             className="bg-gradient-to-br from-gold/10 via-[#020202] to-gold/5 border border-gold/30 rounded-xl p-8 md:p-12 text-center space-y-8 relative overflow-hidden"
@@ -468,7 +488,7 @@ export default function ServiceLanding({ lang, t, onContact, onBooking }: Servic
                 <MessageCircle className="w-3.5 h-3.5" />
                 {lang === 'es' ? 'Solicita tu Cotización' : 'Request Your Quote'}
               </div>
-              <h3 className="text-2xl md:text-3xl font-extrabold text-white font-display">
+              <h3 className="text-2xl md:text-3xl font-bold text-white font-display">
                 {lang === 'es'
                   ? '¿Tienes un proyecto en mente?'
                   : 'Do you have a project in mind?'}
@@ -488,7 +508,7 @@ export default function ServiceLanding({ lang, t, onContact, onBooking }: Servic
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => PortfolioEvents.whatsappClick()}
-                className="group flex flex-col items-center gap-3 p-6 bg-[#25D366]/5 hover:bg-[#25D366]/15 border border-[#25D366]/20 hover:border-[#25D366]/50 rounded-lg transition-all duration-300 hover:scale-105 cursor-pointer"
+                className="group flex flex-col items-center gap-3 p-6 bg-[#25D366]/5 hover:bg-[#25D366]/15 border border-[#25D366]/20 hover:border-[#25D366]/50 rounded-lg transition-all duration-300 hover:scale-105 active:scale-100 cursor-pointer"
               >
                 <div className="w-12 h-12 bg-[#25D366]/10 rounded-full flex items-center justify-center group-hover:bg-[#25D366]/20 transition-colors">
                   <svg className="w-6 h-6 text-[#25D366]" fill="currentColor" viewBox="0 0 24 24">
@@ -508,7 +528,7 @@ export default function ServiceLanding({ lang, t, onContact, onBooking }: Servic
               <a
                 href={`mailto:${CONTACT_INFO.email}?subject=${encodeURIComponent(lang === 'es' ? 'Cotización de Servicio Audiovisual' : 'Audiovisual Service Quote')}`}
                 onClick={() => PortfolioEvents.emailClick()}
-                className="group flex flex-col items-center gap-3 p-6 bg-gold/5 hover:bg-gold/10 border border-gold/20 hover:border-gold/50 rounded-lg transition-all duration-300 hover:scale-105 cursor-pointer"
+                className="group flex flex-col items-center gap-3 p-6 bg-gold/5 hover:bg-gold/10 border border-gold/20 hover:border-gold/50 rounded-lg transition-all duration-300 hover:scale-105 active:scale-100 cursor-pointer"
               >
                 <div className="w-12 h-12 bg-gold/10 rounded-full flex items-center justify-center group-hover:bg-gold/20 transition-colors">
                   <Mail className="w-6 h-6 text-gold" />
@@ -526,7 +546,7 @@ export default function ServiceLanding({ lang, t, onContact, onBooking }: Servic
               <a
                 href={`tel:${CONTACT_INFO.phoneNumber.replace(/\s+/g, '')}`}
                 onClick={() => PortfolioEvents.phoneClick()}
-                className="group flex flex-col items-center gap-3 p-6 bg-white/[0.02] hover:bg-white/[0.05] border border-white/10 hover:border-white/30 rounded-lg transition-all duration-300 hover:scale-105 cursor-pointer"
+                className="group flex flex-col items-center gap-3 p-6 bg-white/[0.02] hover:bg-white/[0.05] border border-white/10 hover:border-white/30 rounded-lg transition-all duration-300 hover:scale-105 active:scale-100 cursor-pointer"
               >
                 <div className="w-12 h-12 bg-white/5 rounded-full flex items-center justify-center group-hover:bg-white/10 transition-colors">
                   <Phone className="w-6 h-6 text-stone-300" />
@@ -545,7 +565,7 @@ export default function ServiceLanding({ lang, t, onContact, onBooking }: Servic
               <button
                 type="button"
                 onClick={() => onContact()}
-                className="inline-flex items-center gap-2 px-6 py-3 bg-gold hover:bg-gold-hover text-black font-bold rounded-sm text-xs font-mono uppercase tracking-widest transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-gold hover:bg-gold-hover active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-gold text-black font-bold rounded-sm text-xs font-mono uppercase tracking-widest transition-colors cursor-pointer"
               >
                 <Mail className="w-4 h-4" />
                 {lang === 'es' ? 'Solicitar cotización por formulario' : 'Request a quote by form'}
@@ -565,14 +585,14 @@ export default function ServiceLanding({ lang, t, onContact, onBooking }: Servic
 
       {/* Process */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="text-2xl md:text-3xl font-extrabold text-white text-center mb-12 font-display">
+        <h2 className="text-2xl md:text-3xl font-bold text-white text-center mb-12 font-display">
           {st.processTitle}
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
           {st.processSteps.map((step, idx) => (
             <div key={idx} className="text-center space-y-4">
-              <div className="w-12 h-12 bg-gold text-black rounded-full flex items-center justify-center font-black text-xl mx-auto">
+              <div className="w-12 h-12 bg-gold text-black rounded-full flex items-center justify-center font-bold text-xl mx-auto">
                 {step.step}
               </div>
               <h3 className="font-bold text-white">{lang === 'es' ? step.titleEs : step.titleEn}</h3>
@@ -584,7 +604,7 @@ export default function ServiceLanding({ lang, t, onContact, onBooking }: Servic
 
       {/* FAQ */}
       <section className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="text-2xl md:text-3xl font-extrabold text-white text-center mb-12 font-display">
+        <h2 className="text-2xl md:text-3xl font-bold text-white text-center mb-12 font-display">
           {st.faq.title}
         </h2>
 
@@ -594,7 +614,7 @@ export default function ServiceLanding({ lang, t, onContact, onBooking }: Servic
               key={idx}
               className="bg-white/[0.02] border border-white/10 rounded-lg group"
             >
-              <summary className="px-6 py-4 cursor-pointer flex items-center justify-between font-bold text-white hover:text-gold transition-colors">
+              <summary className="px-6 py-4 cursor-pointer flex items-center justify-between font-bold text-white hover:text-gold active:text-gold transition-colors">
                 {lang === 'es' ? item.qEs : item.qEn}
                 <ChevronRight className="w-5 h-5 transition-transform group-open:rotate-90" />
               </summary>
@@ -608,7 +628,7 @@ export default function ServiceLanding({ lang, t, onContact, onBooking }: Servic
 
       {/* Contact CTA */}
       <section className="text-center space-y-6 bg-gradient-to-r from-gold/10 via-gold/5 to-gold/10 border-y border-gold/20 py-16">
-        <h2 className="text-2xl md:text-3xl font-extrabold text-white font-display">
+        <h2 className="text-2xl md:text-3xl font-bold text-white font-display">
           {lang === 'es' ? '¿Listo para comenzar tu proyecto?' : 'Ready to start your project?'}
         </h2>
         <p className="text-stone-400 max-w-xl mx-auto">
@@ -619,7 +639,7 @@ export default function ServiceLanding({ lang, t, onContact, onBooking }: Servic
         <div className="flex items-center justify-center gap-4">
           <button
             onClick={onBooking}
-            className="px-8 py-4 bg-gold hover:bg-gold-hover text-black font-bold rounded-sm text-sm font-mono tracking-widest uppercase transition-all duration-300 cursor-pointer"
+            className="px-8 py-4 bg-gold hover:bg-gold-hover active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-gold text-black font-bold rounded-sm text-sm font-mono tracking-widest uppercase transition-all duration-300 cursor-pointer"
           >
             <Calendar className="w-4 h-4 inline mr-2" />
             {lang === 'es' ? 'Agendar Ahora' : 'Book Now'}
@@ -627,7 +647,7 @@ export default function ServiceLanding({ lang, t, onContact, onBooking }: Servic
           <a
             href="tel:+59162408420"
             onClick={() => PortfolioEvents.phoneClick()}
-            className="px-8 py-4 bg-white/5 hover:bg-white/10 border border-white/10 text-white rounded-sm text-sm font-mono tracking-widest uppercase transition-all duration-300 cursor-pointer flex items-center gap-2"
+            className="px-8 py-4 bg-white/5 hover:bg-white/10 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-gold border border-white/10 text-white rounded-sm text-sm font-mono tracking-widest uppercase transition-all duration-300 cursor-pointer flex items-center gap-2"
           >
             <Phone className="w-4 h-4" />
             +591 62408420
