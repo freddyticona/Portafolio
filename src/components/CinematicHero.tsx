@@ -197,20 +197,22 @@ export default function CinematicHero({ onPortfolioClick, onCvClick, onWhatsAppC
             </span>
         </div>
 
-        {/* Trusted By Logos */}
+        {/* Trusted By Logos: en móvil la etiqueta va sola y los logos se envuelven */}
         <div
-          className="flex items-center justify-center gap-6 pt-4 hover:opacity-60 transition-opacity"
+          className="flex flex-col items-center justify-center gap-3 pt-4 hover:opacity-60 transition-opacity sm:flex-row sm:gap-6"
           style={{
             animation: 'fadeInLogo 1s ease-out forwards',
             opacity: 0,
             animationDelay: '1.2s'
           }}
         >
-          <span className="text-[11px] font-mono tracking-widest text-stone-500 uppercase">{lang === 'es' ? 'Certificado por' : 'Certified by'}</span>
-          <SizedImg src="/images/cisco-logo.svg" alt="Cisco" className="h-6 brightness-0 invert" />
-          <SizedImg src="/images/alura-logo.svg" alt="Alura Latam" className="h-5" />
-          <SizedImg src="/images/google-activate-logo.svg" alt="Google Actívate" className="h-5 brightness-0 invert" />
-          <SizedImg src="/images/coursera-logo.svg" alt="Coursera" className="h-5 brightness-0 invert" />
+          <span className="text-center text-[11px] font-mono tracking-widest text-stone-500 uppercase">{lang === 'es' ? 'Certificado por' : 'Certified by'}</span>
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-3 sm:gap-x-6">
+            <SizedImg src="/images/cisco-logo.svg" alt="Cisco" className="h-5 w-auto max-w-[70px] object-contain brightness-0 invert sm:h-6" />
+            <SizedImg src="/images/alura-logo.svg" alt="Alura Latam" className="h-5 w-auto max-w-[70px] object-contain" />
+            <SizedImg src="/images/google-activate-logo.svg" alt="Google Actívate" className="h-5 w-auto max-w-[110px] object-contain brightness-0 invert" />
+            <SizedImg src="/images/coursera-logo.svg" alt="Coursera" className="h-5 w-auto max-w-[90px] object-contain brightness-0 invert" />
+          </div>
         </div>
       </div>
 
