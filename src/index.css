@@ -148,6 +148,46 @@
     opacity: 0.4;
     pointer-events: none;
   }
+
+  /* Atmósfera del BentoShowcase: gradiente radial muy tenue + grano SVG.
+     No añade peticiones de red y respeta el fondo oscuro del sitio. */
+  .bento-atmosphere {
+    position: relative;
+    isolation: isolate;
+    background-color: #050505;
+  }
+  .bento-atmosphere::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: radial-gradient(
+      ellipse 60% 55% at 50% 0%,
+      rgba(212, 175, 55, 0.055) 0%,
+      rgba(5, 5, 5, 0) 72%
+    );
+  }
+  .bento-atmosphere::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.035;
+    mix-blend-mode: screen;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='bentoNoise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23bentoNoise)'/%3E%3C/svg%3E");
+  }
+
+  /* Spotlight que sigue al cursor. Las coordenadas las fija el componente
+     con --spot-x / --spot-y para no provocar re-renders por moving pointer. */
+  .bento-spotlight {
+    background: radial-gradient(
+      220px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+      color-mix(in srgb, var(--bento-accent, #d4af37) 22%, transparent) 0%,
+      transparent 70%
+    );
+  }
 }
 
 /* Base custom background scroll styles */
@@ -179,7 +219,13 @@ body {
 .reveal-right { transform: translateX(30px); }
 
 .bento-card {
-  @apply relative overflow-hidden rounded-xl border border-white/10 bg-white/[0.02] backdrop-blur-sm transition-all duration-500 hover:border-gold/30 hover:bg-white/[0.05];
+  @apply relative overflow-hidden rounded-xl border border-white/10 bg-white/[0.02] backdrop-blur-sm transition-all duration-500 hover:bg-white/[0.05];
+  border-color: color-mix(in srgb, var(--bento-accent, #d4af37) 18%, rgba(255, 255, 255, 0.1));
+}
+.bento-card:hover,
+.bento-card:focus-within {
+  border-color: color-mix(in srgb, var(--bento-accent, #d4af37) 55%, transparent);
+  box-shadow: 0 18px 48px -28px color-mix(in srgb, var(--bento-accent, #d4af37) 65%, transparent);
 }
 
 /* Scrollbar personalizado */

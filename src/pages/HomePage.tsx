@@ -11,6 +11,7 @@ import { SERVICES_PRICING, CONTACT_INFO } from '../config';
 import { PortfolioEvents } from '../lib/analytics';
 import CinematicHero from '../components/CinematicHero';
 import BlogCard from '../components/BlogCard';
+import BentoShowcase from '../components/sections/BentoShowcase';
 
 interface HomePageProps {
   lang: 'es' | 'en';
@@ -25,7 +26,6 @@ export default function HomePage({
   lang,
   t,
   blogPosts,
-  portfolioItems,
   handleNavToTab,
   handleArticleClick,
 }: HomePageProps) {
@@ -256,78 +256,8 @@ export default function HomePage({
         </div>
       </section>
 
-      {/* 5. PORTFOLIO PREVIEW */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 gsap-fade">
-        <div className="text-center space-y-3 animate-fade-in-up">
-          <span className="text-gold font-mono text-xs font-bold uppercase tracking-widest">
-            {lang === 'es' ? 'Trabajos Destacados' : 'Featured Work'}
-          </span>
-          <h2 className="text-2xl md:text-4xl font-extrabold text-white tracking-tight font-display">
-            {lang === 'es' ? 'Proyectos Audiovisuales' : 'Audiovisual Projects'}
-          </h2>
-          <p className="max-w-2xl mx-auto text-sm text-stone-400 leading-relaxed font-light">
-            {lang === 'es'
-              ? 'Documentales, coberturas internacionales y producciones galardonadas.'
-              : 'Documentaries, international coverage, and award-winning productions.'}
-          </p>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 gsap-stagger">
-          {portfolioItems.slice(0, 3).map((item) => (
-            <div
-              key={item.id}
-              onClick={() => handleNavToTab('portafolio')}
-              role="button"
-              tabIndex={0}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  if (e.key === ' ') e.preventDefault();
-                  handleNavToTab('portafolio');
-                }
-              }}
-              className="group cursor-pointer bg-white/[0.02] border border-white/5 rounded-sm overflow-hidden hover:border-gold/30 transition-all duration-300 tilt-card"
-            >
-              <div className="aspect-video overflow-hidden bg-[#0a0a0a] relative">
-                <img
-                  src={item.imageUrl}
-                  alt={lang === 'es' ? item.title : item.titleEn}
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
-                />
-                {item.isCaseStudy && (
-                  <span className="absolute top-2 left-2 bg-gold text-black text-[11px] font-mono font-bold uppercase tracking-widest px-1.5 py-0.5 rounded-sm">
-                    {lang === 'es' ? 'CASO DE ESTUDIO' : 'CASE STUDY'}
-                  </span>
-                )}
-              </div>
-              <div className="p-4 space-y-2">
-                <div className="flex items-center gap-2 text-[11px] font-mono text-stone-500">
-                  <span>{item.year}</span>
-                  <span>•</span>
-                  <span>{lang === 'es' ? item.categoryLabelEs : item.categoryLabelEn}</span>
-                </div>
-                <h3 className="text-sm font-bold text-white leading-snug line-clamp-2 group-hover:text-gold transition-colors font-display">
-                  {lang === 'es' ? item.title : item.titleEn}
-                </h3>
-              </div>
-            </div>
-          ))}
-        </div>
-        <div className="text-center pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
-          <button
-            onClick={() => handleNavToTab('portafolio')}
-            className="px-6 py-3.5 border border-white/5 hover:border-gold bg-white/[0.02] hover:bg-gold text-stone-300 hover:text-black rounded-sm text-xs font-mono font-bold tracking-widest uppercase transition-all duration-300 cursor-pointer"
-          >
-            {lang === 'es' ? 'Ver Portafolio Completo' : 'View Full Portfolio'}
-          </button>
-<button
-            onClick={() => handleNavToTab('galeria')}
-            className="px-6 py-3.5 border border-white/5 hover:border-gold bg-white/[0.02] hover:bg-gold text-stone-300 hover:text-black rounded-sm text-xs font-mono font-bold tracking-widest uppercase transition-all duration-300 cursor-pointer"
-          >
-            {lang === 'es' ? 'Ver Galería' : 'View Gallery'}
-          </button>
-        </div>
-      </section>
+      {/* 5. PROYECTOS DESTACADOS */}
+      <BentoShowcase lang={lang} onNavigate={handleNavToTab} />
 
       {/* 6. PRESS AGENCY / CORRESPONSAL */}
       <section className="relative overflow-hidden gsap-fade">

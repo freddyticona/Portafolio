@@ -114,8 +114,8 @@ export const IMAGE_DIMENSIONS: Record<string, { width: number; height: number }>
     "height": 900
   },
   "/images/blog/tutoriales-ia-2026/higgsfield-seedance-kling-veo-generacion-video.jpg": {
-    "width": 1800,
-    "height": 1016
+    "width": 1600,
+    "height": 904
   },
   "/images/blog/2026-11/edicion/exportacion-codecs-bitrate-entrega-plataformas.jpg": {
     "width": 1600,
@@ -202,16 +202,16 @@ export const IMAGE_DIMENSIONS: Record<string, { width: number; height: number }>
     "height": 1700
   },
   "/images/blog/2026-11/mcp-video-edicion-timeline.jpg": {
-    "width": 1800,
-    "height": 1350
+    "width": 1600,
+    "height": 1200
   },
   "/images/blog/2026-11/mcp-subtitulos-srt.jpg": {
     "width": 900,
     "height": 900
   },
   "/images/blog/2026-11/mcp-nas-archivos.jpg": {
-    "width": 1800,
-    "height": 1931
+    "width": 1492,
+    "height": 1600
   },
   "/images/blog/2026-11/cinemateca-boliviana.jpg": {
     "width": 1800,
@@ -242,8 +242,8 @@ export const IMAGE_DIMENSIONS: Record<string, { width: number; height: number }>
     "height": 765
   },
   "/images/blog/2026-11/iluminacion-entrevista-una-luz.jpg": {
-    "width": 1800,
-    "height": 2268
+    "width": 1270,
+    "height": 1600
   },
   "/images/blog/2026-11/audio-celular-microfonos.jpg": {
     "width": 1800,
@@ -482,8 +482,8 @@ export const IMAGE_DIMENSIONS: Record<string, { width: number; height: number }>
     "height": 3096
   },
   "/images/behind-scenes/20190302_133138.webp": {
-    "width": 1920,
-    "height": 1440
+    "width": 1600,
+    "height": 1200
   },
   "/images/behind-scenes/20190302_203628.webp": {
     "width": 1920,
@@ -550,8 +550,8 @@ export const IMAGE_DIMENSIONS: Record<string, { width: number; height: number }>
     "height": 1080
   },
   "/images/behind-scenes/DSC07510.webp": {
-    "width": 1920,
-    "height": 1080
+    "width": 1600,
+    "height": 900
   },
   "/images/behind-scenes/DSC_0044.webp": {
     "width": 1920,
@@ -630,8 +630,8 @@ export const IMAGE_DIMENSIONS: Record<string, { width: number; height: number }>
     "height": 1080
   },
   "/images/behind-scenes/HERO_CAMPO_INDUSTRIAL.WEBP": {
-    "width": 1920,
-    "height": 1080
+    "width": 1600,
+    "height": 900
   },
   "/images/behind-scenes/HERO_EMBARCACION.WEBP": {
     "width": 1920,
@@ -650,12 +650,12 @@ export const IMAGE_DIMENSIONS: Record<string, { width: number; height: number }>
     "height": 986
   },
   "/images/behind-scenes/horizontal/55908432_1192210604293708_6030766474568663040_n.jpg": {
-    "width": 1752,
-    "height": 986
+    "width": 1600,
+    "height": 900
   },
   "/images/behind-scenes/horizontal/55908432_1192210604293708_6030766474568663040_n.webp": {
-    "width": 1752,
-    "height": 986
+    "width": 1600,
+    "height": 900
   },
   "/images/behind-scenes/horizontal/71261838_102276721182659_2827440935904739328_n.jpg": {
     "width": 1920,
@@ -742,12 +742,12 @@ export const IMAGE_DIMENSIONS: Record<string, { width: number; height: number }>
     "height": 1620
   },
   "/images/behind-scenes/PSX_20190811_094405 1.jpg": {
-    "width": 1080,
-    "height": 1620
+    "width": 1066,
+    "height": 1600
   },
   "/images/behind-scenes/PSX_20190811_094405 1.webp": {
-    "width": 1080,
-    "height": 1620
+    "width": 1066,
+    "height": 1600
   },
   "/images/behind-scenes/PSX_20191228_093046.webp": {
     "width": 1620,
@@ -770,8 +770,8 @@ export const IMAGE_DIMENSIONS: Record<string, { width: number; height: number }>
     "height": 4128
   },
   "/images/behind-scenes/vertical/20171007_112016.webp": {
-    "width": 1932,
-    "height": 2576
+    "width": 1200,
+    "height": 1600
   },
   "/images/behind-scenes/vertical/20171008_201317.webp": {
     "width": 1920,
@@ -810,24 +810,24 @@ export const IMAGE_DIMENSIONS: Record<string, { width: number; height: number }>
     "height": 3264
   },
   "/images/behind-scenes/vertical/IMG_20100101_084106.webp": {
-    "width": 1920,
-    "height": 3413
+    "width": 900,
+    "height": 1600
   },
   "/images/behind-scenes/vertical/IMG_20100101_084118.webp": {
-    "width": 1920,
-    "height": 3413
+    "width": 900,
+    "height": 1600
   },
   "/images/behind-scenes/vertical/IMG_20100101_133444.webp": {
-    "width": 1920,
-    "height": 3413
+    "width": 900,
+    "height": 1600
   },
   "/images/behind-scenes/vertical/PSX_20190811_094134 1.webp": {
     "width": 1080,
     "height": 1620
   },
   "/images/behind-scenes/vertical/PSX_20190811_094405 1.webp": {
-    "width": 1080,
-    "height": 1620
+    "width": 1066,
+    "height": 1600
   },
   "/images/behind-scenes/vertical/PSX_20250829_211859.webp": {
     "width": 1920,
@@ -850,8 +850,8 @@ export const IMAGE_DIMENSIONS: Record<string, { width: number; height: number }>
     "height": 1200
   },
   "/images/blog/08092012536.jpg": {
-    "width": 1920,
-    "height": 1440
+    "width": 1600,
+    "height": 1200
   },
   "/images/blog/08092012536.webp": {
     "width": 1920,
@@ -922,12 +922,12 @@ export const IMAGE_DIMENSIONS: Record<string, { width: number; height: number }>
     "height": 1440
   },
   "/images/blog/20190302_133138.jpg": {
-    "width": 1920,
-    "height": 1440
+    "width": 1600,
+    "height": 1200
   },
   "/images/blog/20190302_133138.webp": {
-    "width": 1920,
-    "height": 1440
+    "width": 1600,
+    "height": 1200
   },
   "/images/blog/20190302_203628.jpg": {
     "width": 1920,
@@ -1442,12 +1442,12 @@ export const IMAGE_DIMENSIONS: Record<string, { width: number; height: number }>
     "height": 1080
   },
   "/images/blog/DSC07510.JPG": {
-    "width": 1920,
-    "height": 1080
+    "width": 1600,
+    "height": 900
   },
   "/images/blog/DSC07510.webp": {
-    "width": 1920,
-    "height": 1080
+    "width": 1600,
+    "height": 900
   },
   "/images/blog/DSC_0044.jpg": {
     "width": 1920,
@@ -1682,8 +1682,8 @@ export const IMAGE_DIMENSIONS: Record<string, { width: number; height: number }>
     "height": 1549
   },
   "/images/blog/migrantes-mediterraneo-muertes-aumentan-2026-omi.jpg": {
-    "width": 1920,
-    "height": 1280
+    "width": 1600,
+    "height": 1066
   },
   "/images/blog/milano-cortina-2026-juegos-invierno.jpg": {
     "width": 1280,
@@ -1738,12 +1738,12 @@ export const IMAGE_DIMENSIONS: Record<string, { width: number; height: number }>
     "height": 782
   },
   "/images/blog/noticias-2026/1146-ceuta-tarajal-spain.jpg": {
-    "width": 1280,
-    "height": 1771
+    "width": 1156,
+    "height": 1600
   },
   "/images/blog/noticias-2026/1147-inflacion-espana-madrid.jpg": {
-    "width": 1280,
-    "height": 1920
+    "width": 1066,
+    "height": 1600
   },
   "/images/blog/noticias-2026/1148-iran-hormuz-war.jpg": {
     "width": 1280,
@@ -1802,8 +1802,8 @@ export const IMAGE_DIMENSIONS: Record<string, { width: number; height: number }>
     "height": 1091
   },
   "/images/blog/noticias-2026/1162-persian-gulf-iran.jpg": {
-    "width": 1280,
-    "height": 1280
+    "width": 1600,
+    "height": 1600
   },
   "/images/blog/noticias-2026/1163-lake-ontario-ny.jpg": {
     "width": 1280,
@@ -2046,12 +2046,12 @@ export const IMAGE_DIMENSIONS: Record<string, { width: number; height: number }>
     "height": 1620
   },
   "/images/blog/PSX_20190811_094405 1.jpg": {
-    "width": 1080,
-    "height": 1620
+    "width": 1066,
+    "height": 1600
   },
   "/images/blog/PSX_20190811_094405 1.webp": {
-    "width": 1080,
-    "height": 1620
+    "width": 1066,
+    "height": 1600
   },
   "/images/blog/PSX_20191228_093046.jpg": {
     "width": 1620,
@@ -2090,8 +2090,8 @@ export const IMAGE_DIMENSIONS: Record<string, { width: number; height: number }>
     "height": 946
   },
   "/images/blog/rodrigo-paz-caso-cerimedo-declaraciones-2.jpg": {
-    "width": 1280,
-    "height": 1707
+    "width": 1200,
+    "height": 1600
   },
   "/images/blog/rodrigo-paz-caso-cerimedo-declaraciones.jpg": {
     "width": 1280,
@@ -2442,8 +2442,8 @@ export const IMAGE_DIMENSIONS: Record<string, { width: number; height: number }>
     "height": 788
   },
   "/images/guia/derechos-reales-casa-lapaz.webp": {
-    "width": 1400,
-    "height": 1281
+    "width": 1600,
+    "height": 1464
   },
   "/images/guia/facturacion-electronica-siat-2026.webp": {
     "width": 900,
@@ -2498,8 +2498,8 @@ export const IMAGE_DIMENSIONS: Record<string, { width: number; height: number }>
     "height": 767
   },
   "/images/guia/ruat-coche-lapaz.webp": {
-    "width": 1400,
-    "height": 1050
+    "width": 1600,
+    "height": 1200
   },
   "/images/guia/sello-entrada-bolivia.webp": {
     "width": 1400,
@@ -2510,8 +2510,8 @@ export const IMAGE_DIMENSIONS: Record<string, { width: number; height: number }>
     "height": 933
   },
   "/images/guia/soat-trafico-lapaz.webp": {
-    "width": 1400,
-    "height": 1050
+    "width": 1600,
+    "height": 1200
   },
   "/images/guia/subsidio-prenatal-2026.webp": {
     "width": 719,
@@ -2658,8 +2658,8 @@ export const IMAGE_DIMENSIONS: Record<string, { width: number; height: number }>
     "height": 3096
   },
   "/images/portfolio/carnaval-oruro/20190302_133138.webp": {
-    "width": 1920,
-    "height": 1440
+    "width": 1600,
+    "height": 1200
   },
   "/images/portfolio/carnaval-oruro/20190302_203628.webp": {
     "width": 4128,
@@ -2710,12 +2710,12 @@ export const IMAGE_DIMENSIONS: Record<string, { width: number; height: number }>
     "height": 2880
   },
   "/images/portfolio/carnaval-oruro/IMG_20100101_084106.webp": {
-    "width": 1920,
-    "height": 3413
+    "width": 900,
+    "height": 1600
   },
   "/images/portfolio/carnaval-oruro/IMG_20100101_084118.webp": {
-    "width": 1920,
-    "height": 3413
+    "width": 900,
+    "height": 1600
   },
   "/images/portfolio/che-la-higuera/20171007_112016.webp": {
     "width": 1280,
@@ -3152,6 +3152,10 @@ export const IMAGE_DIMENSIONS: Record<string, { width: number; height: number }>
   "/images/reportajes/portaaviones-golfo-persico.jpg": {
     "width": 1280,
     "height": 840
+  },
+  "/images/showreel/SHOWREEL_POSTER_1280.WEBP": {
+    "width": 1280,
+    "height": 720
   },
   "/images/video-console-dashboard.jpg": {
     "width": 1485,
