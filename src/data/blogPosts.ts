@@ -161,20 +161,133 @@ export const blogPosts: BlogPost[] = [
     id: "84",
     contentType: "analysis",
     slug: "guia-ruat-transferencia-vehicular-bolivia-2026",
-    titleEs: "Cómo hacer la Transferencia Vehicular y sacar el RUAT en Bolivia 2026",
-    titleEn: "How to do Vehicle Transfer and get RUAT in Bolivia 2026",
-    excerptEs: "Guía completa del Registro Único de Automotores (RUAT) en Bolivia. Cómo transferir un vehículo, requisitos para compra-venta, costos actualizados, paso a paso en SEGIP, cómo obtener el RUAT por primera vez y cómo consultar la deuda vehicular.",
-    excerptEn: "Complete guide to the Single Vehicle Registry (RUAT) in Bolivia. How to transfer a vehicle, requirements for sale-purchase, updated costs, step-by-step at SEGIP, how to get RUAT for the first time, and how to check vehicle debt.",
-    date: "2026-07-24",
-    readTimeEs: "8 min de lectura",
-    readTimeEn: "8 min read",
+    titleEs: "Transferencia Vehicular y RUAT en Bolivia: Requisitos, Impuestos y Paso a Paso",
+    titleEn: "Vehicle Transfer and RUAT in Bolivia: Requirements, Taxes and Step-by-Step",
+    excerptEs: "Guía completa del Registro Único de Automotores (RUAT) en Bolivia. Cómo transferir un vehículo, requisitos para compra-venta, costos actualizados, paso a paso en SEGIP, cambio de nombre en el registro, impuesto municipal IMT y cómo consultar la deuda vehicular.",
+    excerptEn: "Complete guide to the Single Vehicle Registry (RUAT) in Bolivia. How to transfer a vehicle, requirements for sale-purchase, updated costs, step-by-step at SEGIP, name change in the registry, municipal transfer tax IMT, and how to check vehicle debt.",
+    date: "2026-12-04",
+    readTimeEs: "12 min de lectura",
+    readTimeEn: "12 min read",
     imageUrl: "/images/portadas/GUIA_RUAT_TRANSFERENCIA_VEHICULAR_BOLIVIA_2026.WEBP",
     imageCaption: "Portada original de la guía: freddydev.net",
     categoryEs: "Guías y Trámites",
     categoryEn: "Guides & Procedures",
     enableComments: true,
     featured: false,
-    views: 1
+    views: 1,
+    contentEs: `<h1>Transferencia Vehicular y RUAT en Bolivia: Requisitos, Impuestos y Paso a Paso</h1>
+<p class="lead"><em>El Registro Único de Automotores (RUAT) acredita la propiedad de un vehículo en Bolivia. Sin un RUAT vigente no puedes transferir el auto, contratar el SOAT ni circular legalmente. La transferencia vehicular y el cambio de nombre en el registro cuestan entre Bs 150 y Bs 300.</em></p>
+<div class="stat-grid">
+  <div class="stat-card"><div class="stat-value">Bs 150-300</div><div class="stat-label">costo de transferencia</div></div>
+  <div class="stat-card"><div class="stat-value">15-30 días</div><div class="stat-label">plazo habitual</div></div>
+  <div class="stat-card"><div class="stat-value">SEGIP</div><div class="stat-label">entidad competente</div></div>
+  <div class="stat-card"><div class="stat-value">Banco Unión</div><div class="stat-label">donde se paga</div></div>
+</div>
+<h2>¿Qué es el RUAT y por qué la transferencia es un trámite separado?</h2>
+<p>El RUAT (Registro Único de Automotores) es el registro oficial que acredita la propiedad de un vehículo en Bolivia, emitido por el <strong>SEGIP</strong>. La transferencia vehicular es el trámite que actualiza el registro cuando cambia el propietario por una compraventa, mientras que el cambio de nombre en el registro actualiza los datos del vehículo (motor, chasis, titular) sin alterar la propiedad.</p>
+<p>La transferencia cuesta entre <strong>Bs 150 y Bs 300</strong> (duplicado: Bs 50 a Bs 100) y se tramita en el SEGIP con turno previo. El plazo habitual es de <strong>15 a 30 días</strong>, aunque algunas oficinas lo reducen a un plazo menor.</p>
+<h2>Tipos de trámite del RUAT</h2>
+<table class="spec-table">
+  <thead>
+    <tr><th>Trámite</th><th>Descripción</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Primera inscripción</td><td>Vehículos nuevos (0 km) o importados.</td></tr>
+    <tr><td>Transferencia</td><td>Cambio de propietario por compra-venta.</td></tr>
+    <tr><td>Duplicado</td><td>Por robo, extravío o deterioro.</td></tr>
+    <tr><td>Cancelación</td><td>Por desguace, destrucción o robo sin recuperación.</td></tr>
+    <tr><td>Modificación de datos</td><td>Cambio de motor, chasis, color, etc.</td></tr>
+  </tbody>
+</table>
+<h2>Requisitos previos indispensables antes de iniciar la transferencia</h2>
+<p>Antes de firmar la minuta de transferencia se deben verificar los siguientes puntos para evitar trabas legales o tributarias:</p>
+<ul>
+<li><strong>Ausencia de gravámenes o hipotecas:</strong> consultar en el registro (DIPROVE / Tránsito) que no existan gravámenes sobre el vehículo.</li>
+<li><strong>Impuestos municipales al día:</strong> las multas municipales y el IMT no pagados pueden retrasar el trámite.</li>
+<li><strong>SOAT vigente:</strong> la transferencia exige SOAT al día para la nueva relación contractual.</li>
+<li><strong>Sin deudas de multas de tránsito:</strong> una deuda pendiente bloquea la ITV y la transferencia del vehículo.</li>
+</ul>
+<h2>Paso a paso: firma de minuta, reconocimiento de firmas y pago del IMT</h2>
+<ol>
+<li><strong>Firma de minuta:</strong> ambas partes firman la minuta de transferencia con su abogado.</li>
+<li><strong>Reconocimiento de firmas:</strong> se realiza ante Notario de Fe Pública con las cedulas de los partes.</li>
+<li><strong>Pago del Impuesto Municipal a las Transferencias (IMT):</strong> el 3% se calcula sobre el mayor entre el valor de la minuta y la tabla municipal de valores.</li>
+<li><strong>Emisión del certificado:</strong> se obtiene el certificado de autenticidad en DIPROVE y se emite el nuevo CRPVA en el RUAT / Gobierno Municipal.</li>
+</ol>
+<h2>¿Cómo se realiza el cambio de nombre del vehículo en el registro?</h2>
+<p>El cambio de nombre del vehículo en el RUAT se gestiona como modificación de datos cuando el titular cambia, sin afectar la transferencia de propiedad. Ambas gestiones pueden requerirse cuando se produce una compraventa con cambio de denominación.</p>
+<h2>Recomendaciones para evitar estafas al comprar vehículos usados</h2>
+<ul>
+<li>Verificar el historial completo del vehículo antes de firmar.</li>
+<li>Exigir la presentación del certificado de autenticidad emitido por el organismo competente.</li>
+<li>Confirmar el pago del IMT y la regularización municipal antes de retirar el vehículo.</li>
+</ul>
+<h2>Preguntas frecuentes (FAQ)</h2>
+<h3>¿Necesito el RUAT para transferir un vehículo?</h3>
+<p>Sí. El RUAT vigente es requisito para tramitar la transferencia, contratar el SOAT y circular legalmente.</p>
+<h3>¿Quién paga el IMT en una transferencia vehicular?</h3>
+<p>El Impuesto Municipal a las Transferencias se paga en el organismo municipal correspondiente, con la alícuota del 3% sobre el mayor valor entre minuta y tabla municipal.</p>
+<h3>¿Cuánto tarda la transferencia vehicular en Bolivia?</h3>
+<p>El plazo habitual es de 15 a 30 días, aunque algunas oficinas pueden emitirlo en un plazo menor.</p>
+<h2 class="report-chapter">Guías relacionadas</h2>
+<p>Para casos afines: <a href="/guias/guia-soat-bolivia-2026">SOAT</a> · <a href="/guias/guia-duplicado-cedula-identidad-bolivia-2026">Duplicado de cédula de identidad</a> · <a href="/guias/guia-pasaporte-boliviano-2026">Pasaporte boliviano</a>.</p>
+`,
+    contentEn: `<h1>Vehicle Transfer and RUAT in Bolivia: Requirements, Taxes and Step-by-Step</h1>
+<p class="lead"><em>The Single Vehicle Registry (RUAT) records vehicle ownership in Bolivia. Without a valid RUAT you cannot transfer a car, buy insurance or drive legally. Vehicle transfer and registry name change cost between Bs 150 and Bs 300.</em></p>
+<div class="stat-grid">
+  <div class="stat-card"><div class="stat-value">Bs 150-300</div><div class="stat-label">transfer fee</div></div>
+  <div class="stat-card"><div class="stat-value">15-30 days</div><div class="stat-label">typical timeline</div></div>
+  <div class="stat-card"><div class="stat-value">SEGIP</div><div class="stat-label">competent authority</div></div>
+  <div class="stat-card"><div class="stat-value">Banco Unión</div><div class="stat-label">payment bank</div></div>
+</div>
+<h2>What is the RUAT and why is a transfer a separate procedure?</h2>
+<p>The RUAT (Single Vehicle Registry) is the official record that proves vehicle ownership in Bolivia, issued by SEGIP. The vehicle transfer is the procedure that updates the registry when ownership changes through a sale, while the name change updates vehicle data (engine, chassis, holder) without altering ownership.</p>
+<p>The transfer costs between Bs 150 and Bs 300 (duplicate: Bs 50 to Bs 100) and is processed at SEGIP with a prior appointment. The usual timeline is 15 to 30 days, though some offices reduce it.</p>
+<h2>RUAT procedures</h2>
+<table class="spec-table">
+  <thead>
+    <tr><th>Procedure</th><th>Description</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>First registration</td><td>New vehicles (0 km) or imported.</td></tr>
+    <tr><td>Transfer</td><td>Change of owner through a sale-purchase.</td></tr>
+    <tr><td>Duplicate</td><td>Loss, theft or damage.</td></tr>
+    <tr><td>Cancellation</td><td>Destroy, scrapping or theft without recovery.</td></tr>
+    <tr><td>Data modification</td><td>Engine, chassis, color change.</td></tr>
+  </tbody>
+</table>
+<h2>Essential prerequisites before starting the transfer</h2>
+<ul>
+<li><strong>No liens or mortgages:</strong> check the registry (DIPROVE / Tránsito) for encumbrances.</li>
+<li><strong>Municipal taxes up to date:</strong> unpaid municipal fines and IMT can delay the procedure.</li>
+<li><strong>Valid SOAT:</strong> transfer requires SOAT in force for the new contractual relationship.</li>
+<li><strong>No unpaid traffic fines:</strong> a pending debt blocks the ITV and the vehicle transfer.</li>
+</ul>
+<h2>Step by step: sale agreement, signature authentication and IMT payment</h2>
+<ol>
+<li><strong>Sale agreement:</strong> both parties sign the transfer agreement with their lawyer.</li>
+<li><strong>Signature authentication:</strong> done before a Public Notary with both parties' IDs.</li>
+<li><strong>Municipal Transfer Tax (IMT):</strong> 3% calculated over the higher of the agreement value and the municipal table.</li>
+<li><strong>Certificate issuance:</strong> obtain the authenticity certificate from DIPROVE and issue the new CRPVA in the RUAT / Municipal Government.</li>
+</ol>
+<h2>How is the vehicle name change registered?</h2>
+<p>The vehicle name change in the RUAT is handled as a data modification when the holder changes, without affecting ownership transfer. Both may be required during a sale with renaming.</p>
+<h2>How to avoid scams when buying used vehicles</h2>
+<ul>
+<li>Verify the full vehicle history before signing.</li>
+<li>Require the authenticity certificate issued by the competent authority.</li>
+<li>Confirm IMT payment and municipal regularization before taking delivery.</li>
+</ul>
+<h2>Frequently asked questions (FAQ)</h2>
+<h3>Do you need the RUAT to transfer a vehicle?</h3>
+<p>Yes. The valid RUAT is required for the transfer, SOAT contracting and legal circulation.</p>
+<h3>Who pays the IMT on a vehicle transfer?</h3>
+<p>The Municipal Transfer Tax is paid to the corresponding municipal authority, with a 3% rate over the higher value between agreement and municipal table.</p>
+<h3>How long does a vehicle transfer take in Bolivia?</h3>
+<p>The usual timeline is 15 to 30 days, though some offices may issue it faster.</p>
+<h2 class="report-chapter">Related guides</h2>
+<p>For related cases: <a href="/guias/guia-soat-bolivia-2026">SOAT</a> · <a href="/guias/guia-duplicado-cedula-identidad-bolivia-2026">Duplicate ID card</a> · <a href="/guias/guia-pasaporte-boliviano-2026">Bolivian passport</a>.</p>
+`
   },
   {
     id: "85",
@@ -3003,5 +3116,216 @@ export const blogPosts: BlogPost[] = [
     categoryEs: "Tecnología y Creación", categoryEn: "Technology & Creation",
     enableComments: true, featured: false, views: 1,
     location: "La Paz, Bolivia", region: "Bolivia"
+  },
+  {
+    id: "1531",
+    contentType: "analysis",
+    slug: "guia-inspeccion-tecnica-vehicular-itv-bolivia",
+    titleEs: "Inspección Técnica Vehicular (ITV) Bolivia: Requisitos, Costo y Reserva de Ficha",
+    titleEn: "Bolivia Vehicle Technical Inspection (ITV): Requirements, Cost and Inspection Slot Reservation",
+    excerptEs: "Guía completa de la Inspección Técnica Vehicular (ITV) en Bolivia: que es, requisitos obligatorios, costos de boleta en entidades autorizadas, equipos de seguridad exigidos, como reservar cita y preguntas frecuentes.",
+    excerptEn: "Complete guide to the Bolivia Vehicle Technical Inspection (ITV): what it is, mandatory requirements, fee schedule at authorized entities, required safety equipment, how to reserve a slot and frequently asked questions.",
+    date: "2026-12-04",
+    readTimeEs: "10 min de lectura",
+    readTimeEn: "10 min read",
+    imageUrl: "/images/portadas/GUIA_LICENCIA_CONDUCIR_BOLIVIA_2026.WEBP",
+    imageCaption: "Portada original de la guía: freddydev.net",
+    categoryEs: "Guías y Trámites",
+    categoryEn: "Guides & Procedures",
+    enableComments: true,
+    featured: false,
+    views: 1,
+    contentEs: `<h1>Inspección Técnica Vehicular (ITV) Bolivia: Requisitos, Costo y Reserva de Ficha</h1>
+<p class="lead"><em>La Inspección Técnica Vehicular (ITV) es el control obligatorio que verifica el estado mecánico, de seguridad y de emisiones del vehículo. En Bolivia lo aplican la Policía Boliviana y la Dirección Nacional de Fiscalización y Recaudaciones, y es requisito indispensable para circular legalmente.</em></p>
+<div class="stat-grid">
+  <div class="stat-card"><div class="stat-value">Bs 30</div><div class="stat-label">ITV vehículos particulares</div></div>
+  <div class="stat-card"><div class="stat-value">Bs 20</div><div class="stat-label">ITV transporte público</div></div>
+  <div class="stat-card"><div class="stat-value">In person</div><div class="stat-label">modalidad de inspección</div></div>
+</div>
+<h2>¿Qué es la Inspección Técnica Vehicular (ITV) y por qué existe?</h2>
+<p>La Inspección Técnica Vehicular (ITV) es el control técnico obligatorio que debe cumplir todo vehículo circulante en Bolivia. El organismo aplicador es la Policía Boliviana en coordinación con la Dirección Nacional de Fiscalización y Recaudaciones, y el objetivo es verificar que el vehículo cumpla con los estándares mínimos de frenos, neumáticos, suspensión, iluminación y escape antes de autorizar su circulación.</p>
+<p>El control cubre la revisión mecánica y de seguridad del automóvil, motocicleta o vehículo de transporte. Su finalidad es reducir los riesgos de accidentes de tránsito y garantizar que los equipos de frenos, el sistema de iluminación y los sistemas de escape estén en condiciones seguras para circular.</p>
+<p>Desde el 1 de enero de 2026 los controles viales exigen la ITV vigente y el SOAT vigente. Una deuda de multas de tránsito pendiente puede bloquear la inspección y la transferencia del vehículo, por lo que conviene revisar el estado del vehículo antes de programar la ITV.</p>
+<h2>Requisitos obligatorios para pasar la ITV</h2>
+<p>Antes de acudir al punto de inspección, el titular o el conductor deben contar con la siguiente documentación:</p>
+<ul>
+<li>Cédula de Identidad vigente del titular o del conductor.</li>
+<li>Registro Único de Automotores (RUAT) original o fotocopia legalizada.</li>
+<li>Boleta de depósito o comprobante de pago de la boleta de la ITV en entidad autorizada.</li>
+<li>SOAT vigente, obligatorio desde el 1 de enero de cada año.</li>
+<li>Vehículo sin deudas de multas de tránsito impagas.</li>
+</ul>
+<h2>Costos de la Inspección Técnica Vehicular (boleta)</h2>
+<p>Los costos de la boleta se pagan en las entidades autorizadas habilitadas para la recaudación. Los montos referenciales publicados para el periodo 2026-2027 son:</p>
+<table class="spec-table">
+  <thead>
+    <tr><th>Tipo de vehículo</th><th>Costo (Bs)</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Vehículo particular</td><td>Bs 30</td></tr>
+    <tr><td>Transporte público</td><td>Bs 20</td></tr>
+  </tbody>
+</table>
+<p>El pago se realiza mediante boleta bancaria o en las entidades autorizadas habilitadas para la recaudación de la ITV.</p>
+<h2>Equipos de seguridad obligatorios dentro del vehículo</h2>
+<p>Además de la revisión mecánica, el vehículo debe contar con los implementos de seguridad exigidos para la inspección:</p>
+<ul>
+<li>Botiquín de primeros auxilios con medicamentos vigentes.</li>
+<li>Extintor vigente.</li>
+<li>Triángulos reflectantes.</li>
+<li>Llanta de auxilio.</li>
+<li>Gata y llave de ruedas.</li>
+</ul>
+<h2>Cómo reservar cita y realizar la ITV: paso a paso</h2>
+<p>El proceso de inspección se organiza con agenda previa en los puntos de inspección autorizados:</p>
+<ol>
+<li>Consultar la disponibilidad y agenda de puntos de inspección autorizados.</li>
+<li>Reservar la ficha de inspección en línea o en ventanilla.</li>
+<li>Pagar la boleta de la ITV en entidad autorizada.</li>
+<li>Acudir al punto de inspección con la documentación completa.</li>
+<li>Realizar la inspección vehicular.</li>
+<li>Recibir el certificado o ficha de inspección.</li>
+</ol>
+<h2>Consecuencias de circular sin Inspección Técnica Vehicular</h2>
+<p>El vehículo que no cuenta con la ITV vigente puede ser retenido o sancionado en controles de seguridad vial. La combinación de ITV vencida y SOAT vencido concentra las principales causas de denegación de circulación documentada por la autoridad competente.</p>
+<h2>Preguntas frecuentes (FAQ)</h2>
+<h3>¿Qué pasa si el vehículo tiene multas de tránsito pendientes?</h3>
+<p>Si el vehículo cuenta con multas de tránsito impagas, la inspección puede verse afectada. Se recomienda regularizar la deuda antes de acudir a la ITV para evitar contratiempos.</p>
+<h3>¿Se puede pasar la ITV con el SOAT vencido?</h3>
+<p>El SOAT vigente es obligatorio desde el 1 de enero; sin un SOAT vigente el control puede ser denegado.</p>
+<h3>¿Dónde se realiza la Inspección Técnica Vehicular?</h3>
+<p>En los puntos de inspección autorizados por la Policía Boliviana y la Dirección Nacional de Fiscalización y Recaudaciones, con agenda previa.</p>
+<h2 class="report-chapter">Guías relacionadas</h2>
+<p>Complementa con: <a href="/guias/guia-renovacion-licencia-conducir-bolivia-2026">Renovación de licencia de conducir</a> · <a href="/guias/guia-soat-bolivia-2026">SOAT</a> · <a href="/guias/guia-duplicado-cedula-identidad-bolivia-2026">Duplicado de cédula de identidad</a>.</p>
+`,
+    contentEn: `<h1>Bolivia Vehicle Technical Inspection (ITV): Requirements, Cost and Inspection Slot Reservation</h1>
+<p class="lead"><em>The Bolivia Vehicle Technical Inspection (ITV) is the mandatory control that verifies the mechanical, safety and emission state of a vehicle. In Bolivia it is applied by the Bolivian Police and the National Directorate of Fiscalization and Collection, and it is a mandatory requirement to circulate legally.</em></p>
+<div class="stat-grid">
+  <div class="stat-card"><div class="stat-value">Bs 30</div><div class="stat-label">private vehicle ITV</div></div>
+  <div class="stat-card"><div class="stat-value">Bs 20</div><div class="stat-label">public transport ITV</div></div>
+  <div class="stat-card"><div class="stat-value">In person</div><div class="stat-label">inspection mode</div></div>
+</div>
+<h2>What is the Bolivia Vehicle Technical Inspection (ITV) and why does it exist?</h2>
+<p>The ITV is the mandatory technical control that every road vehicle in Bolivia must meet. The applying authority is the Bolivian Police together with the National Directorate of Fiscalization and Collection, and the goal is to verify that brakes, tires, suspension, lighting and exhaust systems meet minimum safety standards before circulation is authorized.</p>
+<p>The control covers mechanical and safety review of cars, motorcycles or transport vehicles. Its purpose is to reduce traffic accident risks and ensure brakes, lighting and exhaust systems are safe for road use.</p>
+<p>Since January 1, 2026 road checks require a valid ITV and a valid SOAT. An unpaid traffic fine may block the inspection and the vehicle transfer, so checking the vehicle status before scheduling the ITV is recommended.</p>
+<h2>Mandatory requirements to pass the ITV</h2>
+<p>Before going to the inspection point, the holder or driver must have the following documentation:</p>
+<ul>
+<li>Valid ID card of the holder or driver.</li>
+<li>Original Single Vehicle Registry (RUAT) or legalized copy.</li>
+<li>Deposit receipt or proof of payment of the ITV fee at an authorized entity.</li>
+<li>Valid SOAT, mandatory since January 1 every year.</li>
+<li>Vehicle free of unpaid traffic fines.</li>
+</ul>
+<h2>ITV fee schedule</h2>
+<p>Fees are paid at authorized entities. Published reference amounts for 2026-2027 are:</p>
+<table class="spec-table">
+  <thead>
+    <tr><th>Vehicle type</th><th>Fee (Bs)</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Private vehicle</td><td>Bs 30</td></tr>
+    <tr><td>Public transport</td><td>Bs 20</td></tr>
+  </tbody>
+</table>
+<p>Payment is made by bank deposit receipt or at authorized entities.</p>
+<h2>Mandatory safety equipment inside the vehicle</h2>
+<ul>
+<li>First aid kit with current medicines.</li>
+<li>Valid fire extinguisher.</li>
+<li>Reflective triangles.</li>
+<li>Auxiliary tire.</li>
+<li>Recovery strap and tire key.</li>
+</ul>
+<h2>How to reserve a slot and run the ITV: step by step</h2>
+<ol>
+<li>Check availability and inspection point agenda.</li>
+<li>Reserve the inspection slot online or at the counter.</li>
+<li>Pay the ITV fee at an authorized entity.</li>
+<li>Go to the inspection point with full documentation.</li>
+<li>Run the vehicle inspection.</li>
+<li>Receive the certificate or inspection record.</li>
+</ol>
+<h2>Consequences of driving without the ITV</h2>
+<p>A vehicle without a valid ITV may be detained or sanctioned during road safety checks. The combination of expired ITV and expired SOAT concentrates the main documented causes of denied circulation.</p>
+<h2>Frequently asked questions (FAQ)</h2>
+<h3>What happens if the vehicle has pending traffic fines?</h3>
+<p>If the vehicle has unpaid traffic fines, the inspection may be affected. It is recommended to clear the debt before the ITV.</p>
+<h3>Can the ITV pass with an expired SOAT?</h3>
+<p>SOAT is mandatory since January 1; without a valid SOAT the check may be denied.</p>
+<h3>Where is the Vehicle Technical Inspection performed?</h3>
+<p>At inspection points authorized by the Bolivian Police and the National Directorate of Fiscalization and Collection, with prior agenda.</p>
+<h2 class="report-chapter">Related guides</h2>
+<p>Complement with: <a href="/guias/guia-renovacion-licencia-conducir-bolivia-2026">Driver license renewal</a> · <a href="/guias/guia-soat-bolivia-2026">SOAT</a> · <a href="/guias/guia-duplicado-cedula-identidad-bolivia-2026">Duplicate ID card</a>.</p>
+`
+  },
+  {
+    id: "1532",
+    contentType: "analysis",
+    slug: "guia-soat-bolivia-precios-compra-verificacion",
+    titleEs: "SOAT Bolivia: Precios por Vehículo, Compra Online y Cómo Verificar Vigencia",
+    titleEn: "SOAT Bolivia: Prices by Vehicle, Online Purchase and How to Verify Coverage",
+    excerptEs: "Guía completa del SOAT en Bolivia: cobertura, tabla de precios por tipo de vehículo, compra digital en UNIVida sin roseta, verificación de vigencia por placa y preguntas frecuentes.",
+    excerptEn: "Complete guide to SOAT in Bolivia: coverage, price table by vehicle type, online purchase without rosette through UNIVida, coverage verification by plate and frequently asked questions.",
+    date: "2026-12-04",
+    readTimeEs: "10 min de lectura",
+    readTimeEn: "10 min read",
+    imageUrl: "/images/portadas/GUIA_SOAT_BOLIVIA_2026.WEBP",
+    imageCaption: "Portada original de la guía: freddydev.net",
+    categoryEs: "Guías y Trámites",
+    categoryEn: "Guides & Procedures",
+    enableComments: true,
+    featured: false,
+    views: 1,
+    contentEs: `<h1>SOAT Bolivia: Precios por Vehículo, Compra Online y Cómo Verificar Vigencia</h1>
+<p class="lead"><em>El Seguro Obligatorio de Accidentes de Tránsito (SOAT) es obligatorio para circular en Bolivia y cubre atención médica, incapacidad y fallecimiento por accidentes de tránsito. Su cobertura se contrata anualmente desde el 1 de enero y se puede comprar en línea o en agencia.</em></p>
+<div class="stat-grid">
+  <div class="stat-card"><div class="stat-value">Bs 90</div><div class="stat-label">SOAT vehículo particular</div></div>
+  <div class="stat-card"><div class="stat-value">Bs 200</div><div class="stat-label">SOAT motocicleta</div></div>
+  <div class="stat-card"><div class="stat-value">Anual</div><div class="stat-label">vigencia</div></div>
+</div>
+<h2>¿Qué cubre el SOAT?</h2>
+<p>El SOAT es obligatorio para circular en Bolivia y cubre atención médica, incapacidad y fallecimiento por accidentes de tránsito. El Seguro Obligatorio de Accidentes de Tránsito (SOAT) es emitido por la Autoridad de Seguros y Reaseguros (ASE) en la gestión habilitada con UNIVida, y su cobertura se extiende a los pasajeros del vehículo cuando aplica.</p>
+<p>La obligación de tener SOAT vigente se exige desde el 1 de enero de cada año y desde enero de 2026 los controles exigen la ITV vigente y el SOAT vigente.</p>
+<h2>Tabla de precios referenciales del SOAT por tipo de vehículo</h2>
+<p>Datos vigentes con la corrección oficial 2026 (APS / UNIVIDA). La tabla publicada por UNIVida para la gestión habilitada incluye los siguientes montos en bolivianos:</p>
+<table class="spec-table">
+  <thead>
+    <tr><th>Tipo de vehículo</th><th>Precio 2026</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Motocicleta</td><td>Bs 200</td></tr>
+    <tr><td>Automóvil</td><td>Desde Bs 90</td></tr>
+    <tr><td>Jeep</td><td>Bs 110</td></tr>
+    <tr><td>Camioneta</td><td>Bs 140</td></tr>
+    <tr><td>Vagoneta</td><td>Bs 90</td></tr>
+    <tr><td>Microbús</td><td>Bs 460</td></tr>
+    <tr><td>Colectivo</td><td>Bs 595</td></tr>
+    <tr><td>Ómnibus / flota (más de 39 ocupantes)</td><td>Bs 2.630</td></tr>
+    <tr><td>Tracto Camión</td><td>Bs 290</td></tr>
+  </tbody>
+</table>
+<h2>Cómo comprar el SOAT digital sin roseta</h2>
+<p>El SOAT puede comprarse de forma digital mediante la web oficial de UNIVida, la app móvil o la banca por internet / QR, sin necesidad de roseta física.</p>
+<ol>
+<li>Ingresar a la plataforma oficial de UNIVida o a la app habilitada.</li>
+<li>Registrar el vehículo (marca, modelo, año, placa).</li>
+<li>Seleccionar el tipo de cobertura y el pago.</li>
+<li>Completar el pago digital.</li>
+<li>Recibir la póliza y guardar el comprobante.</li>
+</ol>
+<h2>Cómo verificar la vigencia del SOAT con el número de placa</h2>
+<p>Para verificar en segundos si un vehículo tiene SOAT vigente se ingresa el número de placa en las plataformas oficiales habilitadas (web de UNIVida, app móvil o consulta por el portal correspondiente).</p>
+<h2>Preguntas frecuentes (FAQ)</h2>
+<h3>¿Qué cubre el SOAT en caso de accidente?</h3>
+<p>Cubre atención médica, incapacidad y fallecimiento derivados del accidente de tránsito, según la póliza contratada.</p>
+<h3>¿Qué hacer en caso de accidente con SOAT?</h3>
+<p>Preservar la escena, notificar a las autoridades y activar la asistencia del SOAT conforme al procedimiento de la póliza.</p>
+<h3>¿Qué pasa si cambio de placa o de propietario?</h3>
+<p>La póliza debe actualizarse o renovarse ante el cambio de titularidad o de placa para mantener la cobertura vigente.</p>
+<h2 class="report-chapter">Guías relacionadas</h2>
+<p>Complementa con: <a href="/guias/guia-inspeccion-tecnica-vehicular-itv-bolivia">Inspección Técnica Vehicular</a> · <a href="/guias/guia-renovacion-licencia-conducir-bolivia-2026">Renovación de licencia</a> · <a href="/guias/guia-ruat-transferencia-vehicular-bolivia-2026">Transferencia vehicular RUAT</a>.</p>
+`
   },
 ];

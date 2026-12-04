@@ -1,6 +1,18 @@
 // Generado automáticamente por scripts/generate-image-dimensions.mjs
 // NO editar a mano. Dimensiones reales de las imágenes de los artículos.
 export const IMAGE_DIMENSIONS: Record<string, { width: number; height: number }> = {
+  "/images/portadas/GUIA_RUAT_TRANSFERENCIA_VEHICULAR_BOLIVIA_2026.WEBP": {
+    "width": 1200,
+    "height": 630
+  },
+  "/images/portadas/GUIA_LICENCIA_CONDUCIR_BOLIVIA_2026.WEBP": {
+    "width": 1200,
+    "height": 630
+  },
+  "/images/portadas/GUIA_SOAT_BOLIVIA_2026.WEBP": {
+    "width": 1200,
+    "height": 630
+  },
   "/images/blog/2026-11/gaming/BLACK_FRIDAY_GAMING_2026.WEBP": {
     "width": 1200,
     "height": 630
@@ -357,23 +369,11 @@ export const IMAGE_DIMENSIONS: Record<string, { width: number; height: number }>
     "width": 1200,
     "height": 630
   },
-  "/images/portadas/GUIA_SOAT_BOLIVIA_2026.WEBP": {
-    "width": 1200,
-    "height": 630
-  },
-  "/images/portadas/GUIA_LICENCIA_CONDUCIR_BOLIVIA_2026.WEBP": {
-    "width": 1200,
-    "height": 630
-  },
   "/images/portadas/GUIA_PASAPORTE_BOLIVIANO_2026.WEBP": {
     "width": 1200,
     "height": 630
   },
   "/images/portadas/GUIA_NIT_SIN_BOLIVIA_2026.WEBP": {
-    "width": 1200,
-    "height": 630
-  },
-  "/images/portadas/GUIA_RUAT_TRANSFERENCIA_VEHICULAR_BOLIVIA_2026.WEBP": {
     "width": 1200,
     "height": 630
   },
