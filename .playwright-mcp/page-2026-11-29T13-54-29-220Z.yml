@@ -1,0 +1,87 @@
+- generic [ref=f3e3]:
+  - link "Saltar al contenido principal" [ref=f3e4] [cursor=pointer]:
+    - /url: "#main-content"
+  - navigation "Navegación principal" [ref=f3e5]:
+    - generic [ref=f3e7]:
+      - button "FT Freddy Ticona Realizador Audiovisual" [ref=f3e8] [cursor=pointer]:
+        - generic [ref=f3e9]: FT
+        - generic [ref=f3e10]:
+          - generic [ref=f3e11]: Freddy Ticona
+          - generic [ref=f3e12]: Realizador Audiovisual
+      - generic [ref=f3e13]:
+        - button "Inicio" [ref=f3e14]
+        - button "Sobre Mí" [ref=f3e15]
+        - button "Portafolio" [ref=f3e16]
+        - button "CV / Trayectoria" [ref=f3e18]
+        - 'button "Contenido: blog y guías" [ref=f3e20]': Contenido
+        - button "Servicios" [ref=f3e23]
+        - button "Tienda" [ref=f3e24]
+        - button "Reservas" [ref=f3e25]
+        - button "Contacto" [ref=f3e26]
+      - generic [ref=f3e27]:
+        - button "Activar modo cine" [ref=f3e28]
+        - button "EN — Cambiar a inglés" [ref=f3e31]:
+          - generic [ref=f3e35]: EN
+  - main [ref=f3e36]:
+    - status "Cargando portafolio..." [ref=f3e37]
+  - contentinfo [ref=f3e97]:
+    - generic [ref=f3e98]:
+      - generic [ref=f3e99]:
+        - generic [ref=f3e100]:
+          - button "FT Guzmán" [ref=f3e101] [cursor=pointer]:
+            - generic [ref=f3e102]: FT
+            - generic [ref=f3e103]: Guzmán
+          - paragraph [ref=f3e104]: Realizador audiovisual y camarógrafo boliviano con más de 15 años capturando momentos históricos, documentales culturales y coberturas periodísticas en alta fidelidad.
+          - generic [ref=f3e105]:
+            - link "LinkedIn" [ref=f3e106] [cursor=pointer]:
+              - /url: https://www.linkedin.com/in/freddyticonaguzman
+            - link "X (Twitter)" [ref=f3e111] [cursor=pointer]:
+              - /url: https://x.com/Freddy_21407
+            - link "Email" [ref=f3e115] [cursor=pointer]:
+              - /url: mailto:freddyticona62@gmail.com
+        - generic [ref=f3e119]:
+          - heading "Navegación" [level=3] [ref=f3e120]
+          - list [ref=f3e121]:
+            - listitem [ref=f3e122]:
+              - button "Inicio" [ref=f3e123] [cursor=pointer]
+            - listitem [ref=f3e124]:
+              - button "Sobre Mí" [ref=f3e125] [cursor=pointer]
+            - listitem [ref=f3e126]:
+              - button "Portafolio" [ref=f3e127] [cursor=pointer]
+            - listitem [ref=f3e128]:
+              - button "CV / Trayectoria" [ref=f3e129] [cursor=pointer]
+            - listitem [ref=f3e130]:
+              - button "Blog" [ref=f3e131] [cursor=pointer]
+            - listitem [ref=f3e132]:
+              - button "Contacto" [ref=f3e133] [cursor=pointer]
+        - generic [ref=f3e134]:
+          - heading "Contacto" [level=4] [ref=f3e135]
+          - list [ref=f3e136]:
+            - listitem [ref=f3e137]:
+              - generic [ref=f3e141]: La Paz, Bolivia
+            - listitem [ref=f3e142]:
+              - link "+591 62408420" [ref=f3e145] [cursor=pointer]:
+                - /url: https://wa.me/59162408420
+            - listitem [ref=f3e146]:
+              - link "freddyticona62@gmail.com" [ref=f3e150] [cursor=pointer]:
+                - /url: mailto:freddyticona62@gmail.com
+      - generic [ref=f3e151]:
+        - generic [ref=f3e152]:
+          - paragraph [ref=f3e153]: © 2026 Freddy Ticona Guzmán. Todos los derechos reservados.
+          - paragraph [ref=f3e154]: Desarrollado con alto estándar estético en React.
+        - button "Volver arriba" [ref=f3e156] [cursor=pointer]
+      - link [ref=f3e161] [cursor=pointer]:
+        - /url: https://letsencrypt.org/
+        - generic [ref=f3e167]:
+          - paragraph [ref=f3e168]: Conexión Segura
+          - paragraph [ref=f3e169]: SSL/TLS · Let's Encrypt · 256-bit
+      - generic [ref=f3e170]:
+        - generic [ref=f3e171]: GDPR Compliant
+        - generic [aria-hidden] [ref=f3e175]: "|"
+        - generic [ref=f3e176]: Ley N° 164 Bolivia
+        - generic [aria-hidden] [ref=f3e180]: "|"
+        - generic [ref=f3e181]: Datos protegidos
+      - button "Política de Privacidad y Cookies" [ref=f3e186] [cursor=pointer]
+      - button "Admin" [ref=f3e191] [cursor=pointer]
+  - button "Asistente Virtual"
+  - button "Volver arriba"

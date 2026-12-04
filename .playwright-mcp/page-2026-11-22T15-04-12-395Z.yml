@@ -1,0 +1,100 @@
+- generic [ref=f7e5]:
+  - link "Saltar al contenido principal" [ref=f7e6] [cursor=pointer]:
+    - /url: "#main-content"
+  - navigation "Navegación principal" [ref=f7e7]:
+    - generic [ref=f7e9]:
+      - button "Ir a inicio" [ref=f7e10] [cursor=pointer]:
+        - generic [aria-hidden] [ref=f7e11]: FT
+        - generic [ref=f7e12]:
+          - generic [ref=f7e13]: Freddy Ticona
+          - generic [ref=f7e14]: Realizador Audiovisual
+      - generic [ref=f7e15]:
+        - button "Inicio" [ref=f7e16]
+        - button "Sobre Mí" [ref=f7e17]
+        - button "Portafolio" [ref=f7e18]
+        - button "CV / Trayectoria" [ref=f7e19]
+        - 'button "Contenido: blog y guías" [ref=f7e21]': Contenido
+        - button "Servicios" [ref=f7e24]
+        - button "Tienda" [ref=f7e25]
+        - button "Reservas" [ref=f7e27]
+        - button "Contacto" [ref=f7e28]
+      - generic [ref=f7e29]:
+        - button "Activar modo cine" [ref=f7e30]
+        - button "Cambiar a inglés" [ref=f7e33]:
+          - generic [ref=f7e37]: EN
+  - main [ref=f7e38]:
+    - status "Cargando..." [ref=f7e39]
+  - contentinfo [ref=f7e45]:
+    - generic [ref=f7e46]:
+      - generic [ref=f7e47]:
+        - generic [ref=f7e48]:
+          - button "Ir a inicio" [ref=f7e49] [cursor=pointer]:
+            - generic [ref=f7e50]: FT
+            - generic [ref=f7e51]: Guzmán
+          - paragraph [ref=f7e52]: Realizador audiovisual y camarógrafo boliviano con más de 15 años capturando momentos históricos, documentales culturales y coberturas periodísticas en alta fidelidad.
+          - generic [ref=f7e53]:
+            - link "LinkedIn" [ref=f7e54] [cursor=pointer]:
+              - /url: https://www.linkedin.com/in/freddyticonaguzman
+            - link "X (Twitter)" [ref=f7e59] [cursor=pointer]:
+              - /url: https://x.com/Freddy_21407
+            - link "Email" [ref=f7e63] [cursor=pointer]:
+              - /url: mailto:freddyticona62@gmail.com
+        - generic [ref=f7e67]:
+          - heading "Navegación" [level=4] [ref=f7e68]
+          - list [ref=f7e69]:
+            - listitem [ref=f7e70]:
+              - button "Inicio" [ref=f7e71] [cursor=pointer]
+            - listitem [ref=f7e72]:
+              - button "Sobre Mí" [ref=f7e73] [cursor=pointer]
+            - listitem [ref=f7e74]:
+              - button "Portafolio" [ref=f7e75] [cursor=pointer]
+            - listitem [ref=f7e76]:
+              - button "CV / Trayectoria" [ref=f7e77] [cursor=pointer]
+            - listitem [ref=f7e78]:
+              - button "Blog" [ref=f7e79] [cursor=pointer]
+            - listitem [ref=f7e80]:
+              - button "Contacto" [ref=f7e81] [cursor=pointer]
+        - generic [ref=f7e82]:
+          - heading "Contacto" [level=4] [ref=f7e83]
+          - list [ref=f7e84]:
+            - listitem [ref=f7e85]:
+              - generic [ref=f7e89]: La Paz, Bolivia
+            - listitem [ref=f7e90]:
+              - link "+591 62408420" [ref=f7e93] [cursor=pointer]:
+                - /url: https://wa.me/59162408420
+            - listitem [ref=f7e94]:
+              - link "freddyticona62@gmail.com" [ref=f7e98] [cursor=pointer]:
+                - /url: mailto:freddyticona62@gmail.com
+      - generic [ref=f7e99]:
+        - generic [ref=f7e100]:
+          - paragraph [ref=f7e101]: © 2026 Freddy Ticona Guzmán. Todos los derechos reservados.
+          - paragraph [ref=f7e102]: Desarrollado con alto estándar estético en React.
+        - button "Volver arriba" [ref=f7e104] [cursor=pointer]
+      - link [ref=f7e109] [cursor=pointer]:
+        - /url: https://letsencrypt.org/
+        - generic [ref=f7e115]:
+          - paragraph [ref=f7e116]: Conexión Segura
+          - paragraph [ref=f7e117]: SSL/TLS · Let's Encrypt · 256-bit
+      - generic [ref=f7e118]:
+        - generic [ref=f7e119]: GDPR Compliant
+        - generic [aria-hidden] [ref=f7e123]: "|"
+        - generic [ref=f7e124]: Ley N° 164 Bolivia
+        - generic [aria-hidden] [ref=f7e128]: "|"
+        - generic [ref=f7e129]: Datos protegidos
+      - button "Política de Privacidad y Cookies" [ref=f7e134] [cursor=pointer]
+      - button "Admin" [ref=f7e139] [cursor=pointer]
+  - button "Asistente Virtual" [ref=f7e160] [cursor=pointer]
+  - button "Scroll to top"
+  - generic [ref=f7e142]:
+    - generic [ref=f7e146]:
+      - paragraph [ref=f7e147]:
+        - text: Usamos cookies propias y de terceros (Google Analytics) para mejorar tu experiencia y analizar el tráfico del sitio. Cumplimos con el
+        - strong [ref=f7e148]: Reglamento General de Protección de Datos (GDPR)
+        - text: de la UE y la
+        - strong [ref=f7e149]: Ley N° 164 de Protección de Datos Personales
+        - text: de Bolivia. No almacenamos información personal sensible.
+      - button "Ver política de privacidad" [ref=f7e150] [cursor=pointer]
+    - generic [ref=f7e154]:
+      - button "Rechazar" [ref=f7e155] [cursor=pointer]
+      - button "Personalizar" [ref=f7e156] [cursor=pointer]
+      - button "Aceptar" [ref=f7e157] [cursor=pointer]

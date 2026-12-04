@@ -1,0 +1,138 @@
+- generic [ref=f1e3]:
+  - link "Saltar al contenido principal" [ref=f1e4] [cursor=pointer]:
+    - /url: "#main-content"
+  - navigation "Navegación principal" [ref=f1e5]:
+    - generic [ref=f1e7]:
+      - button "FT Freddy Ticona Realizador Audiovisual" [ref=f1e8] [cursor=pointer]:
+        - generic [ref=f1e9]: FT
+        - generic [ref=f1e10]:
+          - generic [ref=f1e11]: Freddy Ticona
+          - generic [ref=f1e12]: Realizador Audiovisual
+      - generic [ref=f1e13]:
+        - button "Inicio" [ref=f1e14]
+        - button "Sobre Mí" [ref=f1e16]
+        - button "Portafolio" [ref=f1e17]
+        - button "CV / Trayectoria" [ref=f1e18]
+        - 'button "Contenido: blog y guías" [ref=f1e20]': Contenido
+        - button "Servicios" [ref=f1e23]
+        - button "Tienda" [ref=f1e24]
+        - button "Reservas" [active] [ref=f1e25]
+        - button "Contacto" [ref=f1e26]
+      - generic [ref=f1e27]:
+        - button "Activar modo cine" [ref=f1e28]
+        - button "EN — Cambiar a inglés" [ref=f1e31]:
+          - generic [ref=f1e35]: EN
+  - main [ref=f1e36]:
+    - generic [ref=f1e505]:
+      - generic [ref=f1e506]:
+        - generic [ref=f1e507]: Sistema de Reservas
+        - heading "Agenda una Cita" [level=2] [ref=f1e510]
+        - paragraph [ref=f1e511]: Reserva tu sesión de filmación, edición o consultoría
+      - generic [ref=f1e512]:
+        - generic [ref=f1e517]:
+          - heading "Sin depósito online" [level=3] [ref=f1e518]
+          - paragraph [ref=f1e519]: La reserva es sin compromiso y sin anticipo. Coordinamos el pago cuando esté confirmado el alcance del trabajo.
+        - generic [ref=f1e523]:
+          - heading "Confirmación el mismo día" [level=3] [ref=f1e524]
+          - paragraph [ref=f1e525]: Te escribo por WhatsApp para confirmar fecha, hora y alcance antes de agendar el trabajo.
+        - generic [ref=f1e530]:
+          - heading "Horario de atención" [level=3] [ref=f1e531]
+          - paragraph [ref=f1e532]: Lunes a viernes de 9:00 a 19:00 y sábados de 9:00 a 14:00. Domingos cerrado.
+      - generic [ref=f1e533]:
+        - generic [ref=f1e534]: "1"
+        - generic [ref=f1e536]: "2"
+        - generic [ref=f1e538]: "3"
+      - generic [ref=f1e540]:
+        - generic [ref=f1e541]:
+          - heading "Selecciona un Servicio" [level=3] [ref=f1e542]
+          - paragraph [ref=f1e543]: Elige el tipo de servicio que necesitas
+        - generic [ref=f1e544]:
+          - 'button "Filmación de Evento Cobertura completa con cámara profesional 2-8 horas Precio: Desde Bs 850" [ref=f1e545]':
+            - generic [ref=f1e551]:
+              - heading "Filmación de Evento" [level=3] [ref=f1e552]
+              - paragraph [ref=f1e553]: Cobertura completa con cámara profesional
+              - generic [ref=f1e554]:
+                - generic [ref=f1e555]: 2-8 horas
+                - generic [ref=f1e559]: "Precio: Desde Bs 850"
+          - 'button "Edición de Video Post-producción profesional Entrega en 3-5 días Precio: Desde Bs 600" [ref=f1e560]':
+            - generic [ref=f1e566]:
+              - heading "Edición de Video" [level=3] [ref=f1e567]
+              - paragraph [ref=f1e568]: Post-producción profesional
+              - generic [ref=f1e569]:
+                - generic [ref=f1e570]: Entrega en 3-5 días
+                - generic [ref=f1e574]: "Precio: Desde Bs 600"
+          - 'button "Documental/Reportaje Producción de contenido largo Proyecto completo Precio: Desde Bs 2.200" [ref=f1e575]':
+            - generic [ref=f1e583]:
+              - heading "Documental/Reportaje" [level=3] [ref=f1e584]
+              - paragraph [ref=f1e585]: Producción de contenido largo
+              - generic [ref=f1e586]:
+                - generic [ref=f1e587]: Proyecto completo
+                - generic [ref=f1e591]: "Precio: Desde Bs 2.200"
+          - button [ref=f1e592]:
+            - generic [ref=f1e598]:
+              - heading "Consultoría" [level=3] [ref=f1e599]
+              - paragraph [ref=f1e600]: Asesoría en proyectos audiovisuales
+              - generic [ref=f1e601]: 1 hora
+        - button "Continuar" [disabled] [ref=f1e607]
+  - contentinfo [ref=f1e347]:
+    - generic [ref=f1e348]:
+      - generic [ref=f1e349]:
+        - generic [ref=f1e350]:
+          - button "FT Guzmán" [ref=f1e351] [cursor=pointer]:
+            - generic [ref=f1e352]: FT
+            - generic [ref=f1e353]: Guzmán
+          - paragraph [ref=f1e354]: Realizador audiovisual y camarógrafo boliviano con más de 15 años capturando momentos históricos, documentales culturales y coberturas periodísticas en alta fidelidad.
+          - generic [ref=f1e355]:
+            - link "LinkedIn" [ref=f1e356] [cursor=pointer]:
+              - /url: https://www.linkedin.com/in/freddyticonaguzman
+            - link "X (Twitter)" [ref=f1e361] [cursor=pointer]:
+              - /url: https://x.com/Freddy_21407
+            - link "Email" [ref=f1e365] [cursor=pointer]:
+              - /url: mailto:freddyticona62@gmail.com
+        - generic [ref=f1e369]:
+          - heading "Navegación" [level=3] [ref=f1e370]
+          - list [ref=f1e371]:
+            - listitem [ref=f1e372]:
+              - button "Inicio" [ref=f1e373] [cursor=pointer]
+            - listitem [ref=f1e374]:
+              - button "Sobre Mí" [ref=f1e375] [cursor=pointer]
+            - listitem [ref=f1e376]:
+              - button "Portafolio" [ref=f1e377] [cursor=pointer]
+            - listitem [ref=f1e378]:
+              - button "CV / Trayectoria" [ref=f1e379] [cursor=pointer]
+            - listitem [ref=f1e380]:
+              - button "Blog" [ref=f1e381] [cursor=pointer]
+            - listitem [ref=f1e382]:
+              - button "Contacto" [ref=f1e383] [cursor=pointer]
+        - generic [ref=f1e384]:
+          - heading "Contacto" [level=4] [ref=f1e385]
+          - list [ref=f1e386]:
+            - listitem [ref=f1e387]:
+              - generic [ref=f1e391]: La Paz, Bolivia
+            - listitem [ref=f1e392]:
+              - link "+591 62408420" [ref=f1e395] [cursor=pointer]:
+                - /url: https://wa.me/59162408420
+            - listitem [ref=f1e396]:
+              - link "freddyticona62@gmail.com" [ref=f1e400] [cursor=pointer]:
+                - /url: mailto:freddyticona62@gmail.com
+      - generic [ref=f1e401]:
+        - generic [ref=f1e402]:
+          - paragraph [ref=f1e403]: © 2026 Freddy Ticona Guzmán. Todos los derechos reservados.
+          - paragraph [ref=f1e404]: Desarrollado con alto estándar estético en React.
+        - button "Volver arriba" [ref=f1e406] [cursor=pointer]
+      - link [ref=f1e411] [cursor=pointer]:
+        - /url: https://letsencrypt.org/
+        - generic [ref=f1e417]:
+          - paragraph [ref=f1e418]: Conexión Segura
+          - paragraph [ref=f1e419]: SSL/TLS · Let's Encrypt · 256-bit
+      - generic [ref=f1e420]:
+        - generic [ref=f1e421]: GDPR Compliant
+        - generic [aria-hidden] [ref=f1e425]: "|"
+        - generic [ref=f1e426]: Ley N° 164 Bolivia
+        - generic [aria-hidden] [ref=f1e430]: "|"
+        - generic [ref=f1e431]: Datos protegidos
+      - button "Política de Privacidad y Cookies" [ref=f1e436] [cursor=pointer]
+      - button "Admin" [ref=f1e441] [cursor=pointer]
+  - button "Abrir chat de WhatsApp" [ref=f1e492]
+  - button "Asistente Virtual" [ref=f1e442] [cursor=pointer]
+  - button "Volver arriba" [ref=f1e496] [cursor=pointer]

@@ -1,0 +1,9 @@
+* Uses proxy env variable no_proxy == '127.0.0.1,localhost,::1'
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0* Host api.github.com:443 was resolved.
+* IPv6: (none)
+* IPv4: 140.82.114.6
+*   Trying 140.82.114.6:443...
+* schannel: disabled automatic use of client certificate
+* ALPN: curl offers http/1.1

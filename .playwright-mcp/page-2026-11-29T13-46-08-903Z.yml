@@ -1,0 +1,181 @@
+- generic [ref=f1e5]:
+  - link "Saltar al contenido principal" [ref=f1e6] [cursor=pointer]:
+    - /url: "#main-content"
+  - navigation "Navegación principal" [ref=f1e7]:
+    - generic [ref=f1e9]:
+      - button "FT Freddy Ticona Realizador Audiovisual" [ref=f1e10] [cursor=pointer]:
+        - generic [ref=f1e11]: FT
+        - generic [ref=f1e12]:
+          - generic [ref=f1e13]: Freddy Ticona
+          - generic [ref=f1e14]: Realizador Audiovisual
+      - generic [ref=f1e15]:
+        - button "Activar modo cine" [ref=f1e16]
+        - button "EN — Cambiar a inglés" [ref=f1e19]:
+          - generic [ref=f1e23]: EN
+        - button "Abrir menú" [ref=f1e24]
+  - main [ref=f1e26]:
+    - generic [ref=f1e203]:
+      - generic [ref=f1e204]:
+        - text: Archivo Seleccionado
+        - heading "Coberturas y Documentales" [level=1] [ref=f1e205]
+        - paragraph [ref=f1e206]: Fotografías de los trabajos periodísticos, documentales y coberturas realizados a lo largo de más de 15 años de trayectoria televisiva.
+      - tablist "Secciones del portafolio" [ref=f1e207]:
+        - tab "Producción Audiovisual Coberturas y Documentales" [selected] [ref=f1e208] [cursor=pointer]:
+          - generic [ref=f1e214]:
+            - generic [ref=f1e215]: Producción Audiovisual
+            - generic [ref=f1e216]: Coberturas y Documentales
+        - tab "Diseño Gráfico & Identidad Catálogo de Diseño" [ref=f1e217] [cursor=pointer]:
+          - generic [ref=f1e224]:
+            - generic [ref=f1e225]: Diseño Gráfico & Identidad
+            - generic [ref=f1e226]: Catálogo de Diseño
+      - tabpanel "Producción Audiovisual Coberturas y Documentales" [ref=f1e227]:
+        - generic [ref=f1e228]:
+          - heading "Proyectos audiovisuales" [level=2] [ref=f1e229]
+          - generic [ref=f1e230]:
+            - generic [ref=f1e231]:
+              - button "Filtros 1" [expanded] [ref=f1e596]:
+                - generic [ref=f1e235]: Filtros
+                - generic [ref=f1e597]: "1"
+              - button "Limpiar" [ref=f1e598]
+            - generic [ref=f1e566]:
+              - generic [ref=f1e567]:
+                - generic [ref=f1e568]: Buscar proyectos
+                - textbox "Buscar proyectos" [ref=f1e569]:
+                  - /placeholder: Buscar proyectos...
+              - generic [ref=f1e570]:
+                - button "Categoría" [expanded] [ref=f1e571]
+                - generic [ref=f1e590]:
+                  - button "Todos los proyectos" [ref=f1e591]
+                  - button "Cobertura Internacional" [ref=f1e592]
+                  - button "Serie · Fotografía" [ref=f1e593]
+                  - button "Cobertura Cultural" [pressed] [ref=f1e594]
+                  - button "Cobertura Política" [ref=f1e595]
+              - button "Año" [ref=f1e576]
+              - button "Estado" [ref=f1e583]
+              - generic [ref=f1e605]:
+                - text: Cobertura Cultural
+                - button "Quitar filtro de categoría" [ref=f1e606]
+          - generic [ref=f1e238]:
+            - generic [ref=f1e239]:
+              - generic [ref=f1e240]:
+                - button "Todos" [ref=f1e241] [cursor=pointer]
+                - button "Cobertura Internacional" [ref=f1e242] [cursor=pointer]
+                - button "Serie · Fotografía" [ref=f1e243] [cursor=pointer]
+                - button "Cobertura Cultural" [pressed] [ref=f1e244] [cursor=pointer]
+                - button "Cobertura Política" [ref=f1e245] [cursor=pointer]
+              - textbox "Buscar proyectos por título o tecnología..." [ref=f1e250]
+            - generic [ref=f1e251]:
+              - 'button "Gran Poder: La Fiesta Mayor de La Paz" [ref=f1e434] [cursor=pointer]':
+                - generic [ref=f1e435]: Cobertura Cultural
+                - generic [ref=f1e444]:
+                  - generic [ref=f1e445]:
+                    - generic [ref=f1e446]: 2015-2019
+                    - generic [ref=f1e447]: RTP
+                  - 'heading "Gran Poder: La Fiesta Mayor de La Paz" [level=3] [ref=f1e448]'
+                  - paragraph [ref=f1e449]: Cobertura especial de las entradas de la Festividad del Señor Jesús del Gran Poder en la ciudad de La Paz. Participé en la transmisión en vivo como camarógrafo, capturando la danza, los trajes y la devoción de una de las festividades más importantes de Bolivia.
+                  - generic [ref=f1e450]:
+                    - generic [ref=f1e451]: Cámara ENG Panasonic PX270
+                    - generic [ref=f1e452]: Sistema de Transmisión en Vivo
+                    - generic [ref=f1e453]: Micrófonos Inalámbricos
+                    - generic [ref=f1e454]: "+1"
+              - button "50 Años del Che en La Higuera" [ref=f1e497] [cursor=pointer]:
+                - generic [ref=f1e498]: Reportaje Histórico
+                - generic [ref=f1e507]:
+                  - generic [ref=f1e508]:
+                    - generic [ref=f1e509]: "2017"
+                    - generic [ref=f1e510]: Abya Yala Televisión
+                  - heading "50 Años del Che en La Higuera" [level=3] [ref=f1e511]
+                  - paragraph [ref=f1e512]: Reportaje sobre el 50 aniversario de la muerte del Che Guevara en La Higuera, Bolivia. Cobertura de los actos conmemorativos, entrevistas y registro del lugar histórico.
+                  - generic [ref=f1e513]:
+                    - generic [ref=f1e514]: Cámara Sony
+                    - generic [ref=f1e515]: Micrófonos Inalámbricos
+                    - generic [ref=f1e516]: Equipo de Iluminación
+                    - generic [ref=f1e517]: "+1"
+              - 'button "Reportaje en Trinidad: Aniversario de Bolivia" [ref=f1e518] [cursor=pointer]':
+                - generic [ref=f1e519]: Reportaje Cultural
+                - generic [ref=f1e528]:
+                  - generic [ref=f1e529]:
+                    - generic [ref=f1e530]: "2018"
+                    - generic [ref=f1e531]: Abya Yala Televisión
+                  - 'heading "Reportaje en Trinidad: Aniversario de Bolivia" [level=3] [ref=f1e532]'
+                  - paragraph [ref=f1e533]: Reportaje realizado en Trinidad, Beni, por el aniversario de Bolivia. Cobertura de las festividades, la cultura beniana y las tradiciones de la región.
+                  - generic [ref=f1e534]:
+                    - generic [ref=f1e535]: Cámara Sony
+                    - generic [ref=f1e536]: Micrófonos
+                    - generic [ref=f1e537]: Equipo de Grabación Portátil
+                    - generic [ref=f1e538]: "+1"
+  - contentinfo [ref=f1e87]:
+    - generic [ref=f1e88]:
+      - generic [ref=f1e89]:
+        - generic [ref=f1e90]:
+          - button "FT Guzmán" [ref=f1e91] [cursor=pointer]:
+            - generic [ref=f1e92]: FT
+            - generic [ref=f1e93]: Guzmán
+          - paragraph [ref=f1e94]: Realizador audiovisual y camarógrafo boliviano con más de 15 años capturando momentos históricos, documentales culturales y coberturas periodísticas en alta fidelidad.
+          - generic [ref=f1e95]:
+            - link "LinkedIn" [ref=f1e96] [cursor=pointer]:
+              - /url: https://www.linkedin.com/in/freddyticonaguzman
+            - link "X (Twitter)" [ref=f1e101] [cursor=pointer]:
+              - /url: https://x.com/Freddy_21407
+            - link "Email" [ref=f1e105] [cursor=pointer]:
+              - /url: mailto:freddyticona62@gmail.com
+        - generic [ref=f1e109]:
+          - heading "Navegación" [level=3] [ref=f1e110]
+          - list [ref=f1e111]:
+            - listitem [ref=f1e112]:
+              - button "Inicio" [ref=f1e113] [cursor=pointer]
+            - listitem [ref=f1e114]:
+              - button "Sobre Mí" [ref=f1e115] [cursor=pointer]
+            - listitem [ref=f1e116]:
+              - button "Portafolio" [ref=f1e117] [cursor=pointer]
+            - listitem [ref=f1e118]:
+              - button "CV / Trayectoria" [ref=f1e119] [cursor=pointer]
+            - listitem [ref=f1e120]:
+              - button "Blog" [ref=f1e121] [cursor=pointer]
+            - listitem [ref=f1e122]:
+              - button "Contacto" [ref=f1e123] [cursor=pointer]
+        - generic [ref=f1e124]:
+          - heading "Contacto" [level=4] [ref=f1e125]
+          - list [ref=f1e126]:
+            - listitem [ref=f1e127]:
+              - generic [ref=f1e131]: La Paz, Bolivia
+            - listitem [ref=f1e132]:
+              - link "+591 62408420" [ref=f1e135] [cursor=pointer]:
+                - /url: https://wa.me/59162408420
+            - listitem [ref=f1e136]:
+              - link "freddyticona62@gmail.com" [ref=f1e140] [cursor=pointer]:
+                - /url: mailto:freddyticona62@gmail.com
+      - generic [ref=f1e141]:
+        - generic [ref=f1e142]:
+          - paragraph [ref=f1e143]: © 2026 Freddy Ticona Guzmán. Todos los derechos reservados.
+          - paragraph [ref=f1e144]: Desarrollado con alto estándar estético en React.
+        - button "Volver arriba" [ref=f1e146] [cursor=pointer]
+      - link [ref=f1e151] [cursor=pointer]:
+        - /url: https://letsencrypt.org/
+        - generic [ref=f1e157]:
+          - paragraph [ref=f1e158]: Conexión Segura
+          - paragraph [ref=f1e159]: SSL/TLS · Let's Encrypt · 256-bit
+      - generic [ref=f1e160]:
+        - generic [ref=f1e161]: GDPR Compliant
+        - generic [aria-hidden] [ref=f1e165]: "|"
+        - generic [ref=f1e166]: Ley N° 164 Bolivia
+        - generic [aria-hidden] [ref=f1e170]: "|"
+        - generic [ref=f1e171]: Datos protegidos
+      - button "Política de Privacidad y Cookies" [ref=f1e176] [cursor=pointer]
+      - button "Admin" [ref=f1e181] [cursor=pointer]
+  - button "Abrir chat de WhatsApp" [ref=f1e562]
+  - button "Asistente Virtual" [ref=f1e587] [cursor=pointer]
+  - button "Volver arriba"
+  - generic [ref=f1e184]:
+    - generic [ref=f1e188]:
+      - paragraph [ref=f1e189]:
+        - text: Usamos cookies propias y de terceros (Google Analytics) para mejorar tu experiencia y analizar el tráfico del sitio. Cumplimos con el
+        - strong [ref=f1e190]: Reglamento General de Protección de Datos (GDPR)
+        - text: de la UE y la
+        - strong [ref=f1e191]: Ley N° 164 de Protección de Datos Personales
+        - text: de Bolivia. No almacenamos información personal sensible.
+      - button "Ver política de privacidad" [ref=f1e192] [cursor=pointer]
+    - generic [ref=f1e196]:
+      - button "Rechazar" [ref=f1e197] [cursor=pointer]
+      - button "Personalizar" [ref=f1e198] [cursor=pointer]
+      - button "Aceptar" [ref=f1e199] [cursor=pointer]

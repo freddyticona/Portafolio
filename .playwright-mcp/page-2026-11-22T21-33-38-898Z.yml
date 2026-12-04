@@ -1,0 +1,469 @@
+- generic [ref=f5e5]:
+  - link "Saltar al contenido principal" [ref=f5e6] [cursor=pointer]:
+    - /url: "#main-content"
+  - navigation "Navegación principal" [ref=f5e7]:
+    - generic [ref=f5e9]:
+      - button "Ir a inicio" [ref=f5e10] [cursor=pointer]:
+        - generic [aria-hidden] [ref=f5e11]: FT
+        - generic [ref=f5e12]:
+          - generic [ref=f5e13]: Freddy Ticona
+          - generic [ref=f5e14]: Realizador Audiovisual
+      - generic [ref=f5e15]:
+        - button "Inicio" [ref=f5e16]
+        - button "Sobre Mí" [ref=f5e17]
+        - button "Portafolio" [ref=f5e18]
+        - button "CV / Trayectoria" [ref=f5e19]
+        - 'button "Contenido: blog y guías" [ref=f5e21]': Contenido
+        - button "Servicios" [ref=f5e25]
+        - button "Tienda" [ref=f5e26]
+        - button "Reservas" [ref=f5e27]
+        - button "Contacto" [ref=f5e28]
+      - generic [ref=f5e29]:
+        - button "Activar modo cine" [ref=f5e30]
+        - button "Cambiar a inglés" [ref=f5e33]:
+          - generic [ref=f5e37]: EN
+  - main [ref=f5e38]:
+    - generic [ref=f5e178]:
+      - progressbar "Progreso de lectura"
+      - generic [ref=f5e179]:
+        - generic [ref=f5e180]: Compartir
+        - button "Facebook" [ref=f5e181] [cursor=pointer]
+        - button "X (Twitter)" [ref=f5e184] [cursor=pointer]
+        - button "WhatsApp" [ref=f5e187] [cursor=pointer]
+        - button "LinkedIn" [ref=f5e190] [cursor=pointer]
+        - button "Copiar enlace" [ref=f5e195] [cursor=pointer]
+      - article [ref=f5e199]:
+        - generic [ref=f5e200]:
+          - button "Volver al listado de artículos" [ref=f5e201] [cursor=pointer]
+          - button "Copiar enlace" [ref=f5e206] [cursor=pointer]
+        - navigation "Breadcrumb" [ref=f5e214]:
+          - button "Inicio" [ref=f5e215] [cursor=pointer]
+          - generic [ref=f5e222]: Guías y Trámites
+          - generic [ref=f5e225]: Cómo sacar el Certificado de Antecedentes Policiales (REAP) en Bolivia 2026
+        - generic [ref=f5e226]:
+          - generic [ref=f5e227]:
+            - generic [ref=f5e228]: Guías y Trámites
+            - generic [ref=f5e229]: 24 de julio de 2026
+            - generic [ref=f5e232]: Por Freddy Ticona
+            - generic [ref=f5e236]: 4 min
+            - generic [ref=f5e240]: 1 lectura
+          - heading "Cómo sacar el Certificado de Antecedentes Policiales (REAP) en Bolivia 2026" [level=1] [ref=f5e244]
+          - paragraph [ref=f5e245]: Guía completa para obtener el Registro de Antecedentes Policiales (REAP) en Bolivia. Requisitos, costo aproximado, paso a paso presencial y en línea, vigencia del certificado y para qué trámites se requiere.
+          - 'figure "Crédito: Policía de Bolivia. Foto: Wikimedia Commons (CC BY-SA)" [ref=f5e246]':
+            - img "Cómo sacar el Certificado de Antecedentes Policiales (REAP) en Bolivia 2026" [ref=f5e248]
+        - generic [ref=f5e253]:
+          - generic [ref=f5e254]: En 3 puntos
+          - list [ref=f5e259]:
+            - listitem [ref=f5e260]:
+              - generic [ref=f5e261]: "01"
+              - generic [ref=f5e262]: El certificado de antecedentes policiales, conocido como REAP, acredita si tienes registros de faltas o infracciones ante la Policía Boliviana.
+            - listitem [ref=f5e263]:
+              - generic [ref=f5e264]: "02"
+              - generic [ref=f5e265]: Cuesta de Bs 30 a Bs 50, se entrega el mismo día y suele pedirse para empleos y trámites migratorios.
+            - listitem [ref=f5e266]:
+              - generic [ref=f5e267]: "03"
+              - generic [ref=f5e268]: Actualmente, el REAP no tiene un sistema en línea completamente implementado a nivel nacional.
+          - generic [ref=f5e269]:
+            - link "Aplícalo a tu marca" [ref=f5e270] [cursor=pointer]:
+              - /url: /servicios
+            - generic [ref=f5e274]: Desde Bs. 300 (reel) · Bs. 450 (cobertura fotográfica) · Bs. 650 (cápsula)
+        - generic [ref=f5e275]:
+          - button "Contenido del Artículo" [ref=f5e276]
+          - navigation [ref=f5e281]:
+            - link "Paso a paso" [ref=f5e282] [cursor=pointer]:
+              - /url: "#section-0"
+            - link "Costos y errores comunes" [ref=f5e283] [cursor=pointer]:
+              - /url: "#section-1"
+            - link "Preguntas frecuentes" [ref=f5e284] [cursor=pointer]:
+              - /url: "#section-2"
+            - link "Guías relacionadas" [ref=f5e285] [cursor=pointer]:
+              - /url: "#section-3"
+        - generic [ref=f5e286]:
+          - paragraph [ref=f5e287]:
+            - emphasis [ref=f5e288]: El certificado de antecedentes policiales, conocido como REAP, acredita si tienes registros de faltas o infracciones ante la Policía Boliviana. Cuesta de Bs 30 a Bs 50, se entrega el mismo día y suele pedirse para empleos y trámites migratorios.
+          - 'figure "Policía de Bolivia. Foto: Wikimedia Commons (CC BY-SA)" [ref=f5e289]':
+            - 'img "Policía de Bolivia. Foto: Wikimedia Commons (CC BY-SA)" [ref=f5e290]'
+          - generic [ref=f5e292]:
+            - generic [ref=f5e293]:
+              - generic [ref=f5e294]: Bs 30-50
+              - generic [ref=f5e295]: costo de referencia
+            - generic [ref=f5e296]:
+              - generic [ref=f5e297]: 6 meses
+              - generic [ref=f5e298]: vigencia
+            - generic [ref=f5e299]:
+              - generic [ref=f5e300]: Mismo día
+              - generic [ref=f5e301]: tiempo de entrega
+            - generic [ref=f5e302]:
+              - generic [ref=f5e303]: FELCC
+              - generic [ref=f5e304]: unidad que lo emite
+          - text: "**Resumen rápido (2026):**"
+          - table [ref=f5e305]:
+            - rowgroup [ref=f5e306]:
+              - row [ref=f5e307]:
+                - columnheader "Dato" [ref=f5e308]
+                - columnheader "Detalle" [ref=f5e309]
+            - rowgroup [ref=f5e310]:
+              - row [ref=f5e311]:
+                - cell [ref=f5e312]:
+                  - strong [ref=f5e313]: Costo
+                - cell "Bs 30 a 50" [ref=f5e314]
+              - row [ref=f5e315]:
+                - cell [ref=f5e316]:
+                  - strong [ref=f5e317]: Tiempo
+                - cell "Mismo día (15 a 30 minutos)" [ref=f5e318]
+              - row [ref=f5e319]:
+                - cell [ref=f5e320]:
+                  - strong [ref=f5e321]: Vigencia
+                - cell "6 meses" [ref=f5e322]
+              - row [ref=f5e323]:
+                - cell [ref=f5e324]:
+                  - strong [ref=f5e325]: Entidad
+                - cell "Policía Boliviana (FELCC)" [ref=f5e326]
+              - row [ref=f5e327]:
+                - cell [ref=f5e328]:
+                  - strong [ref=f5e329]: Dónde se tramita
+                - cell "FELCC de tu departamento (presencial)" [ref=f5e330]
+          - paragraph [ref=f5e331]:
+            - text: El
+            - strong [ref=f5e332]: Registro de Antecedentes Policiales (REAP)
+            - text: ", también conocido como"
+            - strong [ref=f5e333]: Certificado de Antecedentes Policiales
+            - text: ", es un documento que certifica si una persona tiene o no registros de infracciones o delitos en la base de datos de la Policía Boliviana."
+          - paragraph [ref=f5e334]: "Este certificado es requerido para:"
+          - list [ref=f5e335]:
+            - listitem [ref=f5e336]: Postular a un empleo (especialmente en el sector público)
+            - listitem [ref=f5e337]: Ingresar a instituciones educativas militares o policiales
+            - listitem [ref=f5e338]: Trámites migratorios en algunos países
+            - listitem [ref=f5e339]: Adopción y tenencia de menores
+            - listitem [ref=f5e340]: Obtención de licencias especiales
+          - separator [ref=f5e341]
+          - heading "Costo y vigencia" [level=4] [ref=f5e342]
+          - table [ref=f5e343]:
+            - rowgroup [ref=f5e344]:
+              - row [ref=f5e345]:
+                - columnheader "Concepto" [ref=f5e346]
+                - columnheader "Detalle" [ref=f5e347]
+            - rowgroup [ref=f5e348]:
+              - row [ref=f5e349]:
+                - cell [ref=f5e350]:
+                  - strong [ref=f5e351]: Costo
+                - cell "Bs 30 — 50 (según la unidad policial)" [ref=f5e352]
+              - row [ref=f5e353]:
+                - cell [ref=f5e354]:
+                  - strong [ref=f5e355]: Vigencia
+                - cell "6 meses desde la fecha de emisión" [ref=f5e356]
+              - row [ref=f5e357]:
+                - cell [ref=f5e358]:
+                  - strong [ref=f5e359]: Validez
+                - cell "Nacional" [ref=f5e360]
+          - separator [ref=f5e361]
+          - heading "Requisitos" [level=4] [ref=f5e362]
+          - list [ref=f5e363]:
+            - listitem [ref=f5e364]: Cédula de Identidad original y copia
+            - listitem [ref=f5e365]: Certificado de domicilio (opcional, según la unidad)
+            - listitem [ref=f5e366]: Dos fotografías 4x4 fondo blanco (en algunas unidades)
+            - listitem [ref=f5e367]: Pago en efectivo (directamente en la unidad policial)
+          - separator [ref=f5e368]
+          - separator [ref=f5e369]
+          - heading "¿Se puede solicitar en línea?" [level=4] [ref=f5e370]
+          - paragraph [ref=f5e371]:
+            - text: Actualmente, el REAP
+            - strong [ref=f5e372]: no tiene un sistema en línea
+            - text: completamente implementado a nivel nacional. Debes acudir personalmente a la unidad policial.
+          - paragraph [ref=f5e373]:
+            - text: Sin embargo, la
+            - strong [ref=f5e374]: Policía Boliviana
+            - text: está trabajando en un sistema digital para consultas en línea. Verifica el estado actual en la página oficial de la Policía Boliviana.
+          - separator [ref=f5e375]
+          - heading "Principales unidades donde tramitarlo" [level=4] [ref=f5e376]
+          - table [ref=f5e377]:
+            - rowgroup [ref=f5e378]:
+              - row [ref=f5e379]:
+                - columnheader "Ciudad" [ref=f5e380]
+                - columnheader "Unidad" [ref=f5e381]
+            - rowgroup [ref=f5e382]:
+              - row [ref=f5e383]:
+                - cell [ref=f5e384]:
+                  - strong [ref=f5e385]: La Paz
+                - cell "FELCC — Av. Arce esq. Goitia" [ref=f5e386]
+              - row [ref=f5e387]:
+                - cell [ref=f5e388]:
+                  - strong [ref=f5e389]: El Alto
+                - cell "FELCC — Av. Juan Pablo II" [ref=f5e390]
+              - row [ref=f5e391]:
+                - cell [ref=f5e392]:
+                  - strong [ref=f5e393]: Santa Cruz
+                - cell "FELCC — Av. Santos Dumont" [ref=f5e394]
+              - row [ref=f5e395]:
+                - cell [ref=f5e396]:
+                  - strong [ref=f5e397]: Cochabamba
+                - cell "FELCC — Av. Heroínas" [ref=f5e398]
+              - row [ref=f5e399]:
+                - cell [ref=f5e400]:
+                  - strong [ref=f5e401]: Sucre
+                - cell "FELCC — Calle Bolívar" [ref=f5e402]
+              - row [ref=f5e403]:
+                - cell [ref=f5e404]:
+                  - strong [ref=f5e405]: Oruro
+                - cell "FELCC — Av. 6 de Octubre" [ref=f5e406]
+              - row [ref=f5e407]:
+                - cell [ref=f5e408]:
+                  - strong [ref=f5e409]: Potosí
+                - cell "FELCC — Calle Bustillos" [ref=f5e410]
+          - separator [ref=f5e411]
+          - separator [ref=f5e412]
+          - blockquote [ref=f5e413]:
+            - paragraph [ref=f5e414]: Esta guía fue actualizada en julio de 2026. Los costos pueden variar según la unidad policial. Verifica siempre en la unidad más cercana.
+          - heading "Paso a paso" [level=2] [ref=f5e415]
+          - list [ref=f5e416]:
+            - listitem [ref=f5e417]: Confirma qué institución te lo pide y cuántos meses de vigencia exige.
+            - listitem [ref=f5e418]: Reúne tu cédula de identidad original y una copia.
+            - listitem [ref=f5e419]: Consulta cuál unidad policial de tu departamento emite el certificado.
+            - listitem [ref=f5e420]: Acude a la unidad y solicita el certificado de antecedentes policiales.
+            - listitem [ref=f5e421]: Presenta la cédula, paga el arancel y, si te lo piden, lleva dos fotos 4x4.
+            - listitem [ref=f5e422]: Espera la verificación en la base de datos y la toma de huellas si corresponde.
+            - listitem [ref=f5e423]: Recoge el certificado y revisa la fecha de emisión y los datos personales.
+          - heading "Costos y errores comunes" [level=2] [ref=f5e424]
+          - paragraph [ref=f5e425]: El arancel va de Bs 30 a Bs 50 según la unidad policial. Se paga en efectivo en la ventanilla. No hay costo adicional por la verificación en la base de datos.
+          - list [ref=f5e426]:
+            - listitem [ref=f5e427]: Confundir el REAP con los antecedentes penales.
+            - listitem [ref=f5e428]: Llegar sin la copia de la cédula.
+            - listitem [ref=f5e429]: No revisar la fecha de emisión antes de presentarlo.
+            - listitem [ref=f5e430]: Pedirlo con demasiada anticipación y que pierda vigencia.
+          - heading "Preguntas frecuentes" [level=2] [ref=f5e431]
+          - heading "¿El REAP es igual a los antecedentes penales?" [level=3] [ref=f5e432]
+          - paragraph [ref=f5e433]: No. El REAP registra faltas e infracciones policiales; los antecedentes penales registran sentencias judiciales firmes. Son documentos distintos y los piden instituciones distintas.
+          - heading "¿Cuánto tiempo es válido?" [level=3] [ref=f5e434]
+          - paragraph [ref=f5e435]: Tiene una vigencia de seis meses desde la fecha de emisión. Si el trámite se demora, vuelve a pedirlo antes de presentarlo.
+          - heading "¿Se puede pedir en línea?" [level=3] [ref=f5e436]
+          - paragraph [ref=f5e437]: No hay un sistema nacional de emisión en línea. Debes acudir personalmente a la unidad policial habilitada en tu departamento.
+          - heading "¿Pueden pedirlo los extranjeros?" [level=3] [ref=f5e438]
+          - paragraph [ref=f5e439]: Sí. Los extranjeros residentes lo solicitan presentando su cédula de identidad de extranjero y los mismos documentos que un boliviano.
+          - link "Policía Policía Boliviana Sitio oficial y formularios." [ref=f5e440] [cursor=pointer]:
+            - /url: https://www.policia.bo
+            - generic [ref=f5e441]: Policía
+            - generic [ref=f5e442]:
+              - generic [ref=f5e443]: Policía Boliviana
+              - generic [ref=f5e444]: Sitio oficial y formularios.
+          - link "SERECÍ Servicio de Registro Cívico Sitio oficial y formularios." [ref=f5e445] [cursor=pointer]:
+            - /url: https://www.gob.bo/entidades/direccion-nacional-servicio-de-registro-civico
+            - generic [ref=f5e446]: SERECÍ
+            - generic [ref=f5e447]:
+              - generic [ref=f5e448]: Servicio de Registro Cívico
+              - generic [ref=f5e449]: Sitio oficial y formularios.
+          - heading "Guías relacionadas" [level=2] [ref=f5e450]
+          - paragraph [ref=f5e451]:
+            - link "antecedentes penales" [ref=f5e452] [cursor=pointer]:
+              - /url: /guias/guia-antecedentes-penales-bolivia-2026
+            - text: ·
+            - link "certificado domicilio" [ref=f5e453] [cursor=pointer]:
+              - /url: /guias/guia-certificado-domicilio-bolivia-2026
+            - text: ·
+            - link "visa bolivia extranjeros" [ref=f5e454] [cursor=pointer]:
+              - /url: /guias/guia-visa-bolivia-extranjeros-2026
+        - complementary [ref=f5e455]:
+          - generic [ref=f5e456]: Recomendado para ti
+          - generic [ref=f5e460]:
+            - heading "Llévatelo en formato digital" [level=3] [ref=f5e461]
+            - paragraph [ref=f5e462]: Descarga compendio de guías 2026 al instante y úsalo hoy mismo. Pago local por WhatsApp o tarjeta internacional.
+          - generic [ref=f5e463]:
+            - link "Ver compendio de guías 2026" [ref=f5e464] [cursor=pointer]:
+              - /url: /tienda/compendio-guias-bolivia-2026
+            - link "Ver toda la tienda →" [ref=f5e467] [cursor=pointer]:
+              - /url: /tienda
+          - paragraph [ref=f5e468]: "Relacionado con: Guías y Trámites"
+        - generic [ref=f5e469]:
+          - generic [ref=f5e470]: "Etiquetas:"
+          - generic [ref=f5e471]: Guías y Trámites
+        - generic [ref=f5e473]:
+          - heading "Comentarios" [level=3] [ref=f5e474]
+          - button "Mostrar" [ref=f5e477] [cursor=pointer]
+        - generic [ref=f5e480]:
+          - heading "Lo Más Leído" [level=3] [ref=f5e481]
+          - generic [ref=f5e485]:
+            - 'button "01 Bolivia en el espejo del mundo: reflexión comparativa sobre cultura audiovisual y periodismo 1 lectura" [ref=f5e486] [cursor=pointer]':
+              - generic [ref=f5e487]:
+                - generic [ref=f5e488]: "01"
+                - generic [ref=f5e489]:
+                  - 'heading "Bolivia en el espejo del mundo: reflexión comparativa sobre cultura audiovisual y periodismo" [level=4] [ref=f5e490]'
+                  - generic [ref=f5e491]: 1 lectura
+            - button "02 Cómo sacar la Cédula de Identidad en Bolivia 2026 — Requisitos, costos y pasos en SEGIP 1 lectura" [ref=f5e494] [cursor=pointer]:
+              - generic [ref=f5e495]:
+                - generic [ref=f5e496]: "02"
+                - generic [ref=f5e497]:
+                  - heading "Cómo sacar la Cédula de Identidad en Bolivia 2026 — Requisitos, costos y pasos en SEGIP" [level=4] [ref=f5e498]
+                  - generic [ref=f5e499]: 1 lectura
+            - button "03 SOAT 2026 en Bolivia — Precios, cómo comprarlo, requisitos y multas 1 lectura" [ref=f5e502] [cursor=pointer]:
+              - generic [ref=f5e503]:
+                - generic [ref=f5e504]: "03"
+                - generic [ref=f5e505]:
+                  - heading "SOAT 2026 en Bolivia — Precios, cómo comprarlo, requisitos y multas" [level=4] [ref=f5e506]
+                  - generic [ref=f5e507]: 1 lectura
+            - button "04 Cómo sacar la Licencia de Conducir en Bolivia 2026 — Requisitos, costos y categorías 1 lectura" [ref=f5e510] [cursor=pointer]:
+              - generic [ref=f5e511]:
+                - generic [ref=f5e512]: "04"
+                - generic [ref=f5e513]:
+                  - heading "Cómo sacar la Licencia de Conducir en Bolivia 2026 — Requisitos, costos y categorías" [level=4] [ref=f5e514]
+                  - generic [ref=f5e515]: 1 lectura
+            - button "05 Cómo sacar el Pasaporte Boliviano 2026 — Requisitos, costos y tiempos de entrega 1 lectura" [ref=f5e518] [cursor=pointer]:
+              - generic [ref=f5e519]:
+                - generic [ref=f5e520]: "05"
+                - generic [ref=f5e521]:
+                  - heading "Cómo sacar el Pasaporte Boliviano 2026 — Requisitos, costos y tiempos de entrega" [level=4] [ref=f5e522]
+                  - generic [ref=f5e523]: 1 lectura
+        - generic [ref=f5e526]:
+          - heading "Guías relacionadas" [level=3] [ref=f5e530]
+          - paragraph [ref=f5e531]: Otros trámites que podrían interesarte, explicados paso a paso.
+          - generic [ref=f5e532]:
+            - link "Cómo sacar el Certificado de Antecedentes Penales en Bolivia 2026 Leer guía →" [ref=f5e533] [cursor=pointer]:
+              - /url: /guias/guia-antecedentes-penales-bolivia-2026
+              - generic [ref=f5e534]: Cómo sacar el Certificado de Antecedentes Penales en Bolivia 2026
+              - generic [ref=f5e535]: Leer guía →
+            - link "Cómo sacar el Certificado de Nacimiento en línea Bolivia 2026 — SEGIP Digital Leer guía →" [ref=f5e536] [cursor=pointer]:
+              - /url: /guias/guia-certificado-nacimiento-online-bolivia-2026
+              - generic [ref=f5e537]: Cómo sacar el Certificado de Nacimiento en línea Bolivia 2026 — SEGIP Digital
+              - generic [ref=f5e538]: Leer guía →
+            - link "Cómo sacar el Certificado de Matrimonio en Bolivia 2026 — Requisitos, costos y trámite SERECÍ Leer guía →" [ref=f5e539] [cursor=pointer]:
+              - /url: /guias/guia-certificado-matrimonio-segip-bolivia-2026
+              - generic [ref=f5e540]: Cómo sacar el Certificado de Matrimonio en Bolivia 2026 — Requisitos, costos y trámite SERECÍ
+              - generic [ref=f5e541]: Leer guía →
+            - link "Cómo sacar el Certificado de Defunción en Bolivia 2026 — Requisitos, costos y trámite SERECÍ Leer guía →" [ref=f5e542] [cursor=pointer]:
+              - /url: /guias/guia-certificado-defuncion-bolivia-2026
+              - generic [ref=f5e543]: Cómo sacar el Certificado de Defunción en Bolivia 2026 — Requisitos, costos y trámite SERECÍ
+              - generic [ref=f5e544]: Leer guía →
+        - generic [ref=f5e545]:
+          - heading "Artículos Relacionados" [level=3] [ref=f5e546]
+          - generic [ref=f5e549]:
+            - button [ref=f5e550] [cursor=pointer]:
+              - img "Cómo sacar la Cédula de Identidad en Bolivia 2026 — Requisitos, costos y pasos en SEGIP" [ref=f5e552]
+              - generic [ref=f5e553]:
+                - text: Guías y Trámites
+                - heading "Cómo sacar la Cédula de Identidad en Bolivia 2026 — Requisitos, costos y pasos en SEGIP" [level=4] [ref=f5e554]
+                - paragraph [ref=f5e555]: Guía completa y actualizada para obtener o renovar tu cédula de identidad boliviana en 2026. Requisitos, costos oficiales, paso a paso del trámite presencial, horarios, oficinas SEGIP y cómo activar la cédula digital desde tu celular.
+                - generic [ref=f5e556]: 24 jul1
+            - button [ref=f5e562] [cursor=pointer]:
+              - img "SOAT 2026 en Bolivia — Precios, cómo comprarlo, requisitos y multas" [ref=f5e564]
+              - generic [ref=f5e565]:
+                - text: Guías y Trámites
+                - heading "SOAT 2026 en Bolivia — Precios, cómo comprarlo, requisitos y multas" [level=4] [ref=f5e566]
+                - paragraph [ref=f5e567]: Guía completa del Seguro Obligatorio de Accidentes de Tránsito (SOAT) en Bolivia para 2026. Precios actualizados por tipo de vehículo, dónde comprarlo, documentos necesarios, multas por no tenerlo y cómo verificar tu póliza en línea.
+                - generic [ref=f5e568]: 24 jul1
+            - button [ref=f5e574] [cursor=pointer]:
+              - img "Cómo sacar la Licencia de Conducir en Bolivia 2026 — Requisitos, costos y categorías" [ref=f5e576]
+              - generic [ref=f5e577]:
+                - text: Guías y Trámites
+                - heading "Cómo sacar la Licencia de Conducir en Bolivia 2026 — Requisitos, costos y categorías" [level=4] [ref=f5e578]
+                - paragraph [ref=f5e579]: Guía completa para obtener o renovar tu licencia de conducir en Bolivia. Categorías (A, B, C, D, E, F), requisitos actualizados, costos por categoría, paso a paso de los exámenes médicos, psicológicos, escrito y práctico, y todo sobre el nuevo sistema SEGIP.
+                - generic [ref=f5e580]: 24 jul1
+        - generic [ref=f5e586]:
+          - img "Freddy Ticona Guzmán" [ref=f5e587]
+          - generic [ref=f5e588]:
+            - paragraph [ref=f5e589]: Sobre el autor
+            - paragraph [ref=f5e590]: Freddy Ticona Guzmán
+            - paragraph [ref=f5e591]: Camarógrafo y realizador audiovisual en La Paz, Bolivia. Más de 15 años en televisión, documentales y cobertura periodística. Premio Nacional Eduardo Abaroa 2017.
+            - generic [ref=f5e592]:
+              - link "Trayectoria" [ref=f5e593] [cursor=pointer]:
+                - /url: /sobre-mi
+              - link "Portafolio" [ref=f5e594] [cursor=pointer]:
+                - /url: /portafolio
+              - link "Servicios" [ref=f5e595] [cursor=pointer]:
+                - /url: /servicios
+              - link "Contactar" [ref=f5e596] [cursor=pointer]:
+                - /url: /contacto
+              - generic [ref=f5e600]: "Actualizado: 24 de julio de 2026"
+        - generic [ref=f5e601]:
+          - generic [ref=f5e602]:
+            - text: Producción audiovisual
+            - heading "¿Necesitas algo así para tu proyecto?" [level=3] [ref=f5e603]
+            - paragraph [ref=f5e604]: Grabación multicámara, edición, corrección de color y entrega final. Más de 15 años produciendo en La Paz, El Alto y todo Bolivia.
+          - generic [ref=f5e605]:
+            - link "Cotizar por WhatsApp" [ref=f5e606] [cursor=pointer]:
+              - /url: https://wa.me/59162408420?text=Hola%20Freddy%2C%20le%C3%AD%20tu%20art%C3%ADculo%20sobre%20%22C%C3%B3mo%20sacar%20el%20Certificado%20de%20Antecedentes%20Policiales%20(REAP)%20en%20Bolivia%202026%22%20y%20quiero%20cotizar%20un%20proyecto%20audiovisual.
+            - button "Ver servicios y precios" [ref=f5e609] [cursor=pointer]
+            - button "Reservar fecha" [ref=f5e610] [cursor=pointer]
+        - generic [ref=f5e611]:
+          - generic [ref=f5e612]:
+            - heading "¿Te gustó este artículo?" [level=3] [ref=f5e613]
+            - paragraph [ref=f5e616]: Recibí notificaciones cuando publique nuevos artículos sobre producción audiovisual, documentales y técnicas de rodaje.
+          - generic [ref=f5e617]:
+            - generic [ref=f5e618]:
+              - textbox "Correo electrónico para suscribirse" [ref=f5e619]:
+                - /placeholder: tu@email.com
+              - button "Suscribirme" [ref=f5e620] [cursor=pointer]
+            - paragraph [ref=f5e624]: Sin spam. Máximo 1 correo al mes y podés darte de baja respondiendo "baja".
+        - button "Volver al listado de artículos" [ref=f5e628] [cursor=pointer]
+  - contentinfo [ref=f5e62]:
+    - generic [ref=f5e63]:
+      - generic [ref=f5e64]:
+        - generic [ref=f5e65]:
+          - button "Ir a inicio" [ref=f5e66] [cursor=pointer]:
+            - generic [ref=f5e67]: FT
+            - generic [ref=f5e68]: Guzmán
+          - paragraph [ref=f5e69]: Realizador audiovisual y camarógrafo boliviano con más de 15 años capturando momentos históricos, documentales culturales y coberturas periodísticas en alta fidelidad.
+          - generic [ref=f5e70]:
+            - link "LinkedIn" [ref=f5e71] [cursor=pointer]:
+              - /url: https://www.linkedin.com/in/freddyticonaguzman
+            - link "X (Twitter)" [ref=f5e76] [cursor=pointer]:
+              - /url: https://x.com/Freddy_21407
+            - link "Email" [ref=f5e80] [cursor=pointer]:
+              - /url: mailto:freddyticona62@gmail.com
+        - generic [ref=f5e84]:
+          - heading "Navegación" [level=4] [ref=f5e85]
+          - list [ref=f5e86]:
+            - listitem [ref=f5e87]:
+              - button "Inicio" [ref=f5e88] [cursor=pointer]
+            - listitem [ref=f5e89]:
+              - button "Sobre Mí" [ref=f5e90] [cursor=pointer]
+            - listitem [ref=f5e91]:
+              - button "Portafolio" [ref=f5e92] [cursor=pointer]
+            - listitem [ref=f5e93]:
+              - button "CV / Trayectoria" [ref=f5e94] [cursor=pointer]
+            - listitem [ref=f5e95]:
+              - button "Blog" [ref=f5e96] [cursor=pointer]
+            - listitem [ref=f5e97]:
+              - button "Contacto" [ref=f5e98] [cursor=pointer]
+        - generic [ref=f5e99]:
+          - heading "Contacto" [level=4] [ref=f5e100]
+          - list [ref=f5e101]:
+            - listitem [ref=f5e102]:
+              - generic [ref=f5e106]: La Paz, Bolivia
+            - listitem [ref=f5e107]:
+              - link "+591 62408420" [ref=f5e110] [cursor=pointer]:
+                - /url: https://wa.me/59162408420
+            - listitem [ref=f5e111]:
+              - link "freddyticona62@gmail.com" [ref=f5e115] [cursor=pointer]:
+                - /url: mailto:freddyticona62@gmail.com
+      - generic [ref=f5e116]:
+        - generic [ref=f5e117]:
+          - paragraph [ref=f5e118]: © 2026 Freddy Ticona Guzmán. Todos los derechos reservados.
+          - paragraph [ref=f5e119]: Desarrollado con alto estándar estético en React.
+        - button "Volver arriba" [ref=f5e121] [cursor=pointer]
+      - link [ref=f5e126] [cursor=pointer]:
+        - /url: https://letsencrypt.org/
+        - generic [ref=f5e132]:
+          - paragraph [ref=f5e133]: Conexión Segura
+          - paragraph [ref=f5e134]: SSL/TLS · Let's Encrypt · 256-bit
+      - generic [ref=f5e135]:
+        - generic [ref=f5e136]: GDPR Compliant
+        - generic [aria-hidden] [ref=f5e140]: "|"
+        - generic [ref=f5e141]: Ley N° 164 Bolivia
+        - generic [aria-hidden] [ref=f5e145]: "|"
+        - generic [ref=f5e146]: Datos protegidos
+      - button "Política de Privacidad y Cookies" [ref=f5e151] [cursor=pointer]
+      - button "Admin" [ref=f5e156] [cursor=pointer]
+  - button "Abrir chat de WhatsApp" [ref=f5e634]
+  - button "Asistente Virtual" [ref=f5e638] [cursor=pointer]
+  - button "Scroll to top"
+  - generic [ref=f5e159]:
+    - generic [ref=f5e163]:
+      - paragraph [ref=f5e164]:
+        - text: Usamos cookies propias y de terceros (Google Analytics) para mejorar tu experiencia y analizar el tráfico del sitio. Cumplimos con el
+        - strong [ref=f5e165]: Reglamento General de Protección de Datos (GDPR)
+        - text: de la UE y la
+        - strong [ref=f5e166]: Ley N° 164 de Protección de Datos Personales
+        - text: de Bolivia. No almacenamos información personal sensible.
+      - button "Ver política de privacidad" [ref=f5e167] [cursor=pointer]
+    - generic [ref=f5e171]:
+      - button "Rechazar" [ref=f5e172] [cursor=pointer]
+      - button "Personalizar" [ref=f5e173] [cursor=pointer]
+      - button "Aceptar" [ref=f5e174] [cursor=pointer]

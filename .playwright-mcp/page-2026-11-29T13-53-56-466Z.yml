@@ -1,0 +1,285 @@
+- generic [ref=e3]:
+  - link "Saltar al contenido principal" [ref=e4] [cursor=pointer]:
+    - /url: "#main-content"
+  - navigation "Navegación principal" [ref=e5]:
+    - generic [ref=e7]:
+      - button "FT Freddy Ticona Realizador Audiovisual" [ref=e8] [cursor=pointer]:
+        - generic [ref=e9]: FT
+        - generic [ref=e10]:
+          - generic [ref=e11]: Freddy Ticona
+          - generic [ref=e12]: Realizador Audiovisual
+      - generic [ref=e13]:
+        - button "Inicio" [ref=e14]
+        - button "Sobre Mí" [ref=e16]
+        - button "Portafolio" [ref=e17]
+        - button "CV / Trayectoria" [active] [ref=e18]
+        - 'button "Contenido: blog y guías" [ref=e20]': Contenido
+        - button "Servicios" [ref=e23]
+        - button "Tienda" [ref=e24]
+        - button "Reservas" [ref=e25]
+        - button "Contacto" [ref=e26]
+      - generic [ref=e27]:
+        - button "Activar modo cine" [ref=e28]
+        - button "EN — Cambiar a inglés" [ref=e31]:
+          - generic [ref=e35]: EN
+  - main [ref=e36]:
+    - generic [ref=e472]:
+      - generic [ref=e473]:
+        - generic [ref=e474]:
+          - generic [ref=e475]: Trayectoria y Certificaciones
+          - heading "Curriculum Vitae / Trayectoria" [level=1] [ref=e476]
+          - paragraph [ref=e477]: Formación académica, distinciones nacionales y certificaciones técnicas especializadas.
+        - button "Imprimir Currículum" [ref=e479] [cursor=pointer]
+      - generic [ref=e485]:
+        - generic [ref=e486]:
+          - heading "Trayectoria Profesional" [level=3] [ref=e487]
+          - paragraph [ref=e492]: Más de 15 años de experiencia en televisión boliviana
+        - generic [ref=e495]:
+          - generic [ref=e502] [cursor=pointer]:
+            - generic [ref=e504]:
+              - generic [ref=e505]: 2021 - Jul 2026
+              - generic [ref=e508]: BTV
+            - heading "Camarógrafo editor archivo / Responsable de los archivos del área de prensa" [level=3] [ref=e509]
+            - paragraph [ref=e510]: Bolivia TV (Canal Estatal)
+            - paragraph [ref=e511]: Responsable de la organización, preservación y gestión integral de los archivos del área de prensa para la red nacional estatal.
+            - generic [ref=e512]:
+              - heading "Logros Clave" [level=4] [ref=e513]
+              - list [ref=e516]:
+                - listitem [ref=e517]:
+                  - generic [ref=e518]: •
+                  - generic [ref=e519]: Gestión y organización del área de archivos digitales, asegurando la preservación y accesibilidad del material audiovisual institucional.
+                - listitem [ref=e520]:
+                  - generic [ref=e521]: •
+                  - generic [ref=e522]: Edición y post-producción ágil de reportajes de investigación bajo alta presión horaria.
+                - listitem [ref=e523]:
+                  - generic [ref=e524]: •
+                  - generic [ref=e525]: Modernización de los flujos de trabajo digitales de captura, catalogación y archivo de video.
+            - generic [ref=e526]: Colapsar detalles
+          - generic [ref=e536] [cursor=pointer]:
+            - generic [ref=e537]:
+              - generic [ref=e538]: "2020"
+              - generic [ref=e541]: Uno
+            - heading "Camarógrafo Editor" [level=3] [ref=e542]
+            - paragraph [ref=e543]: Red Uno de Bolivia (Canal 11)
+            - paragraph [ref=e544]: Camarógrafo editor en el programa "Que no me Pierda" (función principal) y también en el noticiero central "Notivisión". Cobertura de exteriores y edición de notas periodísticas.
+            - generic [ref=e545]: Ver detalles de gestión
+          - generic [ref=e555] [cursor=pointer]:
+            - generic [ref=e556]:
+              - generic [ref=e557]: 2016 - 2020
+              - generic [ref=e560]: AY
+            - heading "Post Productor y Camarógrafo Editor" [level=3] [ref=e561]
+            - paragraph [ref=e562]: Abya Yala Televisión (Canal 41)
+            - paragraph [ref=e563]: Liderazgo en la producción de reportajes de largo aliento con un fuerte enfoque cultural y de derechos humanos. Ganador del Premio Nacional de Periodismo Eduardo Abaroa 2017 durante esta etapa.
+            - generic [ref=e564]: Ver detalles de gestión
+          - generic [ref=e574] [cursor=pointer]:
+            - generic [ref=e575]:
+              - generic [ref=e576]: 2014 - 2016
+              - generic [ref=e579]: RTP
+            - heading "Camarógrafo y Editor de Prensa" [level=3] [ref=e580]
+            - paragraph [ref=e581]: RTP - Radio Difusoras Populares S.A. (Canal 4)
+            - paragraph [ref=e582]: Cobertura de calle diaria y edición de notas periodísticas en la emblemática red RTP, reconocida por su estrecho contacto con las clases populares de Bolivia.
+            - generic [ref=e583]: Ver detalles de gestión
+          - generic [ref=e593] [cursor=pointer]:
+            - generic [ref=e594]:
+              - generic [ref=e595]: 2011 - 2013
+              - generic [ref=e598]: Giga
+            - heading "Camarógrafo de Exteriores y Unidad Móvil" [level=3] [ref=e599]
+            - paragraph [ref=e600]: Gigavisión (Canal 21)
+            - paragraph [ref=e601]: Periodismo de investigación y cobertura en vivo de carácter político y judicial. Registro continuo en campo.
+            - generic [ref=e602]: Ver detalles de gestión
+          - generic [ref=e612] [cursor=pointer]:
+            - generic [ref=e613]:
+              - generic [ref=e614]: "2011"
+              - generic [ref=e617]: Nexo
+            - heading "Productor Audiovisual y Editor Creativo" [level=3] [ref=e618]
+            - paragraph [ref=e619]: Agencia de Comunicación Nexo
+            - paragraph [ref=e620]: Creación de spots publicitarios, videos institucionales de capacitación y campañas de concientización social para organismos no gubernamentales.
+            - generic [ref=e621]: Ver detalles de gestión
+          - generic [ref=e631] [cursor=pointer]:
+            - generic [ref=e632]:
+              - generic [ref=e633]: 2010 - 2011
+              - generic [ref=e636]: Ptv
+            - heading "Camarógrafo de Estudio y Asistente Técnico" [level=3] [ref=e637]
+            - paragraph [ref=e638]: Paceñísima TV (Canal 33)
+            - paragraph [ref=e639]: Inicios profesionales en televisión abierta. Operación de cámaras fijas de estudio, iluminación básica, microfoneo y asistencia técnica general.
+            - generic [ref=e640]: Ver detalles de gestión
+      - generic [ref=e644]:
+        - generic [ref=e645]:
+          - heading "Habilidades Técnicas y Software" [level=3] [ref=e646]
+          - paragraph [ref=e651]: Dominio de herramientas de edición, postproducción y equipo técnico broadcast
+        - generic [ref=e652]:
+          - generic [ref=e653]:
+            - heading "Edición & Postproducción" [level=4] [ref=e654]
+            - generic [ref=e660]:
+              - generic [ref=e662]:
+                - generic [ref=e663]: Adobe Premiere Pro
+                - generic [ref=e664]: 95%
+              - generic [ref=e668]:
+                - generic [ref=e669]: DaVinci Resolve (Color & Edición)
+                - generic [ref=e670]: 90%
+              - generic [ref=e674]:
+                - generic [ref=e675]: Adobe After Effects (Motion Graphics)
+                - generic [ref=e676]: 85%
+              - generic [ref=e680]:
+                - generic [ref=e681]: Adobe Photoshop & Lightroom
+                - generic [ref=e682]: 88%
+              - generic [ref=e686]:
+                - generic [ref=e687]: Adobe Audition (Audio Restoration)
+                - generic [ref=e688]: 85%
+          - generic [ref=e691]:
+            - heading "Equipamiento & Operación" [level=4] [ref=e692]
+            - generic [ref=e697]:
+              - generic [ref=e699]:
+                - generic [ref=e700]: Cámaras Broadcast & Cine (Sony FX, RED, Blackmagic)
+                - generic [ref=e701]: 95%
+              - generic [ref=e705]:
+                - generic [ref=e706]: Unidades Móviles & Transmisión Satelital (SNG)
+                - generic [ref=e707]: 92%
+              - generic [ref=e711]:
+                - generic [ref=e712]: Iluminación de Estudio y Exteriores
+                - generic [ref=e713]: 90%
+              - generic [ref=e717]:
+                - generic [ref=e718]: Operación de Cámaras Full HD (Nikon)
+                - generic [ref=e719]: 90%
+              - generic [ref=e723]:
+                - generic [ref=e724]: Gestión y Catalogación de Archivo Digital
+                - generic [ref=e725]: 95%
+        - generic [ref=e728]:
+          - generic [ref=e729]: Disponible para contrataciones, proyectos documentales y coberturas especiales en toda Bolivia e internacionalmente.
+          - link "Contactar" [ref=e732] [cursor=pointer]:
+            - /url: /contacto
+      - generic [ref=e733]:
+        - generic [ref=e734]:
+          - generic [ref=e735]:
+            - heading "Formación Académica" [level=3] [ref=e736]
+            - generic [ref=e741]:
+              - generic [ref=e742]:
+                - img "Colación de grado - Licenciatura en Comunicación" [ref=e743]
+                - generic [ref=e744]:
+                  - generic [ref=e745]: 2018 - 2022
+                  - heading "Licenciatura en Comunicación (Título en Provisión Nacional)" [level=4] [ref=e746]
+                  - paragraph [ref=e747]: Universidad de Aquino Bolivia (UDABOL) - La Paz
+              - generic [ref=e748]:
+                - generic [ref=e749]: "2017"
+                - heading "Técnico en Cinematografía" [level=4] [ref=e750]
+                - paragraph [ref=e751]: Escuela Andina de Cinematografía - Fundación Ukamau
+          - generic [ref=e752]:
+            - heading "Reconocimientos" [level=3] [ref=e753]
+            - generic [ref=e759]:
+              - heading "Premio Plurinacional Eduardo Abaroa 2017" [level=4] [ref=e760]
+              - paragraph [ref=e761]: "Mejor reportaje para televisión con la obra \"La Estrella\" (Televisión - Periodismo Cultural). Otorgado por el Ministerio de Culturas y Turismo del Estado Plurinacional de Bolivia. Galardonados: Odalys Sarai Amoros Ramos y Freddy Ticona Guzman. Fecha: 23/03/2018. La Paz, Bolivia."
+        - generic [ref=e762]:
+          - generic [ref=e763]:
+            - heading "Certificaciones Especializadas" [level=3] [ref=e764]
+            - paragraph [ref=e769]: Haga clic en las categorías para desplegar certificaciones y cursos adicionales.
+          - generic [ref=e770]:
+            - generic [ref=e771]:
+              - generic [ref=e772]:
+                - generic [ref=e773]: Universidad de Aquino Bolivia (UDABOL)
+                - generic [ref=e774]: 2018 - 2022
+              - heading "Licenciatura en Comunicación (Título en Provisión Nacional)" [level=4] [ref=e775]
+            - generic [ref=e776]:
+              - generic [ref=e777]:
+                - generic [ref=e778]: Ministerio de Educación del Estado Plurinacional de Bolivia
+                - generic [ref=e779]: "2019"
+              - heading "Certificado de Competencias como Camarógrafo – Realizador" [level=4] [ref=e780]
+            - generic [ref=e781]:
+              - generic [ref=e782]:
+                - generic [ref=e783]: Escuela Andina de Cinematografía – Fundación "Ukamau"
+                - generic [ref=e784]: "2017"
+              - heading "Técnico en Cinematografía (Realización Cinematográfica)" [level=4] [ref=e785]
+            - generic [ref=e786]:
+              - generic [ref=e787]:
+                - generic [ref=e788]: Centro Superior de Estudios "Crece" / Universidad Gabriel René Moreno
+                - generic [ref=e789]: "2021"
+              - heading "Experto en Desarrollo Web \"FullStack\" (Avalado por la UAGRM)" [level=4] [ref=e790]
+            - generic [ref=e791]:
+              - generic [ref=e792]:
+                - generic [ref=e793]: Centro Superior de Estudios "Crece" / Universidad Gabriel René Moreno
+                - generic [ref=e794]: "2021"
+              - heading "Experto en Ciberseguridad (Avalado por la UAGRM)" [level=4] [ref=e795]
+            - generic [ref=e796]:
+              - generic [ref=e797]:
+                - generic [ref=e798]: Certiprof® (ID CP934708090)
+                - generic [ref=e799]: "2026"
+              - heading "AI Agent Manager (AIAM™) — Certificación Profesional" [level=4] [ref=e800]
+              - link "Ver credencial" [ref=e801] [cursor=pointer]:
+                - /url: /certificados/aiam-certiprof-2026.pdf
+          - button "Ver más certificaciones y cursos especializados" [ref=e803] [cursor=pointer]
+          - generic [ref=e805]:
+            - heading "Otros Distintivos Profesionales" [level=3] [ref=e806]
+            - generic [ref=e811]:
+              - heading "Memorándum de Felicitación – Bolivia TV (05/07/2024)" [level=4] [ref=e812]
+              - paragraph [ref=e813]: "CITE: GCIA. GRAL. FL. N° 260/2024. Emisor: Lic. Julio Fernando Valdivia Rodríguez (Gerente General). Motivo: Felicitación por el excelente desempeño en la cobertura del golpe de Estado fallido del 26 de junio de 2024, en defensa de la democracia."
+            - generic [ref=e814]:
+              - heading "Memorándum de Felicitación – Bolivia TV (06/12/2022)" [level=4] [ref=e815]
+              - paragraph [ref=e816]: "CITE: GCIA. GRAL. FL. N° 108/2022. Emisor: Lic. Julio Fernando Valdivia Rodríguez (Gerente General a.i.). Motivo: Felicitación por el compromiso y capacidad profesional en la cobertura especial de los hechos de octubre-noviembre 2022 en Santa Cruz."
+            - generic [ref=e817]:
+              - heading "Memorándum de Felicitación – Bolivia TV (20/08/2021)" [level=4] [ref=e818]
+              - paragraph [ref=e819]: "CITE: GCIA. GRAL. FL. N° 027/2021. Emisor: Lic. Rocio Alejandra Molina Travesi (Gerente General). Motivo: Felicitación por la labor en la cobertura del Aniversario de la Independencia de Bolivia (196 Años), 5-6/08/2021 en La Paz."
+            - link [ref=e820] [cursor=pointer]:
+              - /url: https://www.credly.com/users/freddy-ticona-guzman
+              - heading "Credly" [level=4] [ref=e821]
+              - paragraph [ref=e825]: Insignias y certificaciones digitales verificables
+  - contentinfo [ref=e347]:
+    - generic [ref=e348]:
+      - generic [ref=e349]:
+        - generic [ref=e350]:
+          - button "FT Guzmán" [ref=e351] [cursor=pointer]:
+            - generic [ref=e352]: FT
+            - generic [ref=e353]: Guzmán
+          - paragraph [ref=e354]: Realizador audiovisual y camarógrafo boliviano con más de 15 años capturando momentos históricos, documentales culturales y coberturas periodísticas en alta fidelidad.
+          - generic [ref=e355]:
+            - link "LinkedIn" [ref=e356] [cursor=pointer]:
+              - /url: https://www.linkedin.com/in/freddyticonaguzman
+            - link "X (Twitter)" [ref=e361] [cursor=pointer]:
+              - /url: https://x.com/Freddy_21407
+            - link "Email" [ref=e365] [cursor=pointer]:
+              - /url: mailto:freddyticona62@gmail.com
+        - generic [ref=e369]:
+          - heading "Navegación" [level=3] [ref=e370]
+          - list [ref=e371]:
+            - listitem [ref=e372]:
+              - button "Inicio" [ref=e373] [cursor=pointer]
+            - listitem [ref=e374]:
+              - button "Sobre Mí" [ref=e375] [cursor=pointer]
+            - listitem [ref=e376]:
+              - button "Portafolio" [ref=e377] [cursor=pointer]
+            - listitem [ref=e378]:
+              - button "CV / Trayectoria" [ref=e379] [cursor=pointer]
+            - listitem [ref=e380]:
+              - button "Blog" [ref=e381] [cursor=pointer]
+            - listitem [ref=e382]:
+              - button "Contacto" [ref=e383] [cursor=pointer]
+        - generic [ref=e384]:
+          - heading "Contacto" [level=4] [ref=e385]
+          - list [ref=e386]:
+            - listitem [ref=e387]:
+              - generic [ref=e391]: La Paz, Bolivia
+            - listitem [ref=e392]:
+              - link "+591 62408420" [ref=e395] [cursor=pointer]:
+                - /url: https://wa.me/59162408420
+            - listitem [ref=e396]:
+              - link "freddyticona62@gmail.com" [ref=e400] [cursor=pointer]:
+                - /url: mailto:freddyticona62@gmail.com
+      - generic [ref=e401]:
+        - generic [ref=e402]:
+          - paragraph [ref=e403]: © 2026 Freddy Ticona Guzmán. Todos los derechos reservados.
+          - paragraph [ref=e404]: Desarrollado con alto estándar estético en React.
+        - button "Volver arriba" [ref=e406] [cursor=pointer]
+      - link [ref=e411] [cursor=pointer]:
+        - /url: https://letsencrypt.org/
+        - generic [ref=e417]:
+          - paragraph [ref=e418]: Conexión Segura
+          - paragraph [ref=e419]: SSL/TLS · Let's Encrypt · 256-bit
+      - generic [ref=e420]:
+        - generic [ref=e421]: GDPR Compliant
+        - generic [aria-hidden] [ref=e425]: "|"
+        - generic [ref=e426]: Ley N° 164 Bolivia
+        - generic [aria-hidden] [ref=e430]: "|"
+        - generic [ref=e431]: Datos protegidos
+      - button "Política de Privacidad y Cookies" [ref=e436] [cursor=pointer]
+      - button "Admin" [ref=e441] [cursor=pointer]
+  - button "Abrir chat de WhatsApp" [ref=e463]
+  - button "Asistente Virtual" [ref=e467] [cursor=pointer]
+  - button "Volver arriba" [ref=e827] [cursor=pointer]

@@ -1,0 +1,521 @@
+- generic [ref=f1e3]:
+  - link "Saltar al contenido principal" [ref=f1e4] [cursor=pointer]:
+    - /url: "#main-content"
+  - navigation "Navegación principal" [ref=f1e5]:
+    - generic [ref=f1e7]:
+      - button "FT Freddy Ticona Realizador Audiovisual" [ref=f1e8] [cursor=pointer]:
+        - generic [ref=f1e9]: FT
+        - generic [ref=f1e10]:
+          - generic [ref=f1e11]: Freddy Ticona
+          - generic [ref=f1e12]: Realizador Audiovisual
+      - generic [ref=f1e13]:
+        - button "Inicio" [ref=f1e14]
+        - button "Sobre Mí" [ref=f1e16]
+        - button "Portafolio" [ref=f1e17]
+        - button "CV / Trayectoria" [ref=f1e18]
+        - 'button "Contenido: blog y guías" [ref=f1e20]': Contenido
+        - button "Servicios" [ref=f1e23]
+        - button "Tienda" [ref=f1e24]
+        - button "Reservas" [ref=f1e25]
+        - button "Contacto" [ref=f1e26]
+      - generic [ref=f1e27]:
+        - button "Activar modo cine" [ref=f1e28]
+        - button "EN — Cambiar a inglés" [ref=f1e31]:
+          - generic [ref=f1e35]: EN
+  - main [ref=f1e36]:
+    - generic [ref=f1e38]:
+      - generic [ref=f1e40]:
+        - generic [ref=f1e41]:
+          - img "Freddy Ticona en la consola de audio durante una transmisión" [ref=f1e42]
+          - img "Freddy Ticona junto a un colega frente a banderas de Bolivia" [ref=f1e43]
+          - img "Cámara en campo frente a tanques de gas" [ref=f1e44]
+          - img "Freddy Ticona en una cobertura en campo" [ref=f1e45]
+          - img "Freddy Ticona con su cámara a bordo de una embarcación" [ref=f1e46]
+        - generic [ref=f1e49]:
+          - generic [ref=f1e50]: Premio Eduardo Abaroa 2017
+          - generic [ref=f1e55]:
+            - heading "Freddy Ticona Guzmán" [level=1] [ref=f1e56]
+            - generic [ref=f1e58]:
+              - generic [ref=f1e59]: Camarógrafo • Realizador Audiovisual
+              - generic [ref=f1e60]: •
+              - generic [ref=f1e61]: +15 años de experiencia
+            - generic [ref=f1e62]:
+              - button "Cotizar por WhatsApp" [ref=f1e63]
+              - button "Ver Portafolio" [ref=f1e66]
+              - button "Mi Trayectoria" [ref=f1e69]
+            - generic [ref=f1e70]:
+              - generic [ref=f1e71]: Certificado por
+              - generic [ref=f1e72]:
+                - img "Cisco" [ref=f1e73]
+                - img "Alura Latam" [ref=f1e74]
+                - img "Google Actívate" [ref=f1e75]
+                - img "Coursera" [ref=f1e76]
+          - generic [ref=f1e77]:
+            - generic [ref=f1e78]: Servicios
+            - link "Reel / Video Vertical para Redes Bs 300" [ref=f1e79] [cursor=pointer]:
+              - /url: /servicios/reel-vertical
+              - generic [ref=f1e80]: Reel / Video Vertical para Redes
+              - generic [ref=f1e81]: Bs 300
+            - link "Cobertura de Evento Bs 850" [ref=f1e82] [cursor=pointer]:
+              - /url: /servicios/cobertura-evento
+              - generic [ref=f1e83]: Cobertura de Evento
+              - generic [ref=f1e84]: Bs 850
+            - link "Reportaje Audiovisual de Impacto Bs 2200" [ref=f1e85] [cursor=pointer]:
+              - /url: /servicios/reportaje-impacto
+              - generic [ref=f1e86]: Reportaje Audiovisual de Impacto
+              - generic [ref=f1e87]: Bs 2200
+          - paragraph [ref=f1e88]: Capturando la esencia de Bolivia a través del lente. Documentales, televisión y contenido visual con impacto humano.
+        - generic [ref=f1e89]: Explorar
+      - generic [ref=f1e95]:
+        - generic [ref=f1e96]:
+          - generic [ref=f1e97]: Presentación
+          - heading "Fidelidad Visual e Impacto Humano" [level=2] [ref=f1e98]
+        - paragraph [ref=f1e99]: Freddy Ticona Guzmán cuenta con más de una década y media recorriendo las laderas, valles, selvas y el Altiplano boliviano. Su lente no solo filma; documenta la riqueza social y las realidades políticas de Bolivia con la precisión técnica requerida por las principales televisoras nacionales.
+        - button "Saber más sobre su trayectoria" [ref=f1e100] [cursor=pointer]
+      - generic [ref=f1e106]:
+        - generic [ref=f1e107]:
+          - generic [ref=f1e108]: 0+
+          - generic [ref=f1e109]: Años de Experiencia
+        - generic [ref=f1e110]:
+          - generic [ref=f1e111]: 0+
+          - generic [ref=f1e112]: Canales de TV
+        - generic [ref=f1e113]:
+          - generic [ref=f1e114]: "0"
+          - generic [ref=f1e115]: Documentales Producidos
+        - generic [ref=f1e116]:
+          - generic [ref=f1e117]: "0"
+          - generic [ref=f1e118]: Premios Nacionales
+      - generic [ref=f1e119]:
+        - generic [ref=f1e120]:
+          - text: Precios claros
+          - heading "Paquetes para empezar hoy" [level=2] [ref=f1e121]
+          - paragraph [ref=f1e122]: "Precio cerrado por producto entregado: grabación, edición, corrección de color y entrega final incluidos. Sin sorpresas."
+        - generic [ref=f1e123]:
+          - generic [ref=f1e124]:
+            - generic [ref=f1e125]:
+              - heading "Reel / Video Vertical para Redes" [level=3] [ref=f1e126]
+              - paragraph [ref=f1e127]: 1 reel vertical (15-60 seg)
+            - generic [ref=f1e128]: Bs. 300
+            - list [ref=f1e129]:
+              - listitem [ref=f1e130]: Formato vertical 9:16
+              - listitem [ref=f1e134]: Música con buen ritmo
+            - link "Reservar por WhatsApp" [ref=f1e138] [cursor=pointer]:
+              - /url: https://wa.me/59162408420?text=Hola%20Freddy%2C%20me%20interesa%20el%20servicio%20%22Reel%20%2F%20Video%20Vertical%20para%20Redes%22.%20%C2%BFPodemos%20coordinar%3F
+          - generic [ref=f1e141]:
+            - generic [ref=f1e142]:
+              - heading "Cobertura de Evento" [level=3] [ref=f1e143]
+              - paragraph [ref=f1e144]: video Full HD 1080p (2-3 min)
+            - generic [ref=f1e145]: Bs. 850
+            - list [ref=f1e146]:
+              - listitem [ref=f1e147]: 2 cámaras simultáneas (Nikon D5100)
+              - listitem [ref=f1e151]: Testimonios de participantes
+            - link "Reservar por WhatsApp" [ref=f1e155] [cursor=pointer]:
+              - /url: https://wa.me/59162408420?text=Hola%20Freddy%2C%20me%20interesa%20el%20servicio%20%22Cobertura%20de%20Evento%22.%20%C2%BFPodemos%20coordinar%3F
+          - generic [ref=f1e158]:
+            - generic [ref=f1e159]:
+              - heading "Reportaje Audiovisual de Impacto" [level=3] [ref=f1e160]
+              - paragraph [ref=f1e161]: video Full HD 1080p (3-5 min)
+            - generic [ref=f1e162]: Bs. 2.200
+            - list [ref=f1e163]:
+              - listitem [ref=f1e164]: Preproducción con guion narrativo
+              - listitem [ref=f1e168]: 2-3 entrevistas en profundidad
+            - link "Reservar por WhatsApp" [ref=f1e172] [cursor=pointer]:
+              - /url: https://wa.me/59162408420?text=Hola%20Freddy%2C%20me%20interesa%20el%20servicio%20%22Reportaje%20Audiovisual%20de%20Impacto%22.%20%C2%BFPodemos%20coordinar%3F
+        - button "Ver todos los servicios y precios" [ref=f1e176] [cursor=pointer]
+      - generic [ref=f1e179]:
+        - generic [ref=f1e180]:
+          - text: Nuestras Reflexiones
+          - heading "Últimas reflexiones desde el set" [level=2] [ref=f1e181]
+          - paragraph [ref=f1e182]: Detrás de cámaras, crónicas periodísticas y análisis técnico del acontecer audiovisual en Bolivia.
+        - generic [ref=f1e183]:
+          - 'link "Black Friday gaming 2026: detecta descuentos reales" [ref=f1e184] [cursor=pointer]':
+            - /url: /blog/black-friday-gaming-2026-como-aprovechar-descuentos
+            - generic [ref=f1e185]:
+              - generic [ref=f1e186]:
+                - generic [ref=f1e189]:
+                  - generic [ref=f1e190]: Tecnología y Creación
+                  - generic [ref=f1e191]: BLOG
+                - generic [ref=f1e192]: NUEVO
+              - generic [ref=f1e193]:
+                - generic [ref=f1e194]:
+                  - generic [ref=f1e195]: 2026-11-28
+                  - generic [ref=f1e198]: 4 min de lectura
+                - 'heading "Black Friday gaming 2026: detecta descuentos reales" [level=3] [ref=f1e202]'
+                - paragraph [ref=f1e203]: "Cómo distinguir una rebaja real de una inflada en Black Friday gamer: precio del fabricante, garantía en Bolivia y tres preguntas al vendedor."
+            - generic [ref=f1e204]: Leer Artículo
+          - 'link "Periféricos gamer en Black Friday 2026: qué mirar antes de pagar" [ref=f1e209] [cursor=pointer]':
+            - /url: /blog/perifericos-gamer-black-friday-2026-teclado-mouse-headset
+            - generic [ref=f1e210]:
+              - generic [ref=f1e211]:
+                - generic [ref=f1e214]:
+                  - generic [ref=f1e215]: Tecnología y Creación
+                  - generic [ref=f1e216]: BLOG
+                - generic [ref=f1e217]: NUEVO
+              - generic [ref=f1e218]:
+                - generic [ref=f1e219]:
+                  - generic [ref=f1e220]: 2026-11-28
+                  - generic [ref=f1e223]: 4 min de lectura
+                - 'heading "Periféricos gamer en Black Friday 2026: qué mirar antes de pagar" [level=3] [ref=f1e227]'
+                - paragraph [ref=f1e228]: "Mouse, teclado y audífono gamer en Black Friday: qué especificaciones importan, con modelos de Razer y SteelSeries y datos de sus fichas oficiales."
+            - generic [ref=f1e229]: Leer Artículo
+        - button "Ver todos los artículos" [ref=f1e235] [cursor=pointer]
+      - region "Audiovisual, diseño e IA en casos reales" [ref=f1e236]:
+        - generic [ref=f1e237]:
+          - generic [ref=f1e238]:
+            - text: Trabajos destacados
+            - heading "Audiovisual, diseño e IA en casos reales" [level=2] [ref=f1e239]
+            - paragraph [ref=f1e240]: Coberturas, identidades y herramientas creadas y documentadas por Freddy Ticona. Cada tarjeta abre el caso completo.
+          - group "Filtrar proyectos" [ref=f1e241]:
+            - button "Todos" [pressed] [ref=f1e242]
+            - button "Audiovisual & Motion" [ref=f1e244]
+            - button "Diseño & Branding" [ref=f1e245]
+            - button "Desarrollo & IA" [ref=f1e246]
+          - generic [ref=f1e247]:
+            - article "World Atomic Week 2025 — Foro Internacional de la Industria Nuclear (Moscú). Cobertura del foro internacional World Atomic Week 2025, el mayor evento dedicado a la industria nuclear y afines, celebrado en Moscú en el VDNKh. El foro conmemoró el 80.º aniversario de la industria nuclear rusa y contó con la presencia de representantes de los líderes de los países que desarrollan programas nucleares, destacados expertos mundiales y directivos de grandes empresas. Del 25 al 28 de septiembre de 2025." [ref=f1e249]:
+              - generic [ref=f1e250]:
+                - generic [ref=f1e251]:
+                  - img "World Atomic Week 2025 — Foro Internacional de la Industria Nuclear (Moscú). Cobertura del foro internacional World Atomic Week 2025, el mayor evento dedicado a la industria nuclear y afines, celebrado en Moscú en el VDNKh. El foro conmemoró el 80.º aniversario de la industria nuclear rusa y contó con la presencia de representantes de los líderes de los países que desarrollan programas nucleares, destacados expertos mundiales y directivos de grandes empresas. Del 25 al 28 de septiembre de 2025." [ref=f1e252]
+                  - generic [ref=f1e253]: Cobertura Internacional
+                - generic [ref=f1e254]:
+                  - generic [ref=f1e255]:
+                    - generic [ref=f1e256]:
+                      - generic [ref=f1e257]: "2025"
+                      - generic [aria-hidden] [ref=f1e258]: ·
+                      - generic [ref=f1e259]: Audiovisual & Motion
+                    - heading "World Atomic Week 2025 — Foro Internacional de la Industria Nuclear (Moscú)" [level=3] [ref=f1e260]
+                    - paragraph [ref=f1e261]: Cobertura del foro internacional World Atomic Week 2025, el mayor evento dedicado a la industria nuclear y afines, celebrado en Moscú en el VDNKh. El foro conmemoró el 80.º aniversario de la industria nuclear rusa y contó con la presencia de representantes de los líderes de los países que desarrollan programas nucleares, destacados expertos mundiales y directivos de grandes empresas. Del 25 al 28 de septiembre de 2025.
+                  - generic [ref=f1e262]:
+                    - list "Etiquetas" [ref=f1e263]:
+                      - listitem [ref=f1e264]: Cobertura Internacional
+                      - listitem [ref=f1e265]: Cámara Sony FX9
+                    - generic [aria-hidden] [ref=f1e266]: Ver caso
+              - 'button "Ver caso: World Atomic Week 2025 — Foro Internacional de la Industria Nuclear (Moscú)" [ref=f1e270] [cursor=pointer]'
+            - article "BIENAL DE ARQUITECTURA CONTEMPORÁNEA 2026 — Forma y Vacío. Afiche editorial A3 con retícula brutalista y acento naranja" [ref=f1e272]:
+              - generic [ref=f1e273]:
+                - generic [ref=f1e274]:
+                  - img "BIENAL DE ARQUITECTURA CONTEMPORÁNEA 2026 — Forma y Vacío. Afiche editorial A3 con retícula brutalista y acento naranja. Afiche editorial contemporáneo sobre papel hueso, con fotografía brutalista en la columna izquierda, bloque de datos en tres columnas, degradado del titular contenido en la imagen y tarjeta de ponentes hasta el pie. Exportado en PNG y PDF de alta resolución." [ref=f1e275]
+                  - generic [ref=f1e276]: Editorial
+                - generic [ref=f1e277]:
+                  - generic [ref=f1e278]:
+                    - generic [ref=f1e279]:
+                      - generic [ref=f1e280]: "2026"
+                      - generic [aria-hidden] [ref=f1e281]: ·
+                      - generic [ref=f1e282]: Diseño & Branding
+                    - heading "BIENAL DE ARQUITECTURA CONTEMPORÁNEA 2026 — Forma y Vacío" [level=3] [ref=f1e283]
+                    - paragraph [ref=f1e284]: Afiche editorial A3 con retícula brutalista y acento naranja
+                  - generic [ref=f1e285]:
+                    - list "Etiquetas" [ref=f1e286]:
+                      - listitem [ref=f1e287]: Editorial
+                      - listitem [ref=f1e288]: DesignCraft
+                    - generic [aria-hidden] [ref=f1e289]: Ver caso
+              - 'button "Ver caso: BIENAL DE ARQUITECTURA CONTEMPORÁNEA 2026 — Forma y Vacío" [ref=f1e293] [cursor=pointer]'
+            - 'article "AURA BOTÁNICA — Brand Book Completo. Identidad vegetal 100% vectorial: sistema, packaging y aplicaciones" [ref=f1e295]':
+              - generic [ref=f1e296]:
+                - generic [ref=f1e297]:
+                  - 'img "AURA BOTÁNICA — Brand Book Completo. Identidad vegetal 100% vectorial: sistema, packaging y aplicaciones. Reconstrucción 100% vectorial de la identidad: seis láminas con sistema botánico, reticulación, paleta, tipografía, sellos, packaging y aplicaciones. Los tres envases están dibujados en vector con volumen y reflejos, sin recortes fotográficos. Incluye brand book maestro en PDF de 6 páginas." [ref=f1e298]'
+                  - generic [ref=f1e299]: Identidad Visual
+                - generic [ref=f1e300]:
+                  - generic [ref=f1e301]:
+                    - generic [ref=f1e302]:
+                      - generic [ref=f1e303]: "2026"
+                      - generic [aria-hidden] [ref=f1e304]: ·
+                      - generic [ref=f1e305]: Diseño & Branding
+                    - heading "AURA BOTÁNICA — Brand Book Completo" [level=3] [ref=f1e306]
+                    - paragraph [ref=f1e307]: "Identidad vegetal 100% vectorial: sistema, packaging y aplicaciones"
+                  - generic [ref=f1e308]:
+                    - list "Etiquetas" [ref=f1e309]:
+                      - listitem [ref=f1e310]: Identidad Visual
+                      - listitem [ref=f1e311]: VectorCraft
+                    - generic [aria-hidden] [ref=f1e312]: Ver caso
+              - 'button "Ver caso: AURA BOTÁNICA — Brand Book Completo" [ref=f1e316] [cursor=pointer]'
+            - 'article "PhotoCraft: editar un PSD como en Photoshop, sin suscripción y con IA al lado. PhotoCraft abre PSD y PSB, trabaja con capas, máscaras, 16 capas de ajuste y más de 70 filtros, y está escrito en Rust. Esta guía explica cómo retocar un retrato paso a paso, cómo hacer el ida y vuelta con el inpaint de ArtCraft Studio y en qué se diferencia todavía de Photoshop." [ref=f1e318]':
+              - generic [ref=f1e319]:
+                - generic [ref=f1e320]:
+                  - 'img "PhotoCraft: editar un PSD como en Photoshop, sin suscripción y con IA al lado. PhotoCraft abre PSD y PSB, trabaja con capas, máscaras, 16 capas de ajuste y más de 70 filtros, y está escrito en Rust. Esta guía explica cómo retocar un retrato paso a paso, cómo hacer el ida y vuelta con el inpaint de ArtCraft Studio y en qué se diferencia todavía de Photoshop." [ref=f1e321]'
+                  - generic [ref=f1e322]: Tecnología y Creación
+                - generic [ref=f1e323]:
+                  - generic [ref=f1e324]:
+                    - generic [ref=f1e325]:
+                      - generic [ref=f1e326]: "2026"
+                      - generic [aria-hidden] [ref=f1e327]: ·
+                      - generic [ref=f1e328]: Desarrollo & IA
+                    - 'heading "PhotoCraft: editar un PSD como en Photoshop, sin suscripción y con IA al lado" [level=3] [ref=f1e329]'
+                    - paragraph [ref=f1e330]: PhotoCraft abre PSD y PSB, trabaja con capas, máscaras, 16 capas de ajuste y más de 70 filtros, y está escrito en Rust. Esta guía explica cómo retocar un retrato paso a paso, cómo hacer el ida y vuelta con el inpaint de ArtCraft Studio y en qué se diferencia todavía de Photoshop.
+                  - generic [ref=f1e331]:
+                    - list "Etiquetas" [ref=f1e332]:
+                      - listitem [ref=f1e333]: Tecnología y Creación
+                      - listitem [ref=f1e334]: PhotoCraft
+                    - generic [aria-hidden] [ref=f1e335]: Ver caso
+              - 'button "Ver caso: PhotoCraft: editar un PSD como en Photoshop, sin suscripción y con IA al lado" [ref=f1e339] [cursor=pointer]'
+            - 'article "SmartSub: la cadena completa de subtítulos, traducción y doblaje con IA en una sola app open source. SmartSub es una aplicación de escritorio gratuita y multiplataforma que integra descarga de video, transcripción con modelos locales, traducción en 20 servicios, corrección, doblaje con clonación de voz y quemado de subtítulos. Guía técnica completa de instalación, configuración y casos de uso para creadores y medios." [ref=f1e341]':
+              - generic [ref=f1e342]:
+                - generic [ref=f1e343]:
+                  - 'img "SmartSub: la cadena completa de subtítulos, traducción y doblaje con IA en una sola app open source. SmartSub es una aplicación de escritorio gratuita y multiplataforma que integra descarga de video, transcripción con modelos locales, traducción en 20 servicios, corrección, doblaje con clonación de voz y quemado de subtítulos. Guía técnica completa de instalación, configuración y casos de uso para creadores y medios." [ref=f1e344]'
+                  - generic [ref=f1e345]: Tecnología
+                - generic [ref=f1e346]:
+                  - generic [ref=f1e347]:
+                    - generic [ref=f1e348]:
+                      - generic [ref=f1e349]: "2026"
+                      - generic [aria-hidden] [ref=f1e350]: ·
+                      - generic [ref=f1e351]: Desarrollo & IA
+                    - 'heading "SmartSub: la cadena completa de subtítulos, traducción y doblaje con IA en una sola app open source" [level=3] [ref=f1e352]'
+                    - paragraph [ref=f1e353]: SmartSub es una aplicación de escritorio gratuita y multiplataforma que integra descarga de video, transcripción con modelos locales, traducción en 20 servicios, corrección, doblaje con clonación de voz y quemado de subtítulos. Guía técnica completa de instalación, configuración y casos de uso para creadores y medios.
+                  - generic [ref=f1e354]:
+                    - list "Etiquetas" [ref=f1e355]:
+                      - listitem [ref=f1e356]: Tecnología
+                      - listitem [ref=f1e357]: Open source
+                    - generic [aria-hidden] [ref=f1e358]: Ver caso
+              - 'button "Ver caso: SmartSub: la cadena completa de subtítulos, traducción y doblaje con IA en una sola app open source" [ref=f1e362] [cursor=pointer]'
+            - 'article "El placer de servir | Médico Elvis Corini Luna. Una semana en el TIPNIS siguiendo al médico Elvis Corini Luna del programa \"Mi Salud\": caminatas de 5 a 7 horas con equipo de cine para llevar atención médica a comunidades indígenas. Documental de archivo (2018) producido para Abya Yala Televisión dentro de la serie \"Médicos en el Tipnis\". Galería fotográfica: \"Médicos en el Tipnis — Galería de campo\"." [ref=f1e364]':
+              - generic [ref=f1e365]:
+                - generic [ref=f1e366]:
+                  - 'img "El placer de servir | Médico Elvis Corini Luna. Una semana en el TIPNIS siguiendo al médico Elvis Corini Luna del programa \"Mi Salud\": caminatas de 5 a 7 horas con equipo de cine para llevar atención médica a comunidades indígenas. Documental de archivo (2018) producido para Abya Yala Televisión dentro de la serie \"Médicos en el Tipnis\". Galería fotográfica: \"Médicos en el Tipnis — Galería de campo\"." [ref=f1e367]'
+                  - generic [ref=f1e368]: Documental
+                - generic [ref=f1e369]:
+                  - generic [ref=f1e370]:
+                    - generic [ref=f1e371]:
+                      - generic [ref=f1e372]: "2018"
+                      - generic [aria-hidden] [ref=f1e373]: ·
+                      - generic [ref=f1e374]: Audiovisual & Motion
+                    - heading "El placer de servir | Médico Elvis Corini Luna" [level=3] [ref=f1e375]
+                    - paragraph [ref=f1e376]: "Una semana en el TIPNIS siguiendo al médico Elvis Corini Luna del programa \"Mi Salud\": caminatas de 5 a 7 horas con equipo de cine para llevar atención médica a comunidades indígenas. Documental de archivo (2018) producido para Abya Yala Televisión dentro de la serie \"Médicos en el Tipnis\". Galería fotográfica: \"Médicos en el Tipnis — Galería de campo\"."
+                  - generic [ref=f1e377]:
+                    - list "Etiquetas" [ref=f1e378]:
+                      - listitem [ref=f1e379]: Documental
+                      - listitem [ref=f1e380]: Cámara Sony FS7
+                    - generic [aria-hidden] [ref=f1e381]: Ver caso
+              - 'button "Ver caso: El placer de servir | Médico Elvis Corini Luna" [ref=f1e385] [cursor=pointer]'
+            - 'article "Gestión de residuos sólidos y economía circular en La Paz. Video institucional sobre la gestión de residuos sólidos en La Paz, donde se generan entre 550 y 650 toneladas diarias: el recorrido de los desechos hasta el relleno sanitario de Sak''a Churu, el tratamiento de lixiviados y las acciones municipales hacia la economía circular. Incluye el Proyecto VIDA de recolección y recuperación de reciclables, la Plataforma de Economía Circular, la separación de residuos desde casa y la futura Planta de Tratamiento Mecánico Biológico (PTMB). Capítulos: 00:05 El problema de los residuos; 00:35 Sak''a Churu y los lixiviados; 01:54 Proyecto VIDA y Economía Circular; 03:05 Educación ambiental y PTMB; 03:55 Cierre. Realización y postproducción audiovisual: Freddy Ticona Guzman." [ref=f1e387]':
+              - generic [ref=f1e388]:
+                - generic [ref=f1e389]:
+                  - 'img "Gestión de residuos sólidos y economía circular en La Paz. Video institucional sobre la gestión de residuos sólidos en La Paz, donde se generan entre 550 y 650 toneladas diarias: el recorrido de los desechos hasta el relleno sanitario de Sak''a Churu, el tratamiento de lixiviados y las acciones municipales hacia la economía circular. Incluye el Proyecto VIDA de recolección y recuperación de reciclables, la Plataforma de Economía Circular, la separación de residuos desde casa y la futura Planta de Tratamiento Mecánico Biológico (PTMB). Capítulos: 00:05 El problema de los residuos; 00:35 Sak''a Churu y los lixiviados; 01:54 Proyecto VIDA y Economía Circular; 03:05 Educación ambiental y PTMB; 03:55 Cierre. Realización y postproducción audiovisual: Freddy Ticona Guzman." [ref=f1e390]'
+                  - generic [ref=f1e391]: Documental institucional
+                - generic [ref=f1e392]:
+                  - generic [ref=f1e393]:
+                    - generic [ref=f1e394]:
+                      - generic [ref=f1e395]: "2026"
+                      - generic [aria-hidden] [ref=f1e396]: ·
+                      - generic [ref=f1e397]: Audiovisual & Motion
+                    - heading "Gestión de residuos sólidos y economía circular en La Paz" [level=3] [ref=f1e398]
+                    - paragraph [ref=f1e399]: "Video institucional sobre la gestión de residuos sólidos en La Paz, donde se generan entre 550 y 650 toneladas diarias: el recorrido de los desechos hasta el relleno sanitario de Sak'a Churu, el tratamiento de lixiviados y las acciones municipales hacia la economía circular. Incluye el Proyecto VIDA de recolección y recuperación de reciclables, la Plataforma de Economía Circular, la separación de residuos desde casa y la futura Planta de Tratamiento Mecánico Biológico (PTMB). Capítulos: 00:05 El problema de los residuos; 00:35 Sak'a Churu y los lixiviados; 01:54 Proyecto VIDA y Economía Circular; 03:05 Educación ambiental y PTMB; 03:55 Cierre. Realización y postproducción audiovisual: Freddy Ticona Guzman."
+                  - generic [ref=f1e400]:
+                    - list "Etiquetas" [ref=f1e401]:
+                      - listitem [ref=f1e402]: Documental institucional
+                      - listitem [ref=f1e403]: Realización y postproducción audiovisual
+                    - generic [aria-hidden] [ref=f1e404]: Ver caso
+              - 'button "Ver caso: Gestión de residuos sólidos y economía circular en La Paz" [ref=f1e408] [cursor=pointer]'
+            - article "KOVA Studio — Carrusel de audio. Carrusel editorial de 4 slides 1080×1350 con dirección de arte v6" [ref=f1e410]:
+              - generic [ref=f1e411]:
+                - generic [ref=f1e412]:
+                  - img "KOVA Studio — Carrusel de audio. Carrusel editorial de 4 slides 1080×1350 con dirección de arte v6. Cuatro piezas con fotografía real integrada mediante máscaras de degradado, grading azul petróleo unificado, retícula editorial de 1 px y caja de especificaciones técnicas glassmorphism. Titular a 136 px con halo cian y sombra proyectada." [ref=f1e413]
+                  - generic [ref=f1e414]: Redes Sociales
+                - generic [ref=f1e415]:
+                  - generic [ref=f1e416]:
+                    - generic [ref=f1e417]:
+                      - generic [ref=f1e418]: "2026"
+                      - generic [aria-hidden] [ref=f1e419]: ·
+                      - generic [ref=f1e420]: Diseño & Branding
+                    - heading "KOVA Studio — Carrusel de audio" [level=3] [ref=f1e421]
+                    - paragraph [ref=f1e422]: Carrusel editorial de 4 slides 1080×1350 con dirección de arte v6
+                  - generic [ref=f1e423]:
+                    - list "Etiquetas" [ref=f1e424]:
+                      - listitem [ref=f1e425]: Redes Sociales
+                      - listitem [ref=f1e426]: PhotoCraft
+                    - generic [aria-hidden] [ref=f1e427]: Ver caso
+              - 'button "Ver caso: KOVA Studio — Carrusel de audio" [ref=f1e431] [cursor=pointer]'
+            - article "APEX NIGHT RUN — Key Visual de Lanzamiento. Key visual publicitario multiformato con render real corregido" [ref=f1e433]:
+              - generic [ref=f1e434]:
+                - generic [ref=f1e435]:
+                  - 'img "APEX NIGHT RUN — Key Visual de Lanzamiento. Key visual publicitario multiformato con render real corregido. Lanzamiento de la colección deportiva nocturna en dos formatos: key visual vertical 1080×1350 y banner web 1920×1080. La zapatilla real se recortó con canal alfa, se graduó a alto contraste con reflejos lima, se volteó y se inclinó −12° para dejar la suela abajo y eliminar logotipos ajenos. Versión v3 corregida y final." [ref=f1e436]'
+                  - generic [ref=f1e437]: Diseño Gráfico
+                - generic [ref=f1e438]:
+                  - generic [ref=f1e439]:
+                    - generic [ref=f1e440]:
+                      - generic [ref=f1e441]: "2026"
+                      - generic [aria-hidden] [ref=f1e442]: ·
+                      - generic [ref=f1e443]: Diseño & Branding
+                    - heading "APEX NIGHT RUN — Key Visual de Lanzamiento" [level=3] [ref=f1e444]
+                    - paragraph [ref=f1e445]: Key visual publicitario multiformato con render real corregido
+                  - generic [ref=f1e446]:
+                    - list "Etiquetas" [ref=f1e447]:
+                      - listitem [ref=f1e448]: Diseño Gráfico
+                      - listitem [ref=f1e449]: PhotoCraft
+                    - generic [aria-hidden] [ref=f1e450]: Ver caso
+              - 'button "Ver caso: APEX NIGHT RUN — Key Visual de Lanzamiento" [ref=f1e454] [cursor=pointer]'
+            - 'article "Motion graphics con agentes de IA: por dónde empezar. Un agente de IA no anima por arte de magia: traduce una intención en capas, keyframes y una exportación. Esta guía explica qué puede hacer hoy, qué…" [ref=f1e456]':
+              - generic [ref=f1e457]:
+                - generic [ref=f1e458]:
+                  - 'img "Motion graphics con agentes de IA: por dónde empezar. Un agente de IA no anima por arte de magia: traduce una intención en capas, keyframes y una exportación. Esta guía explica qué puede hacer hoy, qué…" [ref=f1e459]'
+                  - generic [ref=f1e460]: Tutoriales
+                - generic [ref=f1e461]:
+                  - generic [ref=f1e462]:
+                    - generic [ref=f1e463]:
+                      - generic [ref=f1e464]: "2026"
+                      - generic [aria-hidden] [ref=f1e465]: ·
+                      - generic [ref=f1e466]: Desarrollo & IA
+                    - 'heading "Motion graphics con agentes de IA: por dónde empezar" [level=3] [ref=f1e467]'
+                    - paragraph [ref=f1e468]: "Un agente de IA no anima por arte de magia: traduce una intención en capas, keyframes y una exportación. Esta guía explica qué puede hacer hoy, qué…"
+                  - generic [ref=f1e469]:
+                    - list "Etiquetas" [ref=f1e470]:
+                      - listitem [ref=f1e471]: Tutoriales
+                      - listitem [ref=f1e472]: Motion graphics
+                    - generic [aria-hidden] [ref=f1e473]: Ver caso
+              - 'button "Ver caso: Motion graphics con agentes de IA: por dónde empezar" [ref=f1e477] [cursor=pointer]'
+            - 'article "ArtCraft: la suite de IA que cabe en tu escritorio y no te cobra por abrirla. ArtCraft Studio y las 16 Crafting Apps son dos productos distintos que se complementan: una cabina de generación con canvas 2D y escenas 3D, y una colección de clones open source de Photoshop, Premiere, After Effects e Illustrator escritos en Rust. Esta guía explica qué hace cada uno, cuánto cuesta y por dónde empezar." [ref=f1e479]':
+              - generic [ref=f1e480]:
+                - generic [ref=f1e481]:
+                  - 'img "ArtCraft: la suite de IA que cabe en tu escritorio y no te cobra por abrirla. ArtCraft Studio y las 16 Crafting Apps son dos productos distintos que se complementan: una cabina de generación con canvas 2D y escenas 3D, y una colección de clones open source de Photoshop, Premiere, After Effects e Illustrator escritos en Rust. Esta guía explica qué hace cada uno, cuánto cuesta y por dónde empezar." [ref=f1e482]'
+                  - generic [ref=f1e483]: Tecnología y Creación
+                - generic [ref=f1e484]:
+                  - generic [ref=f1e485]:
+                    - generic [ref=f1e486]:
+                      - generic [ref=f1e487]: "2026"
+                      - generic [aria-hidden] [ref=f1e488]: ·
+                      - generic [ref=f1e489]: Desarrollo & IA
+                    - 'heading "ArtCraft: la suite de IA que cabe en tu escritorio y no te cobra por abrirla" [level=3] [ref=f1e490]'
+                    - paragraph [ref=f1e491]: "ArtCraft Studio y las 16 Crafting Apps son dos productos distintos que se complementan: una cabina de generación con canvas 2D y escenas 3D, y una colección de clones open source de Photoshop, Premiere, After Effects e Illustrator escritos en Rust. Esta guía explica qué hace cada uno, cuánto cuesta y por dónde empezar."
+                  - generic [ref=f1e492]:
+                    - list "Etiquetas" [ref=f1e493]:
+                      - listitem [ref=f1e494]: Tecnología y Creación
+                      - listitem [ref=f1e495]: ArtCraft Studio
+                    - generic [aria-hidden] [ref=f1e496]: Ver caso
+              - 'button "Ver caso: ArtCraft: la suite de IA que cabe en tu escritorio y no te cobra por abrirla" [ref=f1e500] [cursor=pointer]'
+            - 'article "Hampaturi y los Yungas: El Origen del Agua. Recorrido audiovisual por los ecosistemas que sostienen la vida y el agua en el municipio de La Paz. Desde los bosques nublados de los Yungas (Cotapata) hasta la Cordillera Real y las cascadas de Hampaturi: biodiversidad, nevados, bofedales y comunidades que trabajan juntos para garantizar la seguridad hídrica de cientos de miles de familias. Capítulos: 0:00 Los Yungas: biodiversidad y funciones ecológicas; 0:40 La Cordillera Real y la seguridad hídrica; 1:25 Un territorio habitado. Voz en off y guion basados en el trabajo de conservación del macrodistrito de Zongo y Hampaturi. Imágenes de Cotapata, bofedales, nevados, represas y el Camino del Choro." [ref=f1e502]':
+              - generic [ref=f1e503]:
+                - generic [ref=f1e504]:
+                  - 'img "Hampaturi y los Yungas: El Origen del Agua. Recorrido audiovisual por los ecosistemas que sostienen la vida y el agua en el municipio de La Paz. Desde los bosques nublados de los Yungas (Cotapata) hasta la Cordillera Real y las cascadas de Hampaturi: biodiversidad, nevados, bofedales y comunidades que trabajan juntos para garantizar la seguridad hídrica de cientos de miles de familias. Capítulos: 0:00 Los Yungas: biodiversidad y funciones ecológicas; 0:40 La Cordillera Real y la seguridad hídrica; 1:25 Un territorio habitado. Voz en off y guion basados en el trabajo de conservación del macrodistrito de Zongo y Hampaturi. Imágenes de Cotapata, bofedales, nevados, represas y el Camino del Choro." [ref=f1e505]'
+                  - generic [ref=f1e506]: Documental institucional
+                - generic [ref=f1e507]:
+                  - generic [ref=f1e508]:
+                    - generic [ref=f1e509]:
+                      - generic [ref=f1e510]: "2026"
+                      - generic [aria-hidden] [ref=f1e511]: ·
+                      - generic [ref=f1e512]: Audiovisual & Motion
+                    - 'heading "Hampaturi y los Yungas: El Origen del Agua" [level=3] [ref=f1e513]'
+                    - paragraph [ref=f1e514]: "Recorrido audiovisual por los ecosistemas que sostienen la vida y el agua en el municipio de La Paz. Desde los bosques nublados de los Yungas (Cotapata) hasta la Cordillera Real y las cascadas de Hampaturi: biodiversidad, nevados, bofedales y comunidades que trabajan juntos para garantizar la seguridad hídrica de cientos de miles de familias. Capítulos: 0:00 Los Yungas: biodiversidad y funciones ecológicas; 0:40 La Cordillera Real y la seguridad hídrica; 1:25 Un territorio habitado. Voz en off y guion basados en el trabajo de conservación del macrodistrito de Zongo y Hampaturi. Imágenes de Cotapata, bofedales, nevados, represas y el Camino del Choro."
+                  - generic [ref=f1e515]:
+                    - list "Etiquetas" [ref=f1e516]:
+                      - listitem [ref=f1e517]: Documental institucional
+                      - listitem [ref=f1e518]: Guion y voz en off propios
+                    - generic [aria-hidden] [ref=f1e519]: Ver caso
+              - 'button "Ver caso: Hampaturi y los Yungas: El Origen del Agua" [ref=f1e523] [cursor=pointer]'
+          - generic [ref=f1e524]:
+            - button "Ver portafolio completo" [ref=f1e525]
+            - button "Ver galería" [ref=f1e526]
+      - generic [ref=f1e531]:
+        - generic [ref=f1e532]: Corresponsal de Prensa Independiente
+        - heading "Cobertura periodística freelance para medios y agencias internacionales" [level=2] [ref=f1e536]
+        - paragraph [ref=f1e537]: Disponible como corresponsal en La Paz para asignaciones de prensa escrita, fotográfica y televisiva. Experiencia en coberturas políticas, sociales, culturales y de conflictos. Crónica inmediata y desplazamiento a todo el territorio boliviano.
+        - generic [ref=f1e538]:
+          - generic [ref=f1e539]: Foto y video para agencias
+          - generic [ref=f1e544]: Cobertura en todo Bolivia
+        - generic [ref=f1e549]:
+          - button "Contratar Cobertura" [ref=f1e550] [cursor=pointer]
+          - button "Solicitar Cotización" [ref=f1e551] [cursor=pointer]
+      - generic [ref=f1e557]:
+        - generic [ref=f1e558]:
+          - text: Apuntes de Rodaje
+          - heading "Lo que aprendo grabando" [level=2] [ref=f1e559]
+          - paragraph [ref=f1e560]: Técnica, equipo, edición y decisiones de rodaje explicadas con casos reales de producción en Bolivia.
+        - generic [ref=f1e561]:
+          - 'button "Black Friday gaming 2026: detecta descuentos reales 2026-11-28 Tecnología y Creación Black Friday gaming 2026: detecta descuentos reales" [ref=f1e562] [cursor=pointer]':
+            - 'img "Black Friday gaming 2026: detecta descuentos reales" [ref=f1e564]'
+            - generic [ref=f1e565]:
+              - generic [ref=f1e566]:
+                - generic [ref=f1e567]: 2026-11-28
+                - generic [ref=f1e570]: Tecnología y Creación
+              - 'heading "Black Friday gaming 2026: detecta descuentos reales" [level=3] [ref=f1e571]'
+          - 'button "Periféricos gamer en Black Friday 2026: qué mirar antes de pagar 2026-11-28 Tecnología y Creación Periféricos gamer en Black Friday 2026: qué mirar antes de pagar" [ref=f1e572] [cursor=pointer]':
+            - 'img "Periféricos gamer en Black Friday 2026: qué mirar antes de pagar" [ref=f1e574]'
+            - generic [ref=f1e575]:
+              - generic [ref=f1e576]:
+                - generic [ref=f1e577]: 2026-11-28
+                - generic [ref=f1e580]: Tecnología y Creación
+              - 'heading "Periféricos gamer en Black Friday 2026: qué mirar antes de pagar" [level=3] [ref=f1e581]'
+          - button "Consolas y portátiles gaming en Black Friday 2026 2026-11-28 Tecnología y Creación Consolas y portátiles gaming en Black Friday 2026" [ref=f1e582] [cursor=pointer]:
+            - img "Consolas y portátiles gaming en Black Friday 2026" [ref=f1e584]
+            - generic [ref=f1e585]:
+              - generic [ref=f1e586]:
+                - generic [ref=f1e587]: 2026-11-28
+                - generic [ref=f1e590]: Tecnología y Creación
+              - heading "Consolas y portátiles gaming en Black Friday 2026" [level=3] [ref=f1e591]
+          - 'button "Motion graphics con agentes de IA: por dónde empezar 2026-11-21 Tutoriales Motion graphics con agentes de IA: por dónde empezar" [ref=f1e592] [cursor=pointer]':
+            - 'img "Motion graphics con agentes de IA: por dónde empezar" [ref=f1e594]'
+            - generic [ref=f1e595]:
+              - generic [ref=f1e596]:
+                - generic [ref=f1e597]: 2026-11-21
+                - generic [ref=f1e600]: Tutoriales
+              - 'heading "Motion graphics con agentes de IA: por dónde empezar" [level=3] [ref=f1e601]'
+  - contentinfo [ref=f1e603]:
+    - generic [ref=f1e604]:
+      - generic [ref=f1e605]:
+        - generic [ref=f1e606]:
+          - button "FT Guzmán" [ref=f1e607] [cursor=pointer]:
+            - generic [ref=f1e608]: FT
+            - generic [ref=f1e609]: Guzmán
+          - paragraph [ref=f1e610]: Realizador audiovisual y camarógrafo boliviano con más de 15 años capturando momentos históricos, documentales culturales y coberturas periodísticas en alta fidelidad.
+          - generic [ref=f1e611]:
+            - link "LinkedIn" [ref=f1e612] [cursor=pointer]:
+              - /url: https://www.linkedin.com/in/freddyticonaguzman
+            - link "X (Twitter)" [ref=f1e617] [cursor=pointer]:
+              - /url: https://x.com/Freddy_21407
+            - link "Email" [ref=f1e621] [cursor=pointer]:
+              - /url: mailto:freddyticona62@gmail.com
+        - generic [ref=f1e625]:
+          - heading "Navegación" [level=3] [ref=f1e626]
+          - list [ref=f1e627]:
+            - listitem [ref=f1e628]:
+              - button "Inicio" [ref=f1e629] [cursor=pointer]
+            - listitem [ref=f1e630]:
+              - button "Sobre Mí" [ref=f1e631] [cursor=pointer]
+            - listitem [ref=f1e632]:
+              - button "Portafolio" [ref=f1e633] [cursor=pointer]
+            - listitem [ref=f1e634]:
+              - button "CV / Trayectoria" [ref=f1e635] [cursor=pointer]
+            - listitem [ref=f1e636]:
+              - button "Blog" [ref=f1e637] [cursor=pointer]
+            - listitem [ref=f1e638]:
+              - button "Contacto" [ref=f1e639] [cursor=pointer]
+        - generic [ref=f1e640]:
+          - heading "Contacto" [level=4] [ref=f1e641]
+          - list [ref=f1e642]:
+            - listitem [ref=f1e643]:
+              - generic [ref=f1e647]: La Paz, Bolivia
+            - listitem [ref=f1e648]:
+              - link "+591 62408420" [ref=f1e651] [cursor=pointer]:
+                - /url: https://wa.me/59162408420
+            - listitem [ref=f1e652]:
+              - link "freddyticona62@gmail.com" [ref=f1e656] [cursor=pointer]:
+                - /url: mailto:freddyticona62@gmail.com
+      - generic [ref=f1e657]:
+        - generic [ref=f1e658]:
+          - paragraph [ref=f1e659]: © 2026 Freddy Ticona Guzmán. Todos los derechos reservados.
+          - paragraph [ref=f1e660]: Desarrollado con alto estándar estético en React.
+        - button "Volver arriba" [ref=f1e662] [cursor=pointer]
+      - link [ref=f1e667] [cursor=pointer]:
+        - /url: https://letsencrypt.org/
+        - generic [ref=f1e673]:
+          - paragraph [ref=f1e674]: Conexión Segura
+          - paragraph [ref=f1e675]: SSL/TLS · Let's Encrypt · 256-bit
+      - generic [ref=f1e676]:
+        - generic [ref=f1e677]: GDPR Compliant
+        - generic [aria-hidden] [ref=f1e681]: "|"
+        - generic [ref=f1e682]: Ley N° 164 Bolivia
+        - generic [aria-hidden] [ref=f1e686]: "|"
+        - generic [ref=f1e687]: Datos protegidos
+      - button "Política de Privacidad y Cookies" [ref=f1e692] [cursor=pointer]
+      - button "Admin" [ref=f1e697] [cursor=pointer]
+  - button "Volver arriba"
+  - generic [ref=f1e700]:
+    - generic [ref=f1e704]:
+      - paragraph [ref=f1e705]:
+        - text: Usamos cookies propias y de terceros (Google Analytics) para mejorar tu experiencia y analizar el tráfico del sitio. Cumplimos con el
+        - strong [ref=f1e706]: Reglamento General de Protección de Datos (GDPR)
+        - text: de la UE y la
+        - strong [ref=f1e707]: Ley N° 164 de Protección de Datos Personales
+        - text: de Bolivia. No almacenamos información personal sensible.
+      - button "Ver política de privacidad" [ref=f1e708] [cursor=pointer]
+    - generic [ref=f1e712]:
+      - button "Rechazar" [ref=f1e713] [cursor=pointer]
+      - button "Personalizar" [ref=f1e714] [cursor=pointer]
+      - button "Aceptar" [ref=f1e715] [cursor=pointer]

@@ -740,7 +740,7 @@ export const translations = {
     showreelPageLead: 'Selección de lo mejor de más de 15 años de carrera: documentales, cobertura periodística en primera línea, producciones televisivas y proyectos internacionales.',
     showreelPageCtaPortfolio: 'Ver Portafolio Completo',
     showreelPageMetaTitle: 'Showreel Audiovisual | Freddy Ticona Camarógrafo Bolivia',
-    showreelPageMetaDesc: 'Showreel profesional de Freddy Ticona Guzmán: documentales, cobertura periodística y producciones televisivas en Bolivia. Más de 15 años de experiencia en filmación 4K.',
+    showreelPageMetaDesc: 'Showreel profesional de Freddy Ticona Guzmán: documentales, cobertura periodística y producciones televisivas en Bolivia. Más de 15 años de experiencia en filmación Full HD.',
 
     quickStatsTitle: 'Trayectoria Destacada',
     statYears: 'Años de Experiencia',
@@ -890,7 +890,7 @@ Mi evolución profesional me llevó a especializarme en la dirección de fotogra
     showreelPageLead: 'A selection of the best from over 15 years of career: documentaries, frontline journalistic coverage, TV productions and international projects.',
     showreelPageCtaPortfolio: 'View Full Portfolio',
     showreelPageMetaTitle: 'Audiovisual Showreel | Freddy Ticona Cameraman Bolivia',
-    showreelPageMetaDesc: 'Professional showreel by Freddy Ticona Guzmán: documentaries, journalistic coverage and TV productions in Bolivia. More than 15 years of 4K filming experience.',
+    showreelPageMetaDesc: 'Professional showreel by Freddy Ticona Guzmán: documentaries, journalistic coverage and TV productions in Bolivia. More than 15 years of Full HD filming experience.',
 
     quickStatsTitle: 'Key Highlights',
     statYears: 'Years of Experience',

@@ -1,0 +1,373 @@
+- generic [ref=e3]:
+  - link "Saltar al contenido principal" [ref=e4] [cursor=pointer]:
+    - /url: "#main-content"
+  - navigation "Navegación principal" [ref=e5]:
+    - generic [ref=e7]:
+      - button "FT Freddy Ticona Realizador Audiovisual" [ref=e8] [cursor=pointer]:
+        - generic [ref=e9]: FT
+        - generic [ref=e10]:
+          - generic [ref=e11]: Freddy Ticona
+          - generic [ref=e12]: Realizador Audiovisual
+      - generic [ref=e13]:
+        - button "Inicio" [ref=e14]
+        - button "Sobre Mí" [ref=e16]
+        - button "Portafolio" [ref=e17]
+        - button "CV / Trayectoria" [ref=e18]
+        - 'button "Contenido: blog y guías" [ref=e20]': Contenido
+        - button "Servicios" [ref=e23]
+        - button "Tienda" [ref=e24]
+        - button "Reservas" [ref=e25]
+        - button "Contacto" [ref=e26]
+      - generic [ref=e27]:
+        - button "Activar modo cine" [ref=e28]
+        - button "EN — Cambiar a inglés" [ref=e31]:
+          - generic [ref=e35]: EN
+  - main [ref=e36]:
+    - generic [ref=e38]:
+      - generic [ref=e40]:
+        - generic [ref=e41]:
+          - img "Freddy Ticona en la consola de audio durante una transmisión" [ref=e42]
+          - img "Freddy Ticona junto a un colega frente a banderas de Bolivia" [ref=e43]
+          - img "Cámara en campo frente a tanques de gas" [ref=e44]
+          - img "Freddy Ticona en una cobertura en campo" [ref=e45]
+          - img "Freddy Ticona con su cámara a bordo de una embarcación" [ref=e46]
+        - generic [ref=e49]:
+          - generic [ref=e50]: Premio Eduardo Abaroa 2017
+          - generic [ref=e55]:
+            - heading "Freddy Ticona Guzmán" [level=1] [ref=e56]
+            - generic [ref=e58]:
+              - generic [ref=e59]: Camarógrafo • Realizador Audiovisual
+              - generic [ref=e60]: •
+              - generic [ref=e61]: +15 años de experiencia
+            - generic [ref=e62]:
+              - button "Cotizar por WhatsApp" [ref=e63]
+              - button "Ver Portafolio" [ref=e66]
+              - button "Mi Trayectoria" [ref=e69]
+            - generic [ref=e70]:
+              - generic [ref=e71]: Certificado por
+              - generic [ref=e72]:
+                - img "Cisco" [ref=e73]
+                - img "Alura Latam" [ref=e74]
+                - img "Google Actívate" [ref=e75]
+                - img "Coursera" [ref=e76]
+          - generic [ref=e77]:
+            - generic [ref=e78]: Servicios
+            - link "Reel / Video Vertical para Redes Bs 300" [ref=e79] [cursor=pointer]:
+              - /url: /servicios/reel-vertical
+              - generic [ref=e80]: Reel / Video Vertical para Redes
+              - generic [ref=e81]: Bs 300
+            - link "Cobertura de Evento Bs 850" [ref=e82] [cursor=pointer]:
+              - /url: /servicios/cobertura-evento
+              - generic [ref=e83]: Cobertura de Evento
+              - generic [ref=e84]: Bs 850
+            - link "Reportaje Audiovisual de Impacto Bs 2200" [ref=e85] [cursor=pointer]:
+              - /url: /servicios/reportaje-impacto
+              - generic [ref=e86]: Reportaje Audiovisual de Impacto
+              - generic [ref=e87]: Bs 2200
+          - paragraph [ref=e88]: Capturando la esencia de Bolivia a través del lente. Documentales, televisión y contenido visual con impacto humano.
+        - generic [ref=e89]: Explorar
+      - generic [ref=e95]:
+        - generic [ref=e96]:
+          - generic [ref=e97]: Presentación
+          - heading "Fidelidad Visual e Impacto Humano" [level=2] [ref=e98]
+        - paragraph [ref=e99]: Freddy Ticona Guzmán cuenta con más de una década y media recorriendo las laderas, valles, selvas y el Altiplano boliviano. Su lente no solo filma; documenta la riqueza social y las realidades políticas de Bolivia con la precisión técnica requerida por las principales televisoras nacionales.
+        - button "Saber más sobre su trayectoria" [ref=e100] [cursor=pointer]
+      - generic [ref=e106]:
+        - generic [ref=e107]:
+          - generic [ref=e108]: 0+
+          - generic [ref=e109]: Años de Experiencia
+        - generic [ref=e110]:
+          - generic [ref=e111]: 0+
+          - generic [ref=e112]: Canales de TV
+        - generic [ref=e113]:
+          - generic [ref=e114]: "0"
+          - generic [ref=e115]: Documentales Producidos
+        - generic [ref=e116]:
+          - generic [ref=e117]: "0"
+          - generic [ref=e118]: Premios Nacionales
+      - generic [ref=e119]:
+        - generic [ref=e120]:
+          - text: Precios claros
+          - heading "Paquetes para empezar hoy" [level=2] [ref=e121]
+          - paragraph [ref=e122]: "Precio cerrado por producto entregado: grabación, edición, corrección de color y entrega final incluidos. Sin sorpresas."
+        - generic [ref=e123]:
+          - generic [ref=e124]:
+            - generic [ref=e125]:
+              - heading "Reel / Video Vertical para Redes" [level=3] [ref=e126]
+              - paragraph [ref=e127]: 1 reel vertical (15-60 seg)
+            - generic [ref=e128]: Bs. 300
+            - list [ref=e129]:
+              - listitem [ref=e130]: Formato vertical 9:16
+              - listitem [ref=e134]: Música con buen ritmo
+            - link "Reservar por WhatsApp" [ref=e138] [cursor=pointer]:
+              - /url: https://wa.me/59162408420?text=Hola%20Freddy%2C%20me%20interesa%20el%20servicio%20%22Reel%20%2F%20Video%20Vertical%20para%20Redes%22.%20%C2%BFPodemos%20coordinar%3F
+          - generic [ref=e141]:
+            - generic [ref=e142]:
+              - heading "Cobertura de Evento" [level=3] [ref=e143]
+              - paragraph [ref=e144]: video Full HD 1080p (2-3 min)
+            - generic [ref=e145]: Bs. 850
+            - list [ref=e146]:
+              - listitem [ref=e147]: 2 cámaras simultáneas (Nikon D5100)
+              - listitem [ref=e151]: Testimonios de participantes
+            - link "Reservar por WhatsApp" [ref=e155] [cursor=pointer]:
+              - /url: https://wa.me/59162408420?text=Hola%20Freddy%2C%20me%20interesa%20el%20servicio%20%22Cobertura%20de%20Evento%22.%20%C2%BFPodemos%20coordinar%3F
+          - generic [ref=e158]:
+            - generic [ref=e159]:
+              - heading "Reportaje Audiovisual de Impacto" [level=3] [ref=e160]
+              - paragraph [ref=e161]: video Full HD 1080p (3-5 min)
+            - generic [ref=e162]: Bs. 2.200
+            - list [ref=e163]:
+              - listitem [ref=e164]: Preproducción con guion narrativo
+              - listitem [ref=e168]: 2-3 entrevistas en profundidad
+            - link "Reservar por WhatsApp" [ref=e172] [cursor=pointer]:
+              - /url: https://wa.me/59162408420?text=Hola%20Freddy%2C%20me%20interesa%20el%20servicio%20%22Reportaje%20Audiovisual%20de%20Impacto%22.%20%C2%BFPodemos%20coordinar%3F
+        - button "Ver todos los servicios y precios" [ref=e176] [cursor=pointer]
+      - generic [ref=e179]:
+        - generic [ref=e180]:
+          - text: Nuestras Reflexiones
+          - heading "Últimas reflexiones desde el set" [level=2] [ref=e181]
+          - paragraph [ref=e182]: Detrás de cámaras, crónicas periodísticas y análisis técnico del acontecer audiovisual en Bolivia.
+        - generic [ref=e183]:
+          - 'link "Black Friday gaming 2026: detecta descuentos reales" [ref=e184] [cursor=pointer]':
+            - /url: /blog/black-friday-gaming-2026-como-aprovechar-descuentos
+            - generic [ref=e185]:
+              - generic [ref=e186]:
+                - 'img "Black Friday gaming 2026: detecta descuentos reales" [ref=e726]'
+                - generic [ref=e189]:
+                  - generic [ref=e190]: Tecnología y Creación
+                  - generic [ref=e191]: BLOG
+                - generic [ref=e192]: NUEVO
+              - generic [ref=e193]:
+                - generic [ref=e194]:
+                  - generic [ref=e195]: 2026-11-28
+                  - generic [ref=e198]: 4 min de lectura
+                - 'heading "Black Friday gaming 2026: detecta descuentos reales" [level=3] [ref=e202]'
+                - paragraph [ref=e203]: "Cómo distinguir una rebaja real de una inflada en Black Friday gamer: precio del fabricante, garantía en Bolivia y tres preguntas al vendedor."
+            - generic [ref=e204]: Leer Artículo
+          - 'link "Periféricos gamer en Black Friday 2026: qué mirar antes de pagar" [ref=e209] [cursor=pointer]':
+            - /url: /blog/perifericos-gamer-black-friday-2026-teclado-mouse-headset
+            - generic [ref=e210]:
+              - generic [ref=e211]:
+                - 'img "Periféricos gamer en Black Friday 2026: qué mirar antes de pagar" [ref=e727]'
+                - generic [ref=e214]:
+                  - generic [ref=e215]: Tecnología y Creación
+                  - generic [ref=e216]: BLOG
+                - generic [ref=e217]: NUEVO
+              - generic [ref=e218]:
+                - generic [ref=e219]:
+                  - generic [ref=e220]: 2026-11-28
+                  - generic [ref=e223]: 4 min de lectura
+                - 'heading "Periféricos gamer en Black Friday 2026: qué mirar antes de pagar" [level=3] [ref=e227]'
+                - paragraph [ref=e228]: "Mouse, teclado y audífono gamer en Black Friday: qué especificaciones importan, con modelos de Razer y SteelSeries y datos de sus fichas oficiales."
+            - generic [ref=e229]: Leer Artículo
+        - button "Ver todos los artículos" [ref=e235] [cursor=pointer]
+      - region "Audiovisual, diseño e IA en casos reales" [ref=e236]:
+        - generic [ref=e237]:
+          - generic [ref=e238]:
+            - text: Trabajos destacados
+            - heading "Audiovisual, diseño e IA en casos reales" [level=2] [ref=e239]
+            - paragraph [ref=e240]: Coberturas, identidades y herramientas creadas y documentadas por Freddy Ticona. Cada tarjeta abre el caso completo.
+          - group "Filtrar proyectos" [ref=e241]:
+            - button "Todos" [ref=e242]
+            - button "Audiovisual & Motion" [ref=e244]
+            - button "Diseño & Branding" [pressed] [ref=e245]
+            - button "Desarrollo & IA" [ref=e246]
+          - generic [ref=e247]:
+            - article "BIENAL DE ARQUITECTURA CONTEMPORÁNEA 2026 — Forma y Vacío. Afiche editorial A3 con retícula brutalista y acento naranja" [ref=e272]:
+              - generic [ref=e273]:
+                - generic [ref=e274]:
+                  - img "BIENAL DE ARQUITECTURA CONTEMPORÁNEA 2026 — Forma y Vacío. Afiche editorial A3 con retícula brutalista y acento naranja. Afiche editorial contemporáneo sobre papel hueso, con fotografía brutalista en la columna izquierda, bloque de datos en tres columnas, degradado del titular contenido en la imagen y tarjeta de ponentes hasta el pie. Exportado en PNG y PDF de alta resolución." [ref=e275]
+                  - generic [ref=e276]: Editorial
+                - generic [ref=e277]:
+                  - generic [ref=e278]:
+                    - generic [ref=e279]:
+                      - generic [ref=e280]: "2026"
+                      - generic [aria-hidden] [ref=e281]: ·
+                      - generic [ref=e282]: Diseño & Branding
+                    - heading "BIENAL DE ARQUITECTURA CONTEMPORÁNEA 2026 — Forma y Vacío" [level=3] [ref=e283]
+                    - paragraph [ref=e284]: Afiche editorial A3 con retícula brutalista y acento naranja
+                  - generic [ref=e285]:
+                    - list "Etiquetas" [ref=e286]:
+                      - listitem [ref=e287]: Editorial
+                      - listitem [ref=e288]: DesignCraft
+                    - generic [aria-hidden] [ref=e289]: Ver caso
+              - 'button "Ver caso: BIENAL DE ARQUITECTURA CONTEMPORÁNEA 2026 — Forma y Vacío" [ref=e293] [cursor=pointer]'
+            - 'article "AURA BOTÁNICA — Brand Book Completo. Identidad vegetal 100% vectorial: sistema, packaging y aplicaciones" [ref=e295]':
+              - generic [ref=e296]:
+                - generic [ref=e297]:
+                  - 'img "AURA BOTÁNICA — Brand Book Completo. Identidad vegetal 100% vectorial: sistema, packaging y aplicaciones. Reconstrucción 100% vectorial de la identidad: seis láminas con sistema botánico, reticulación, paleta, tipografía, sellos, packaging y aplicaciones. Los tres envases están dibujados en vector con volumen y reflejos, sin recortes fotográficos. Incluye brand book maestro en PDF de 6 páginas." [ref=e298]'
+                  - generic [ref=e299]: Identidad Visual
+                - generic [ref=e300]:
+                  - generic [ref=e301]:
+                    - generic [ref=e302]:
+                      - generic [ref=e303]: "2026"
+                      - generic [aria-hidden] [ref=e304]: ·
+                      - generic [ref=e305]: Diseño & Branding
+                    - heading "AURA BOTÁNICA — Brand Book Completo" [level=3] [ref=e306]
+                    - paragraph [ref=e307]: "Identidad vegetal 100% vectorial: sistema, packaging y aplicaciones"
+                  - generic [ref=e308]:
+                    - list "Etiquetas" [ref=e309]:
+                      - listitem [ref=e310]: Identidad Visual
+                      - listitem [ref=e311]: VectorCraft
+                    - generic [aria-hidden] [ref=e312]: Ver caso
+              - 'button "Ver caso: AURA BOTÁNICA — Brand Book Completo" [ref=e316] [cursor=pointer]'
+            - article "KOVA Studio — Carrusel de audio. Carrusel editorial de 4 slides 1080×1350 con dirección de arte v6" [ref=e410]:
+              - generic [ref=e411]:
+                - generic [ref=e412]:
+                  - img "KOVA Studio — Carrusel de audio. Carrusel editorial de 4 slides 1080×1350 con dirección de arte v6. Cuatro piezas con fotografía real integrada mediante máscaras de degradado, grading azul petróleo unificado, retícula editorial de 1 px y caja de especificaciones técnicas glassmorphism. Titular a 136 px con halo cian y sombra proyectada." [ref=e413]
+                  - generic [ref=e414]: Redes Sociales
+                - generic [ref=e415]:
+                  - generic [ref=e416]:
+                    - generic [ref=e417]:
+                      - generic [ref=e418]: "2026"
+                      - generic [aria-hidden] [ref=e419]: ·
+                      - generic [ref=e420]: Diseño & Branding
+                    - heading "KOVA Studio — Carrusel de audio" [level=3] [ref=e421]
+                    - paragraph [ref=e422]: Carrusel editorial de 4 slides 1080×1350 con dirección de arte v6
+                  - generic [ref=e423]:
+                    - list "Etiquetas" [ref=e424]:
+                      - listitem [ref=e425]: Redes Sociales
+                      - listitem [ref=e426]: PhotoCraft
+                    - generic [aria-hidden] [ref=e427]: Ver caso
+              - 'button "Ver caso: KOVA Studio — Carrusel de audio" [ref=e431] [cursor=pointer]'
+            - article "APEX NIGHT RUN — Key Visual de Lanzamiento. Key visual publicitario multiformato con render real corregido" [ref=e433]:
+              - generic [ref=e434]:
+                - generic [ref=e435]:
+                  - 'img "APEX NIGHT RUN — Key Visual de Lanzamiento. Key visual publicitario multiformato con render real corregido. Lanzamiento de la colección deportiva nocturna en dos formatos: key visual vertical 1080×1350 y banner web 1920×1080. La zapatilla real se recortó con canal alfa, se graduó a alto contraste con reflejos lima, se volteó y se inclinó −12° para dejar la suela abajo y eliminar logotipos ajenos. Versión v3 corregida y final." [ref=e436]'
+                  - generic [ref=e437]: Diseño Gráfico
+                - generic [ref=e438]:
+                  - generic [ref=e439]:
+                    - generic [ref=e440]:
+                      - generic [ref=e441]: "2026"
+                      - generic [aria-hidden] [ref=e442]: ·
+                      - generic [ref=e443]: Diseño & Branding
+                    - heading "APEX NIGHT RUN — Key Visual de Lanzamiento" [level=3] [ref=e444]
+                    - paragraph [ref=e445]: Key visual publicitario multiformato con render real corregido
+                  - generic [ref=e446]:
+                    - list "Etiquetas" [ref=e447]:
+                      - listitem [ref=e448]: Diseño Gráfico
+                      - listitem [ref=e449]: PhotoCraft
+                    - generic [aria-hidden] [ref=e450]: Ver caso
+              - 'button "Ver caso: APEX NIGHT RUN — Key Visual de Lanzamiento" [ref=e454] [cursor=pointer]'
+          - generic [ref=e524]:
+            - button "Ver portafolio completo" [ref=e525]
+            - button "Ver galería" [ref=e526]
+      - generic [ref=e531]:
+        - generic [ref=e532]: Corresponsal de Prensa Independiente
+        - heading "Cobertura periodística freelance para medios y agencias internacionales" [level=2] [ref=e536]
+        - paragraph [ref=e537]: Disponible como corresponsal en La Paz para asignaciones de prensa escrita, fotográfica y televisiva. Experiencia en coberturas políticas, sociales, culturales y de conflictos. Crónica inmediata y desplazamiento a todo el territorio boliviano.
+        - generic [ref=e538]:
+          - generic [ref=e539]: Foto y video para agencias
+          - generic [ref=e544]: Cobertura en todo Bolivia
+        - generic [ref=e549]:
+          - button "Contratar Cobertura" [ref=e550] [cursor=pointer]
+          - button "Solicitar Cotización" [ref=e551] [cursor=pointer]
+      - generic [ref=e557]:
+        - generic [ref=e558]:
+          - text: Apuntes de Rodaje
+          - heading "Lo que aprendo grabando" [level=2] [ref=e559]
+          - paragraph [ref=e560]: Técnica, equipo, edición y decisiones de rodaje explicadas con casos reales de producción en Bolivia.
+        - generic [ref=e561]:
+          - 'button "Black Friday gaming 2026: detecta descuentos reales 2026-11-28 Tecnología y Creación Black Friday gaming 2026: detecta descuentos reales" [ref=e562] [cursor=pointer]':
+            - 'img "Black Friday gaming 2026: detecta descuentos reales" [ref=e564]'
+            - generic [ref=e565]:
+              - generic [ref=e566]:
+                - generic [ref=e567]: 2026-11-28
+                - generic [ref=e570]: Tecnología y Creación
+              - 'heading "Black Friday gaming 2026: detecta descuentos reales" [level=3] [ref=e571]'
+          - 'button "Periféricos gamer en Black Friday 2026: qué mirar antes de pagar 2026-11-28 Tecnología y Creación Periféricos gamer en Black Friday 2026: qué mirar antes de pagar" [ref=e572] [cursor=pointer]':
+            - 'img "Periféricos gamer en Black Friday 2026: qué mirar antes de pagar" [ref=e574]'
+            - generic [ref=e575]:
+              - generic [ref=e576]:
+                - generic [ref=e577]: 2026-11-28
+                - generic [ref=e580]: Tecnología y Creación
+              - 'heading "Periféricos gamer en Black Friday 2026: qué mirar antes de pagar" [level=3] [ref=e581]'
+          - button "Consolas y portátiles gaming en Black Friday 2026 2026-11-28 Tecnología y Creación Consolas y portátiles gaming en Black Friday 2026" [ref=e582] [cursor=pointer]:
+            - img "Consolas y portátiles gaming en Black Friday 2026" [ref=e584]
+            - generic [ref=e585]:
+              - generic [ref=e586]:
+                - generic [ref=e587]: 2026-11-28
+                - generic [ref=e590]: Tecnología y Creación
+              - heading "Consolas y portátiles gaming en Black Friday 2026" [level=3] [ref=e591]
+          - 'button "Motion graphics con agentes de IA: por dónde empezar 2026-11-21 Tutoriales Motion graphics con agentes de IA: por dónde empezar" [ref=e592] [cursor=pointer]':
+            - 'img "Motion graphics con agentes de IA: por dónde empezar" [ref=e594]'
+            - generic [ref=e595]:
+              - generic [ref=e596]:
+                - generic [ref=e597]: 2026-11-21
+                - generic [ref=e600]: Tutoriales
+              - 'heading "Motion graphics con agentes de IA: por dónde empezar" [level=3] [ref=e601]'
+  - contentinfo [ref=e603]:
+    - generic [ref=e604]:
+      - generic [ref=e605]:
+        - generic [ref=e606]:
+          - button "FT Guzmán" [ref=e607] [cursor=pointer]:
+            - generic [ref=e608]: FT
+            - generic [ref=e609]: Guzmán
+          - paragraph [ref=e610]: Realizador audiovisual y camarógrafo boliviano con más de 15 años capturando momentos históricos, documentales culturales y coberturas periodísticas en alta fidelidad.
+          - generic [ref=e611]:
+            - link "LinkedIn" [ref=e612] [cursor=pointer]:
+              - /url: https://www.linkedin.com/in/freddyticonaguzman
+            - link "X (Twitter)" [ref=e617] [cursor=pointer]:
+              - /url: https://x.com/Freddy_21407
+            - link "Email" [ref=e621] [cursor=pointer]:
+              - /url: mailto:freddyticona62@gmail.com
+        - generic [ref=e625]:
+          - heading "Navegación" [level=3] [ref=e626]
+          - list [ref=e627]:
+            - listitem [ref=e628]:
+              - button "Inicio" [ref=e629] [cursor=pointer]
+            - listitem [ref=e630]:
+              - button "Sobre Mí" [ref=e631] [cursor=pointer]
+            - listitem [ref=e632]:
+              - button "Portafolio" [ref=e633] [cursor=pointer]
+            - listitem [ref=e634]:
+              - button "CV / Trayectoria" [ref=e635] [cursor=pointer]
+            - listitem [ref=e636]:
+              - button "Blog" [ref=e637] [cursor=pointer]
+            - listitem [ref=e638]:
+              - button "Contacto" [ref=e639] [cursor=pointer]
+        - generic [ref=e640]:
+          - heading "Contacto" [level=4] [ref=e641]
+          - list [ref=e642]:
+            - listitem [ref=e643]:
+              - generic [ref=e647]: La Paz, Bolivia
+            - listitem [ref=e648]:
+              - link "+591 62408420" [ref=e651] [cursor=pointer]:
+                - /url: https://wa.me/59162408420
+            - listitem [ref=e652]:
+              - link "freddyticona62@gmail.com" [ref=e656] [cursor=pointer]:
+                - /url: mailto:freddyticona62@gmail.com
+      - generic [ref=e657]:
+        - generic [ref=e658]:
+          - paragraph [ref=e659]: © 2026 Freddy Ticona Guzmán. Todos los derechos reservados.
+          - paragraph [ref=e660]: Desarrollado con alto estándar estético en React.
+        - button "Volver arriba" [ref=e662] [cursor=pointer]
+      - link [ref=e667] [cursor=pointer]:
+        - /url: https://letsencrypt.org/
+        - generic [ref=e673]:
+          - paragraph [ref=e674]: Conexión Segura
+          - paragraph [ref=e675]: SSL/TLS · Let's Encrypt · 256-bit
+      - generic [ref=e676]:
+        - generic [ref=e677]: GDPR Compliant
+        - generic [aria-hidden] [ref=e681]: "|"
+        - generic [ref=e682]: Ley N° 164 Bolivia
+        - generic [aria-hidden] [ref=e686]: "|"
+        - generic [ref=e687]: Datos protegidos
+      - button "Política de Privacidad y Cookies" [ref=e692] [cursor=pointer]
+      - button "Admin" [ref=e697] [cursor=pointer]
+  - button "Abrir chat de WhatsApp" [ref=e699]
+  - button "Asistente Virtual" [ref=e703] [cursor=pointer]
+  - button "Volver arriba" [ref=e728] [cursor=pointer]
+  - generic [ref=e708]:
+    - generic [ref=e712]:
+      - paragraph [ref=e713]:
+        - text: Usamos cookies propias y de terceros (Google Analytics) para mejorar tu experiencia y analizar el tráfico del sitio. Cumplimos con el
+        - strong [ref=e714]: Reglamento General de Protección de Datos (GDPR)
+        - text: de la UE y la
+        - strong [ref=e715]: Ley N° 164 de Protección de Datos Personales
+        - text: de Bolivia. No almacenamos información personal sensible.
+      - button "Ver política de privacidad" [ref=e716] [cursor=pointer]
+    - generic [ref=e720]:
+      - button "Rechazar" [ref=e721] [cursor=pointer]
+      - button "Personalizar" [ref=e722] [cursor=pointer]
+      - button "Aceptar" [ref=e723] [cursor=pointer]

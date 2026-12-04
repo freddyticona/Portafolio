@@ -1,0 +1,455 @@
+- generic [ref=f4e5]:
+  - link "Saltar al contenido principal" [ref=f4e6] [cursor=pointer]:
+    - /url: "#main-content"
+  - navigation "Navegación principal" [ref=f4e7]:
+    - generic [ref=f4e9]:
+      - button "Ir a inicio" [ref=f4e10] [cursor=pointer]:
+        - generic [aria-hidden] [ref=f4e11]: FT
+        - generic [ref=f4e12]:
+          - generic [ref=f4e13]: Freddy Ticona
+          - generic [ref=f4e14]: Realizador Audiovisual
+      - generic [ref=f4e15]:
+        - button "Activar modo cine" [ref=f4e16]
+        - button "Cambiar a inglés" [ref=f4e19]:
+          - generic [ref=f4e23]: EN
+        - button "Abrir menú" [ref=f4e24]
+  - main [ref=f4e26]:
+    - generic [ref=f4e164]:
+      - progressbar "Progreso de lectura" [ref=f4e620]
+      - generic [ref=f4e165]:
+        - button "FB" [ref=f4e166] [cursor=pointer]
+        - button "X" [ref=f4e170] [cursor=pointer]
+        - button "WA" [ref=f4e174] [cursor=pointer]
+        - button "IN" [ref=f4e178] [cursor=pointer]
+        - button "URL" [ref=f4e184] [cursor=pointer]
+      - article [ref=f4e189]:
+        - generic [ref=f4e190]:
+          - button "Volver al listado de artículos" [ref=f4e191] [cursor=pointer]
+          - button "Copiar enlace" [ref=f4e196] [cursor=pointer]
+        - navigation "Breadcrumb" [ref=f4e204]:
+          - button "Inicio" [ref=f4e205] [cursor=pointer]
+          - generic [ref=f4e212]: Guías y Trámites
+          - generic [ref=f4e215]: Cómo sacar la Licencia de Conducir en Bolivia 2026 — Requisitos, costos y categorías
+        - generic [ref=f4e216]:
+          - generic [ref=f4e217]:
+            - generic [ref=f4e218]: Guías y Trámites
+            - generic [ref=f4e219]: 24 de julio de 2026
+            - generic [ref=f4e222]: Por Freddy Ticona
+            - generic [ref=f4e226]: 4 min
+            - generic [ref=f4e230]: 1 lectura
+          - heading "Cómo sacar la Licencia de Conducir en Bolivia 2026 — Requisitos, costos y categorías" [level=1] [ref=f4e234]
+          - paragraph [ref=f4e235]: Guía completa para obtener o renovar tu licencia de conducir en Bolivia. Categorías (A, B, C, D, E, F), requisitos actualizados, costos por categoría, paso a paso de los exámenes médicos, psicológicos, escrito y práctico, y todo sobre el nuevo sistema SEGIP.
+          - 'figure "Crédito: Circulación vehicular en La Paz, Bolivia. Foto: Wikimedia Commons (CC BY-SA)" [ref=f4e236]':
+            - img "Cómo sacar la Licencia de Conducir en Bolivia 2026 — Requisitos, costos y categorías" [ref=f4e238]
+        - generic [ref=f4e243]:
+          - generic [ref=f4e244]: En 3 puntos
+          - list [ref=f4e249]:
+            - listitem [ref=f4e250]:
+              - generic [ref=f4e251]: "01"
+              - generic [ref=f4e252]: Es emitida por el SEGIP (Servicio General de Identificación Personal) desde la transferencia de competencias de las antiguas alcaldías.
+            - listitem [ref=f4e253]:
+              - generic [ref=f4e254]: "02"
+              - generic [ref=f4e255]: Reúne los documentos según la categoría que deseas tramitar 2.
+            - listitem [ref=f4e256]:
+              - generic [ref=f4e257]: "03"
+              - generic [ref=f4e258]: Paga en el Banco Unión el monto correspondiente a tu categoría 3.
+          - generic [ref=f4e259]:
+            - link "Aplícalo a tu marca" [ref=f4e260] [cursor=pointer]:
+              - /url: /servicios
+            - generic [ref=f4e264]: Desde Bs. 300 (reel) · Bs. 450 (cobertura fotográfica) · Bs. 650 (cápsula)
+        - generic [ref=f4e265]:
+          - 'heading "Guía Completa: Licencia de Conducir Bolivia 2026" [level=3] [ref=f4e621]'
+          - paragraph [ref=f4e622]:
+            - strong [ref=f4e623]: "Resumen rápido (2026):"
+          - table [ref=f4e624]:
+            - rowgroup [ref=f4e625]:
+              - row [ref=f4e626]:
+                - columnheader "Dato" [ref=f4e627]
+                - columnheader "Detalle" [ref=f4e628]
+            - rowgroup [ref=f4e629]:
+              - row [ref=f4e630]:
+                - cell [ref=f4e631]:
+                  - strong [ref=f4e632]: Costo
+                - cell "Bs 150 a Bs 600 según categoría" [ref=f4e633]
+              - row [ref=f4e634]:
+                - cell [ref=f4e635]:
+                  - strong [ref=f4e636]: Tiempo
+                - cell "Entrega en 10 a 30 días hábiles" [ref=f4e637]
+              - row [ref=f4e638]:
+                - cell [ref=f4e639]:
+                  - strong [ref=f4e640]: Vigencia
+                - cell "5 años" [ref=f4e641]
+              - row [ref=f4e642]:
+                - cell [ref=f4e643]:
+                  - strong [ref=f4e644]: Entidad
+                - cell "SEGIP" [ref=f4e645]
+              - row [ref=f4e646]:
+                - cell [ref=f4e647]:
+                  - strong [ref=f4e648]: Dónde se tramita
+                - cell "turnos.segip.gob.bo + oficinas SEGIP (pago en Banco Unión)" [ref=f4e649]
+          - paragraph [ref=f4e650]:
+            - text: La
+            - strong [ref=f4e651]: Licencia de Conducir
+            - text: es el documento oficial que autoriza a una persona a conducir vehículos motorizados en territorio boliviano. Es emitida por el
+            - strong [ref=f4e652]: SEGIP (Servicio General de Identificación Personal)
+            - text: desde la transferencia de competencias de las antiguas alcaldías.
+          - separator [ref=f4e653]
+          - heading "Categorías de licencia" [level=4] [ref=f4e654]
+          - table [ref=f4e655]:
+            - rowgroup [ref=f4e656]:
+              - row [ref=f4e657]:
+                - columnheader "Categoría" [ref=f4e658]
+                - columnheader "Vehículos autorizados" [ref=f4e659]
+                - columnheader "Edad mínima" [ref=f4e660]
+            - rowgroup [ref=f4e661]:
+              - row [ref=f4e662]:
+                - cell [ref=f4e663]:
+                  - strong [ref=f4e664]: Categoría A
+                - cell "Motocicletas hasta 200cc" [ref=f4e665]
+                - cell "16 años" [ref=f4e666]
+              - row [ref=f4e667]:
+                - cell [ref=f4e668]:
+                  - strong [ref=f4e669]: Categoría B
+                - cell "Automóviles, vagonetas, camionetas (hasta 4.5 ton)" [ref=f4e670]
+                - cell "18 años" [ref=f4e671]
+              - row [ref=f4e672]:
+                - cell [ref=f4e673]:
+                  - strong [ref=f4e674]: Categoría C
+                - cell "Transporte de pasajeros (microbuses, buses)" [ref=f4e675]
+                - cell "21 años" [ref=f4e676]
+              - row [ref=f4e677]:
+                - cell [ref=f4e678]:
+                  - strong [ref=f4e679]: Categoría D
+                - cell "Vehículos de emergencia y escolta" [ref=f4e680]
+                - cell "23 años" [ref=f4e681]
+              - row [ref=f4e682]:
+                - cell [ref=f4e683]:
+                  - strong [ref=f4e684]: Categoría E
+                - cell "Maquinaria pesada y agrícola" [ref=f4e685]
+                - cell "21 años" [ref=f4e686]
+              - row [ref=f4e687]:
+                - cell [ref=f4e688]:
+                  - strong [ref=f4e689]: Categoría F
+                - cell "Vehículos del Estado y Fuerzas Armadas" [ref=f4e690]
+                - cell "18 años" [ref=f4e691]
+          - separator [ref=f4e692]
+          - heading "Requisitos por categoría" [level=4] [ref=f4e693]
+          - paragraph [ref=f4e694]:
+            - strong [ref=f4e695]: "Categoría A (motos hasta 200cc):"
+          - list [ref=f4e696]:
+            - listitem [ref=f4e697]: Cédula de Identidad original y copia
+            - listitem [ref=f4e698]: Certificado de domicilio (original con no más de 90 días)
+            - listitem [ref=f4e699]: Certificado médico (visión, audición, reflejos)
+            - listitem [ref=f4e700]: Certificado psicológico
+            - listitem [ref=f4e701]: Aprobar examen escrito de normas de tránsito
+            - listitem [ref=f4e702]: Aprobar examen práctico de conducción
+            - listitem [ref=f4e703]: Dos fotografías 4x4 fondo blanco
+          - paragraph [ref=f4e704]:
+            - strong [ref=f4e705]: "Categoría B (automóviles):"
+          - list [ref=f4e706]:
+            - listitem [ref=f4e707]: Cédula de Identidad original y copia
+            - listitem [ref=f4e708]: Certificado de domicilio (con no más de 90 días)
+            - listitem [ref=f4e709]: Certificado médico integral
+            - listitem [ref=f4e710]: Certificado psicológico
+            - listitem [ref=f4e711]: Aprobar examen escrito de normas de tránsito y señalización
+            - listitem [ref=f4e712]: Aprobar examen práctico de conducción en circuito cerrado
+            - listitem [ref=f4e713]: Dos fotografías 4x4 fondo blanco
+            - listitem [ref=f4e714]: Pago en el Banco Unión
+          - paragraph [ref=f4e715]:
+            - strong [ref=f4e716]: "Categorías C, D, E (transporte pesado y pasajeros):"
+          - list [ref=f4e717]:
+            - listitem [ref=f4e718]: Todos los requisitos de la categoría B
+            - listitem [ref=f4e719]: Edad mínima según categoría
+            - listitem [ref=f4e720]: Experiencia previa de 2 años con categoría B (mínimo)
+            - listitem [ref=f4e721]: Curso de capacitación especializada (transporte de pasajeros o carga)
+            - listitem [ref=f4e722]: Examen psicológico más riguroso
+          - separator [ref=f4e723]
+          - heading "Costos actualizados (2026)" [level=4] [ref=f4e724]
+          - table [ref=f4e725]:
+            - rowgroup [ref=f4e726]:
+              - row [ref=f4e727]:
+                - columnheader "Categoría" [ref=f4e728]
+                - columnheader "Primera emisión" [ref=f4e729]
+                - columnheader "Renovación" [ref=f4e730]
+            - rowgroup [ref=f4e731]:
+              - row [ref=f4e732]:
+                - cell "A (motos)" [ref=f4e733]
+                - cell "Bs 150 — 200" [ref=f4e734]
+                - cell "Bs 100 — 150" [ref=f4e735]
+              - row [ref=f4e736]:
+                - cell "B (automóviles)" [ref=f4e737]
+                - cell "Bs 300 — 400" [ref=f4e738]
+                - cell "Bs 150 — 250" [ref=f4e739]
+              - row [ref=f4e740]:
+                - cell "C (transporte pasajeros)" [ref=f4e741]
+                - cell "Bs 450 — 550" [ref=f4e742]
+                - cell "Bs 250 — 350" [ref=f4e743]
+              - row [ref=f4e744]:
+                - cell "D (emergencia)" [ref=f4e745]
+                - cell "Bs 500 — 600" [ref=f4e746]
+                - cell "Bs 300 — 400" [ref=f4e747]
+              - row [ref=f4e748]:
+                - cell "E (maquinaria pesada)" [ref=f4e749]
+                - cell "Bs 400 — 500" [ref=f4e750]
+                - cell "Bs 250 — 350" [ref=f4e751]
+          - blockquote [ref=f4e752]:
+            - paragraph [ref=f4e753]: Los costos incluyen derechos de examen, certificados médico y psicológico, y emisión del documento. Montos referenciales.
+          - separator [ref=f4e754]
+          - heading "Paso a paso del trámite" [level=4] [ref=f4e755]
+          - list [ref=f4e756]:
+            - listitem [ref=f4e757]:
+              - strong [ref=f4e758]: Reúne los documentos
+              - text: según la categoría que deseas tramitar
+            - listitem [ref=f4e759]:
+              - strong [ref=f4e760]: Paga en el Banco Unión
+              - text: el monto correspondiente a tu categoría
+            - listitem [ref=f4e761]:
+              - strong [ref=f4e762]: Saca tu turno
+              - text: en
+              - link "turnos.segip.gob.bo" [ref=f4e763] [cursor=pointer]:
+                - /url: https://turnos.segip.gob.bo
+              - text: seleccionando "Licencia de Conducir"
+            - listitem [ref=f4e764]:
+              - strong [ref=f4e765]: Acude a la oficina SEGIP
+              - text: el día del turno con todos tus documentos
+            - listitem [ref=f4e766]:
+              - strong [ref=f4e767]: "Examen médico:"
+              - text: Te realizarán pruebas de visión, audición y reflejos
+            - listitem [ref=f4e768]:
+              - strong [ref=f4e769]: "Examen psicológico:"
+              - text: Evaluación de aptitudes psicomotrices
+            - listitem [ref=f4e770]:
+              - strong [ref=f4e771]: "Examen escrito:"
+              - text: Normas de tránsito y señalización (preguntas de opción múltiple)
+            - listitem [ref=f4e772]:
+              - strong [ref=f4e773]: "Examen práctico:"
+              - text: Conducción en circuito cerrado (categorías A y B)
+            - listitem [ref=f4e774]:
+              - strong [ref=f4e775]: Toma de fotografía y firma
+              - text: para la licencia
+            - listitem [ref=f4e776]:
+              - strong [ref=f4e777]: "Entrega:"
+              - text: 10 a 30 días hábiles en la misma oficina SEGIP
+          - separator [ref=f4e778]
+          - heading "Licencia por primera vez vs. renovación" [level=4] [ref=f4e779]
+          - paragraph [ref=f4e780]:
+            - strong [ref=f4e781]: "Primera vez:"
+          - list [ref=f4e782]:
+            - listitem [ref=f4e783]: Todos los exámenes (médico, psicológico, escrito, práctico)
+            - listitem [ref=f4e784]: "Vigencia: 5 años"
+          - paragraph [ref=f4e785]:
+            - strong [ref=f4e786]: "Renovación:"
+          - list [ref=f4e787]:
+            - listitem [ref=f4e788]: Solo exámenes médico y psicológico (sin escrito ni práctico)
+            - listitem [ref=f4e789]: "Vigencia: 5 años adicionales"
+            - listitem [ref=f4e790]: Puedes renovar hasta 90 días antes del vencimiento
+          - separator [ref=f4e791]
+          - heading "Preguntas Frecuentes" [level=4] [ref=f4e792]
+          - paragraph [ref=f4e793]:
+            - strong [ref=f4e794]: ¿Puedo sacar mi licencia en cualquier departamento?
+            - text: Sí, el SEGIP tiene cobertura nacional. Puedes tramitar tu licencia en cualquier oficina del país.
+          - paragraph [ref=f4e795]:
+            - strong [ref=f4e796]: ¿Qué pasa si repruebo el examen escrito?
+            - text: Puedes volver a tomarlo después de 7 días hábiles. Algunas oficinas permiten reprogramar el examen sin costo adicional.
+          - paragraph [ref=f4e797]:
+            - strong [ref=f4e798]: ¿La licencia boliviana es válida en el extranjero?
+            - text: Depende del país. En países de la Comunidad Andina y Mercosur se acepta la licencia boliviana. Para otros destinos se recomienda obtener un Permiso Internacional de Conducir.
+          - paragraph [ref=f4e799]:
+            - strong [ref=f4e800]: ¿Qué hago si pierdo mi licencia?
+            - text: Debes solicitar un duplicado en SEGIP presentando denuncia policial, certificado de domicilio y pago en Banco Unión.
+          - paragraph [ref=f4e801]:
+            - strong [ref=f4e802]: ¿Los adultos mayores necesitan renovar?
+            - text: Sí. No hay exención para adultos mayores en licencias de conducir. Deben renovar cada 5 años con exámenes médicos.
+          - paragraph [ref=f4e803]:
+            - strong [ref=f4e804]: ¿Puedo manejar con licencia vencida?
+            - text: No. Conducir con licencia vencida es una infracción que puede resultar en multa y retención del vehículo.
+          - separator [ref=f4e805]
+          - blockquote [ref=f4e806]:
+            - paragraph [ref=f4e807]: Esta guía fue actualizada en julio de 2026. Los costos y requisitos pueden variar. Verifica siempre en el sitio oficial del SEGIP.
+        - complementary [ref=f4e453]:
+          - generic [ref=f4e454]: Recomendado para ti
+          - generic [ref=f4e458]:
+            - heading "¿Necesitas contenido para tu institución?" [level=3] [ref=f4e459]
+            - paragraph [ref=f4e460]: Trabajo de forma personalizada en La Paz y todo Bolivia. Cotiza cápsulas y difusión con precios claros y entrega en 3 a 5 días.
+          - generic [ref=f4e461]:
+            - link "Cotizar cápsulas y difusión" [ref=f4e462] [cursor=pointer]:
+              - /url: /servicios/plan-capsulas-difusion
+            - link "Ver todos los servicios →" [ref=f4e465] [cursor=pointer]:
+              - /url: /servicios
+          - paragraph [ref=f4e466]: "Relacionado con: Guías y Trámites"
+        - generic [ref=f4e467]:
+          - generic [ref=f4e468]: "Etiquetas:"
+          - generic [ref=f4e469]: Guías y Trámites
+        - generic [ref=f4e471]:
+          - heading "Comentarios" [level=3] [ref=f4e472]
+          - button "Mostrar" [ref=f4e475] [cursor=pointer]
+        - generic [ref=f4e478]:
+          - heading "Lo Más Leído" [level=3] [ref=f4e479]
+          - generic [ref=f4e483]:
+            - 'button "01 Bolivia en el espejo del mundo: reflexión comparativa sobre cultura audiovisual y periodismo 1 lectura" [ref=f4e484] [cursor=pointer]':
+              - generic [ref=f4e485]:
+                - generic [ref=f4e486]: "01"
+                - generic [ref=f4e487]:
+                  - 'heading "Bolivia en el espejo del mundo: reflexión comparativa sobre cultura audiovisual y periodismo" [level=4] [ref=f4e488]'
+                  - generic [ref=f4e489]: 1 lectura
+            - button "02 Cómo sacar la Cédula de Identidad en Bolivia 2026 — Requisitos, costos y pasos en SEGIP 1 lectura" [ref=f4e492] [cursor=pointer]:
+              - generic [ref=f4e493]:
+                - generic [ref=f4e494]: "02"
+                - generic [ref=f4e495]:
+                  - heading "Cómo sacar la Cédula de Identidad en Bolivia 2026 — Requisitos, costos y pasos en SEGIP" [level=4] [ref=f4e496]
+                  - generic [ref=f4e497]: 1 lectura
+            - button "03 SOAT 2026 en Bolivia — Precios, cómo comprarlo, requisitos y multas 1 lectura" [ref=f4e500] [cursor=pointer]:
+              - generic [ref=f4e501]:
+                - generic [ref=f4e502]: "03"
+                - generic [ref=f4e503]:
+                  - heading "SOAT 2026 en Bolivia — Precios, cómo comprarlo, requisitos y multas" [level=4] [ref=f4e504]
+                  - generic [ref=f4e505]: 1 lectura
+            - button "04 Cómo sacar la Licencia de Conducir en Bolivia 2026 — Requisitos, costos y categorías 1 lectura" [ref=f4e508] [cursor=pointer]:
+              - generic [ref=f4e509]:
+                - generic [ref=f4e510]: "04"
+                - generic [ref=f4e511]:
+                  - heading "Cómo sacar la Licencia de Conducir en Bolivia 2026 — Requisitos, costos y categorías" [level=4] [ref=f4e512]
+                  - generic [ref=f4e513]: 1 lectura
+            - button "05 Cómo sacar el Pasaporte Boliviano 2026 — Requisitos, costos y tiempos de entrega 1 lectura" [ref=f4e516] [cursor=pointer]:
+              - generic [ref=f4e517]:
+                - generic [ref=f4e518]: "05"
+                - generic [ref=f4e519]:
+                  - heading "Cómo sacar el Pasaporte Boliviano 2026 — Requisitos, costos y tiempos de entrega" [level=4] [ref=f4e520]
+                  - generic [ref=f4e521]: 1 lectura
+        - generic [ref=f4e524]:
+          - heading "Artículos Relacionados" [level=3] [ref=f4e525]
+          - generic [ref=f4e528]:
+            - button [ref=f4e529] [cursor=pointer]:
+              - img "Cómo sacar la Cédula de Identidad en Bolivia 2026 — Requisitos, costos y pasos en SEGIP" [ref=f4e531]
+              - generic [ref=f4e532]:
+                - text: Guías y Trámites
+                - heading "Cómo sacar la Cédula de Identidad en Bolivia 2026 — Requisitos, costos y pasos en SEGIP" [level=4] [ref=f4e533]
+                - paragraph [ref=f4e534]: Guía completa y actualizada para obtener o renovar tu cédula de identidad boliviana en 2026. Requisitos, costos oficiales, paso a paso del trámite presencial, horarios, oficinas SEGIP y cómo activar la cédula digital desde tu celular.
+                - generic [ref=f4e535]: 24 jul1
+            - button [ref=f4e541] [cursor=pointer]:
+              - img "SOAT 2026 en Bolivia — Precios, cómo comprarlo, requisitos y multas" [ref=f4e543]
+              - generic [ref=f4e544]:
+                - text: Guías y Trámites
+                - heading "SOAT 2026 en Bolivia — Precios, cómo comprarlo, requisitos y multas" [level=4] [ref=f4e545]
+                - paragraph [ref=f4e546]: Guía completa del Seguro Obligatorio de Accidentes de Tránsito (SOAT) en Bolivia para 2026. Precios actualizados por tipo de vehículo, dónde comprarlo, documentos necesarios, multas por no tenerlo y cómo verificar tu póliza en línea.
+                - generic [ref=f4e547]: 24 jul1
+            - button [ref=f4e553] [cursor=pointer]:
+              - img "Cómo sacar el Pasaporte Boliviano 2026 — Requisitos, costos y tiempos de entrega" [ref=f4e555]
+              - generic [ref=f4e556]:
+                - text: Guías y Trámites
+                - heading "Cómo sacar el Pasaporte Boliviano 2026 — Requisitos, costos y tiempos de entrega" [level=4] [ref=f4e557]
+                - paragraph [ref=f4e558]: Guía completa para obtener o renovar tu pasaporte boliviano. Tipos de pasaporte (ordinario, emergencia), requisitos actualizados, costos oficiales, paso a paso del trámite en SEGIP, tiempos de entrega y cómo consultar el estado de tu solicitud.
+                - generic [ref=f4e559]: 24 jul1
+        - generic [ref=f4e565]:
+          - img "Freddy Ticona Guzmán" [ref=f4e566]
+          - generic [ref=f4e567]:
+            - paragraph [ref=f4e568]: Sobre el autor
+            - paragraph [ref=f4e569]: Freddy Ticona Guzmán
+            - paragraph [ref=f4e570]: Camarógrafo y realizador audiovisual en La Paz, Bolivia. Más de 15 años en televisión, documentales y cobertura periodística. Premio Nacional Eduardo Abaroa 2017.
+            - generic [ref=f4e571]:
+              - link "Trayectoria" [ref=f4e572] [cursor=pointer]:
+                - /url: /sobre-mi
+              - link "Portafolio" [ref=f4e573] [cursor=pointer]:
+                - /url: /portafolio
+              - link "Servicios" [ref=f4e574] [cursor=pointer]:
+                - /url: /servicios
+              - link "Contactar" [ref=f4e575] [cursor=pointer]:
+                - /url: /contacto
+              - generic [ref=f4e579]: "Actualizado: 24 de julio de 2026"
+        - generic [ref=f4e580]:
+          - generic [ref=f4e581]:
+            - text: Producción audiovisual
+            - heading "¿Necesitas algo así para tu proyecto?" [level=3] [ref=f4e582]
+            - paragraph [ref=f4e583]: Grabación multicámara, edición, corrección de color y entrega final. Más de 15 años produciendo en La Paz, El Alto y todo Bolivia.
+          - generic [ref=f4e584]:
+            - link "Cotizar por WhatsApp" [ref=f4e585] [cursor=pointer]:
+              - /url: https://wa.me/59162408420?text=Hola%20Freddy%2C%20le%C3%AD%20tu%20art%C3%ADculo%20sobre%20%22C%C3%B3mo%20sacar%20la%20Licencia%20de%20Conducir%20en%20Bolivia%202026%20%E2%80%94%20Requisitos%2C%20costos%20y%20categor%C3%ADas%22%20y%20quiero%20cotizar%20un%20proyecto%20audiovisual.
+            - button "Ver servicios y precios" [ref=f4e588] [cursor=pointer]
+            - button "Reservar fecha" [ref=f4e589] [cursor=pointer]
+        - generic [ref=f4e590]:
+          - generic [ref=f4e591]:
+            - heading "¿Te gustó este artículo?" [level=3] [ref=f4e592]
+            - paragraph [ref=f4e595]: Recibí notificaciones cuando publique nuevos artículos sobre producción audiovisual, documentales y técnicas de rodaje.
+          - generic [ref=f4e596]:
+            - generic [ref=f4e597]:
+              - textbox "Correo electrónico para suscribirse" [ref=f4e598]:
+                - /placeholder: tu@email.com
+              - button "Suscribirme" [ref=f4e599] [cursor=pointer]
+            - paragraph [ref=f4e603]: Sin spam. Máximo 1 correo al mes y podés darte de baja respondiendo "baja".
+        - button "Volver al listado de artículos" [ref=f4e607] [cursor=pointer]
+      - button "Volver arriba" [ref=f4e808] [cursor=pointer]
+  - contentinfo [ref=f4e50]:
+    - generic [ref=f4e51]:
+      - generic [ref=f4e52]:
+        - generic [ref=f4e53]:
+          - button "Ir a inicio" [ref=f4e54] [cursor=pointer]:
+            - generic [ref=f4e55]: FT
+            - generic [ref=f4e56]: Guzmán
+          - paragraph [ref=f4e57]: Realizador audiovisual y camarógrafo boliviano con más de 15 años capturando momentos históricos, documentales culturales y coberturas periodísticas en alta fidelidad.
+          - generic [ref=f4e58]:
+            - link "LinkedIn" [ref=f4e59] [cursor=pointer]:
+              - /url: https://www.linkedin.com/in/freddyticonaguzman
+            - link "X (Twitter)" [ref=f4e64] [cursor=pointer]:
+              - /url: https://x.com/Freddy_21407
+            - link "Email" [ref=f4e68] [cursor=pointer]:
+              - /url: mailto:freddyticona62@gmail.com
+        - generic [ref=f4e72]:
+          - heading "Navegación" [level=4] [ref=f4e73]
+          - list [ref=f4e74]:
+            - listitem [ref=f4e75]:
+              - button "Inicio" [ref=f4e76] [cursor=pointer]
+            - listitem [ref=f4e77]:
+              - button "Sobre Mí" [ref=f4e78] [cursor=pointer]
+            - listitem [ref=f4e79]:
+              - button "Portafolio" [ref=f4e80] [cursor=pointer]
+            - listitem [ref=f4e81]:
+              - button "CV / Trayectoria" [ref=f4e82] [cursor=pointer]
+            - listitem [ref=f4e83]:
+              - button "Blog" [ref=f4e84] [cursor=pointer]
+            - listitem [ref=f4e85]:
+              - button "Contacto" [ref=f4e86] [cursor=pointer]
+        - generic [ref=f4e87]:
+          - heading "Contacto" [level=4] [ref=f4e88]
+          - list [ref=f4e89]:
+            - listitem [ref=f4e90]:
+              - generic [ref=f4e94]: La Paz, Bolivia
+            - listitem [ref=f4e95]:
+              - link "+591 62408420" [ref=f4e98] [cursor=pointer]:
+                - /url: https://wa.me/59162408420
+            - listitem [ref=f4e99]:
+              - link "freddyticona62@gmail.com" [ref=f4e103] [cursor=pointer]:
+                - /url: mailto:freddyticona62@gmail.com
+      - generic [ref=f4e104]:
+        - generic [ref=f4e105]:
+          - paragraph [ref=f4e106]: © 2026 Freddy Ticona Guzmán. Todos los derechos reservados.
+          - paragraph [ref=f4e107]: Desarrollado con alto estándar estético en React.
+        - button "Volver arriba" [ref=f4e109] [cursor=pointer]
+      - link [ref=f4e114] [cursor=pointer]:
+        - /url: https://letsencrypt.org/
+        - generic [ref=f4e120]:
+          - paragraph [ref=f4e121]: Conexión Segura
+          - paragraph [ref=f4e122]: SSL/TLS · Let's Encrypt · 256-bit
+      - generic [ref=f4e123]:
+        - generic [ref=f4e124]: GDPR Compliant
+        - generic [aria-hidden] [ref=f4e128]: "|"
+        - generic [ref=f4e129]: Ley N° 164 Bolivia
+        - generic [aria-hidden] [ref=f4e133]: "|"
+        - generic [ref=f4e134]: Datos protegidos
+      - button "Política de Privacidad y Cookies" [ref=f4e139] [cursor=pointer]
+      - button "Admin" [ref=f4e144] [cursor=pointer]
+  - button "Abrir chat de WhatsApp" [ref=f4e613]
+  - button "Asistente Virtual" [ref=f4e617] [cursor=pointer]
+  - button "Scroll to top" [ref=f4e811] [cursor=pointer]
+  - generic [ref=f4e147]:
+    - generic [ref=f4e149]:
+      - paragraph [ref=f4e150]:
+        - text: Usamos cookies propias y de terceros (Google Analytics) para mejorar tu experiencia y analizar el tráfico del sitio. Cumplimos con el
+        - strong [ref=f4e151]: Reglamento General de Protección de Datos (GDPR)
+        - text: de la UE y la
+        - strong [ref=f4e152]: Ley N° 164 de Protección de Datos Personales
+        - text: de Bolivia. No almacenamos información personal sensible.
+      - button "Ver política de privacidad" [ref=f4e153] [cursor=pointer]
+    - generic [ref=f4e157]:
+      - button "Rechazar" [ref=f4e158] [cursor=pointer]
+      - button "Personalizar" [ref=f4e159] [cursor=pointer]
+      - button "Aceptar" [ref=f4e160] [cursor=pointer]

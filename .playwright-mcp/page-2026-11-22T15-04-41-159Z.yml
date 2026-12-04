@@ -1,0 +1,115 @@
+- generic [ref=f14e5]:
+  - link "Saltar al contenido principal" [ref=f14e6] [cursor=pointer]:
+    - /url: "#main-content"
+  - navigation "Navegación principal" [ref=f14e7]:
+    - generic [ref=f14e9]:
+      - button "Ir a inicio" [ref=f14e10] [cursor=pointer]:
+        - generic [aria-hidden] [ref=f14e11]: FT
+        - generic [ref=f14e12]:
+          - generic [ref=f14e13]: Freddy Ticona
+          - generic [ref=f14e14]: Realizador Audiovisual
+      - generic [ref=f14e15]:
+        - button "Activar modo cine" [ref=f14e16]
+        - button "Cambiar a inglés" [ref=f14e19]:
+          - generic [ref=f14e23]: EN
+        - button "Abrir menú" [ref=f14e24]
+  - main [ref=f14e26]:
+    - generic [ref=f14e28]:
+      - button "Volver a la tienda" [ref=f14e29]
+      - generic [ref=f14e32]:
+        - img "Pack de Guiones y Hooks Virales para Reels" [ref=f14e34]
+        - generic [ref=f14e35]:
+          - generic [ref=f14e36]: Producto digital
+          - heading "Pack de Guiones y Hooks Virales para Reels" [level=1] [ref=f14e40]
+          - paragraph [ref=f14e41]: 45 guiones listos para grabar con hooks que frenan el scroll, estructura de 3 actos y CTA. Incluye plantilla editable y ejemplos reales de campañas audiovisuales.
+          - generic [ref=f14e42]:
+            - generic [ref=f14e43]: Bs. 130
+            - generic [ref=f14e44]: ≈ USD 19
+          - generic [ref=f14e45]:
+            - link "Comprar online (internacional)" [ref=f14e46] [cursor=pointer]:
+              - /url: https://freddy.lemonsqueezy.com/checkout/buy/REPLACE_WITH_PRODUCT_ID
+            - link "Comprar por WhatsApp (Bolivia)" [ref=f14e51] [cursor=pointer]:
+              - /url: https://wa.me/59162408420?text=Hola%20Freddy%2C%20quiero%20comprar%20%22Pack%20de%20Guiones%20y%20Hooks%20Virales%20para%20Reels%22%20(Bs.%20130).%20%C2%BFC%C3%B3mo%20hago%20el%20pago%20en%20Bolivia%3F
+          - paragraph [ref=f14e54]: El enlace internacional usa checkout seguro (Lemon Squeezy / Gumroad / Stripe). Para pagos en Bolivia, escribe por WhatsApp y recibirás QR o datos de transferencia.
+      - generic [ref=f14e55]:
+        - heading "Qué incluye" [level=2] [ref=f14e56]
+        - list [ref=f14e57]:
+          - listitem [ref=f14e58]: 45 guiones de 15 a 40 segundos
+          - listitem [ref=f14e62]: "Hooks por categoría: impacto, curiosidad, controversia"
+          - listitem [ref=f14e66]: Plantilla editable en Notion y Google Docs
+          - listitem [ref=f14e70]: Checklist de grabación y edición
+  - contentinfo [ref=f14e74]:
+    - generic [ref=f14e75]:
+      - generic [ref=f14e76]:
+        - generic [ref=f14e77]:
+          - button "Ir a inicio" [ref=f14e78] [cursor=pointer]:
+            - generic [ref=f14e79]: FT
+            - generic [ref=f14e80]: Guzmán
+          - paragraph [ref=f14e81]: Realizador audiovisual y camarógrafo boliviano con más de 15 años capturando momentos históricos, documentales culturales y coberturas periodísticas en alta fidelidad.
+          - generic [ref=f14e82]:
+            - link "LinkedIn" [ref=f14e83] [cursor=pointer]:
+              - /url: https://www.linkedin.com/in/freddyticonaguzman
+            - link "X (Twitter)" [ref=f14e88] [cursor=pointer]:
+              - /url: https://x.com/Freddy_21407
+            - link "Email" [ref=f14e92] [cursor=pointer]:
+              - /url: mailto:freddyticona62@gmail.com
+        - generic [ref=f14e96]:
+          - heading "Navegación" [level=4] [ref=f14e97]
+          - list [ref=f14e98]:
+            - listitem [ref=f14e99]:
+              - button "Inicio" [ref=f14e100] [cursor=pointer]
+            - listitem [ref=f14e101]:
+              - button "Sobre Mí" [ref=f14e102] [cursor=pointer]
+            - listitem [ref=f14e103]:
+              - button "Portafolio" [ref=f14e104] [cursor=pointer]
+            - listitem [ref=f14e105]:
+              - button "CV / Trayectoria" [ref=f14e106] [cursor=pointer]
+            - listitem [ref=f14e107]:
+              - button "Blog" [ref=f14e108] [cursor=pointer]
+            - listitem [ref=f14e109]:
+              - button "Contacto" [ref=f14e110] [cursor=pointer]
+        - generic [ref=f14e111]:
+          - heading "Contacto" [level=4] [ref=f14e112]
+          - list [ref=f14e113]:
+            - listitem [ref=f14e114]:
+              - generic [ref=f14e118]: La Paz, Bolivia
+            - listitem [ref=f14e119]:
+              - link "+591 62408420" [ref=f14e122] [cursor=pointer]:
+                - /url: https://wa.me/59162408420
+            - listitem [ref=f14e123]:
+              - link "freddyticona62@gmail.com" [ref=f14e127] [cursor=pointer]:
+                - /url: mailto:freddyticona62@gmail.com
+      - generic [ref=f14e128]:
+        - generic [ref=f14e129]:
+          - paragraph [ref=f14e130]: © 2026 Freddy Ticona Guzmán. Todos los derechos reservados.
+          - paragraph [ref=f14e131]: Desarrollado con alto estándar estético en React.
+        - button "Volver arriba" [ref=f14e133] [cursor=pointer]
+      - link [ref=f14e138] [cursor=pointer]:
+        - /url: https://letsencrypt.org/
+        - generic [ref=f14e144]:
+          - paragraph [ref=f14e145]: Conexión Segura
+          - paragraph [ref=f14e146]: SSL/TLS · Let's Encrypt · 256-bit
+      - generic [ref=f14e147]:
+        - generic [ref=f14e148]: GDPR Compliant
+        - generic [aria-hidden] [ref=f14e152]: "|"
+        - generic [ref=f14e153]: Ley N° 164 Bolivia
+        - generic [aria-hidden] [ref=f14e157]: "|"
+        - generic [ref=f14e158]: Datos protegidos
+      - button "Política de Privacidad y Cookies" [ref=f14e163] [cursor=pointer]
+      - button "Admin" [ref=f14e168] [cursor=pointer]
+  - button "Abrir chat de WhatsApp" [ref=f14e170]
+  - button "Asistente Virtual"
+  - button "Scroll to top"
+  - generic [ref=f14e176]:
+    - generic [ref=f14e178]:
+      - paragraph [ref=f14e179]:
+        - text: Usamos cookies propias y de terceros (Google Analytics) para mejorar tu experiencia y analizar el tráfico del sitio. Cumplimos con el
+        - strong [ref=f14e180]: Reglamento General de Protección de Datos (GDPR)
+        - text: de la UE y la
+        - strong [ref=f14e181]: Ley N° 164 de Protección de Datos Personales
+        - text: de Bolivia. No almacenamos información personal sensible.
+      - button "Ver política de privacidad" [ref=f14e182] [cursor=pointer]
+    - generic [ref=f14e186]:
+      - button "Rechazar" [ref=f14e187] [cursor=pointer]
+      - button "Personalizar" [ref=f14e188] [cursor=pointer]
+      - button "Aceptar" [ref=f14e189] [cursor=pointer]

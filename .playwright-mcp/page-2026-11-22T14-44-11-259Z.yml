@@ -1,0 +1,155 @@
+- generic [ref=f15e5]:
+  - link "Saltar al contenido principal" [ref=f15e6] [cursor=pointer]:
+    - /url: "#main-content"
+  - navigation "Navegación principal" [ref=f15e7]:
+    - generic [ref=f15e9]:
+      - button "Ir a inicio" [ref=f15e10] [cursor=pointer]:
+        - generic [aria-hidden] [ref=f15e11]: FT
+        - generic [ref=f15e12]:
+          - generic [ref=f15e13]: Freddy Ticona
+          - generic [ref=f15e14]: Realizador Audiovisual
+      - generic [ref=f15e15]:
+        - button "Activar modo cine" [ref=f15e16]
+        - button "Cambiar a inglés" [ref=f15e19]:
+          - generic [ref=f15e23]: EN
+        - button "Abrir menú" [ref=f15e24]
+  - main [ref=f15e26]:
+    - generic [ref=f15e149]:
+      - button "Todos los servicios" [ref=f15e150]
+      - generic [ref=f15e153]:
+        - text: Servicio audiovisual en Bolivia
+        - heading "Reel / Video Vertical para Redes en La Paz, Bolivia" [level=1] [ref=f15e154]
+        - paragraph [ref=f15e155]: Grabación o edición de contenido vertical optimizado para Instagram Reels, TikTok y Facebook Stories. Incluye música, textos animados y subtítulos.
+        - generic [ref=f15e156]:
+          - generic [ref=f15e157]: Bs. 300
+          - generic [ref=f15e158]: / 1 reel vertical (15-60 seg)
+      - link "Cotizar por WhatsApp" [ref=f15e159] [cursor=pointer]:
+        - /url: https://wa.me/59162408420?text=Hola%20Freddy%2C%20me%20interesa%20Reel%20%2F%20Video%20Vertical%20para%20Redes%20(desde%20Bs.%20300).
+      - generic [ref=f15e162]:
+        - heading "Qué incluye" [level=2] [ref=f15e163]
+        - list [ref=f15e164]:
+          - listitem [ref=f15e165]: Formato vertical 9:16
+          - listitem [ref=f15e169]: Música con buen ritmo
+          - listitem [ref=f15e173]: Textos animados y subtítulos
+          - listitem [ref=f15e177]: Mensaje captado en los primeros 3 segundos
+          - listitem [ref=f15e181]: Listo para Instagram, TikTok y Facebook
+      - generic [ref=f15e185]:
+        - heading "Preguntas frecuentes" [level=2] [ref=f15e186]
+        - generic [ref=f15e187]:
+          - heading "¿Cuánto cuesta Reel / Video Vertical para Redes?" [level=3] [ref=f15e188]
+          - paragraph [ref=f15e189]: El precio base de Reel / Video Vertical para Redes es Bs. 300 (1 reel vertical (15-60 seg)). El costo final se confirma según el alcance del proyecto.
+        - generic [ref=f15e190]:
+          - heading "¿Qué incluye Reel / Video Vertical para Redes?" [level=3] [ref=f15e191]
+          - paragraph [ref=f15e192]: Formato vertical 9:16. Música con buen ritmo. Textos animados y subtítulos. Mensaje captado en los primeros 3 segundos. Listo para Instagram, TikTok y Facebook.
+        - generic [ref=f15e193]:
+          - heading "¿En qué ciudades ofreces este servicio?" [level=3] [ref=f15e194]
+          - paragraph [ref=f15e195]: Trabajo en La Paz y El Alto, y viajo a cualquier departamento de Bolivia para proyectos especiales con viáticos aparte.
+      - button "Solicitar cotización formal" [ref=f15e197]
+      - generic [ref=f15e201]:
+        - heading "Otros servicios" [level=2] [ref=f15e202]
+        - generic [ref=f15e203]:
+          - link "Video Historia de Vida" [ref=f15e204] [cursor=pointer]:
+            - /url: /servicios/video-historia-de-vida
+          - link "Cobertura de Evento" [ref=f15e205] [cursor=pointer]:
+            - /url: /servicios/cobertura-evento
+          - link "Video Noticioso / Cápsula Ágil" [ref=f15e206] [cursor=pointer]:
+            - /url: /servicios/video-noticioso
+          - link "Noticiero Corporativo" [ref=f15e207] [cursor=pointer]:
+            - /url: /servicios/noticiero-corporativo
+          - link "Reportaje Audiovisual de Impacto" [ref=f15e208] [cursor=pointer]:
+            - /url: /servicios/reportaje-impacto
+          - link "Edición de Material Preexistente" [ref=f15e209] [cursor=pointer]:
+            - /url: /servicios/edicion-preexistente
+          - link "Cobertura Fotográfica Profesional" [ref=f15e210] [cursor=pointer]:
+            - /url: /servicios/cobertura-fotografica
+          - link "Fotoreportaje de Impacto Social" [ref=f15e211] [cursor=pointer]:
+            - /url: /servicios/fotoreportaje-impacto
+          - link "Pack Mensual de Reels (8 piezas)" [ref=f15e212] [cursor=pointer]:
+            - /url: /servicios/pack-reels-mensual
+          - link "Animación con IA (pieza individual)" [ref=f15e213] [cursor=pointer]:
+            - /url: /servicios/animacion-ia
+          - link "Pack Animaciones IA para Campaña" [ref=f15e214] [cursor=pointer]:
+            - /url: /servicios/pack-animaciones-ia
+          - 'link "PLAN 1: Cápsulas y Difusión Rápida" [ref=f15e215] [cursor=pointer]':
+            - /url: /servicios/plan-capsulas-difusion
+          - 'link "PLAN 2: Cobertura e Historias de Impacto" [ref=f15e216] [cursor=pointer]':
+            - /url: /servicios/plan-cobertura-impacto
+          - 'link "PLAN 3: Campaña Audiovisual Completa" [ref=f15e217] [cursor=pointer]':
+            - /url: /servicios/plan-campana-completa
+          - 'link "PLAN 4: Redes Sociales + Animaciones IA" [ref=f15e218] [cursor=pointer]':
+            - /url: /servicios/plan-redes-animaciones
+  - contentinfo [ref=f15e33]:
+    - generic [ref=f15e34]:
+      - generic [ref=f15e35]:
+        - generic [ref=f15e36]:
+          - button "Ir a inicio" [ref=f15e37] [cursor=pointer]:
+            - generic [ref=f15e38]: FT
+            - generic [ref=f15e39]: Guzmán
+          - paragraph [ref=f15e40]: Realizador audiovisual y camarógrafo boliviano con más de 15 años capturando momentos históricos, documentales culturales y coberturas periodísticas en alta fidelidad.
+          - generic [ref=f15e41]:
+            - link "LinkedIn" [ref=f15e42] [cursor=pointer]:
+              - /url: https://www.linkedin.com/in/freddyticonaguzman
+            - link "X (Twitter)" [ref=f15e47] [cursor=pointer]:
+              - /url: https://x.com/Freddy_21407
+            - link "Email" [ref=f15e51] [cursor=pointer]:
+              - /url: mailto:freddyticona62@gmail.com
+        - generic [ref=f15e55]:
+          - heading "Navegación" [level=4] [ref=f15e56]
+          - list [ref=f15e57]:
+            - listitem [ref=f15e58]:
+              - button "Inicio" [ref=f15e59] [cursor=pointer]
+            - listitem [ref=f15e60]:
+              - button "Sobre Mí" [ref=f15e61] [cursor=pointer]
+            - listitem [ref=f15e62]:
+              - button "Portafolio" [ref=f15e63] [cursor=pointer]
+            - listitem [ref=f15e64]:
+              - button "CV / Trayectoria" [ref=f15e65] [cursor=pointer]
+            - listitem [ref=f15e66]:
+              - button "Blog" [ref=f15e67] [cursor=pointer]
+            - listitem [ref=f15e68]:
+              - button "Contacto" [ref=f15e69] [cursor=pointer]
+        - generic [ref=f15e70]:
+          - heading "Contacto" [level=4] [ref=f15e71]
+          - list [ref=f15e72]:
+            - listitem [ref=f15e73]:
+              - generic [ref=f15e77]: La Paz, Bolivia
+            - listitem [ref=f15e78]:
+              - link "+591 62408420" [ref=f15e81] [cursor=pointer]:
+                - /url: https://wa.me/59162408420
+            - listitem [ref=f15e82]:
+              - link "freddyticona62@gmail.com" [ref=f15e86] [cursor=pointer]:
+                - /url: mailto:freddyticona62@gmail.com
+      - generic [ref=f15e87]:
+        - generic [ref=f15e88]:
+          - paragraph [ref=f15e89]: © 2026 Freddy Ticona Guzmán. Todos los derechos reservados.
+          - paragraph [ref=f15e90]: Desarrollado con alto estándar estético en React.
+        - button "Volver arriba" [ref=f15e92] [cursor=pointer]
+      - link [ref=f15e97] [cursor=pointer]:
+        - /url: https://letsencrypt.org/
+        - generic [ref=f15e103]:
+          - paragraph [ref=f15e104]: Conexión Segura
+          - paragraph [ref=f15e105]: SSL/TLS · Let's Encrypt · 256-bit
+      - generic [ref=f15e106]:
+        - generic [ref=f15e107]: GDPR Compliant
+        - generic [aria-hidden] [ref=f15e111]: "|"
+        - generic [ref=f15e112]: Ley N° 164 Bolivia
+        - generic [aria-hidden] [ref=f15e116]: "|"
+        - generic [ref=f15e117]: Datos protegidos
+      - button "Política de Privacidad y Cookies" [ref=f15e122] [cursor=pointer]
+      - button "Admin" [ref=f15e127] [cursor=pointer]
+  - button "Abrir chat de WhatsApp" [ref=f15e220]
+  - button "Asistente Virtual" [ref=f15e224] [cursor=pointer]
+  - button "Scroll to top"
+  - generic [ref=f15e130]:
+    - generic [ref=f15e134]:
+      - paragraph [ref=f15e135]:
+        - text: Usamos cookies propias y de terceros (Google Analytics) para mejorar tu experiencia y analizar el tráfico del sitio. Cumplimos con el
+        - strong [ref=f15e136]: Reglamento General de Protección de Datos (GDPR)
+        - text: de la UE y la
+        - strong [ref=f15e137]: Ley N° 164 de Protección de Datos Personales
+        - text: de Bolivia. No almacenamos información personal sensible.
+      - button "Ver política de privacidad" [ref=f15e138] [cursor=pointer]
+    - generic [ref=f15e142]:
+      - button "Rechazar" [ref=f15e143] [cursor=pointer]
+      - button "Personalizar" [ref=f15e144] [cursor=pointer]
+      - button "Aceptar" [ref=f15e145] [cursor=pointer]

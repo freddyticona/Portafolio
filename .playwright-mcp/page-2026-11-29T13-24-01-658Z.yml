@@ -1,0 +1,301 @@
+- generic [ref=e3]:
+  - link "Saltar al contenido principal" [ref=e4] [cursor=pointer]:
+    - /url: "#main-content"
+  - navigation "Navegación principal" [ref=e5]:
+    - generic [ref=e7]:
+      - button "FT Freddy Ticona Realizador Audiovisual" [ref=e8] [cursor=pointer]:
+        - generic [ref=e9]: FT
+        - generic [ref=e10]:
+          - generic [ref=e11]: Freddy Ticona
+          - generic [ref=e12]: Realizador Audiovisual
+      - generic [ref=e13]:
+        - button "Inicio" [ref=e14]
+        - button "Sobre Mí" [ref=e16]
+        - button "Portafolio" [ref=e17]
+        - button "CV / Trayectoria" [ref=e18]
+        - 'button "Contenido: blog y guías" [ref=e20]': Contenido
+        - button "Servicios" [ref=e23]
+        - button "Tienda" [ref=e24]
+        - button "Reservas" [ref=e25]
+        - button "Contacto" [ref=e26]
+      - generic [ref=e27]:
+        - button "Activar modo cine" [ref=e28]
+        - button "EN — Cambiar a inglés" [ref=e31]:
+          - generic [ref=e35]: EN
+  - main [ref=e36]:
+    - generic [ref=e38]:
+      - generic [ref=e40]:
+        - generic [ref=e41]:
+          - img "Freddy Ticona en la consola de audio durante una transmisión" [ref=e42]
+          - img "Freddy Ticona junto a un colega frente a banderas de Bolivia" [ref=e43]
+          - img "Cámara en campo frente a tanques de gas" [ref=e44]
+          - img "Freddy Ticona en una cobertura en campo" [ref=e45]
+          - img "Freddy Ticona con su cámara a bordo de una embarcación" [ref=e46]
+        - generic [ref=e49]:
+          - generic [ref=e50]: Premio Eduardo Abaroa 2017
+          - generic [ref=e55]:
+            - heading "Freddy Ticona Guzmán" [level=1] [ref=e56]
+            - generic [ref=e58]:
+              - generic [ref=e59]: Camarógrafo • Realizador Audiovisual
+              - generic [ref=e60]: •
+              - generic [ref=e61]: +15 años de experiencia
+            - generic [ref=e62]:
+              - generic [ref=e63]: Certificado por
+              - generic [ref=e64]:
+                - img "Cisco" [ref=e65]
+                - img "Alura Latam" [ref=e66]
+                - img "Google Actívate" [ref=e67]
+                - img "Coursera" [ref=e68]
+          - generic [ref=e69]:
+            - generic [ref=e70]: Servicios
+            - link "Reel / Video Vertical para Redes Bs 300" [ref=e71] [cursor=pointer]:
+              - /url: /servicios/reel-vertical
+              - generic [ref=e72]: Reel / Video Vertical para Redes
+              - generic [ref=e73]: Bs 300
+            - link "Cobertura de Evento Bs 850" [ref=e74] [cursor=pointer]:
+              - /url: /servicios/cobertura-evento
+              - generic [ref=e75]: Cobertura de Evento
+              - generic [ref=e76]: Bs 850
+            - link "Reportaje Audiovisual de Impacto Bs 2200" [ref=e77] [cursor=pointer]:
+              - /url: /servicios/reportaje-impacto
+              - generic [ref=e78]: Reportaje Audiovisual de Impacto
+              - generic [ref=e79]: Bs 2200
+          - paragraph [ref=e80]: Capturando la esencia de Bolivia a través del lente. Documentales, televisión y contenido visual con impacto humano.
+          - generic [ref=e81]:
+            - button "Ver Portafolio" [ref=e82]
+            - button "Cotizar por WhatsApp" [ref=e87]
+            - button "Mi Trayectoria" [ref=e90]
+        - generic [ref=e91]: Explorar
+      - generic [ref=e98]:
+        - generic [ref=e99]:
+          - generic [ref=e100]: Presentación
+          - heading "Fidelidad Visual e Impacto Humano" [level=2] [ref=e101]
+        - paragraph [ref=e102]: Freddy Ticona Guzmán cuenta con más de una década y media recorriendo las laderas, valles, selvas y el Altiplano boliviano. Su lente no solo filma; documenta la riqueza social y las realidades políticas de Bolivia con la precisión técnica requerida por las principales televisoras nacionales.
+        - button "Saber más sobre su trayectoria" [ref=e103] [cursor=pointer]
+      - generic [ref=e109]:
+        - generic [ref=e110]:
+          - generic [ref=e111]: 15+
+          - generic [ref=e112]: Años de Experiencia
+        - generic [ref=e113]:
+          - generic [ref=e114]: 5+
+          - generic [ref=e115]: Canales de TV
+        - generic [ref=e116]:
+          - generic [ref=e117]: "4"
+          - generic [ref=e118]: Documentales Producidos
+        - generic [ref=e119]:
+          - generic [ref=e120]: "2017"
+          - generic [ref=e121]: Premios Nacionales
+      - generic [ref=e122]:
+        - generic [ref=e123]:
+          - text: Precios claros
+          - heading "Paquetes para empezar hoy" [level=2] [ref=e124]
+          - paragraph [ref=e125]: "Precio cerrado por producto entregado: grabación, edición, corrección de color y entrega final incluidos. Sin sorpresas."
+        - generic [ref=e126]:
+          - generic [ref=e127]:
+            - generic [ref=e128]:
+              - heading "Reel / Video Vertical para Redes" [level=3] [ref=e129]
+              - paragraph [ref=e130]: 1 reel vertical (15-60 seg)
+            - generic [ref=e131]: Bs. 300
+            - list [ref=e132]:
+              - listitem [ref=e133]: Formato vertical 9:16
+              - listitem [ref=e137]: Música con buen ritmo
+            - link "Reservar por WhatsApp" [ref=e141] [cursor=pointer]:
+              - /url: https://wa.me/59162408420?text=Hola%20Freddy%2C%20me%20interesa%20el%20servicio%20%22Reel%20%2F%20Video%20Vertical%20para%20Redes%22.%20%C2%BFPodemos%20coordinar%3F
+          - generic [ref=e144]:
+            - generic [ref=e145]:
+              - heading "Cobertura de Evento" [level=3] [ref=e146]
+              - paragraph [ref=e147]: video Full HD 1080p (2-3 min)
+            - generic [ref=e148]: Bs. 850
+            - list [ref=e149]:
+              - listitem [ref=e150]: 2 cámaras simultáneas (Nikon D5100)
+              - listitem [ref=e154]: Testimonios de participantes
+            - link "Reservar por WhatsApp" [ref=e158] [cursor=pointer]:
+              - /url: https://wa.me/59162408420?text=Hola%20Freddy%2C%20me%20interesa%20el%20servicio%20%22Cobertura%20de%20Evento%22.%20%C2%BFPodemos%20coordinar%3F
+          - generic [ref=e161]:
+            - generic [ref=e162]:
+              - heading "Reportaje Audiovisual de Impacto" [level=3] [ref=e163]
+              - paragraph [ref=e164]: video Full HD 1080p (3-5 min)
+            - generic [ref=e165]: Bs. 2.200
+            - list [ref=e166]:
+              - listitem [ref=e167]: Preproducción con guion narrativo
+              - listitem [ref=e171]: 2-3 entrevistas en profundidad
+            - link "Reservar por WhatsApp" [ref=e175] [cursor=pointer]:
+              - /url: https://wa.me/59162408420?text=Hola%20Freddy%2C%20me%20interesa%20el%20servicio%20%22Reportaje%20Audiovisual%20de%20Impacto%22.%20%C2%BFPodemos%20coordinar%3F
+        - button "Ver todos los servicios y precios" [ref=e179] [cursor=pointer]
+      - generic [ref=e182]:
+        - generic [ref=e183]:
+          - text: Nuestras Reflexiones
+          - heading "Últimas reflexiones desde el set" [level=2] [ref=e184]
+          - paragraph [ref=e185]: Detrás de cámaras, crónicas periodísticas y análisis técnico del acontecer audiovisual en Bolivia.
+        - generic [ref=e186]:
+          - 'link "Black Friday gaming 2026: detecta descuentos reales" [ref=e187] [cursor=pointer]':
+            - /url: /blog/black-friday-gaming-2026-como-aprovechar-descuentos
+            - generic [ref=e188]:
+              - generic [ref=e189]:
+                - generic [ref=e192]:
+                  - generic [ref=e193]: Tecnología y Creación
+                  - generic [ref=e194]: BLOG
+                - generic [ref=e195]: NUEVO
+              - generic [ref=e196]:
+                - generic [ref=e197]:
+                  - generic [ref=e198]: 2026-11-28
+                  - generic [ref=e201]: 4 min de lectura
+                - 'heading "Black Friday gaming 2026: detecta descuentos reales" [level=3] [ref=e205]'
+                - paragraph [ref=e206]: "Cómo distinguir una rebaja real de una inflada en Black Friday gamer: precio del fabricante, garantía en Bolivia y tres preguntas al vendedor."
+            - generic [ref=e207]: Leer Artículo
+          - 'link "Periféricos gamer en Black Friday 2026: qué mirar antes de pagar" [ref=e212] [cursor=pointer]':
+            - /url: /blog/perifericos-gamer-black-friday-2026-teclado-mouse-headset
+            - generic [ref=e213]:
+              - generic [ref=e214]:
+                - generic [ref=e217]:
+                  - generic [ref=e218]: Tecnología y Creación
+                  - generic [ref=e219]: BLOG
+                - generic [ref=e220]: NUEVO
+              - generic [ref=e221]:
+                - generic [ref=e222]:
+                  - generic [ref=e223]: 2026-11-28
+                  - generic [ref=e226]: 4 min de lectura
+                - 'heading "Periféricos gamer en Black Friday 2026: qué mirar antes de pagar" [level=3] [ref=e230]'
+                - paragraph [ref=e231]: "Mouse, teclado y audífono gamer en Black Friday: qué especificaciones importan, con modelos de Razer y SteelSeries y datos de sus fichas oficiales."
+            - generic [ref=e232]: Leer Artículo
+        - button "Ver Todos los Artículos" [ref=e238] [cursor=pointer]
+      - generic [ref=e239]:
+        - generic [ref=e240]:
+          - text: Trabajos Destacados
+          - heading "Proyectos Audiovisuales" [level=2] [ref=e241]
+          - paragraph [ref=e242]: Documentales, coberturas internacionales y producciones galardonadas.
+        - generic [ref=e243]:
+          - button "World Atomic Week 2025 — Foro Internacional de la Industria Nuclear (Moscú) 2025 • Cobertura Internacional World Atomic Week 2025 — Foro Internacional de la Industria Nuclear (Moscú)" [ref=e244] [cursor=pointer]:
+            - img "World Atomic Week 2025 — Foro Internacional de la Industria Nuclear (Moscú)" [ref=e246]
+            - generic [ref=e247]:
+              - generic [ref=e248]:
+                - generic [ref=e249]: "2025"
+                - generic [ref=e250]: •
+                - generic [ref=e251]: Cobertura Internacional
+              - heading "World Atomic Week 2025 — Foro Internacional de la Industria Nuclear (Moscú)" [level=3] [ref=e252]
+          - button "Médicos en el Tipnis — Galería de campo 2018 • Serie · Fotografía Médicos en el Tipnis — Galería de campo" [ref=e253] [cursor=pointer]:
+            - img "Médicos en el Tipnis — Galería de campo" [ref=e255]
+            - generic [ref=e256]:
+              - generic [ref=e257]:
+                - generic [ref=e258]: "2018"
+                - generic [ref=e259]: •
+                - generic [ref=e260]: Serie · Fotografía
+              - heading "Médicos en el Tipnis — Galería de campo" [level=3] [ref=e261]
+          - button "El placer de servir | Médico Elvis Corini Luna 2018 • Documental El placer de servir | Médico Elvis Corini Luna" [ref=e262] [cursor=pointer]:
+            - img "El placer de servir | Médico Elvis Corini Luna" [ref=e264]
+            - generic [ref=e265]:
+              - generic [ref=e266]:
+                - generic [ref=e267]: "2018"
+                - generic [ref=e268]: •
+                - generic [ref=e269]: Documental
+              - heading "El placer de servir | Médico Elvis Corini Luna" [level=3] [ref=e270]
+        - generic [ref=e271]:
+          - button "Ver Portafolio Completo" [ref=e272] [cursor=pointer]
+          - button "Ver Galería" [ref=e273] [cursor=pointer]
+      - generic [ref=e278]:
+        - generic [ref=e279]: Corresponsal de Prensa Independiente
+        - heading "Cobertura periodística freelance para medios y agencias internacionales" [level=2] [ref=e283]
+        - paragraph [ref=e284]: Disponible como corresponsal en La Paz para asignaciones de prensa escrita, fotográfica y televisiva. Experiencia en coberturas políticas, sociales, culturales y de conflictos. Crónica inmediata y desplazamiento a todo el territorio boliviano.
+        - generic [ref=e285]:
+          - generic [ref=e286]: Foto y video para agencias
+          - generic [ref=e291]: Cobertura en todo Bolivia
+        - generic [ref=e296]:
+          - button "Contratar Cobertura" [ref=e297] [cursor=pointer]
+          - button "Solicitar Cotización" [ref=e298] [cursor=pointer]
+      - generic [ref=e304]:
+        - generic [ref=e305]:
+          - text: Apuntes de Rodaje
+          - heading "Lo que aprendo grabando" [level=2] [ref=e306]
+          - paragraph [ref=e307]: Técnica, equipo, edición y decisiones de rodaje explicadas con casos reales de producción en Bolivia.
+        - generic [ref=e308]:
+          - 'button "Black Friday gaming 2026: detecta descuentos reales 2026-11-28 Tecnología y Creación Black Friday gaming 2026: detecta descuentos reales" [ref=e309] [cursor=pointer]':
+            - 'img "Black Friday gaming 2026: detecta descuentos reales" [ref=e311]'
+            - generic [ref=e312]:
+              - generic [ref=e313]:
+                - generic [ref=e314]: 2026-11-28
+                - generic [ref=e317]: Tecnología y Creación
+              - 'heading "Black Friday gaming 2026: detecta descuentos reales" [level=3] [ref=e318]'
+          - 'button "Periféricos gamer en Black Friday 2026: qué mirar antes de pagar 2026-11-28 Tecnología y Creación Periféricos gamer en Black Friday 2026: qué mirar antes de pagar" [ref=e319] [cursor=pointer]':
+            - 'img "Periféricos gamer en Black Friday 2026: qué mirar antes de pagar" [ref=e321]'
+            - generic [ref=e322]:
+              - generic [ref=e323]:
+                - generic [ref=e324]: 2026-11-28
+                - generic [ref=e327]: Tecnología y Creación
+              - 'heading "Periféricos gamer en Black Friday 2026: qué mirar antes de pagar" [level=3] [ref=e328]'
+          - button "Consolas y portátiles gaming en Black Friday 2026 2026-11-28 Tecnología y Creación Consolas y portátiles gaming en Black Friday 2026" [ref=e329] [cursor=pointer]:
+            - img "Consolas y portátiles gaming en Black Friday 2026" [ref=e331]
+            - generic [ref=e332]:
+              - generic [ref=e333]:
+                - generic [ref=e334]: 2026-11-28
+                - generic [ref=e337]: Tecnología y Creación
+              - heading "Consolas y portátiles gaming en Black Friday 2026" [level=3] [ref=e338]
+          - 'button "Motion graphics con agentes de IA: por dónde empezar 2026-11-21 Tutoriales Motion graphics con agentes de IA: por dónde empezar" [ref=e339] [cursor=pointer]':
+            - 'img "Motion graphics con agentes de IA: por dónde empezar" [ref=e341]'
+            - generic [ref=e342]:
+              - generic [ref=e343]:
+                - generic [ref=e344]: 2026-11-21
+                - generic [ref=e347]: Tutoriales
+              - 'heading "Motion graphics con agentes de IA: por dónde empezar" [level=3] [ref=e348]'
+        - button "Ver todos los artículos" [ref=e350] [cursor=pointer]
+  - contentinfo [ref=e352]:
+    - generic [ref=e353]:
+      - generic [ref=e354]:
+        - generic [ref=e355]:
+          - button "FT Guzmán" [ref=e356] [cursor=pointer]:
+            - generic [ref=e357]: FT
+            - generic [ref=e358]: Guzmán
+          - paragraph [ref=e359]: Realizador audiovisual y camarógrafo boliviano con más de 15 años capturando momentos históricos, documentales culturales y coberturas periodísticas en alta fidelidad.
+          - generic [ref=e360]:
+            - link "LinkedIn" [ref=e361] [cursor=pointer]:
+              - /url: https://www.linkedin.com/in/freddyticonaguzman
+            - link "X (Twitter)" [ref=e366] [cursor=pointer]:
+              - /url: https://x.com/Freddy_21407
+            - link "Email" [ref=e370] [cursor=pointer]:
+              - /url: mailto:freddyticona62@gmail.com
+        - generic [ref=e374]:
+          - heading "Navegación" [level=3] [ref=e375]
+          - list [ref=e376]:
+            - listitem [ref=e377]:
+              - button "Inicio" [ref=e378] [cursor=pointer]
+            - listitem [ref=e379]:
+              - button "Sobre Mí" [ref=e380] [cursor=pointer]
+            - listitem [ref=e381]:
+              - button "Portafolio" [ref=e382] [cursor=pointer]
+            - listitem [ref=e383]:
+              - button "CV / Trayectoria" [ref=e384] [cursor=pointer]
+            - listitem [ref=e385]:
+              - button "Blog" [ref=e386] [cursor=pointer]
+            - listitem [ref=e387]:
+              - button "Contacto" [ref=e388] [cursor=pointer]
+        - generic [ref=e389]:
+          - heading "Contacto" [level=4] [ref=e390]
+          - list [ref=e391]:
+            - listitem [ref=e392]:
+              - generic [ref=e396]: La Paz, Bolivia
+            - listitem [ref=e397]:
+              - link "+591 62408420" [ref=e400] [cursor=pointer]:
+                - /url: https://wa.me/59162408420
+            - listitem [ref=e401]:
+              - link "freddyticona62@gmail.com" [ref=e405] [cursor=pointer]:
+                - /url: mailto:freddyticona62@gmail.com
+      - generic [ref=e406]:
+        - generic [ref=e407]:
+          - paragraph [ref=e408]: © 2026 Freddy Ticona Guzmán. Todos los derechos reservados.
+          - paragraph [ref=e409]: Desarrollado con alto estándar estético en React.
+        - button "Volver arriba" [ref=e411] [cursor=pointer]
+      - link [ref=e416] [cursor=pointer]:
+        - /url: https://letsencrypt.org/
+        - generic [ref=e422]:
+          - paragraph [ref=e423]: Conexión Segura
+          - paragraph [ref=e424]: SSL/TLS · Let's Encrypt · 256-bit
+      - generic [ref=e425]:
+        - generic [ref=e426]: GDPR Compliant
+        - generic [aria-hidden] [ref=e430]: "|"
+        - generic [ref=e431]: Ley N° 164 Bolivia
+        - generic [aria-hidden] [ref=e435]: "|"
+        - generic [ref=e436]: Datos protegidos
+      - button "Política de Privacidad y Cookies" [ref=e441] [cursor=pointer]
+      - button "Admin" [ref=e446] [cursor=pointer]
+  - button "Abrir chat de WhatsApp" [ref=e448]
+  - button "Asistente Virtual" [ref=e452] [cursor=pointer]
+  - button "Scroll to top"

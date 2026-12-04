@@ -1,0 +1,141 @@
+- generic [ref=f12e5]:
+  - link "Saltar al contenido principal" [ref=f12e6] [cursor=pointer]:
+    - /url: "#main-content"
+  - navigation "Navegación principal" [ref=f12e7]:
+    - generic [ref=f12e9]:
+      - button "Ir a inicio" [ref=f12e10] [cursor=pointer]:
+        - generic [aria-hidden] [ref=f12e11]: FT
+        - generic [ref=f12e12]:
+          - generic [ref=f12e13]: Freddy Ticona
+          - generic [ref=f12e14]: Realizador Audiovisual
+      - generic [ref=f12e15]:
+        - button "Activar modo cine" [ref=f12e16]
+        - button "Cambiar a inglés" [ref=f12e19]:
+          - generic [ref=f12e23]: EN
+        - button "Abrir menú" [ref=f12e24]
+  - main [ref=f12e26]:
+    - generic [ref=f12e147]:
+      - generic [ref=f12e148]:
+        - text: Recursos listos para usar
+        - heading "Tienda Digital" [level=1] [ref=f12e149]
+        - paragraph [ref=f12e150]: Herramientas creadas a partir de mi trabajo real en televisión y documentales. Pago internacional o transferencia local en Bolivia.
+      - generic [ref=f12e151]:
+        - article [ref=f12e152]:
+          - link [ref=f12e153] [cursor=pointer]:
+            - /url: /tienda/pack-guiones-hooks-reels
+            - img "Pack de Guiones y Hooks Virales para Reels" [ref=f12e154]
+          - generic [ref=f12e155]:
+            - generic [ref=f12e156]:
+              - heading [level=2] [ref=f12e157]:
+                - link "Pack de Guiones y Hooks Virales para Reels" [ref=f12e158] [cursor=pointer]:
+                  - /url: /tienda/pack-guiones-hooks-reels
+              - generic [ref=f12e159]: Más vendido
+            - paragraph [ref=f12e160]: 45 guiones listos para grabar con hooks que frenan el scroll, estructura de 3 actos y CTA. Incluye plantilla editable y ejemplos reales de campañas audiovisuales.
+            - generic [ref=f12e161]:
+              - generic [ref=f12e162]: Bs. 130
+              - link "Ver detalles →" [ref=f12e163] [cursor=pointer]:
+                - /url: /tienda/pack-guiones-hooks-reels
+        - article [ref=f12e164]:
+          - link [ref=f12e165] [cursor=pointer]:
+            - /url: /tienda/pack-luts-cinematograficos
+            - img "Pack de LUTs Cinematográficos" [ref=f12e166]
+          - generic [ref=f12e167]:
+            - heading [level=2] [ref=f12e169]:
+              - link "Pack de LUTs Cinematográficos" [ref=f12e170] [cursor=pointer]:
+                - /url: /tienda/pack-luts-cinematograficos
+            - paragraph [ref=f12e171]: "12 LUTs (.cube) calibrados para Premiere Pro y DaVinci Resolve: cálido documental, frío institucional, alto contraste nocturno y más. Funcionan en 8 y 10 bits."
+            - generic [ref=f12e172]:
+              - generic [ref=f12e173]: Bs. 199
+              - link "Ver detalles →" [ref=f12e174] [cursor=pointer]:
+                - /url: /tienda/pack-luts-cinematograficos
+        - article [ref=f12e175]:
+          - link [ref=f12e176] [cursor=pointer]:
+            - /url: /tienda/compendio-guias-bolivia-2026
+            - img "Compendio PDF de Guías y Trámites Bolivia 2026" [ref=f12e177]
+          - generic [ref=f12e178]:
+            - generic [ref=f12e179]:
+              - heading [level=2] [ref=f12e180]:
+                - link "Compendio PDF de Guías y Trámites Bolivia 2026" [ref=f12e181] [cursor=pointer]:
+                  - /url: /tienda/compendio-guias-bolivia-2026
+              - generic [ref=f12e182]: Actualizado 2026
+            - paragraph [ref=f12e183]: "Las 31 guías de trámites del sitio en un solo PDF actualizado: requisitos, costos 2026, enlaces oficiales y checkbox de documentos para imprimir."
+            - generic [ref=f12e184]:
+              - generic [ref=f12e185]: Bs. 99
+              - link "Ver detalles →" [ref=f12e186] [cursor=pointer]:
+                - /url: /tienda/compendio-guias-bolivia-2026
+      - generic [ref=f12e187]: Entrega inmediata después del pago · sin anuncios ni scripts de terceros
+  - contentinfo [ref=f12e33]:
+    - generic [ref=f12e34]:
+      - generic [ref=f12e35]:
+        - generic [ref=f12e36]:
+          - button "Ir a inicio" [ref=f12e37] [cursor=pointer]:
+            - generic [ref=f12e38]: FT
+            - generic [ref=f12e39]: Guzmán
+          - paragraph [ref=f12e40]: Realizador audiovisual y camarógrafo boliviano con más de 15 años capturando momentos históricos, documentales culturales y coberturas periodísticas en alta fidelidad.
+          - generic [ref=f12e41]:
+            - link "LinkedIn" [ref=f12e42] [cursor=pointer]:
+              - /url: https://www.linkedin.com/in/freddyticonaguzman
+            - link "X (Twitter)" [ref=f12e47] [cursor=pointer]:
+              - /url: https://x.com/Freddy_21407
+            - link "Email" [ref=f12e51] [cursor=pointer]:
+              - /url: mailto:freddyticona62@gmail.com
+        - generic [ref=f12e55]:
+          - heading "Navegación" [level=4] [ref=f12e56]
+          - list [ref=f12e57]:
+            - listitem [ref=f12e58]:
+              - button "Inicio" [ref=f12e59] [cursor=pointer]
+            - listitem [ref=f12e60]:
+              - button "Sobre Mí" [ref=f12e61] [cursor=pointer]
+            - listitem [ref=f12e62]:
+              - button "Portafolio" [ref=f12e63] [cursor=pointer]
+            - listitem [ref=f12e64]:
+              - button "CV / Trayectoria" [ref=f12e65] [cursor=pointer]
+            - listitem [ref=f12e66]:
+              - button "Blog" [ref=f12e67] [cursor=pointer]
+            - listitem [ref=f12e68]:
+              - button "Contacto" [ref=f12e69] [cursor=pointer]
+        - generic [ref=f12e70]:
+          - heading "Contacto" [level=4] [ref=f12e71]
+          - list [ref=f12e72]:
+            - listitem [ref=f12e73]:
+              - generic [ref=f12e77]: La Paz, Bolivia
+            - listitem [ref=f12e78]:
+              - link "+591 62408420" [ref=f12e81] [cursor=pointer]:
+                - /url: https://wa.me/59162408420
+            - listitem [ref=f12e82]:
+              - link "freddyticona62@gmail.com" [ref=f12e86] [cursor=pointer]:
+                - /url: mailto:freddyticona62@gmail.com
+      - generic [ref=f12e87]:
+        - generic [ref=f12e88]:
+          - paragraph [ref=f12e89]: © 2026 Freddy Ticona Guzmán. Todos los derechos reservados.
+          - paragraph [ref=f12e90]: Desarrollado con alto estándar estético en React.
+        - button "Volver arriba" [ref=f12e92] [cursor=pointer]
+      - link [ref=f12e97] [cursor=pointer]:
+        - /url: https://letsencrypt.org/
+        - generic [ref=f12e103]:
+          - paragraph [ref=f12e104]: Conexión Segura
+          - paragraph [ref=f12e105]: SSL/TLS · Let's Encrypt · 256-bit
+      - generic [ref=f12e106]:
+        - generic [ref=f12e107]: GDPR Compliant
+        - generic [aria-hidden] [ref=f12e111]: "|"
+        - generic [ref=f12e112]: Ley N° 164 Bolivia
+        - generic [aria-hidden] [ref=f12e116]: "|"
+        - generic [ref=f12e117]: Datos protegidos
+      - button "Política de Privacidad y Cookies" [ref=f12e122] [cursor=pointer]
+      - button "Admin" [ref=f12e127] [cursor=pointer]
+  - button "Abrir chat de WhatsApp" [ref=f12e192]
+  - button "Asistente Virtual" [ref=f12e196] [cursor=pointer]
+  - button "Scroll to top"
+  - generic [ref=f12e130]:
+    - generic [ref=f12e132]:
+      - paragraph [ref=f12e133]:
+        - text: Usamos cookies propias y de terceros (Google Analytics) para mejorar tu experiencia y analizar el tráfico del sitio. Cumplimos con el
+        - strong [ref=f12e134]: Reglamento General de Protección de Datos (GDPR)
+        - text: de la UE y la
+        - strong [ref=f12e135]: Ley N° 164 de Protección de Datos Personales
+        - text: de Bolivia. No almacenamos información personal sensible.
+      - button "Ver política de privacidad" [ref=f12e136] [cursor=pointer]
+    - generic [ref=f12e140]:
+      - button "Rechazar" [ref=f12e141] [cursor=pointer]
+      - button "Personalizar" [ref=f12e142] [cursor=pointer]
+      - button "Aceptar" [ref=f12e143] [cursor=pointer]

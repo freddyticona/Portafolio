@@ -196,13 +196,13 @@ const GUIDE_COUNT = extractArticles().filter(a => (a.categoryEs || '') === 'Guí
 const pages = {
   '': {
     title: 'Freddy Ticona | Camarógrafo en La Paz, Bolivia',
-    desc: 'Camarógrafo y realizador en La Paz con 15+ años en TV y documentales. Filmación 4K, edición y cobertura con precios claros. Cotiza por WhatsApp.',
+    desc: 'Camarógrafo y realizador en La Paz con 15+ años en TV y documentales. Filmación Full HD, edición y cobertura con precios claros. Cotiza por WhatsApp.',
     ogTitle: 'Freddy Ticona Guzmán | Camarógrafo y Realizador Audiovisual',
     path: '/'
   },
   'inicio': {
     title: 'Freddy Ticona | Camarógrafo en La Paz, Bolivia',
-    desc: 'Camarógrafo y realizador en La Paz con 15+ años en TV y documentales. Filmación 4K, edición y cobertura con precios claros. Cotiza por WhatsApp.',
+    desc: 'Camarógrafo y realizador en La Paz con 15+ años en TV y documentales. Filmación Full HD, edición y cobertura con precios claros. Cotiza por WhatsApp.',
     path: '/inicio',
     canonical: 'https://freddydev.net/',
     noindex: true
@@ -273,7 +273,7 @@ const pages = {
   },
   'servicios': {
     title: 'Servicios Audiovisuales en La Paz | Freddy Ticona',
-    desc: 'Filmación 4K, edición, documentales y reels en La Paz desde Bs. 300. Precios reales, entregas en 3 a 5 días y cotización directa por WhatsApp.',
+    desc: 'Filmación Full HD, edición, documentales y reels en La Paz desde Bs. 400. Precios reales, entregas en 3 a 5 días y cotización directa por WhatsApp.',
     path: '/servicios'
   },
   'tienda': {
@@ -290,6 +290,21 @@ const pages = {
     title: 'Contacto | Camarógrafo en La Paz, Bolivia',
     desc: 'Hablemos de tu proyecto: filmación, edición o documental en La Paz. Respuesta rápida por WhatsApp o formulario con presupuesto personalizado.',
     path: '/contacto'
+  },
+  'privacidad': {
+    title: 'Política de Privacidad y Cookies | FreddyDev.net',
+    desc: 'Política de privacidad de freddydev.net: cómo recopilamos, usamos y protegemos tus datos personales. Cumple GDPR y Ley N° 164 de Bolivia. Incluye cookies de terceros (Google Analytics y Google AdSense).',
+    path: '/privacidad'
+  },
+  'terminos': {
+    title: 'Términos de Uso y Descargo | FreddyDev.net',
+    desc: 'Términos de uso de freddydev.net: las guías de trámites de Bolivia son informativas. freddydev.net no tiene afiliación ni representa a SEGIP, SERECÍ, Migración, Policía Boliviana ni SEPREC.',
+    path: '/terminos'
+  },
+  'app-tramites-bolivia': {
+    title: 'Verificador de Trámites Bolivia — App Móvil (Acceso Anticipado)',
+    desc: 'Verifica requisitos, calcula costos en Bs. y lleva el checklist de tus trámites de Bolivia en el móvil. Licencia, cédula, pasaporte, matrimonio, vacunación y empresa.',
+    path: '/app-tramites-bolivia'
   }
 };
 

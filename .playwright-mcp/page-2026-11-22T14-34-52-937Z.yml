@@ -1,0 +1,79 @@
+- generic [ref=f5e5]:
+  - link "Saltar al contenido principal" [ref=f5e6] [cursor=pointer]:
+    - /url: "#main-content"
+  - navigation "Navegación principal" [ref=f5e7]:
+    - generic [ref=f5e9]:
+      - button "Ir a inicio" [ref=f5e10] [cursor=pointer]:
+        - generic [aria-hidden] [ref=f5e11]: FT
+        - generic [ref=f5e12]:
+          - generic [ref=f5e13]: Freddy Ticona
+          - generic [ref=f5e14]: Realizador Audiovisual
+      - generic [ref=f5e15]:
+        - button "Activar modo cine" [ref=f5e16]
+        - button "Cambiar a inglés" [ref=f5e19]:
+          - generic [ref=f5e23]: EN
+        - button "Abrir menú" [ref=f5e24]
+  - main [ref=f5e26]:
+    - status "Cargando artículos..." [ref=f5e27]
+  - contentinfo [ref=f5e50]:
+    - generic [ref=f5e51]:
+      - generic [ref=f5e52]:
+        - generic [ref=f5e53]:
+          - button "Ir a inicio" [ref=f5e54] [cursor=pointer]:
+            - generic [ref=f5e55]: FT
+            - generic [ref=f5e56]: Guzmán
+          - paragraph [ref=f5e57]: Realizador audiovisual y camarógrafo boliviano con más de 15 años capturando momentos históricos, documentales culturales y coberturas periodísticas en alta fidelidad.
+          - generic [ref=f5e58]:
+            - link "LinkedIn" [ref=f5e59] [cursor=pointer]:
+              - /url: https://www.linkedin.com/in/freddyticonaguzman
+            - link "X (Twitter)" [ref=f5e64] [cursor=pointer]:
+              - /url: https://x.com/Freddy_21407
+            - link "Email" [ref=f5e68] [cursor=pointer]:
+              - /url: mailto:freddyticona62@gmail.com
+        - generic [ref=f5e72]:
+          - heading "Navegación" [level=4] [ref=f5e73]
+          - list [ref=f5e74]:
+            - listitem [ref=f5e75]:
+              - button "Inicio" [ref=f5e76] [cursor=pointer]
+            - listitem [ref=f5e77]:
+              - button "Sobre Mí" [ref=f5e78] [cursor=pointer]
+            - listitem [ref=f5e79]:
+              - button "Portafolio" [ref=f5e80] [cursor=pointer]
+            - listitem [ref=f5e81]:
+              - button "CV / Trayectoria" [ref=f5e82] [cursor=pointer]
+            - listitem [ref=f5e83]:
+              - button "Blog" [ref=f5e84] [cursor=pointer]
+            - listitem [ref=f5e85]:
+              - button "Contacto" [ref=f5e86] [cursor=pointer]
+        - generic [ref=f5e87]:
+          - heading "Contacto" [level=4] [ref=f5e88]
+          - list [ref=f5e89]:
+            - listitem [ref=f5e90]:
+              - generic [ref=f5e94]: La Paz, Bolivia
+            - listitem [ref=f5e95]:
+              - link "+591 62408420" [ref=f5e98] [cursor=pointer]:
+                - /url: https://wa.me/59162408420
+            - listitem [ref=f5e99]:
+              - link "freddyticona62@gmail.com" [ref=f5e103] [cursor=pointer]:
+                - /url: mailto:freddyticona62@gmail.com
+      - generic [ref=f5e104]:
+        - generic [ref=f5e105]:
+          - paragraph [ref=f5e106]: © 2026 Freddy Ticona Guzmán. Todos los derechos reservados.
+          - paragraph [ref=f5e107]: Desarrollado con alto estándar estético en React.
+        - button "Volver arriba" [ref=f5e109] [cursor=pointer]
+      - link [ref=f5e114] [cursor=pointer]:
+        - /url: https://letsencrypt.org/
+        - generic [ref=f5e120]:
+          - paragraph [ref=f5e121]: Conexión Segura
+          - paragraph [ref=f5e122]: SSL/TLS · Let's Encrypt · 256-bit
+      - generic [ref=f5e123]:
+        - generic [ref=f5e124]: GDPR Compliant
+        - generic [aria-hidden] [ref=f5e128]: "|"
+        - generic [ref=f5e129]: Ley N° 164 Bolivia
+        - generic [aria-hidden] [ref=f5e133]: "|"
+        - generic [ref=f5e134]: Datos protegidos
+      - button "Política de Privacidad y Cookies" [ref=f5e139] [cursor=pointer]
+      - button "Admin" [ref=f5e144] [cursor=pointer]
+  - button "Abrir chat de WhatsApp" [ref=f5e146]
+  - button "Asistente Virtual" [ref=f5e150] [cursor=pointer]
+  - button "Scroll to top"

@@ -598,8 +598,8 @@ export default function BlogDetail({ post, lang, t, onBack, onNavigate, allPosts
             </a>
             <span className="text-[11px] text-stone-500">
               {lang === 'es'
-                ? 'Desde Bs. 300 (reel) · Bs. 450 (cobertura fotográfica) · Bs. 650 (cápsula)'
-                : 'From Bs. 300 (reel) · Bs. 450 (photo coverage) · Bs. 650 (capsule)'}
+                ? 'Desde Bs. 400 (reel) · Bs. 550 (cobertura fotográfica) · Bs. 850 (cápsula)'
+                : 'From Bs. 400 (reel) · Bs. 550 (photo coverage) · Bs. 850 (capsule)'}
             </span>
           </div>
         </div>

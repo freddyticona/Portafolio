@@ -1,0 +1,269 @@
+- generic [ref=f7e3]:
+  - link "Saltar al contenido principal" [ref=f7e4] [cursor=pointer]:
+    - /url: "#main-content"
+  - navigation "Navegación principal" [ref=f7e5]:
+    - generic [ref=f7e7]:
+      - button "Ir a inicio" [ref=f7e8] [cursor=pointer]:
+        - generic [aria-hidden] [ref=f7e9]: FT
+        - generic [ref=f7e10]:
+          - generic [ref=f7e11]: Freddy Ticona
+          - generic [ref=f7e12]: Realizador Audiovisual
+      - generic [ref=f7e13]:
+        - button "Activar modo cine" [ref=f7e14]
+        - button "Cambiar a inglés" [ref=f7e17]:
+          - generic [ref=f7e21]: EN
+        - button "Abrir menú" [ref=f7e22]
+  - main [ref=f7e24]:
+    - generic [ref=f7e26]:
+      - generic [ref=f7e28]:
+        - img "Freddy Ticona trabajando en el set" [ref=f7e30]
+        - generic [ref=f7e33]:
+          - generic [ref=f7e34]: Premio Eduardo Abaroa 2017
+          - generic [ref=f7e39]:
+            - heading "Freddy Ticona Guzmán" [level=1] [ref=f7e40]
+            - generic [ref=f7e42]:
+              - generic [ref=f7e43]: Camarógrafo • Realizador Audiovisual
+              - generic [ref=f7e44]: •
+              - generic [ref=f7e45]: +15 años de experiencia
+            - generic [ref=f7e46]:
+              - generic [ref=f7e47]: Certificado por
+              - img "Cisco" [ref=f7e48]
+              - img "Alura Latam" [ref=f7e49]
+              - img "Google Actívate" [ref=f7e50]
+              - img "Coursera" [ref=f7e51]
+          - paragraph [ref=f7e52]: Capturando la esencia de Bolivia a través del lente. Documentales, televisión y contenido visual con impacto humano.
+          - generic [ref=f7e53]:
+            - button "Ver Portafolio" [ref=f7e54]
+            - button "Cotizar por WhatsApp" [ref=f7e59]
+            - button "Mi Trayectoria" [ref=f7e62]
+        - generic [ref=f7e63]: Explorar
+      - generic [ref=f7e70]:
+        - generic [ref=f7e71]:
+          - generic [ref=f7e72]: Presentación
+          - heading "Fidelidad Visual e Impacto Humano" [level=2] [ref=f7e73]
+        - paragraph [ref=f7e74]: Freddy Ticona Guzmán cuenta con más de una década y media recorriendo las laderas, valles, selvas y el Altiplano boliviano. Su lente no solo filma; documenta la riqueza social y las realidades políticas de Bolivia con la precisión técnica requerida por las principales televisoras nacionales.
+        - button "Saber más sobre su trayectoria" [ref=f7e75] [cursor=pointer]
+      - generic [ref=f7e81]:
+        - generic [ref=f7e82]:
+          - generic [ref=f7e83]: 15+
+          - generic [ref=f7e84]: Años de Experiencia
+        - generic [ref=f7e85]:
+          - generic [ref=f7e86]: 5+
+          - generic [ref=f7e87]: Canales de TV
+        - generic [ref=f7e88]:
+          - generic [ref=f7e89]: "4"
+          - generic [ref=f7e90]: Documentales Producidos
+        - generic [ref=f7e91]:
+          - generic [ref=f7e92]: "2017"
+          - generic [ref=f7e93]: Premios Nacionales
+      - generic [ref=f7e94]:
+        - generic [ref=f7e95]:
+          - text: Precios claros
+          - heading "Paquetes para empezar hoy" [level=2] [ref=f7e96]
+          - paragraph [ref=f7e97]: "Precio cerrado por producto entregado: grabación, edición, corrección de color y entrega final incluidos. Sin sorpresas."
+        - generic [ref=f7e98]:
+          - generic [ref=f7e99]:
+            - generic [ref=f7e100]:
+              - heading "Reel / Video Vertical para Redes" [level=3] [ref=f7e101]
+              - paragraph [ref=f7e102]: 1 reel vertical (15-60 seg)
+            - generic [ref=f7e103]: Bs. 300
+            - list [ref=f7e104]:
+              - listitem [ref=f7e105]: Formato vertical 9:16
+              - listitem [ref=f7e109]: Música con buen ritmo
+            - link "Reservar por WhatsApp" [ref=f7e113] [cursor=pointer]:
+              - /url: https://wa.me/59162408420?text=Hola%20Freddy%2C%20me%20interesa%20el%20servicio%20%22Reel%20%2F%20Video%20Vertical%20para%20Redes%22.%20%C2%BFPodemos%20coordinar%3F
+          - generic [ref=f7e116]:
+            - generic [ref=f7e117]:
+              - heading "Cobertura de Evento" [level=3] [ref=f7e118]
+              - paragraph [ref=f7e119]: video Full HD 1080p (2-3 min)
+            - generic [ref=f7e120]: Bs. 850
+            - list [ref=f7e121]:
+              - listitem [ref=f7e122]: 2 cámaras simultáneas (Nikon D5100)
+              - listitem [ref=f7e126]: Testimonios de participantes
+            - link "Reservar por WhatsApp" [ref=f7e130] [cursor=pointer]:
+              - /url: https://wa.me/59162408420?text=Hola%20Freddy%2C%20me%20interesa%20el%20servicio%20%22Cobertura%20de%20Evento%22.%20%C2%BFPodemos%20coordinar%3F
+          - generic [ref=f7e133]:
+            - generic [ref=f7e134]:
+              - heading "Reportaje Audiovisual de Impacto" [level=3] [ref=f7e135]
+              - paragraph [ref=f7e136]: video Full HD 1080p (3-5 min)
+            - generic [ref=f7e137]: Bs. 2.200
+            - list [ref=f7e138]:
+              - listitem [ref=f7e139]: Preproducción con guion narrativo
+              - listitem [ref=f7e143]: 2-3 entrevistas en profundidad
+            - link "Reservar por WhatsApp" [ref=f7e147] [cursor=pointer]:
+              - /url: https://wa.me/59162408420?text=Hola%20Freddy%2C%20me%20interesa%20el%20servicio%20%22Reportaje%20Audiovisual%20de%20Impacto%22.%20%C2%BFPodemos%20coordinar%3F
+        - button "Ver todos los servicios y precios" [ref=f7e151] [cursor=pointer]
+      - generic [ref=f7e154]:
+        - generic [ref=f7e155]:
+          - text: Nuestras Reflexiones
+          - heading "Últimas reflexiones desde el set" [level=2] [ref=f7e156]
+          - paragraph [ref=f7e157]: Detrás de cámaras, crónicas periodísticas y análisis técnico del acontecer audiovisual en Bolivia.
+        - generic [ref=f7e158]:
+          - 'button "Motion graphics con agentes de IA: por dónde empezar" [ref=f7e159] [cursor=pointer]':
+            - generic [ref=f7e160]:
+              - generic [ref=f7e161]:
+                - generic [ref=f7e164]:
+                  - generic [ref=f7e165]: Tutoriales
+                  - generic [ref=f7e166]: BLOG
+                - generic [ref=f7e167]: NUEVO
+              - generic [ref=f7e168]:
+                - generic [ref=f7e169]:
+                  - generic [ref=f7e170]: 2026-11-21
+                  - generic [ref=f7e173]: 9 min de lectura
+                - 'heading "Motion graphics con agentes de IA: por dónde empezar" [level=3] [ref=f7e177]'
+                - paragraph [ref=f7e178]: "Un agente de IA no anima por arte de magia: traduce una intención en capas, keyframes y una exportación. Esta guía explica qué puede hacer hoy, qué…"
+            - generic [ref=f7e179]: Leer Artículo
+          - 'button "Del brief al guion: cómo instruir a un agente de IA para animar" [ref=f7e184] [cursor=pointer]':
+            - generic [ref=f7e185]:
+              - generic [ref=f7e186]:
+                - generic [ref=f7e189]:
+                  - generic [ref=f7e190]: Tutoriales
+                  - generic [ref=f7e191]: BLOG
+                - generic [ref=f7e192]: NUEVO
+              - generic [ref=f7e193]:
+                - generic [ref=f7e194]:
+                  - generic [ref=f7e195]: 2026-11-21
+                  - generic [ref=f7e198]: 9 min de lectura
+                - 'heading "Del brief al guion: cómo instruir a un agente de IA para animar" [level=3] [ref=f7e202]'
+                - paragraph [ref=f7e203]: "La calidad de un motion graphics se decide antes de animar: en el brief. Este tutorial convierte una idea suelta en una especificación de siete campos que…"
+            - generic [ref=f7e204]: Leer Artículo
+        - button "Ver Todos los Artículos" [ref=f7e210] [cursor=pointer]
+      - generic [ref=f7e211]:
+        - generic [ref=f7e212]:
+          - text: Trabajos Destacados
+          - heading "Proyectos Audiovisuales" [level=2] [ref=f7e213]
+          - paragraph [ref=f7e214]: Documentales, coberturas internacionales y producciones galardonadas.
+        - generic [ref=f7e215]:
+          - button "World Atomic Week 2025 — Foro Internacional de la Industria Nuclear (Moscú) 2025 • Cobertura Internacional World Atomic Week 2025 — Foro Internacional de la Industria Nuclear (Moscú)" [ref=f7e216] [cursor=pointer]:
+            - img "World Atomic Week 2025 — Foro Internacional de la Industria Nuclear (Moscú)" [ref=f7e218]
+            - generic [ref=f7e219]:
+              - generic [ref=f7e220]:
+                - generic [ref=f7e221]: "2025"
+                - generic [ref=f7e222]: •
+                - generic [ref=f7e223]: Cobertura Internacional
+              - heading "World Atomic Week 2025 — Foro Internacional de la Industria Nuclear (Moscú)" [level=3] [ref=f7e224]
+          - 'button "Documental en el TIPNIS: Médico \"Mi Salud\" 2016 • Documental Documental en el TIPNIS: Médico \"Mi Salud\"" [ref=f7e225] [cursor=pointer]':
+            - 'img "Documental en el TIPNIS: Médico \"Mi Salud\"" [ref=f7e227]'
+            - generic [ref=f7e228]:
+              - generic [ref=f7e229]:
+                - generic [ref=f7e230]: "2016"
+                - generic [ref=f7e231]: •
+                - generic [ref=f7e232]: Documental
+              - 'heading "Documental en el TIPNIS: Médico \"Mi Salud\"" [level=3] [ref=f7e233]'
+          - 'button "La Poderosa: Derechos Humanos en Brasil 2018 • Cobertura Internacional La Poderosa: Derechos Humanos en Brasil" [ref=f7e234] [cursor=pointer]':
+            - 'img "La Poderosa: Derechos Humanos en Brasil" [ref=f7e236]'
+            - generic [ref=f7e237]:
+              - generic [ref=f7e238]:
+                - generic [ref=f7e239]: "2018"
+                - generic [ref=f7e240]: •
+                - generic [ref=f7e241]: Cobertura Internacional
+              - 'heading "La Poderosa: Derechos Humanos en Brasil" [level=3] [ref=f7e242]'
+        - generic [ref=f7e243]:
+          - button "Ver Portafolio Completo" [ref=f7e244] [cursor=pointer]
+          - button "Ver Galería" [ref=f7e245] [cursor=pointer]
+      - generic [ref=f7e250]:
+        - generic [ref=f7e251]: Corresponsal de Prensa Independiente
+        - heading "Cobertura periodística freelance para medios y agencias internacionales" [level=2] [ref=f7e255]
+        - paragraph [ref=f7e256]: Disponible como corresponsal en La Paz para asignaciones de prensa escrita, fotográfica y televisiva. Experiencia en coberturas políticas, sociales, culturales y de conflictos. Crónica inmediata y desplazamiento a todo el territorio boliviano.
+        - generic [ref=f7e257]:
+          - generic [ref=f7e258]: Foto y video para agencias
+          - generic [ref=f7e263]: Cobertura en todo Bolivia
+        - generic [ref=f7e268]:
+          - button "Contratar Cobertura" [ref=f7e269] [cursor=pointer]
+          - button "Solicitar Cotización" [ref=f7e270] [cursor=pointer]
+      - generic [ref=f7e271]:
+        - generic [ref=f7e272]:
+          - text: Apuntes de Rodaje
+          - heading "Lo que aprendo grabando" [level=2] [ref=f7e273]
+          - paragraph [ref=f7e274]: Técnica, equipo, edición y decisiones de rodaje explicadas con casos reales de producción en Bolivia.
+        - generic [ref=f7e275]:
+          - 'button "Motion graphics con agentes de IA: por dónde empezar 2026-11-21 Tutoriales Motion graphics con agentes de IA: por dónde empezar" [ref=f7e276] [cursor=pointer]':
+            - 'img "Motion graphics con agentes de IA: por dónde empezar" [ref=f7e278]'
+            - generic [ref=f7e279]:
+              - generic [ref=f7e280]:
+                - generic [ref=f7e281]: 2026-11-21
+                - generic [ref=f7e284]: Tutoriales
+              - 'heading "Motion graphics con agentes de IA: por dónde empezar" [level=3] [ref=f7e285]'
+          - 'button "Del brief al guion: cómo instruir a un agente de IA para animar 2026-11-21 Tutoriales Del brief al guion: cómo instruir a un agente de IA para animar" [ref=f7e286] [cursor=pointer]':
+            - 'img "Del brief al guion: cómo instruir a un agente de IA para animar" [ref=f7e288]'
+            - generic [ref=f7e289]:
+              - generic [ref=f7e290]:
+                - generic [ref=f7e291]: 2026-11-21
+                - generic [ref=f7e294]: Tutoriales
+              - 'heading "Del brief al guion: cómo instruir a un agente de IA para animar" [level=3] [ref=f7e295]'
+          - 'button "Storyboard automático con IA: de 12 viñetas a una escena animada 2026-11-21 Tutoriales Storyboard automático con IA: de 12 viñetas a una escena animada" [ref=f7e296] [cursor=pointer]':
+            - 'img "Storyboard automático con IA: de 12 viñetas a una escena animada" [ref=f7e298]'
+            - generic [ref=f7e299]:
+              - generic [ref=f7e300]:
+                - generic [ref=f7e301]: 2026-11-21
+                - generic [ref=f7e304]: Tutoriales
+              - 'heading "Storyboard automático con IA: de 12 viñetas a una escena animada" [level=3] [ref=f7e305]'
+          - 'button "Keyframes y easing con agentes de IA: curvas que se sienten humanas 2026-11-21 Tutoriales Keyframes y easing con agentes de IA: curvas que se sienten humanas" [ref=f7e306] [cursor=pointer]':
+            - 'img "Keyframes y easing con agentes de IA: curvas que se sienten humanas" [ref=f7e308]'
+            - generic [ref=f7e309]:
+              - generic [ref=f7e310]:
+                - generic [ref=f7e311]: 2026-11-21
+                - generic [ref=f7e314]: Tutoriales
+              - 'heading "Keyframes y easing con agentes de IA: curvas que se sienten humanas" [level=3] [ref=f7e315]'
+        - button "Ver todos los artículos" [ref=f7e317] [cursor=pointer]
+  - contentinfo [ref=f7e319]:
+    - generic [ref=f7e320]:
+      - generic [ref=f7e321]:
+        - generic [ref=f7e322]:
+          - button "Ir a inicio" [ref=f7e323] [cursor=pointer]:
+            - generic [ref=f7e324]: FT
+            - generic [ref=f7e325]: Guzmán
+          - paragraph [ref=f7e326]: Realizador audiovisual y camarógrafo boliviano con más de 15 años capturando momentos históricos, documentales culturales y coberturas periodísticas en alta fidelidad.
+          - generic [ref=f7e327]:
+            - link "LinkedIn" [ref=f7e328] [cursor=pointer]:
+              - /url: https://www.linkedin.com/in/freddyticonaguzman
+            - link "X (Twitter)" [ref=f7e333] [cursor=pointer]:
+              - /url: https://x.com/Freddy_21407
+            - link "Email" [ref=f7e337] [cursor=pointer]:
+              - /url: mailto:freddyticona62@gmail.com
+        - generic [ref=f7e341]:
+          - heading "Navegación" [level=4] [ref=f7e342]
+          - list [ref=f7e343]:
+            - listitem [ref=f7e344]:
+              - button "Inicio" [ref=f7e345] [cursor=pointer]
+            - listitem [ref=f7e346]:
+              - button "Sobre Mí" [ref=f7e347] [cursor=pointer]
+            - listitem [ref=f7e348]:
+              - button "Portafolio" [ref=f7e349] [cursor=pointer]
+            - listitem [ref=f7e350]:
+              - button "CV / Trayectoria" [ref=f7e351] [cursor=pointer]
+            - listitem [ref=f7e352]:
+              - button "Blog" [ref=f7e353] [cursor=pointer]
+            - listitem [ref=f7e354]:
+              - button "Contacto" [ref=f7e355] [cursor=pointer]
+        - generic [ref=f7e356]:
+          - heading "Contacto" [level=4] [ref=f7e357]
+          - list [ref=f7e358]:
+            - listitem [ref=f7e359]:
+              - generic [ref=f7e363]: La Paz, Bolivia
+            - listitem [ref=f7e364]:
+              - link "+591 62408420" [ref=f7e367] [cursor=pointer]:
+                - /url: https://wa.me/59162408420
+            - listitem [ref=f7e368]:
+              - link "freddyticona62@gmail.com" [ref=f7e372] [cursor=pointer]:
+                - /url: mailto:freddyticona62@gmail.com
+      - generic [ref=f7e373]:
+        - generic [ref=f7e374]:
+          - paragraph [ref=f7e375]: © 2026 Freddy Ticona Guzmán. Todos los derechos reservados.
+          - paragraph [ref=f7e376]: Desarrollado con alto estándar estético en React.
+        - button "Volver arriba" [ref=f7e378] [cursor=pointer]
+      - link [ref=f7e383] [cursor=pointer]:
+        - /url: https://letsencrypt.org/
+        - generic [ref=f7e389]:
+          - paragraph [ref=f7e390]: Conexión Segura
+          - paragraph [ref=f7e391]: SSL/TLS · Let's Encrypt · 256-bit
+      - generic [ref=f7e392]:
+        - generic [ref=f7e393]: GDPR Compliant
+        - generic [aria-hidden] [ref=f7e397]: "|"
+        - generic [ref=f7e398]: Ley N° 164 Bolivia
+        - generic [aria-hidden] [ref=f7e402]: "|"
+        - generic [ref=f7e403]: Datos protegidos
+      - button "Política de Privacidad y Cookies" [ref=f7e408] [cursor=pointer]
+      - button "Admin" [ref=f7e413] [cursor=pointer]
+  - button "Asistente Virtual" [ref=f7e414] [cursor=pointer]
+  - button "Scroll to top"

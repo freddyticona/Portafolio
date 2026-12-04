@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Curriculum Vitae — Freddy Ticona Guzmán</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ===== RESET ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    @page {
+      size: A4;
+      margin: 0;
+    }
+
+    :root {
+      --navy: #0a1628;
+      --navy-light: #132240;
+      --blue: #1e3a5f;
+      --accent: #3b82f6;
+      --accent-light: #60a5fa;
+      --gold: #f59e0b;
+      --gold-light: #fbbf24;
+      --text: #1e293b;
+      --text-light: #64748b;
+      --text-muted: #94a3b8;
+      --bg: #f8fafc;
+      --white: #ffffff;
+      --border: #e2e8f0;
+      --success: #10b981;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, 'Segoe UI', sans-serif;
+      font-size: 9pt;
+      line-height: 1.45;
+      color: var(--text);
+      background: #e2e8f0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ===== CONTAINER ===== */
+    .cv-page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 16px auto;
+      background: var(--white);
+      box-shadow: 0 4px 30px rgba(0,0,0,0.15);
+      overflow: hidden;
+      position: relative;
+    }
+
+    @media print {
+      body { background: #fff; }
+      .cv-page { box-shadow: none; margin: 0; }
+    }
+
+    /* ===== HEADER ===== */
+    .header {
+      background: var(--navy);
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 155px 1fr;
+      min-height: 160px;
+    }
+
+    .header::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(59,130,246,0.12) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .header::after {
+      content: '';
+      position: absolute;
+      bottom: -40px; left: 180px;
+      width: 200px; height: 200px;
+      background: radial-gradient(circle, rgba(245,158,11,0.08) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    /* Photo column */
+    .photo-col {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 12px 18px 22px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .photo-wrapper {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 3px solid rgba(59,130,246,0.5);
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+      position: relative;
+    }
+
+    .photo-wrapper::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.15);
+    }
+
+    .photo-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+    }
+
+    /* Info column */
+    .info-col {
+      padding: 22px 28px 20px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .info-col h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 22pt;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 0.5px;
+      margin-bottom: 2px;
+      line-height: 1.15;
+    }
+
+    .info-col .role {
+      font-size: 10pt;
+      font-weight: 400;
+      color: var(--accent-light);
+      margin-bottom: 12px;
+      letter-spacing: 0.2px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px 20px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 8pt;
+      color: #cbd5e1;
+    }
+
+    .contact-item .ci-icon {
+      width: 14px;
+      height: 14px;
+      background: rgba(59,130,246,0.25);
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 7pt;
+      flex-shrink: 0;
+    }
+
+    .contact-item a {
+      color: var(--accent-light);
+      text-decoration: none;
+    }
+
+    /* ===== BODY LAYOUT ===== */
+    .body-layout {
+      display: grid;
+      grid-template-columns: 1fr 240px;
+    }
+
+    .col-main {
+      padding: 18px 22px 24px 26px;
+    }
+
+    .col-side {
+      padding: 18px 22px 24px 18px;
+      background: var(--bg);
+      border-left: 1px solid var(--border);
+    }
+
+    /* ===== SECTIONS ===== */
+    .section {
+      margin-bottom: 16px;
+    }
+
+    .section:last-child { margin-bottom: 0; }
+
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 9.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .section-title::after {
+      content: '';
+      flex: 1;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent) 0%, transparent 100%);
+      border-radius: 1px;
+    }
+
+    .col-side .section-title::after {
+      background: linear-gradient(90deg, var(--blue) 0%, transparent 100%);
+    }
+
+    .section-title .st-icon {
+      font-size: 11pt;
+    }
+
+    /* ===== PROFILE ===== */
+    .profile-text {
+      font-size: 9pt;
+      color: var(--text);
+      line-height: 1.6;
+      text-align: justify;
+      padding: 10px 14px;
+      background: linear-gradient(135deg, #f0f9ff 0%, #f8fafc 100%);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 6px 6px 0;
+    }
+
+    .profile-text strong { color: var(--navy); }
+
+    /* ===== EXPERIENCE ===== */
+    .timeline { position: relative; }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 5px;
+      top: 6px;
+      bottom: 10px;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--accent), var(--border));
+      border-radius: 1px;
+    }
+
+    .job {
+      padding-left: 22px;
+      margin-bottom: 14px;
+      position: relative;
+      page-break-inside: avoid;
+    }
+
+    .job::before {
+      content: '';
+      position: absolute;
+      left: 1px;
+      top: 6px;
+      width: 10px;
+      height: 10px;
+      background: var(--white);
+      border: 2.5px solid var(--accent);
+      border-radius: 50%;
+      z-index: 1;
+    }
+
+    .job:first-child::before {
+      background: var(--accent);
+      box-shadow: 0 0 0 3px rgba(59,130,246,0.2);
+    }
+
+    .job:last-child { margin-bottom: 0; }
+
+    .job-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 1px;
+    }
+
+    .job-title {
+      font-size: 9.5pt;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .job-date {
+      font-size: 7.5pt;
+      color: var(--white);
+      background: var(--accent);
+      padding: 1px 7px;
+      border-radius: 10px;
+      white-space: nowrap;
+      font-weight: 500;
+    }
+
+    .job-company {
+      font-size: 8.5pt;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    .job-desc {
+      font-size: 8.5pt;
+      color: var(--text-light);
+      line-height: 1.45;
+    }
+
+    .job-desc ul {
+      padding-left: 12px;
+      margin-top: 2px;
+    }
+
+    .job-desc li {
+      margin-bottom: 1px;
+    }
+
+    .job-desc li::marker {
+      color: var(--accent);
+    }
+
+    /* ===== AWARDS ===== */
+    .award-item {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      margin-bottom: 10px;
+      padding: 8px 12px;
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border-radius: 6px;
+      border-left: 3px solid var(--gold);
+      page-break-inside: avoid;
+    }
+
+    .award-icon {
+      font-size: 16pt;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+
+    .award-content {}
+
+    .award-title {
+      font-size: 9pt;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.3;
+    }
+
+    .award-desc {
+      font-size: 8pt;
+      color: #78350f;
+      line-height: 1.4;
+      margin-top: 1px;
+    }
+
+    /* ===== RECOGNITIONS ===== */
+    .recognition-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 5px;
+      font-size: 8pt;
+      color: var(--text-light);
+      line-height: 1.4;
+    }
+
+    .recognition-item .rec-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    .recognition-item strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .recognition-item .rec-date {
+      color: var(--text-muted);
+      font-size: 7pt;
+    }
+
+    /* ===== SIDEBAR ===== */
+
+    /* Education */
+    .edu-item {
+      margin-bottom: 10px;
+      page-break-inside: avoid;
+    }
+
+    .edu-item:last-child { margin-bottom: 0; }
+
+    .edu-title {
+      font-size: 9pt;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.3;
+    }
+
+    .edu-institution {
+      font-size: 8pt;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .edu-detail {
+      font-size: 7.5pt;
+      color: var(--text-muted);
+    }
+
+    /* Skills */
+    .skill-group {
+      margin-bottom: 8px;
+    }
+
+    .skill-group-title {
+      font-size: 8pt;
+      font-weight: 700;
+      color: var(--navy);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3px;
+    }
+
+    .skill-tag {
+      font-size: 7pt;
+      padding: 2px 7px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .skill-tag.highlight {
+      background: var(--navy);
+      color: var(--white);
+      border-color: var(--navy);
+    }
+
+    /* Languages */
+    .lang-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 5px;
+    }
+
+    .lang-name {
+      font-size: 8.5pt;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .lang-bar-bg {
+      width: 70px;
+      height: 5px;
+      background: var(--border);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .lang-bar-fill {
+      height: 100%;
+      border-radius: 3px;
+    }
+
+    .lang-bar-fill.native { width: 100%; background: var(--accent); }
+    .lang-bar-fill.basic { width: 35%; background: var(--gold); }
+
+    /* Training */
+    .training-item {
+      font-size: 7.5pt;
+      color: var(--text-light);
+      margin-bottom: 3px;
+      padding-left: 9px;
+      position: relative;
+      line-height: 1.35;
+    }
+
+    .training-item::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 4px;
+      width: 4px;
+      height: 4px;
+      background: var(--accent);
+      border-radius: 50%;
+    }
+
+    .training-item strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .training-hours {
+      color: var(--text-muted);
+      font-size: 7pt;
+    }
+
+    /* Certs online */
+    .cert-item {
+      font-size: 7.5pt;
+      color: var(--text-light);
+      margin-bottom: 2px;
+      line-height: 1.35;
+    }
+
+    .cert-issuer {
+      color: var(--text-muted);
+      font-size: 7pt;
+    }
+
+    /* ===== PAGE 2 ===== */
+    .page-break { page-break-before: always; }
+
+    .p2-header {
+      background: var(--navy);
+      color: var(--white);
+      padding: 10px 26px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .p2-header h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 11pt;
+      font-weight: 600;
+    }
+
+    .p2-header .page-num {
+      font-size: 8pt;
+      color: var(--accent-light);
+    }
+
+    /* Gestion publica grid */
+    .gestion-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px 14px;
+    }
+
+    .gestion-item {
+      font-size: 7.5pt;
+      color: var(--text-light);
+      padding: 3px 0;
+      line-height: 1.35;
+      border-bottom: 1px dotted var(--border);
+    }
+
+    .gestion-item strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .g-year {
+      color: var(--text-muted);
+      font-size: 7pt;
+    }
+
+    /* Coberturas */
+    .coverage-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+    }
+
+    .coverage-card {
+      padding: 6px 8px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      text-align: center;
+    }
+
+    .coverage-card .cc-flag { font-size: 12pt; }
+
+    .coverage-card .cc-title {
+      font-size: 7.5pt;
+      font-weight: 600;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+
+    .coverage-card .cc-detail {
+      font-size: 6.5pt;
+      color: var(--text-muted);
+    }
+
+    /* Personal data */
+    .data-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 3px 0;
+      border-bottom: 1px dotted var(--border);
+      font-size: 8pt;
+    }
+
+    .data-label {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .data-value {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Portfolio CTA */
+    .portfolio-cta {
+      display: block;
+      text-align: center;
+      padding: 10px;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+      border-radius: 8px;
+      text-decoration: none;
+      margin-top: 6px;
+    }
+
+    .portfolio-cta .cta-label {
+      font-size: 7pt;
+      color: var(--accent-light);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .portfolio-cta .cta-url {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 12pt;
+      color: var(--white);
+      font-weight: 700;
+    }
+
+    /* Footer */
+    .footer {
+      background: var(--navy);
+      padding: 6px 26px;
+      text-align: center;
+      font-size: 7pt;
+      color: var(--text-muted);
+    }
+
+    .footer a { color: var(--accent-light); text-decoration: none; }
+
+    /* Felicitation */
+    .felic-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      margin-bottom: 4px;
+      font-size: 7.5pt;
+      color: var(--text-light);
+      line-height: 1.4;
+    }
+
+    .felic-item .felic-star {
+      color: var(--gold);
+      flex-shrink: 0;
+      font-size: 8pt;
+      margin-top: 1px;
+    }
+
+    .felic-item strong { color: var(--text); }
+    .felic-date { color: var(--text-muted); font-size: 7pt; }
+  </style>
+</head>
+<body>
+
+<!-- ===================== PÁGINA 1 ===================== -->
+<div class="cv-page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="photo-col">
+      <div class="photo-wrapper">
+        <img src="../public/images/freddy_profile.webp" alt="Freddy Ticona Guzmán">
+      </div>
+    </div>
+    <div class="info-col">
+      <h1>FREDDY TICONA GUZMÁN</h1>
+      <div class="role">Lic. en Comunicación · Camarógrafo · Realizador Audiovisual · Desarrollador Web</div>
+      <div class="contact-grid">
+        <div class="contact-item">
+          <span class="ci-icon">📍</span> La Paz, Bolivia
+        </div>
+        <div class="contact-item">
+          <span class="ci-icon">🌐</span> <a href="https://freddydev.net">freddydev.net</a>
+        </div>
+        <div class="contact-item">
+          <span class="ci-icon">📧</span> camarografodev@outlook.com
+        </div>
+        <div class="contact-item">
+          <span class="ci-icon">📱</span> +591 62408420 · +591 70139357
+        </div>
+        <div class="contact-item">
+          <span class="ci-icon">💼</span> <a href="https://www.linkedin.com/in/freddyticonaguzman/">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BODY -->
+  <div class="body-layout">
+
+    <!-- ===== COLUMNA PRINCIPAL ===== -->
+    <div class="col-main">
+
+      <!-- PERFIL -->
+      <div class="section">
+        <div class="section-title">
+          <span class="st-icon">👤</span> Perfil Profesional
+        </div>
+        <p class="profile-text">
+          Licenciado en Comunicación con <strong>más de 14 años de experiencia</strong> en medios de comunicación televisivos de alcance nacional. 
+          Especializado en camarografía profesional, edición y postproducción audiovisual, con coberturas nacionales e internacionales. Complemento mi perfil con formación en <strong>desarrollo web Full Stack</strong>, ciberseguridad y telecomunicaciones. 
+          Galardonado con el <strong>Premio Plurinacional Eduardo Abaroa 2017</strong> al mejor reportaje televisivo.
+        </p>
+      </div>
+
+      <!-- EXPERIENCIA -->
+      <div class="section">
+        <div class="section-title">
+          <span class="st-icon">💼</span> Experiencia Laboral
+        </div>
+        <div class="timeline">
+
+          <div class="job">
+            <div class="job-header">
+              <span class="job-title">Camarógrafo, Editor y Archivo</span>
+              <span class="job-date">Ene 2021 — Jul 2026</span>
+            </div>
+            <div class="job-company">Bolivia TV — Empresa Estatal de Televisión</div>
+            <div class="job-desc">
+              <ul>
+                <li>Grabación, edición y archivo de material audiovisual para noticieros y programas institucionales</li>
+                <li>Cobertura internacional: Semana Atómica Mundial — Moscú, Rusia (2024)</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="job">
+            <div class="job-header">
+              <span class="job-title">Camarógrafo — Editor y Post Productor</span>
+              <span class="job-date">May 2016 — Feb 2020</span>
+            </div>
+            <div class="job-company">Abya Yala Televisión — Canal 41</div>
+            <div class="job-desc">
+              <ul>
+                <li>Cobertura nacional e internacional en todas las áreas de información</li>
+                <li>Edición y postproducción del noticiero meridiano y nocturno</li>
+                <li>Coberturas: Documental TIPNIS, Brasil, Potosí, Ruta del Che, FENAVID</li>
+                <li>Ganador del Premio Eduardo Abaroa 2017 con "La Estrella"</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="job">
+            <div class="job-header">
+              <span class="job-title">Camarógrafo — Editor</span>
+              <span class="job-date">Feb 2014 — Ene 2016</span>
+            </div>
+            <div class="job-company">Radiodifusoras Populares RTP — Canal 4</div>
+            <div class="job-desc">
+              <ul>
+                <li>Cobertura nacional, edición de noticieros meridiano y nocturno</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="job">
+            <div class="job-header">
+              <span class="job-title">Camarógrafo — Editor</span>
+              <span class="job-date">Dic 2011 — Sep 2013</span>
+            </div>
+            <div class="job-company">Gigavisión — Canal 21</div>
+            <div class="job-desc">
+              <ul>
+                <li>Edición y cobertura del noticiero meridiano y nocturno a nivel nacional</li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- PREMIOS -->
+      <div class="section">
+        <div class="section-title">
+          <span class="st-icon">🏆</span> Distinciones y Premios
+        </div>
+
+        <div class="award-item">
+          <div class="award-icon">🏅</div>
+          <div class="award-content">
+            <div class="award-title">Premio Plurinacional Eduardo Abaroa 2017</div>
+            <div class="award-desc">
+              Mejor Reportaje para Televisión — <strong>"La Estrella"</strong> (Periodismo Cultural). 
+              Ministerio de Culturas y Turismo, 23/03/2018.
+            </div>
+          </div>
+        </div>
+
+        <div class="award-item">
+          <div class="award-icon">🥇</div>
+          <div class="award-content">
+            <div class="award-title">XI Concurso de Reportajes Periodísticos</div>
+            <div class="award-desc">
+              Reportaje <strong>"La Ley del Cuerpo"</strong> — Fundación Viva / Católicas por el Derecho a Decidir (2019).
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RECONOCIMIENTOS -->
+      <div class="section">
+        <div class="section-title">
+          <span class="st-icon">⭐</span> Reconocimientos Institucionales
+        </div>
+
+        <div class="recognition-item">
+          <span class="rec-dot"></span>
+          <div><strong>Bolivia TV</strong> — Cobertura especial oct-nov 2022 en Santa Cruz. <span class="rec-date">Dic 2022</span></div>
+        </div>
+        <div class="recognition-item">
+          <span class="rec-dot"></span>
+          <div><strong>Bolivia TV</strong> — 196° Aniversario de la Independencia de Bolivia. <span class="rec-date">Ago 2021</span></div>
+        </div>
+        <div class="recognition-item">
+          <span class="rec-dot"></span>
+          <div><strong>Abya Yala TV</strong> — Premio Eduardo Abaroa y serie documental con Prensa Latina. <span class="rec-date">Feb 2019</span></div>
+        </div>
+        <div class="recognition-item">
+          <span class="rec-dot"></span>
+          <div><strong>RTP</strong> — Transmisión Referéndum 2015 y cobertura Año Nuevo Andino Amazónico. <span class="rec-date">2015</span></div>
+        </div>
+      </div>
+
+    </div><!-- /col-main -->
+
+    <!-- ===== COLUMNA LATERAL ===== -->
+    <div class="col-side">
+
+      <!-- FORMACIÓN ACADÉMICA -->
+      <div class="section">
+        <div class="section-title">
+          <span class="st-icon">🎓</span> Formación
+        </div>
+
+        <div class="edu-item">
+          <div class="edu-title">Licenciatura en Comunicación</div>
+          <div class="edu-institution">Univ. de Aquino Bolivia</div>
+          <div class="edu-detail">2019–2022 · Título en Provisión Nacional</div>
+        </div>
+
+        <div class="edu-item">
+          <div class="edu-title">Certificado de Competencias: Camarógrafo – Realizador</div>
+          <div class="edu-institution">Ministerio de Educación</div>
+          <div class="edu-detail">Mayo 2019 · La Paz</div>
+        </div>
+
+        <div class="edu-item">
+          <div class="edu-title">Curso Técnico en Cinematografía</div>
+          <div class="edu-institution">Esc. Andina — Fund. "Ukamau"</div>
+          <div class="edu-detail">2017 · La Paz</div>
+        </div>
+      </div>
+
+      <!-- HABILIDADES -->
+      <div class="section">
+        <div class="section-title">
+          <span class="st-icon">🔧</span> Habilidades
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group-title">Audiovisual</div>
+          <div class="skill-tags">
+            <span class="skill-tag highlight">Premiere Pro</span>
+            <span class="skill-tag highlight">After Effects</span>
+            <span class="skill-tag">Audition</span>
+            <span class="skill-tag">Photoshop</span>
+            <span class="skill-tag">CapCut</span>
+            <span class="skill-tag">Camarografía</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group-title">Desarrollo Web & IT</div>
+          <div class="skill-tags">
+            <span class="skill-tag highlight">React</span>
+            <span class="skill-tag highlight">TypeScript</span>
+            <span class="skill-tag">Node.js</span>
+            <span class="skill-tag">HTML/CSS/JS</span>
+            <span class="skill-tag">Tailwind</span>
+            <span class="skill-tag">Ciberseguridad</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group-title">Redes & Telecom</div>
+          <div class="skill-tags">
+            <span class="skill-tag">Mikrotik</span>
+            <span class="skill-tag">Ubiquiti</span>
+            <span class="skill-tag">Fibra Óptica</span>
+            <span class="skill-tag">GPON</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group-title">Ofimática & Gestión</div>
+          <div class="skill-tags">
+            <span class="skill-tag">MS Office</span>
+            <span class="skill-tag">Redes Sociales</span>
+            <span class="skill-tag">Gestión Pública</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- IDIOMAS -->
+      <div class="section">
+        <div class="section-title">
+          <span class="st-icon">🌐</span> Idiomas
+        </div>
+        <div class="lang-row">
+          <span class="lang-name">Castellano</span>
+          <div class="lang-bar-bg"><div class="lang-bar-fill native"></div></div>
+        </div>
+        <div class="lang-row">
+          <span class="lang-name">Aimara</span>
+          <div class="lang-bar-bg"><div class="lang-bar-fill basic"></div></div>
+        </div>
+        <div class="lang-row">
+          <span class="lang-name">Inglés</span>
+          <div class="lang-bar-bg"><div class="lang-bar-fill basic"></div></div>
+        </div>
+      </div>
+
+      <!-- CAPACITACIÓN -->
+      <div class="section">
+        <div class="section-title">
+          <span class="st-icon">📜</span> Capacitación
+        </div>
+        <div class="training-item"><strong>Full Stack Web</strong> — UAGRM <span class="training-hours">(360h)</span></div>
+        <div class="training-item"><strong>Backend</strong> — Alura/Oracle ONE <span class="training-hours">(331h)</span></div>
+        <div class="training-item"><strong>Ciberseguridad</strong> — UAGRM <span class="training-hours">(225h)</span></div>
+        <div class="training-item"><strong>Fibra Óptica GPON</strong> — Redestel <span class="training-hours">(12h)</span></div>
+        <div class="training-item"><strong>Telecomunicaciones</strong> — Redestel <span class="training-hours">(12h)</span></div>
+        <div class="training-item"><strong>Mikrotik/Ubiquiti</strong> — Redestel <span class="training-hours">(8h)</span></div>
+        <div class="training-item"><strong>Ilustración y Video</strong> — Anura <span class="training-hours">(120h)</span></div>
+        <div class="training-item"><strong>Edición de Video</strong> — Anura <span class="training-hours">(120h)</span></div>
+        <div class="training-item"><strong>Ensamblaje PCs</strong> — Infocal <span class="training-hours">(90h)</span></div>
+        <div class="training-item"><strong>IT Essentials</strong> — Cisco <span class="training-hours">(70h)</span></div>
+        <div class="training-item"><strong>Redes Sociales</strong> — EGPP <span class="training-hours">(60h)</span></div>
+      </div>
+
+      <!-- CERTS ONLINE -->
+      <div class="section">
+        <div class="section-title">
+          <span class="st-icon">🎯</span> Cert. Online
+        </div>
+        <div class="cert-item">JS, HTML & CSS — Duke Univ. <span class="cert-issuer">(Coursera)</span></div>
+        <div class="cert-item">Bootstrap 4 — Univ. Austral <span class="cert-issuer">(Coursera)</span></div>
+        <div class="cert-item">Desarrollo Web — Google Actívate</div>
+        <div class="cert-item">Apps Móviles — Google / UCM</div>
+        <div class="cert-item">Google News Initiative <span class="cert-issuer">(6 cursos)</span></div>
+      </div>
+
+    </div><!-- /col-side -->
+
+  </div><!-- /body-layout -->
+
+</div><!-- /cv-page 1 -->
+
+<!-- ===================== PÁGINA 2 ===================== -->
+<div class="cv-page page-break">
+
+  <div class="p2-header">
+    <h2>FREDDY TICONA GUZMÁN — Curriculum Vitae</h2>
+    <span class="page-num">Página 2</span>
+  </div>
+
+  <div class="body-layout">
+
+    <div class="col-main">
+
+      <!-- GESTIÓN PÚBLICA -->
+      <div class="section">
+        <div class="section-title">
+          <span class="st-icon">🏛️</span> Formación en Gestión Pública
+        </div>
+        <div class="gestion-grid">
+          <div class="gestion-item"><strong>Experto en Gestión Pública</strong> — Univ. Siglo XX <span class="g-year">(40h, 2021)</span></div>
+          <div class="gestion-item"><strong>Ley 1178</strong> — Adm. y Control — Univ. Siglo XX <span class="g-year">(12h, 2021)</span></div>
+          <div class="gestion-item"><strong>Ley 1178</strong> — Contraloría del Estado <span class="g-year">(10h, 2025)</span></div>
+          <div class="gestion-item"><strong>Ley 2341</strong> — Proc. Administrativos <span class="g-year">(12h, 2021)</span></div>
+          <div class="gestion-item"><strong>Ley 004</strong> — Lucha Anticorrupción — EGPP <span class="g-year">(20h, 2023)</span></div>
+          <div class="gestion-item"><strong>Resp. Función Pública</strong> — D.S. 23318-A <span class="g-year">(12h, 2021)</span></div>
+          <div class="gestion-item"><strong>Políticas Públicas</strong> — Contraloría <span class="g-year">(10h, 2023)</span></div>
+          <div class="gestion-item"><strong>Ética Servidor Público</strong> — EGPP <span class="g-year">(60h, 2024)</span></div>
+          <div class="gestion-item"><strong>Ética Pública</strong> — EGPP <span class="g-year">(3h, 2021)</span></div>
+          <div class="gestion-item"><strong>Prevención Violencia</strong> — EGPP <span class="g-year">(50h, 2022)</span></div>
+          <div class="gestion-item"><strong>Software Libre</strong> — EGPP <span class="g-year">(60h, 2025)</span></div>
+          <div class="gestion-item"><strong>Implementador PISI-PISLEA</strong> — UPEA <span class="g-year">(120h, 2025)</span></div>
+          <div class="gestion-item"><strong>Didáctica Educ. Superior</strong> — UMSS <span class="g-year">(120h, 2025)</span></div>
+        </div>
+      </div>
+
+      <!-- FORMACIÓN COMPLEMENTARIA -->
+      <div class="section">
+        <div class="section-title">
+          <span class="st-icon">📚</span> Formación Complementaria
+        </div>
+        <div class="training-item"><strong>Aimara Básico</strong> — EGPP <span class="training-hours">(280h, 2025)</span></div>
+        <div class="training-item"><strong>COVID-19 Contact Tracing</strong> — Johns Hopkins Univ. <span class="training-hours">(Coursera, 2020)</span></div>
+        <div class="training-item"><strong>Comunicación Afectiva</strong> — Dharma PNL / UDABOL <span class="training-hours">(2019)</span></div>
+        <div class="training-item"><strong>Periodismo Móvil</strong> — Abya Yala TV <span class="training-hours">(2019)</span></div>
+        <div class="training-item"><strong>Diagramación InDesign</strong> — Instituto LIFE <span class="training-hours">(2015)</span></div>
+        <div class="training-item"><strong>Orientación Profesional</strong> — Instituto LIFE <span class="training-hours">(2016)</span></div>
+        <div class="training-item"><strong>Tecnologías Nucleares Rusas</strong> — ROSATOM <span class="training-hours">(2015)</span></div>
+        <div class="training-item"><strong>Comercio Exterior</strong> — Aduana Nacional <span class="training-hours">(2014)</span></div>
+      </div>
+
+      <!-- FORMACIÓN GÉNERO Y DDHH -->
+      <div class="section">
+        <div class="section-title">
+          <span class="st-icon">🤝</span> Género y Derechos Humanos
+        </div>
+        <div class="training-item"><strong>Derechos y Problemática LGBTI</strong> — ADESPROC Libertad GLBT <span class="training-hours">(2019)</span></div>
+        <div class="training-item"><strong>IV Conversatorio Periodismo Censurado</strong> — UDABOL <span class="training-hours">(2019)</span></div>
+      </div>
+
+    </div><!-- /col-main page2 -->
+
+    <div class="col-side">
+
+      <!-- COBERTURAS DESTACADAS -->
+      <div class="section">
+        <div class="section-title">
+          <span class="st-icon">🎬</span> Coberturas
+        </div>
+        <div class="coverage-grid">
+          <div class="coverage-card">
+            <div class="cc-flag">🇷🇺</div>
+            <div class="cc-title">Semana Atómica Mundial</div>
+            <div class="cc-detail">Moscú, 2024</div>
+          </div>
+          <div class="coverage-card">
+            <div class="cc-flag">🇧🇷</div>
+            <div class="cc-title">"La Poderosa"</div>
+            <div class="cc-detail">Brasil, 2018</div>
+          </div>
+          <div class="coverage-card">
+            <div class="cc-flag">🇧🇴</div>
+            <div class="cc-title">Documental TIPNIS</div>
+            <div class="cc-detail">Beni, 2016</div>
+          </div>
+          <div class="coverage-card">
+            <div class="cc-flag">🇧🇴</div>
+            <div class="cc-title">Ruta del Che</div>
+            <div class="cc-detail">La Higuera, 2017</div>
+          </div>
+          <div class="coverage-card">
+            <div class="cc-flag">🇧🇴</div>
+            <div class="cc-title">Aniversario Potosí</div>
+            <div class="cc-detail">Potosí, 2017</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DATOS PERSONALES -->
+      <div class="section">
+        <div class="section-title">
+          <span class="st-icon">📋</span> Datos Personales
+        </div>
+        <div class="data-row">
+          <span class="data-label">Nacionalidad</span>
+          <span class="data-value">Boliviana</span>
+        </div>
+        <div class="data-row">
+          <span class="data-label">Ciudad</span>
+          <span class="data-value">La Paz</span>
+        </div>
+        <div class="data-row">
+          <span class="data-label">Servicio Militar</span>
+          <span class="data-value">Cumplido</span>
+        </div>
+        <div class="data-row">
+          <span class="data-label">Disponibilidad</span>
+          <span class="data-value" style="color: var(--success);">Inmediata</span>
+        </div>
+      </div>
+
+      <!-- PORTAFOLIO WEB -->
+      <div class="section">
+        <div class="section-title">
+          <span class="st-icon">🌐</span> Portafolio
+        </div>
+        <a href="https://freddydev.net" class="portfolio-cta">
+          <div class="cta-label">Visita mi portafolio</div>
+          <div class="cta-url">freddydev.net</div>
+        </a>
+      </div>
+
+      <!-- REFERENCIAS -->
+      <div class="section">
+        <div class="section-title">
+          <span class="st-icon">📞</span> Referencias
+        </div>
+        <p style="font-size: 8pt; color: var(--text-muted); font-style: italic;">
+          Disponibles a solicitud.
+        </p>
+      </div>
+
+    </div><!-- /col-side page2 -->
+
+  </div><!-- /body-layout -->
+
+  <!-- FOOTER -->
+  <div class="footer">
+    Documento actualizado a octubre 2026 · La Paz, Bolivia · <a href="https://freddydev.net">freddydev.net</a>
+  </div>
+
+</div><!-- /cv-page 2 -->
+
+</body>
+</html>

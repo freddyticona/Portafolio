@@ -67,6 +67,9 @@ const AdminPage = lazy(() => import('./pages/OtherPages').then(m => ({ default: 
 const ServiceDetailPage = lazy(() => import('./pages/ServiceDetailPage'));
 const StorePage = lazy(() => import('./pages/StorePages').then(m => ({ default: m.StorePage })));
 const StoreProductPage = lazy(() => import('./pages/StorePages').then(m => ({ default: m.StoreProductPage })));
+const PrivacyPage = lazy(() => import('./pages/PrivacyPage'));
+const TermsPage = lazy(() => import('./pages/TermsPage'));
+const AppTramitesPage = lazy(() => import('./pages/AppTramitesPage'));
 
 // Componentes flotantes globales — lazy loaded
 const WhatsAppButton = lazy(() => import('./components/WhatsAppButton'));
@@ -78,7 +81,7 @@ const Chatbot = lazy(() => import('./components/Chatbot'));
 // o a /servicios) y para validar el popstate.
 const VALID_PAGES: PageId[] = [
   'inicio', 'sobre-mi', 'portafolio', 'cv',
-  'blog', 'guias', 'galeria', 'contacto', 'reservas', 'servicios', 'tienda', 'admin',
+  'blog', 'guias', 'galeria', 'contacto', 'reservas', 'servicios', 'tienda', 'admin', 'privacidad', 'terminos', 'app-tramites-bolivia',
   'eclipse-2026', 'reportaje-iran-furia-epica', 'reportaje-gaza-desarme', 'reportaje-ucrania-estancamiento', 'reportaje-malvinas-historia',
 ];
 
@@ -499,6 +502,12 @@ export default function App() {
           }
           return <StorePage lang={lang} />;
         }
+        case 'privacidad':
+          return <PrivacyPage />;
+        case 'terminos':
+          return <TermsPage />;
+        case 'app-tramites-bolivia':
+          return <AppTramitesPage />;
         case 'admin':
           return <AdminPage lang={lang} onBack={() => handleNavToTab('inicio')} />;
         default:

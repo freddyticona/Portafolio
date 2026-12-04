@@ -88,12 +88,12 @@ export const PAGE_METADATA: Record<string, { es: SEOMetadata; en: SEOMetadata }>
   inicio: {
     es: {
       title: 'Freddy Ticona | Camarógrafo en La Paz, Bolivia',
-      description: 'Camarógrafo y realizador en La Paz con 15+ años en TV y documentales. Filmación 4K, edición y cobertura con precios claros. Cotiza por WhatsApp.',
+      description: 'Camarógrafo y realizador en La Paz con 15+ años en TV y documentales. Filmación Full HD, edición y cobertura con precios claros. Cotiza por WhatsApp.',
       keywords: ['camarógrafo La Paz', 'camarógrafo Bolivia', 'filmación profesional La Paz', 'realizador audiovisual Bolivia', 'edición de video profesional', 'documentales Bolivia', 'cobertura periodística', 'productor de video'],
     },
     en: {
       title: 'Freddy Ticona | Cameraman in La Paz, Bolivia',
-      description: 'Cameraman and producer in La Paz with 15+ years in TV and documentaries. 4K filming, editing and coverage with clear prices. Quote on WhatsApp.',
+      description: 'Cameraman and producer in La Paz with 15+ years in TV and documentaries. Full HD filming, editing and coverage with clear prices. Quote on WhatsApp.',
       keywords: ['cameraman La Paz', 'video producer Bolivia', 'event filming', 'video editing', 'documentaries Bolivia', 'journalistic coverage'],
     }
   },
@@ -172,12 +172,12 @@ export const PAGE_METADATA: Record<string, { es: SEOMetadata; en: SEOMetadata }>
   servicios: {
     es: {
       title: 'Servicios Audiovisuales en La Paz | Freddy Ticona',
-      description: 'Filmación 4K, edición, documentales y reels en La Paz desde Bs. 300. Precios reales, entregas en 3 a 5 días y cotización directa por WhatsApp.',
+      description: 'Filmación Full HD, edición, documentales y reels en La Paz desde Bs. 400. Precios reales, entregas en 3 a 5 días y cotización directa por WhatsApp.',
       keywords: ['servicios camarógrafo La Paz', 'filmación eventos Bolivia', 'edición video profesional', 'producción documental', 'consultoría audiovisual', 'filmación bodas La Paz', 'servicios video Bolivia'],
     },
     en: {
       title: 'Audiovisual Services in La Paz | Freddy Ticona',
-      description: '4K filming, editing, documentaries and reels in La Paz from BOB 300. Real prices, 3 to 5 day delivery and a direct quote on WhatsApp. Book now.',
+      description: 'Full HD filming, editing, documentaries and reels in La Paz from BOB 400. Real prices, 3 to 5 day delivery and a direct quote on WhatsApp. Book now.',
       keywords: ['cameraman services', 'event filming Bolivia', 'professional video editing', 'documentary production', 'audiovisual consulting'],
     }
   },

@@ -1,0 +1,429 @@
+- generic [ref=f2e5]:
+  - link "Saltar al contenido principal" [ref=f2e6] [cursor=pointer]:
+    - /url: "#main-content"
+  - navigation "Navegación principal" [ref=f2e7]:
+    - generic [ref=f2e9]:
+      - button "Ir a inicio" [ref=f2e10] [cursor=pointer]:
+        - generic [aria-hidden] [ref=f2e11]: FT
+        - generic [ref=f2e12]:
+          - generic [ref=f2e13]: Freddy Ticona
+          - generic [ref=f2e14]: Realizador Audiovisual
+      - generic [ref=f2e15]:
+        - button "Inicio" [ref=f2e16]
+        - button "Sobre Mí" [ref=f2e17]
+        - button "Portafolio" [ref=f2e18]
+        - button "CV / Trayectoria" [ref=f2e19]
+        - 'button "Contenido: blog y guías" [ref=f2e21]': Contenido
+        - button "Servicios" [ref=f2e25]
+        - button "Tienda" [ref=f2e26]
+        - button "Reservas" [ref=f2e27]
+        - button "Contacto" [ref=f2e28]
+      - generic [ref=f2e29]:
+        - button "Activar modo cine" [ref=f2e30]
+        - button "Cambiar a inglés" [ref=f2e33]:
+          - generic [ref=f2e37]: EN
+  - main [ref=f2e38]:
+    - generic [ref=f2e178]:
+      - progressbar "Progreso de lectura"
+      - generic [ref=f2e179]:
+        - generic [ref=f2e180]: Compartir
+        - button "Facebook" [ref=f2e181] [cursor=pointer]
+        - button "X (Twitter)" [ref=f2e184] [cursor=pointer]
+        - button "WhatsApp" [ref=f2e187] [cursor=pointer]
+        - button "LinkedIn" [ref=f2e190] [cursor=pointer]
+        - button "Copiar enlace" [ref=f2e195] [cursor=pointer]
+      - article [ref=f2e199]:
+        - generic [ref=f2e200]:
+          - button "Volver al listado de artículos" [ref=f2e201] [cursor=pointer]
+          - button "Copiar enlace" [ref=f2e206] [cursor=pointer]
+        - navigation "Breadcrumb" [ref=f2e214]:
+          - button "Inicio" [ref=f2e215] [cursor=pointer]
+          - generic [ref=f2e222]: Guías y Trámites
+          - generic [ref=f2e225]: "Matrimonio civil en Bolivia 2026: requisitos, testigos, edicto y costo"
+        - generic [ref=f2e226]:
+          - generic [ref=f2e227]:
+            - generic [ref=f2e228]: Guías y Trámites
+            - generic [ref=f2e229]: 15 de octubre de 2026
+            - generic [ref=f2e232]: Por Freddy Ticona
+            - generic [ref=f2e236]: 6 min
+            - generic [ref=f2e240]: 1 lectura
+          - 'heading "Matrimonio civil en Bolivia 2026: requisitos, testigos, edicto y costo" [level=1] [ref=f2e244]'
+          - paragraph [ref=f2e245]: Casarse por civil en Bolivia exige partidas de nacimiento actualizadas, cédulas vigentes, certificado de estado civil y dos testigos mayores de edad. El expediente se presenta en la oficialía, se publica el edicto y la ceremonia se registra en el SERECÍ. El arancel de referencia 2026 es de Bs 401.
+          - 'figure "Crédito: Anillos de matrimonio. Imagen referencial: archivo" [ref=f2e246]':
+            - 'img "Matrimonio civil en Bolivia 2026: requisitos, testigos, edicto y costo" [ref=f2e248]'
+        - generic [ref=f2e253]:
+          - generic [ref=f2e254]: En 3 puntos
+          - list [ref=f2e259]:
+            - listitem [ref=f2e260]:
+              - generic [ref=f2e261]: "01"
+              - generic [ref=f2e262]: "El matrimonio civil no empieza el día de la ceremonia: empieza cuando la pareja presenta su expediente en la oficialía de registro civil."
+            - listitem [ref=f2e263]:
+              - generic [ref=f2e264]: "02"
+              - generic [ref=f2e265]: Si falta una partida actualizada, una cédula o el certificado de estado civil, la fecha se cae.
+            - listitem [ref=f2e266]:
+              - generic [ref=f2e267]: "03"
+              - generic [ref=f2e268]: Esta guía ordena los documentos, explica el papel de los testigos y aclara cuánto cuesta casarse por civil en 2026.
+          - generic [ref=f2e269]:
+            - link "Aplícalo a tu marca" [ref=f2e270] [cursor=pointer]:
+              - /url: /servicios
+            - generic [ref=f2e274]: Desde Bs. 300 (reel) · Bs. 450 (cobertura fotográfica) · Bs. 650 (cápsula)
+        - generic [ref=f2e275]:
+          - button "Contenido del Artículo" [ref=f2e276]
+          - navigation [ref=f2e281]:
+            - link "Requisitos para dos contrayentes bolivianos" [ref=f2e282] [cursor=pointer]:
+              - /url: "#section-0"
+            - link "Si hubo matrimonio anterior o viudez" [ref=f2e283] [cursor=pointer]:
+              - /url: "#section-1"
+            - link "Matrimonio con una persona extranjera" [ref=f2e284] [cursor=pointer]:
+              - /url: "#section-2"
+            - link "Paso a paso" [ref=f2e285] [cursor=pointer]:
+              - /url: "#section-3"
+            - link "Cuánto cuesta y qué errores evitar" [ref=f2e286] [cursor=pointer]:
+              - /url: "#section-4"
+            - link "Después de la ceremonia" [ref=f2e287] [cursor=pointer]:
+              - /url: "#section-5"
+            - 'link "Antes de ir: checklist" [ref=f2e288] [cursor=pointer]':
+              - /url: "#section-6"
+            - link "Preguntas frecuentes" [ref=f2e289] [cursor=pointer]:
+              - /url: "#section-7"
+        - generic [ref=f2e290]:
+          - paragraph [ref=f2e291]:
+            - emphasis [ref=f2e292]: "El matrimonio civil no empieza el día de la ceremonia: empieza cuando la pareja presenta su expediente en la oficialía de registro civil. Si falta una partida actualizada, una cédula o el certificado de estado civil, la fecha se cae. Esta guía ordena los documentos, explica el papel de los testigos y aclara cuánto cuesta casarse por civil en 2026."
+          - 'figure "La ceremonia se celebra ante el oficial de registro civil y queda inscrita en el SERECÍ. Imagen referencial: archivo" [ref=f2e293]':
+            - img "Dos anillos de matrimonio sobre una superficie clara" [ref=f2e294]
+          - generic [ref=f2e296]:
+            - generic [ref=f2e297]:
+              - generic [ref=f2e298]: "2"
+              - generic [ref=f2e299]: testigos mayores de edad
+            - generic [ref=f2e300]:
+              - generic [ref=f2e301]: Bs 401
+              - generic [ref=f2e302]: arancel de referencia 2026
+            - generic [ref=f2e303]:
+              - generic [ref=f2e304]: "1"
+              - generic [ref=f2e305]: edicto publicado
+            - generic [ref=f2e306]:
+              - generic [ref=f2e307]: 3+
+              - generic [ref=f2e308]: documentos por contrayente
+          - heading "Requisitos para dos contrayentes bolivianos" [level=2] [ref=f2e309]
+          - paragraph [ref=f2e310]: "La lista base que exige el registro civil es esta:"
+          - list [ref=f2e311]:
+            - listitem [ref=f2e312]: Certificado de nacimiento original y actualizado de ambos contrayentes.
+            - listitem [ref=f2e313]: Cédula de identidad original y fotocopia vigente.
+            - listitem [ref=f2e314]: Certificado de libertad de estado civil o de soltería.
+            - listitem [ref=f2e315]: Si alguno tuvo un matrimonio anterior, certificado de matrimonio con la partida cancelada.
+            - listitem [ref=f2e316]: Si enviudó, certificado de defunción del cónyuge anterior.
+            - listitem [ref=f2e317]: Dos testigos, uno por contrayente, mayores de edad y que no sean familiares.
+          - paragraph [ref=f2e318]: "Los testigos deben estar presentes al momento del registro y portar su documento de identidad. No sirve llevar los nombres escritos: la oficialía verifica identidad y comparecencia. Si un testigo no puede asistir, se puede reemplazar antes de la ceremonia, pero conviene confirmarlo con la oficina."
+          - heading "Si hubo matrimonio anterior o viudez" [level=2] [ref=f2e319]
+          - paragraph [ref=f2e320]: El registro civil no acepta una declaración verbal de soltería. Si la persona estuvo casada antes, debe demostrar que ese vínculo terminó. En caso de divorcio, se presenta el certificado de matrimonio con la partida cancelada o la sentencia de divorcio debidamente registrada. En caso de viudez, el certificado de defunción del cónyuge anterior.
+          - paragraph [ref=f2e321]: Para los matrimonios celebrados en el exterior, el certificado debe estar legalizado o apostillado y, si está en otro idioma, traducido al español. La homologación se tramita ante el registro civil y puede requerir la presencia de ambos cónyuges.
+          - heading "Matrimonio con una persona extranjera" [level=2] [ref=f2e322]
+          - paragraph [ref=f2e323]: "Cuando uno de los contrayentes es extranjero, se suma documentación específica: pasaporte vigente, certificado de nacimiento legalizado o apostillado, certificado de soltería emitido por el país de origen y, si corresponde, prueba de la disolución del matrimonio anterior. Las traducciones también deben estar legalizadas."
+          - paragraph [ref=f2e324]: La oficina consular boliviana puede celebrar matrimonios entre bolivianos o entre un boliviano y un extranjero en el exterior. Los requisitos son similares, pero el costo y los plazos se rigen por el arancel consular. Si la boda se celebra en Bolivia, el expediente se presenta en la oficialía del domicilio o residencia de cualquiera de los contrayentes.
+          - heading "Paso a paso" [level=2] [ref=f2e325]
+          - list [ref=f2e326]:
+            - listitem [ref=f2e327]:
+              - strong [ref=f2e328]: Reúne los documentos
+              - text: de ambos contrayentes y verifica que las partidas estén actualizadas.
+            - listitem [ref=f2e329]:
+              - strong [ref=f2e330]: Acude a la oficialía de registro civil
+              - text: del domicilio o residencia de cualquiera de los dos.
+            - listitem [ref=f2e331]:
+              - strong [ref=f2e332]: Presenta la solicitud y el expediente
+              - text: ; la oficina revisa nombres, fechas y estado civil.
+            - listitem [ref=f2e333]:
+              - strong [ref=f2e334]: Se publica el edicto
+              - text: para que terceros puedan oponerse si existe un impedimento.
+            - listitem [ref=f2e335]:
+              - strong [ref=f2e336]: Se fija la fecha de la ceremonia
+              - text: y se confirman los testigos.
+            - listitem [ref=f2e337]:
+              - strong [ref=f2e338]: Se celebra el matrimonio
+              - text: ante el oficial y se firma el acta.
+            - listitem [ref=f2e339]:
+              - strong [ref=f2e340]: Se inscribe en el SERECÍ
+              - text: y se entrega la libreta de familia o el certificado.
+          - paragraph [ref=f2e341]: Los plazos varían según la oficina y la carga de trabajo. Pregunta desde el primer día cuánto tarda la publicación del edicto y si la ceremonia se hace en la misma sede o en un salón habilitado. Si planeas casarte en una fecha especial, reserva con anticipación.
+          - heading "Cuánto cuesta y qué errores evitar" [level=2] [ref=f2e342]
+          - paragraph [ref=f2e343]:
+            - text: El arancel de referencia para la celebración del matrimonio civil en 2026 es de
+            - strong [ref=f2e344]: Bs 401
+            - text: . Ese monto cubre el servicio del registro civil; no incluye fotos, traje, banquete ni trámites adicionales. Algunas oficinas cobran aparte la libreta de familia o los certificados duplicados. Pide el detalle antes de pagar.
+          - paragraph [ref=f2e345]: "Los errores más comunes son presentar partidas vencidas, llevar un testigo que es familiar directo, no acreditar la disolución de un matrimonio anterior o escribir mal el nombre en la solicitud. También es frecuente confundir la ceremonia religiosa con el matrimonio civil: solo la inscripción ante el oficial produce efectos legales."
+          - table [ref=f2e346]:
+            - rowgroup [ref=f2e347]:
+              - row [ref=f2e348]:
+                - columnheader "Documento" [ref=f2e349]
+                - columnheader "Quién lo presenta" [ref=f2e350]
+                - columnheader "Observación" [ref=f2e351]
+            - rowgroup [ref=f2e352]:
+              - row [ref=f2e353]:
+                - cell "Partida de nacimiento" [ref=f2e354]
+                - cell "Ambos contrayentes" [ref=f2e355]
+                - cell "Original y actualizada" [ref=f2e356]
+              - row [ref=f2e357]:
+                - cell "Cédula de identidad" [ref=f2e358]
+                - cell "Ambos contrayentes" [ref=f2e359]
+                - cell "Vigente, original y copia" [ref=f2e360]
+              - row [ref=f2e361]:
+                - cell "Certificado de soltería" [ref=f2e362]
+                - cell "Ambos contrayentes" [ref=f2e363]
+                - cell "Emitido por el SERECÍ" [ref=f2e364]
+              - row [ref=f2e365]:
+                - cell "Testigos" [ref=f2e366]
+                - cell "Uno por contrayente" [ref=f2e367]
+                - cell "Mayores de edad, no familiares" [ref=f2e368]
+              - row [ref=f2e369]:
+                - cell "Partida cancelada o defunción" [ref=f2e370]
+                - cell "Quien tuvo matrimonio previo" [ref=f2e371]
+                - cell "Solo si corresponde" [ref=f2e372]
+          - generic [ref=f2e373]:
+            - paragraph [ref=f2e374]: “La celebración del matrimonio es la unión libre, voluntaria, legal y pública de un varón y una mujer ante la sociedad, cumpliendo con los requisitos exigidos por ley. Lo celebra únicamente el Oficial de Registro Civil.”
+            - generic [ref=f2e375]:
+              - generic [ref=f2e376]: MRE
+              - generic [ref=f2e377]:
+                - generic [ref=f2e378]: Ministerio de Relaciones Exteriores
+                - generic [ref=f2e379]: Guía oficial de registro civil
+          - heading "Después de la ceremonia" [level=2] [ref=f2e380]
+          - paragraph [ref=f2e381]: Verifica que el acta tenga los nombres completos, los números de documento, la fecha y el lugar correctos. Solicita una copia del certificado de matrimonio y revisa que la inscripción aparezca en el sistema. Con ese documento puedes actualizar tu estado civil en el SEGIP, el banco, el seguro de salud y los registros laborales.
+          - paragraph [ref=f2e382]: "Si el matrimonio se celebró en el exterior, el plazo para inscribirlo en Bolivia depende del consulado y del registro civil. No dejes pasar meses: la homologación protege derechos sucesorios, pensiones y trámites migratorios. Para cualquier duda, consulta directamente en la oficialía donde presentaste el expediente."
+          - 'heading "Antes de ir: checklist" [level=2] [ref=f2e383]'
+          - list [ref=f2e384]:
+            - listitem [ref=f2e385]: Partida de nacimiento actualizada de ambos
+            - listitem [ref=f2e386]: Cédula original y copia
+            - listitem [ref=f2e387]: Certificado de soltería
+            - listitem [ref=f2e388]: Dos testigos mayores de edad
+            - listitem [ref=f2e389]: Certificado de matrimonio anterior o defunción si corresponde
+          - heading "Preguntas frecuentes" [level=2] [ref=f2e390]
+          - heading "¿Cuántos testigos se necesitan?" [level=3] [ref=f2e391]
+          - paragraph [ref=f2e392]: Dos, uno por contrayente, mayores de edad y que no sean familiares directos. Deben asistir con su cédula el día del registro.
+          - heading "¿Cuánto cuesta el matrimonio civil?" [level=3] [ref=f2e393]
+          - paragraph [ref=f2e394]: El arancel de referencia para 2026 es de Bs 401. No incluye fotos, banquete ni certificados adicionales.
+          - heading "¿Qué es el edicto?" [level=3] [ref=f2e395]
+          - paragraph [ref=f2e396]: Es la publicación que se hace para que terceros puedan oponerse si existe un impedimento. La oficina indica cuánto tarda en tu sede.
+          - heading "¿Puedo casarme con una persona extranjera?" [level=3] [ref=f2e397]
+          - paragraph [ref=f2e398]: Sí. Se suma la documentación migratoria y, si hubo matrimonio previo en el exterior, el certificado debe estar apostillado o legalizado y traducido.
+          - link "MRE Requisitos del matrimonio civil Lista oficial para bolivianos y para matrimonios con extranjeros." [ref=f2e399] [cursor=pointer]:
+            - /url: https://consulados.cancilleria.gob.bo/la-plata/registro-civil
+            - generic [ref=f2e400]: MRE
+            - generic [ref=f2e401]:
+              - generic [ref=f2e402]: Requisitos del matrimonio civil
+              - generic [ref=f2e403]: Lista oficial para bolivianos y para matrimonios con extranjeros.
+          - link "SRC SERECÍ Oficinas, servicios y certificados de registro civil." [ref=f2e404] [cursor=pointer]:
+            - /url: https://www.gob.bo/entidades/direccion-nacional-servicio-de-registro-civico
+            - generic [ref=f2e405]: SRC
+            - generic [ref=f2e406]:
+              - generic [ref=f2e407]: SERECÍ
+              - generic [ref=f2e408]: Oficinas, servicios y certificados de registro civil.
+          - link "TSE Órgano Electoral Plurinacional Información institucional del registro cívico." [ref=f2e409] [cursor=pointer]:
+            - /url: https://www.oep.org.bo/
+            - generic [ref=f2e410]: TSE
+            - generic [ref=f2e411]:
+              - generic [ref=f2e412]: Órgano Electoral Plurinacional
+              - generic [ref=f2e413]: Información institucional del registro cívico.
+        - complementary [ref=f2e414]:
+          - generic [ref=f2e415]: Recomendado para ti
+          - generic [ref=f2e419]:
+            - heading "Llévatelo en formato digital" [level=3] [ref=f2e420]
+            - paragraph [ref=f2e421]: Descarga compendio de guías 2026 al instante y úsalo hoy mismo. Pago local por WhatsApp o tarjeta internacional.
+          - generic [ref=f2e422]:
+            - link "Ver compendio de guías 2026" [ref=f2e423] [cursor=pointer]:
+              - /url: /tienda/compendio-guias-bolivia-2026
+            - link "Ver toda la tienda →" [ref=f2e426] [cursor=pointer]:
+              - /url: /tienda
+          - paragraph [ref=f2e427]: "Relacionado con: Guías y Trámites"
+        - generic [ref=f2e428]:
+          - generic [ref=f2e429]: "Etiquetas:"
+          - generic [ref=f2e430]: Guías y Trámites
+        - generic [ref=f2e432]:
+          - heading "Comentarios" [level=3] [ref=f2e433]
+          - button "Mostrar" [ref=f2e436] [cursor=pointer]
+        - generic [ref=f2e439]:
+          - heading "Lo Más Leído" [level=3] [ref=f2e440]
+          - generic [ref=f2e444]:
+            - 'button "01 Bolivia en el espejo del mundo: reflexión comparativa sobre cultura audiovisual y periodismo 1 lectura" [ref=f2e445] [cursor=pointer]':
+              - generic [ref=f2e446]:
+                - generic [ref=f2e447]: "01"
+                - generic [ref=f2e448]:
+                  - 'heading "Bolivia en el espejo del mundo: reflexión comparativa sobre cultura audiovisual y periodismo" [level=4] [ref=f2e449]'
+                  - generic [ref=f2e450]: 1 lectura
+            - button "02 Cómo sacar la Cédula de Identidad en Bolivia 2026 — Requisitos, costos y pasos en SEGIP 1 lectura" [ref=f2e453] [cursor=pointer]:
+              - generic [ref=f2e454]:
+                - generic [ref=f2e455]: "02"
+                - generic [ref=f2e456]:
+                  - heading "Cómo sacar la Cédula de Identidad en Bolivia 2026 — Requisitos, costos y pasos en SEGIP" [level=4] [ref=f2e457]
+                  - generic [ref=f2e458]: 1 lectura
+            - button "03 SOAT 2026 en Bolivia — Precios, cómo comprarlo, requisitos y multas 1 lectura" [ref=f2e461] [cursor=pointer]:
+              - generic [ref=f2e462]:
+                - generic [ref=f2e463]: "03"
+                - generic [ref=f2e464]:
+                  - heading "SOAT 2026 en Bolivia — Precios, cómo comprarlo, requisitos y multas" [level=4] [ref=f2e465]
+                  - generic [ref=f2e466]: 1 lectura
+            - button "04 Cómo sacar la Licencia de Conducir en Bolivia 2026 — Requisitos, costos y categorías 1 lectura" [ref=f2e469] [cursor=pointer]:
+              - generic [ref=f2e470]:
+                - generic [ref=f2e471]: "04"
+                - generic [ref=f2e472]:
+                  - heading "Cómo sacar la Licencia de Conducir en Bolivia 2026 — Requisitos, costos y categorías" [level=4] [ref=f2e473]
+                  - generic [ref=f2e474]: 1 lectura
+            - button "05 Cómo sacar el Pasaporte Boliviano 2026 — Requisitos, costos y tiempos de entrega 1 lectura" [ref=f2e477] [cursor=pointer]:
+              - generic [ref=f2e478]:
+                - generic [ref=f2e479]: "05"
+                - generic [ref=f2e480]:
+                  - heading "Cómo sacar el Pasaporte Boliviano 2026 — Requisitos, costos y tiempos de entrega" [level=4] [ref=f2e481]
+                  - generic [ref=f2e482]: 1 lectura
+        - generic [ref=f2e485]:
+          - heading "Guías relacionadas" [level=3] [ref=f2e489]
+          - paragraph [ref=f2e490]: Otros trámites que podrían interesarte, explicados paso a paso.
+          - generic [ref=f2e491]:
+            - link "Cómo sacar el Certificado de Matrimonio en Bolivia 2026 — Requisitos, costos y trámite SERECÍ Leer guía →" [ref=f2e492] [cursor=pointer]:
+              - /url: /guias/guia-certificado-matrimonio-segip-bolivia-2026
+              - generic [ref=f2e493]: Cómo sacar el Certificado de Matrimonio en Bolivia 2026 — Requisitos, costos y trámite SERECÍ
+              - generic [ref=f2e494]: Leer guía →
+            - 'link "Corrección de acta de nacimiento en SERECÍ 2026: requisitos, costo y pasos Leer guía →" [ref=f2e495] [cursor=pointer]':
+              - /url: /guias/correccion-acta-nacimiento-sereci-2026-requisitos-costo
+              - generic [ref=f2e496]: "Corrección de acta de nacimiento en SERECÍ 2026: requisitos, costo y pasos"
+              - generic [ref=f2e497]: Leer guía →
+            - 'link "Certificado de domicilio en Bolivia 2026: guía y costo Leer guía →" [ref=f2e498] [cursor=pointer]':
+              - /url: /guias/guia-certificado-domicilio-bolivia-2026
+              - generic [ref=f2e499]: "Certificado de domicilio en Bolivia 2026: guía y costo"
+              - generic [ref=f2e500]: Leer guía →
+            - 'link "Poder notarial en Bolivia 2026: tipos, requisitos y costo Leer guía →" [ref=f2e501] [cursor=pointer]':
+              - /url: /guias/guia-poder-notarial-bolivia-2026
+              - generic [ref=f2e502]: "Poder notarial en Bolivia 2026: tipos, requisitos y costo"
+              - generic [ref=f2e503]: Leer guía →
+        - generic [ref=f2e504]:
+          - heading "Artículos Relacionados" [level=3] [ref=f2e505]
+          - generic [ref=f2e508]:
+            - button [ref=f2e509] [cursor=pointer]:
+              - img "Cómo sacar la Cédula de Identidad en Bolivia 2026 — Requisitos, costos y pasos en SEGIP" [ref=f2e511]
+              - generic [ref=f2e512]:
+                - text: Guías y Trámites
+                - heading "Cómo sacar la Cédula de Identidad en Bolivia 2026 — Requisitos, costos y pasos en SEGIP" [level=4] [ref=f2e513]
+                - paragraph [ref=f2e514]: Guía completa y actualizada para obtener o renovar tu cédula de identidad boliviana en 2026. Requisitos, costos oficiales, paso a paso del trámite presencial, horarios, oficinas SEGIP y cómo activar la cédula digital desde tu celular.
+                - generic [ref=f2e515]: 24 jul1
+            - button [ref=f2e521] [cursor=pointer]:
+              - img "SOAT 2026 en Bolivia — Precios, cómo comprarlo, requisitos y multas" [ref=f2e523]
+              - generic [ref=f2e524]:
+                - text: Guías y Trámites
+                - heading "SOAT 2026 en Bolivia — Precios, cómo comprarlo, requisitos y multas" [level=4] [ref=f2e525]
+                - paragraph [ref=f2e526]: Guía completa del Seguro Obligatorio de Accidentes de Tránsito (SOAT) en Bolivia para 2026. Precios actualizados por tipo de vehículo, dónde comprarlo, documentos necesarios, multas por no tenerlo y cómo verificar tu póliza en línea.
+                - generic [ref=f2e527]: 24 jul1
+            - button [ref=f2e533] [cursor=pointer]:
+              - img "Cómo sacar la Licencia de Conducir en Bolivia 2026 — Requisitos, costos y categorías" [ref=f2e535]
+              - generic [ref=f2e536]:
+                - text: Guías y Trámites
+                - heading "Cómo sacar la Licencia de Conducir en Bolivia 2026 — Requisitos, costos y categorías" [level=4] [ref=f2e537]
+                - paragraph [ref=f2e538]: Guía completa para obtener o renovar tu licencia de conducir en Bolivia. Categorías (A, B, C, D, E, F), requisitos actualizados, costos por categoría, paso a paso de los exámenes médicos, psicológicos, escrito y práctico, y todo sobre el nuevo sistema SEGIP.
+                - generic [ref=f2e539]: 24 jul1
+        - generic [ref=f2e545]:
+          - img "Freddy Ticona Guzmán" [ref=f2e546]
+          - generic [ref=f2e547]:
+            - paragraph [ref=f2e548]: Sobre el autor
+            - paragraph [ref=f2e549]: Freddy Ticona Guzmán
+            - paragraph [ref=f2e550]: Camarógrafo y realizador audiovisual en La Paz, Bolivia. Más de 15 años en televisión, documentales y cobertura periodística. Premio Nacional Eduardo Abaroa 2017.
+            - generic [ref=f2e551]:
+              - link "Trayectoria" [ref=f2e552] [cursor=pointer]:
+                - /url: /sobre-mi
+              - link "Portafolio" [ref=f2e553] [cursor=pointer]:
+                - /url: /portafolio
+              - link "Servicios" [ref=f2e554] [cursor=pointer]:
+                - /url: /servicios
+              - link "Contactar" [ref=f2e555] [cursor=pointer]:
+                - /url: /contacto
+              - generic [ref=f2e559]: "Actualizado: 15 de octubre de 2026"
+        - generic [ref=f2e560]:
+          - generic [ref=f2e561]:
+            - text: Producción audiovisual
+            - heading "¿Necesitas algo así para tu proyecto?" [level=3] [ref=f2e562]
+            - paragraph [ref=f2e563]: Grabación multicámara, edición, corrección de color y entrega final. Más de 15 años produciendo en La Paz, El Alto y todo Bolivia.
+          - generic [ref=f2e564]:
+            - link "Cotizar por WhatsApp" [ref=f2e565] [cursor=pointer]:
+              - /url: https://wa.me/59162408420?text=Hola%20Freddy%2C%20le%C3%AD%20tu%20art%C3%ADculo%20sobre%20%22Matrimonio%20civil%20en%20Bolivia%202026%3A%20requisitos%2C%20testigos%2C%20edicto%20y%20costo%22%20y%20quiero%20cotizar%20un%20proyecto%20audiovisual.
+            - button "Ver servicios y precios" [ref=f2e568] [cursor=pointer]
+            - button "Reservar fecha" [ref=f2e569] [cursor=pointer]
+        - generic [ref=f2e570]:
+          - generic [ref=f2e571]:
+            - heading "¿Te gustó este artículo?" [level=3] [ref=f2e572]
+            - paragraph [ref=f2e575]: Recibí notificaciones cuando publique nuevos artículos sobre producción audiovisual, documentales y técnicas de rodaje.
+          - generic [ref=f2e576]:
+            - generic [ref=f2e577]:
+              - textbox "Correo electrónico para suscribirse" [ref=f2e578]:
+                - /placeholder: tu@email.com
+              - button "Suscribirme" [ref=f2e579] [cursor=pointer]
+            - paragraph [ref=f2e583]: Sin spam. Máximo 1 correo al mes y podés darte de baja respondiendo "baja".
+        - button "Volver al listado de artículos" [ref=f2e587] [cursor=pointer]
+  - contentinfo [ref=f2e62]:
+    - generic [ref=f2e63]:
+      - generic [ref=f2e64]:
+        - generic [ref=f2e65]:
+          - button "Ir a inicio" [ref=f2e66] [cursor=pointer]:
+            - generic [ref=f2e67]: FT
+            - generic [ref=f2e68]: Guzmán
+          - paragraph [ref=f2e69]: Realizador audiovisual y camarógrafo boliviano con más de 15 años capturando momentos históricos, documentales culturales y coberturas periodísticas en alta fidelidad.
+          - generic [ref=f2e70]:
+            - link "LinkedIn" [ref=f2e71] [cursor=pointer]:
+              - /url: https://www.linkedin.com/in/freddyticonaguzman
+            - link "X (Twitter)" [ref=f2e76] [cursor=pointer]:
+              - /url: https://x.com/Freddy_21407
+            - link "Email" [ref=f2e80] [cursor=pointer]:
+              - /url: mailto:freddyticona62@gmail.com
+        - generic [ref=f2e84]:
+          - heading "Navegación" [level=4] [ref=f2e85]
+          - list [ref=f2e86]:
+            - listitem [ref=f2e87]:
+              - button "Inicio" [ref=f2e88] [cursor=pointer]
+            - listitem [ref=f2e89]:
+              - button "Sobre Mí" [ref=f2e90] [cursor=pointer]
+            - listitem [ref=f2e91]:
+              - button "Portafolio" [ref=f2e92] [cursor=pointer]
+            - listitem [ref=f2e93]:
+              - button "CV / Trayectoria" [ref=f2e94] [cursor=pointer]
+            - listitem [ref=f2e95]:
+              - button "Blog" [ref=f2e96] [cursor=pointer]
+            - listitem [ref=f2e97]:
+              - button "Contacto" [ref=f2e98] [cursor=pointer]
+        - generic [ref=f2e99]:
+          - heading "Contacto" [level=4] [ref=f2e100]
+          - list [ref=f2e101]:
+            - listitem [ref=f2e102]:
+              - generic [ref=f2e106]: La Paz, Bolivia
+            - listitem [ref=f2e107]:
+              - link "+591 62408420" [ref=f2e110] [cursor=pointer]:
+                - /url: https://wa.me/59162408420
+            - listitem [ref=f2e111]:
+              - link "freddyticona62@gmail.com" [ref=f2e115] [cursor=pointer]:
+                - /url: mailto:freddyticona62@gmail.com
+      - generic [ref=f2e116]:
+        - generic [ref=f2e117]:
+          - paragraph [ref=f2e118]: © 2026 Freddy Ticona Guzmán. Todos los derechos reservados.
+          - paragraph [ref=f2e119]: Desarrollado con alto estándar estético en React.
+        - button "Volver arriba" [ref=f2e121] [cursor=pointer]
+      - link [ref=f2e126] [cursor=pointer]:
+        - /url: https://letsencrypt.org/
+        - generic [ref=f2e132]:
+          - paragraph [ref=f2e133]: Conexión Segura
+          - paragraph [ref=f2e134]: SSL/TLS · Let's Encrypt · 256-bit
+      - generic [ref=f2e135]:
+        - generic [ref=f2e136]: GDPR Compliant
+        - generic [aria-hidden] [ref=f2e140]: "|"
+        - generic [ref=f2e141]: Ley N° 164 Bolivia
+        - generic [aria-hidden] [ref=f2e145]: "|"
+        - generic [ref=f2e146]: Datos protegidos
+      - button "Política de Privacidad y Cookies" [ref=f2e151] [cursor=pointer]
+      - button "Admin" [ref=f2e156] [cursor=pointer]
+  - button "Abrir chat de WhatsApp" [ref=f2e593]
+  - button "Asistente Virtual" [ref=f2e597] [cursor=pointer]
+  - button "Scroll to top"
+  - generic [ref=f2e159]:
+    - generic [ref=f2e163]:
+      - paragraph [ref=f2e164]:
+        - text: Usamos cookies propias y de terceros (Google Analytics) para mejorar tu experiencia y analizar el tráfico del sitio. Cumplimos con el
+        - strong [ref=f2e165]: Reglamento General de Protección de Datos (GDPR)
+        - text: de la UE y la
+        - strong [ref=f2e166]: Ley N° 164 de Protección de Datos Personales
+        - text: de Bolivia. No almacenamos información personal sensible.
+      - button "Ver política de privacidad" [ref=f2e167] [cursor=pointer]
+    - generic [ref=f2e171]:
+      - button "Rechazar" [ref=f2e172] [cursor=pointer]
+      - button "Personalizar" [ref=f2e173] [cursor=pointer]
+      - button "Aceptar" [ref=f2e174] [cursor=pointer]

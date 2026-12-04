@@ -1,0 +1,9 @@
+* Uses proxy env variable no_proxy == '127.0.0.1,localhost,::1'
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0* Host example.com:443 was resolved.
+* IPv6: 2606:4700:10::ac42:93f3, 2606:4700:10::6814:179a
+* IPv4: 104.20.23.154, 172.66.147.243
+*   Trying [2606:4700:10::ac42:93f3]:443...
+* schannel: disabled automatic use of client certificate
+* ALPN: curl offers http/1.1

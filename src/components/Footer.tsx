@@ -142,6 +142,48 @@ export default function Footer({ handleNavToTab, lang, t, onOpenPrivacy }: Foote
           </div>
         </div>
 
+        {/* Legal links (AdSense requirement: public, indexable legal pages) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-8 pb-8 border-t border-white/5">
+          <div className="space-y-3">
+            <h3 className="text-xs font-bold uppercase tracking-widest text-gold">
+              Legal
+            </h3>
+            <ul className="space-y-2 text-sm font-medium">
+              <li>
+                <button
+                  onClick={() => handleNavClick('privacidad')}
+                  className="hover:text-gold transition-colors duration-200 text-left cursor-pointer"
+                >
+                  Política de Privacidad y Cookies
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => handleNavClick('terminos')}
+                  className="hover:text-gold transition-colors duration-200 text-left cursor-pointer"
+                >
+                  Términos de Uso y Descargo
+                </button>
+              </li>
+            </ul>
+          </div>
+          <div className="space-y-3">
+            <h3 className="text-xs font-bold uppercase tracking-widest text-gold">
+              Verificador de trámites
+            </h3>
+            <ul className="space-y-2 text-sm font-medium">
+              <li>
+                <button
+                  onClick={() => handleNavClick('app-tramites-bolivia')}
+                  className="hover:text-gold transition-colors duration-200 text-left cursor-pointer"
+                >
+                  App Móvil de Trámites Bolivia
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+
         {/* Bottom Section */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
           <div className="text-center sm:text-left space-y-1">

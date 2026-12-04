@@ -1,0 +1,769 @@
+- generic [ref=f1e5]:
+  - link "Saltar al contenido principal" [ref=f1e6] [cursor=pointer]:
+    - /url: "#main-content"
+  - navigation "Navegación principal" [ref=f1e7]:
+    - generic [ref=f1e9]:
+      - button "Ir a inicio" [ref=f1e10] [cursor=pointer]:
+        - generic [aria-hidden] [ref=f1e11]: FT
+        - generic [ref=f1e12]:
+          - generic [ref=f1e13]: Freddy Ticona
+          - generic [ref=f1e14]: Realizador Audiovisual
+      - generic [ref=f1e15]:
+        - button "Activar modo cine" [ref=f1e16]
+        - button "Cambiar a inglés" [ref=f1e19]:
+          - generic [ref=f1e23]: EN
+        - button "Abrir menú" [ref=f1e24]
+  - main [ref=f1e26]:
+    - generic [ref=f1e165]:
+      - generic [ref=f1e166]:
+        - text: Guías y Trámites
+        - heading "Guías de Trámites Bolivia" [level=1] [ref=f1e167]
+        - paragraph [ref=f1e168]: "Trámites explicados paso a paso: requisitos, costos actualizados y enlaces oficiales. 45 guías disponibles."
+        - link "Ver artículos del blog" [ref=f1e169] [cursor=pointer]:
+          - /url: /blog
+      - generic [ref=f1e172]:
+        - generic [ref=f1e173]: 45 guías en 11 categorías
+        - textbox "Buscar trámite..." [ref=f1e181]
+      - generic [ref=f1e182]:
+        - generic [ref=f1e183]:
+          - generic [ref=f1e184]: Otros trámites
+          - generic [ref=f1e186]: "9"
+        - generic [ref=f1e187]:
+          - 'link "Certificado de domicilio en Bolivia 2026: guía y costo" [ref=f1e188] [cursor=pointer]':
+            - /url: /guias/guia-certificado-domicilio-bolivia-2026
+            - generic [ref=f1e189]:
+              - generic [ref=f1e190]:
+                - 'img "Certificado de domicilio en Bolivia 2026: guía y costo" [ref=f1e193]'
+                - generic [ref=f1e194]:
+                  - generic [ref=f1e195]: Guías y Trámites
+                  - generic [ref=f1e196]: ANÁLISIS
+                - generic [ref=f1e197]: NUEVO
+              - generic [ref=f1e198]:
+                - generic [ref=f1e199]:
+                  - generic [ref=f1e200]: 2026-11-22
+                  - generic [ref=f1e203]: 9 min de lectura
+                - 'heading "Certificado de domicilio en Bolivia 2026: guía y costo" [level=3] [ref=f1e207]'
+                - paragraph [ref=f1e208]: "Cómo sacar el certificado de domicilio en Bolivia en 2026: requisitos, documentos, costo, vigencia y paso a paso en la subalcaldía o junta vecinal."
+            - generic [ref=f1e209]: Leer Artículo
+          - 'link "Certificado de soltería en Bolivia 2026: requisitos y costo" [ref=f1e214] [cursor=pointer]':
+            - /url: /guias/guia-certificado-solteria-bolivia-2026
+            - generic [ref=f1e215]:
+              - generic [ref=f1e216]:
+                - generic [ref=f1e219]:
+                  - generic [ref=f1e220]: Guías y Trámites
+                  - generic [ref=f1e221]: ANÁLISIS
+                - generic [ref=f1e222]: NUEVO
+              - generic [ref=f1e223]:
+                - generic [ref=f1e224]:
+                  - generic [ref=f1e225]: 2026-11-22
+                  - generic [ref=f1e228]: 8 min de lectura
+                - 'heading "Certificado de soltería en Bolivia 2026: requisitos y costo" [level=3] [ref=f1e232]'
+                - paragraph [ref=f1e233]: "Qué es, para qué sirve y cómo sacar el certificado de soltería o libertad de estado civil en SERECÍ 2026: requisitos, costo, vigencia y paso a paso."
+            - generic [ref=f1e234]: Leer Artículo
+          - 'link "Poder notarial en Bolivia 2026: tipos, requisitos y costo" [ref=f1e239] [cursor=pointer]':
+            - /url: /guias/guia-poder-notarial-bolivia-2026
+            - generic [ref=f1e240]:
+              - generic [ref=f1e241]:
+                - generic [ref=f1e244]:
+                  - generic [ref=f1e245]: Guías y Trámites
+                  - generic [ref=f1e246]: ANÁLISIS
+                - generic [ref=f1e247]: NUEVO
+              - generic [ref=f1e248]:
+                - generic [ref=f1e249]:
+                  - generic [ref=f1e250]: 2026-11-22
+                  - generic [ref=f1e253]: 10 min de lectura
+                - 'heading "Poder notarial en Bolivia 2026: tipos, requisitos y costo" [level=3] [ref=f1e257]'
+                - paragraph [ref=f1e258]: "Cómo otorgar un poder notarial en Bolivia 2026: tipos de poder, cuándo necesita testigos, costo notarial, revocatoria y qué hacer si estás en el exterior."
+            - generic [ref=f1e259]: Leer Artículo
+          - 'link "Legalización de documentos en Bolivia 2026: pasos y costos" [ref=f1e264] [cursor=pointer]':
+            - /url: /guias/guia-legalizacion-documentos-bolivia-2026
+            - generic [ref=f1e265]:
+              - generic [ref=f1e266]:
+                - generic [ref=f1e269]:
+                  - generic [ref=f1e270]: Guías y Trámites
+                  - generic [ref=f1e271]: ANÁLISIS
+                - generic [ref=f1e272]: NUEVO
+              - generic [ref=f1e273]:
+                - generic [ref=f1e274]:
+                  - generic [ref=f1e275]: 2026-11-22
+                  - generic [ref=f1e278]: 10 min de lectura
+                - 'heading "Legalización de documentos en Bolivia 2026: pasos y costos" [level=3] [ref=f1e282]'
+                - paragraph [ref=f1e283]: "Guía para legalizar o apostillar documentos bolivianos en 2026: notaría, Cancillería, requisitos, costos y diferencias entre apostilla y legalización."
+            - generic [ref=f1e284]: Leer Artículo
+          - 'link "Ciudadanía Digital Bolivia 2026: registro y usos" [ref=f1e289] [cursor=pointer]':
+            - /url: /guias/ciudadania-digital-bolivia-2026-registro-usos
+            - generic [ref=f1e290]:
+              - generic [ref=f1e291]:
+                - generic [ref=f1e294]:
+                  - generic [ref=f1e295]: Guías y Trámites
+                  - generic [ref=f1e296]: ANÁLISIS
+                - generic [ref=f1e297]: NUEVO
+              - generic [ref=f1e298]:
+                - generic [ref=f1e299]:
+                  - generic [ref=f1e300]: 2026-11-22
+                  - generic [ref=f1e303]: 10 min de lectura
+                - 'heading "Ciudadanía Digital Bolivia 2026: registro y usos" [level=3] [ref=f1e307]'
+                - paragraph [ref=f1e308]: "Cómo registrarte en Ciudadanía Digital Bolivia 2026: pre-registro en línea, finalización virtual o presencial, costo, requisitos y trámites disponibles."
+            - generic [ref=f1e309]: Leer Artículo
+          - 'link "Tranca Cero Bolivia 2026: qué ya no piden" [ref=f1e314] [cursor=pointer]':
+            - /url: /guias/tranca-cero-bolivia-2026-sin-fotocopias
+            - generic [ref=f1e315]:
+              - generic [ref=f1e316]:
+                - generic [ref=f1e319]:
+                  - generic [ref=f1e320]: Guías y Trámites
+                  - generic [ref=f1e321]: ANÁLISIS
+                - generic [ref=f1e322]: NUEVO
+              - generic [ref=f1e323]:
+                - generic [ref=f1e324]:
+                  - generic [ref=f1e325]: 2026-11-22
+                  - generic [ref=f1e328]: 10 min de lectura
+                - 'heading "Tranca Cero Bolivia 2026: qué ya no piden" [level=3] [ref=f1e332]'
+                - paragraph [ref=f1e333]: "Tranca Cero en Bolivia 2026: el DS 5595 prohíbe la fotocopia de cédula y el certificado de nacimiento salvo filiación. Cómo reportar una tranca."
+            - generic [ref=f1e334]: Leer Artículo
+          - link "Cómo registrarte en el Padrón Electoral Bolivia 2026 — Requisitos y trámite TSE" [ref=f1e339] [cursor=pointer]:
+            - /url: /guias/guia-padron-electoral-bolivia-2026
+            - generic [ref=f1e340]:
+              - generic [ref=f1e344]:
+                - generic [ref=f1e345]: Guías y Trámites
+                - generic [ref=f1e346]: ANÁLISIS
+              - generic [ref=f1e347]:
+                - generic [ref=f1e348]:
+                  - generic [ref=f1e349]: 2026-08-01
+                  - generic [ref=f1e352]: 8 min de lectura
+                - heading "Cómo registrarte en el Padrón Electoral Bolivia 2026 — Requisitos y trámite TSE" [level=3] [ref=f1e356]
+                - paragraph [ref=f1e357]: Guía completa para inscribirte y verificar tu registro en el Padrón Electoral Biométrico de Bolivia en 2026. Requisitos (18 años y cédula vigente), cómo empadronarte, cómo actualizar tus datos o cambiar de domicilio, cómo consultar tu recinto con la app Yo Participo y qué hacer si apareces inhabilitado.
+            - generic [ref=f1e358]: Leer Artículo
+          - link "Cómo sacar el carnet de vacunación COVID-19 en Bolivia 2026 — Paso a paso en línea" [ref=f1e363] [cursor=pointer]:
+            - /url: /guias/guia-carnet-vacunacion-covid-bolivia-2026
+            - generic [ref=f1e364]:
+              - generic [ref=f1e368]:
+                - generic [ref=f1e369]: Guías y Trámites
+                - generic [ref=f1e370]: ANÁLISIS
+              - generic [ref=f1e371]:
+                - generic [ref=f1e372]:
+                  - generic [ref=f1e373]: 2026-08-01
+                  - generic [ref=f1e376]: 7 min de lectura
+                - heading "Cómo sacar el carnet de vacunación COVID-19 en Bolivia 2026 — Paso a paso en línea" [level=3] [ref=f1e380]
+                - paragraph [ref=f1e381]: Guía para obtener, recuperar o verificar tu carnet de vacunación COVID-19 en Bolivia en 2026. Cómo descargarlo desde el portal del Ministerio de Salud (sus.minsalud.gob.bo), con la app Unidos Contra el Covid, qué datos necesitas (carnet de identidad y fecha de nacimiento) y qué hacer si se perdió o tienes dosis registradas con otro documento.
+            - generic [ref=f1e382]: Leer Artículo
+          - link "Cómo registrar un inmueble en Derechos Reales Bolivia 2026 — Compra venta y trámites" [ref=f1e387] [cursor=pointer]:
+            - /url: /guias/guia-registro-propiedad-derechos-reales-bolivia-2026
+            - generic [ref=f1e388]:
+              - generic [ref=f1e392]:
+                - generic [ref=f1e393]: Guías y Trámites
+                - generic [ref=f1e394]: ANÁLISIS
+              - generic [ref=f1e395]:
+                - generic [ref=f1e396]:
+                  - generic [ref=f1e397]: 2026-08-01
+                  - generic [ref=f1e400]: 10 min de lectura
+                - heading "Cómo registrar un inmueble en Derechos Reales Bolivia 2026 — Compra venta y trámites" [level=3] [ref=f1e404]
+                - paragraph [ref=f1e405]: Guía completa para inscribir un inmueble en el Registro Público de Derechos Reales de Bolivia en 2026. Requisitos para la compra venta (escritura pública, impuestos, plano/catastro), tipos de trámite (inscripción rápida, gabinete), plazos, costos y cómo hacer trámites en línea.
+            - generic [ref=f1e406]: Leer Artículo
+      - generic [ref=f1e411]:
+        - generic [ref=f1e412]:
+          - generic [ref=f1e413]: Vehículos y Tránsito
+          - generic [ref=f1e415]: "5"
+        - generic [ref=f1e416]:
+          - 'link "Renovar licencia de conducir Bolivia 2026: pasos y costo" [ref=f1e417] [cursor=pointer]':
+            - /url: /guias/guia-renovacion-licencia-conducir-bolivia-2026
+            - generic [ref=f1e418]:
+              - generic [ref=f1e419]:
+                - generic [ref=f1e422]:
+                  - generic [ref=f1e423]: Guías y Trámites
+                  - generic [ref=f1e424]: ANÁLISIS
+                - generic [ref=f1e425]: NUEVO
+              - generic [ref=f1e426]:
+                - generic [ref=f1e427]:
+                  - generic [ref=f1e428]: 2026-11-22
+                  - generic [ref=f1e431]: 9 min de lectura
+                - 'heading "Renovar licencia de conducir Bolivia 2026: pasos y costo" [level=3] [ref=f1e435]'
+                - paragraph [ref=f1e436]: "Renueva tu licencia de conducir en Bolivia 2026 sin multas: requisitos, costo por categoría, exámenes médicos y psicológicos, turno SEGIP y plazos."
+            - generic [ref=f1e437]: Leer Artículo
+          - 'link "Multas de tránsito en Bolivia: cómo consultar deudas e infracciones por placa (2026)" [ref=f1e442] [cursor=pointer]':
+            - /url: /guias/guia-multas-transito-consulta-placa-bolivia-2026
+            - generic [ref=f1e443]:
+              - generic [ref=f1e447]:
+                - generic [ref=f1e448]: Guías y Trámites
+                - generic [ref=f1e449]: ANÁLISIS
+              - generic [ref=f1e450]:
+                - generic [ref=f1e451]:
+                  - generic [ref=f1e452]: 2026-08-20
+                  - generic [ref=f1e455]: 9 min de lectura
+                - 'heading "Multas de tránsito en Bolivia: cómo consultar deudas e infracciones por placa (2026)" [level=3] [ref=f1e459]'
+                - paragraph [ref=f1e460]: Aprende a consultar en línea si tu vehículo tiene multas o infracciones de tránsito usando solo la placa. Plataformas oficiales de la Policía Boliviana (DNFR), RUAT, Vías Bolivia y Estado Digital, costos de pago, consecuencias de no pagar y descuentos vigentes en 2026.
+            - generic [ref=f1e461]: Leer Artículo
+          - link "SOAT 2026 en Bolivia — Precios, cómo comprarlo, requisitos y multas" [ref=f1e466] [cursor=pointer]:
+            - /url: /guias/guia-soat-bolivia-2026
+            - generic [ref=f1e467]:
+              - generic [ref=f1e471]:
+                - generic [ref=f1e472]: Guías y Trámites
+                - generic [ref=f1e473]: ANÁLISIS
+              - generic [ref=f1e474]:
+                - generic [ref=f1e475]:
+                  - generic [ref=f1e476]: 2026-07-24
+                  - generic [ref=f1e479]: 8 min de lectura
+                - heading "SOAT 2026 en Bolivia — Precios, cómo comprarlo, requisitos y multas" [level=3] [ref=f1e483]
+                - paragraph [ref=f1e484]: Guía completa del Seguro Obligatorio de Accidentes de Tránsito (SOAT) en Bolivia para 2026. Precios actualizados por tipo de vehículo, dónde comprarlo, documentos necesarios, multas por no tenerlo y cómo verificar tu póliza en línea.
+            - generic [ref=f1e485]: Leer Artículo
+          - link "Cómo sacar la Licencia de Conducir en Bolivia 2026 — Requisitos, costos y categorías" [ref=f1e490] [cursor=pointer]:
+            - /url: /guias/guia-licencia-conducir-bolivia-2026
+            - generic [ref=f1e491]:
+              - generic [ref=f1e495]:
+                - generic [ref=f1e496]: Guías y Trámites
+                - generic [ref=f1e497]: ANÁLISIS
+              - generic [ref=f1e498]:
+                - generic [ref=f1e499]:
+                  - generic [ref=f1e500]: 2026-07-24
+                  - generic [ref=f1e503]: 9 min de lectura
+                - heading "Cómo sacar la Licencia de Conducir en Bolivia 2026 — Requisitos, costos y categorías" [level=3] [ref=f1e507]
+                - paragraph [ref=f1e508]: Guía completa para obtener o renovar tu licencia de conducir en Bolivia. Categorías (A, B, C, D, E, F), requisitos actualizados, costos por categoría, paso a paso de los exámenes médicos, psicológicos, escrito y práctico, y todo sobre el nuevo sistema SEGIP.
+            - generic [ref=f1e509]: Leer Artículo
+          - link "Cómo hacer la Transferencia Vehicular y sacar el RUAT en Bolivia 2026" [ref=f1e514] [cursor=pointer]:
+            - /url: /guias/guia-ruat-transferencia-vehicular-bolivia-2026
+            - generic [ref=f1e515]:
+              - generic [ref=f1e519]:
+                - generic [ref=f1e520]: Guías y Trámites
+                - generic [ref=f1e521]: ANÁLISIS
+              - generic [ref=f1e522]:
+                - generic [ref=f1e523]:
+                  - generic [ref=f1e524]: 2026-07-24
+                  - generic [ref=f1e527]: 8 min de lectura
+                - heading "Cómo hacer la Transferencia Vehicular y sacar el RUAT en Bolivia 2026" [level=3] [ref=f1e531]
+                - paragraph [ref=f1e532]: Guía completa del Registro Único de Automotores (RUAT) en Bolivia. Cómo transferir un vehículo, requisitos para compra-venta, costos actualizados, paso a paso en SEGIP, cómo obtener el RUAT por primera vez y cómo consultar la deuda vehicular.
+            - generic [ref=f1e533]: Leer Artículo
+      - generic [ref=f1e538]:
+        - generic [ref=f1e539]:
+          - generic [ref=f1e540]: SEGIP · Identidad
+          - generic [ref=f1e542]: "4"
+        - generic [ref=f1e543]:
+          - 'link "Duplicado de cédula de identidad Bolivia 2026: requisitos" [ref=f1e544] [cursor=pointer]':
+            - /url: /guias/guia-duplicado-cedula-identidad-bolivia-2026
+            - generic [ref=f1e545]:
+              - generic [ref=f1e546]:
+                - generic [ref=f1e549]:
+                  - generic [ref=f1e550]: Guías y Trámites
+                  - generic [ref=f1e551]: ANÁLISIS
+                - generic [ref=f1e552]: NUEVO
+              - generic [ref=f1e553]:
+                - generic [ref=f1e554]:
+                  - generic [ref=f1e555]: 2026-11-22
+                  - generic [ref=f1e558]: 8 min de lectura
+                - 'heading "Duplicado de cédula de identidad Bolivia 2026: requisitos" [level=3] [ref=f1e562]'
+                - paragraph [ref=f1e563]: "Perdiste o te robaron la cédula: mira cómo tramitar el duplicado o reposición en SEGIP 2026, qué documentos llevar, cuánto cuesta y cuánto demora."
+            - generic [ref=f1e564]: Leer Artículo
+          - link "Cédula digital y reposición física SEGIP Bolivia 2026" [ref=f1e569] [cursor=pointer]:
+            - /url: /guias/segip-digital-cajero-ventanilla-bolivia-2026
+            - generic [ref=f1e570]:
+              - generic [ref=f1e571]:
+                - generic [ref=f1e574]:
+                  - generic [ref=f1e575]: Guías y Trámites
+                  - generic [ref=f1e576]: ANÁLISIS
+                - generic [ref=f1e577]: NUEVO
+              - generic [ref=f1e578]:
+                - generic [ref=f1e579]:
+                  - generic [ref=f1e580]: 2026-11-22
+                  - generic [ref=f1e583]: 10 min de lectura
+                - heading "Cédula digital y reposición física SEGIP Bolivia 2026" [level=3] [ref=f1e587]
+                - paragraph [ref=f1e588]: "Dos servicios distintos: cédula digital en la app (Bs 20, 2 años) y reposición física (Bs 17 en ventanilla, Bs 50 en cajero, app con monto pendiente)."
+            - generic [ref=f1e589]: Leer Artículo
+          - link "Cómo sacar la Cédula de Identidad en Bolivia 2026 — Requisitos, costos y pasos en SEGIP" [ref=f1e594] [cursor=pointer]:
+            - /url: /guias/guia-cedula-identidad-segip-bolivia-2026
+            - generic [ref=f1e595]:
+              - generic [ref=f1e599]:
+                - generic [ref=f1e600]: Guías y Trámites
+                - generic [ref=f1e601]: ANÁLISIS
+              - generic [ref=f1e602]:
+                - generic [ref=f1e603]:
+                  - generic [ref=f1e604]: 2026-07-24
+                  - generic [ref=f1e607]: 10 min de lectura
+                - heading "Cómo sacar la Cédula de Identidad en Bolivia 2026 — Requisitos, costos y pasos en SEGIP" [level=3] [ref=f1e611]
+                - paragraph [ref=f1e612]: Guía completa y actualizada para obtener o renovar tu cédula de identidad boliviana en 2026. Requisitos, costos oficiales, paso a paso del trámite presencial, horarios, oficinas SEGIP y cómo activar la cédula digital desde tu celular.
+            - generic [ref=f1e613]: Leer Artículo
+          - link "Cómo sacar el Certificado de Nacimiento en línea Bolivia 2026 — SEGIP Digital" [ref=f1e618] [cursor=pointer]:
+            - /url: /guias/guia-certificado-nacimiento-online-bolivia-2026
+            - generic [ref=f1e619]:
+              - generic [ref=f1e623]:
+                - generic [ref=f1e624]: Guías y Trámites
+                - generic [ref=f1e625]: ANÁLISIS
+              - generic [ref=f1e626]:
+                - generic [ref=f1e627]:
+                  - generic [ref=f1e628]: 2026-07-24
+                  - generic [ref=f1e631]: 6 min de lectura
+                - heading "Cómo sacar el Certificado de Nacimiento en línea Bolivia 2026 — SEGIP Digital" [level=3] [ref=f1e635]
+                - paragraph [ref=f1e636]: Guía completa para obtener tu certificado de nacimiento en línea desde la página del SEGIP. Costo, requisitos, paso a paso para descargar el PDF, cómo pagar con Tigo Money o Banco Unión, y qué hacer si tu registro no aparece en el sistema.
+            - generic [ref=f1e637]: Leer Artículo
+      - generic [ref=f1e642]:
+        - generic [ref=f1e643]:
+          - generic [ref=f1e644]: Registro Civil (SERECÍ)
+          - generic [ref=f1e646]: "5"
+        - generic [ref=f1e647]:
+          - 'link "Registro tardío de nacimiento en Bolivia 2026: requisitos" [ref=f1e648] [cursor=pointer]':
+            - /url: /guias/guia-inscripcion-nacimiento-tardio-sereci-2026
+            - generic [ref=f1e649]:
+              - generic [ref=f1e650]:
+                - generic [ref=f1e653]:
+                  - generic [ref=f1e654]: Guías y Trámites
+                  - generic [ref=f1e655]: ANÁLISIS
+                - generic [ref=f1e656]: NUEVO
+              - generic [ref=f1e657]:
+                - generic [ref=f1e658]:
+                  - generic [ref=f1e659]: 2026-11-22
+                  - generic [ref=f1e662]: 9 min de lectura
+                - 'heading "Registro tardío de nacimiento en Bolivia 2026: requisitos" [level=3] [ref=f1e666]'
+                - paragraph [ref=f1e667]: "Cómo inscribir un nacimiento fuera de plazo en SERECÍ 2026: requisitos, testigos, documentos, costo y paso a paso para obtener la partida de nacimiento."
+            - generic [ref=f1e668]: Leer Artículo
+          - 'link "Matrimonio civil en Bolivia 2026: requisitos, testigos, edicto y costo" [ref=f1e673] [cursor=pointer]':
+            - /url: /guias/matrimonio-civil-bolivia-2026-requisitos-testigos-costo
+            - generic [ref=f1e674]:
+              - generic [ref=f1e678]:
+                - generic [ref=f1e679]: Guías y Trámites
+                - generic [ref=f1e680]: ANÁLISIS
+              - generic [ref=f1e681]:
+                - generic [ref=f1e682]:
+                  - generic [ref=f1e683]: 2026-10-15
+                  - generic [ref=f1e686]: 8 min de lectura
+                - 'heading "Matrimonio civil en Bolivia 2026: requisitos, testigos, edicto y costo" [level=3] [ref=f1e690]'
+                - paragraph [ref=f1e691]: Casarse por civil en Bolivia exige partidas de nacimiento actualizadas, cédulas vigentes, certificado de estado civil y dos testigos mayores de edad. El expediente se presenta en la oficialía, se publica el edicto y la ceremonia se registra en el SERECÍ. El arancel de referencia 2026 es de Bs 401.
+            - generic [ref=f1e692]: Leer Artículo
+          - 'link "Corrección de acta de nacimiento en SERECÍ 2026: requisitos, costo y pasos" [ref=f1e697] [cursor=pointer]':
+            - /url: /guias/correccion-acta-nacimiento-sereci-2026-requisitos-costo
+            - generic [ref=f1e698]:
+              - generic [ref=f1e702]:
+                - generic [ref=f1e703]: Guías y Trámites
+                - generic [ref=f1e704]: ANÁLISIS
+              - generic [ref=f1e705]:
+                - generic [ref=f1e706]:
+                  - generic [ref=f1e707]: 2026-10-06
+                  - generic [ref=f1e710]: 7 min de lectura
+                - 'heading "Corrección de acta de nacimiento en SERECÍ 2026: requisitos, costo y pasos" [level=3] [ref=f1e714]'
+                - paragraph [ref=f1e715]: Corregir un nombre mal escrito, una fecha o un lugar en la partida de nacimiento es un trámite administrativo que no cobra arancel de rectificación en el SERECÍ; los certificados o duplicados pueden tener su propio costo. Solo cuando el cambio afecta la identidad o la filiación se necesita una orden judicial. Esta guía explica qué documentos llevan y cómo evitar que el expediente se devuelva.
+            - generic [ref=f1e716]: Leer Artículo
+          - link "Cómo sacar el Certificado de Matrimonio en Bolivia 2026 — Requisitos, costos y trámite SERECÍ" [ref=f1e721] [cursor=pointer]:
+            - /url: /guias/guia-certificado-matrimonio-segip-bolivia-2026
+            - generic [ref=f1e722]:
+              - generic [ref=f1e726]:
+                - generic [ref=f1e727]: Guías y Trámites
+                - generic [ref=f1e728]: ANÁLISIS
+              - generic [ref=f1e729]:
+                - generic [ref=f1e730]:
+                  - generic [ref=f1e731]: 2026-08-01
+                  - generic [ref=f1e734]: 8 min de lectura
+                - heading "Cómo sacar el Certificado de Matrimonio en Bolivia 2026 — Requisitos, costos y trámite SERECÍ" [level=3] [ref=f1e738]
+                - paragraph [ref=f1e739]: Guía completa y actualizada para obtener tu certificado de matrimonio en Bolivia en 2026. Requisitos por tipo de trámite (original, duplicado, partida única), costos vigentes, dónde solicitarlo en SERECÍ, cómo hacerlo en línea y qué hacer si el certificado es antiguo o necesitas apostilla.
+            - generic [ref=f1e740]: Leer Artículo
+          - link "Cómo sacar el Certificado de Defunción en Bolivia 2026 — Requisitos, costos y trámite SERECÍ" [ref=f1e745] [cursor=pointer]:
+            - /url: /guias/guia-certificado-defuncion-bolivia-2026
+            - generic [ref=f1e746]:
+              - generic [ref=f1e750]:
+                - generic [ref=f1e751]: Guías y Trámites
+                - generic [ref=f1e752]: ANÁLISIS
+              - generic [ref=f1e753]:
+                - generic [ref=f1e754]:
+                  - generic [ref=f1e755]: 2026-08-01
+                  - generic [ref=f1e758]: 7 min de lectura
+                - heading "Cómo sacar el Certificado de Defunción en Bolivia 2026 — Requisitos, costos y trámite SERECÍ" [level=3] [ref=f1e762]
+                - paragraph [ref=f1e763]: Guía completa y actualizada para tramitar el certificado de defunción en Bolivia en 2026. Requisitos para el registro del fallecimiento en SERECÍ, documentos necesarios, testigos, costo del duplicado, paso a paso del trámite y cómo obtener el certificado para herencias, seguros y pensiones.
+            - generic [ref=f1e764]: Leer Artículo
+      - generic [ref=f1e769]:
+        - generic [ref=f1e770]:
+          - generic [ref=f1e771]: Pensiones y Aportes
+          - generic [ref=f1e773]: "4"
+        - generic [ref=f1e774]:
+          - 'link "Pensión de viudez en Bolivia 2026: requisitos y trámite" [ref=f1e775] [cursor=pointer]':
+            - /url: /guias/guia-pension-viudez-bolivia-2026
+            - generic [ref=f1e776]:
+              - generic [ref=f1e777]:
+                - generic [ref=f1e780]:
+                  - generic [ref=f1e781]: Guías y Trámites
+                  - generic [ref=f1e782]: ANÁLISIS
+                - generic [ref=f1e783]: NUEVO
+              - generic [ref=f1e784]:
+                - generic [ref=f1e785]:
+                  - generic [ref=f1e786]: 2026-11-22
+                  - generic [ref=f1e789]: 10 min de lectura
+                - 'heading "Pensión de viudez en Bolivia 2026: requisitos y trámite" [level=3] [ref=f1e793]'
+                - paragraph [ref=f1e794]: "Cómo solicitar la pensión de viudez en la Gestora en 2026: requisitos, documentos, monto, duración y paso a paso para cobrar la prestación mes a mes."
+            - generic [ref=f1e795]: Leer Artículo
+          - 'link "Pensión de invalidez en Bolivia 2026: requisitos y trámite" [ref=f1e800] [cursor=pointer]':
+            - /url: /guias/guia-pension-invalidez-bolivia-2026
+            - generic [ref=f1e801]:
+              - generic [ref=f1e802]:
+                - generic [ref=f1e805]:
+                  - generic [ref=f1e806]: Guías y Trámites
+                  - generic [ref=f1e807]: ANÁLISIS
+                - generic [ref=f1e808]: NUEVO
+              - generic [ref=f1e809]:
+                - generic [ref=f1e810]:
+                  - generic [ref=f1e811]: 2026-11-22
+                  - generic [ref=f1e814]: 10 min de lectura
+                - 'heading "Pensión de invalidez en Bolivia 2026: requisitos y trámite" [level=3] [ref=f1e818]'
+                - paragraph [ref=f1e819]: "Pensión de invalidez en Bolivia 2026: cómo obtener la calificación, requisitos médicos, aportes, documentos y paso a paso en la Gestora Pública."
+            - generic [ref=f1e820]: Leer Artículo
+          - 'link "Certificado de aportes y estado de ahorro en la Gestora Pública: cómo descargarlo gratis" [ref=f1e825] [cursor=pointer]':
+            - /url: /guias/certificado-aportes-gestora-publica-2026-estado-ahorro
+            - generic [ref=f1e826]:
+              - generic [ref=f1e830]:
+                - generic [ref=f1e831]: Guías y Trámites
+                - generic [ref=f1e832]: ANÁLISIS
+              - generic [ref=f1e833]:
+                - generic [ref=f1e834]:
+                  - generic [ref=f1e835]: 2026-09-18
+                  - generic [ref=f1e838]: 7 min de lectura
+                - 'heading "Certificado de aportes y estado de ahorro en la Gestora Pública: cómo descargarlo gratis" [level=3] [ref=f1e842]'
+                - paragraph [ref=f1e843]: La Gestora Pública emite gratis el certificado de registro y el estado de ahorro previsional. El trámite se hace en la Oficina Virtual con la CUA habilitada, al menos un aporte registrado y credenciales de asegurado. También hay atención en oficinas, kioscos y aplicación móvil.
+            - generic [ref=f1e844]: Leer Artículo
+          - link "Jubilación en Bolivia 2026 — Pensión de vejez, requisitos y trámite completo" [ref=f1e849] [cursor=pointer]:
+            - /url: /guias/guia-jubilacion-pension-vejez-bolivia-2026
+            - generic [ref=f1e850]:
+              - generic [ref=f1e854]:
+                - generic [ref=f1e855]: Guías y Trámites
+                - generic [ref=f1e856]: ANÁLISIS
+              - generic [ref=f1e857]:
+                - generic [ref=f1e858]:
+                  - generic [ref=f1e859]: 2026-08-01
+                  - generic [ref=f1e862]: 10 min de lectura
+                - heading "Jubilación en Bolivia 2026 — Pensión de vejez, requisitos y trámite completo" [level=3] [ref=f1e866]
+                - paragraph [ref=f1e867]: Guía completa para jubilarte en Bolivia en 2026. Quiénes pueden acceder a la pensión de vejez, requisitos de edad y cotizaciones según la Ley 065 de Pensiones, cómo funciona la Gestora Pública, los pasos para solicitar la pensión, la Renta Dignidad y qué pasa con los aportes si no alcanzas las cotizaciones.
+            - generic [ref=f1e868]: Leer Artículo
+      - generic [ref=f1e873]:
+        - generic [ref=f1e874]:
+          - generic [ref=f1e875]: Migración y Documentos Internacionales
+          - generic [ref=f1e876]: "4"
+        - generic [ref=f1e877]:
+          - 'link "Pasaporte para menores de edad en Bolivia 2026: requisitos" [ref=f1e878] [cursor=pointer]':
+            - /url: /guias/guia-pasaporte-menor-edad-bolivia-2026
+            - generic [ref=f1e879]:
+              - generic [ref=f1e880]:
+                - generic [ref=f1e883]:
+                  - generic [ref=f1e884]: Guías y Trámites
+                  - generic [ref=f1e885]: ANÁLISIS
+                - generic [ref=f1e886]: NUEVO
+              - generic [ref=f1e887]:
+                - generic [ref=f1e888]:
+                  - generic [ref=f1e889]: 2026-11-22
+                  - generic [ref=f1e892]: 9 min de lectura
+                - 'heading "Pasaporte para menores de edad en Bolivia 2026: requisitos" [level=3] [ref=f1e896]'
+                - paragraph [ref=f1e897]: "Cómo sacar el pasaporte de un menor en Bolivia en 2026: autorización de ambos padres, documentos, costo oficial, vigencia y paso a paso en SEGIP."
+            - generic [ref=f1e898]: Leer Artículo
+          - link "Apostilla de documentos en Bolivia 2026 — Cómo apostillar paso a paso (Cancillería)" [ref=f1e903] [cursor=pointer]:
+            - /url: /guias/guia-apostilla-documentos-bolivia-2026
+            - generic [ref=f1e904]:
+              - generic [ref=f1e908]:
+                - generic [ref=f1e909]: Guías y Trámites
+                - generic [ref=f1e910]: ANÁLISIS
+              - generic [ref=f1e911]:
+                - generic [ref=f1e912]:
+                  - generic [ref=f1e913]: 2026-08-01
+                  - generic [ref=f1e916]: 8 min de lectura
+                - heading "Apostilla de documentos en Bolivia 2026 — Cómo apostillar paso a paso (Cancillería)" [level=3] [ref=f1e920]
+                - paragraph [ref=f1e921]: Guía completa para apostillar documentos en Bolivia en 2026. Qué es la Apostilla de La Haya, qué documentos se pueden apostillar, cuánto cuesta, dónde hacer el trámite (La Paz, Cochabamba, Santa Cruz y en línea), plazos y qué hacer si tu documento fue emitido en el exterior. Requisitos del portal apostilla.rree.gob.bo.
+            - generic [ref=f1e922]: Leer Artículo
+          - link "Cómo sacar el Pasaporte Boliviano 2026 — Requisitos, costos y tiempos de entrega" [ref=f1e927] [cursor=pointer]:
+            - /url: /guias/guia-pasaporte-boliviano-2026
+            - generic [ref=f1e928]:
+              - generic [ref=f1e932]:
+                - generic [ref=f1e933]: Guías y Trámites
+                - generic [ref=f1e934]: ANÁLISIS
+              - generic [ref=f1e935]:
+                - generic [ref=f1e936]:
+                  - generic [ref=f1e937]: 2026-07-24
+                  - generic [ref=f1e940]: 8 min de lectura
+                - heading "Cómo sacar el Pasaporte Boliviano 2026 — Requisitos, costos y tiempos de entrega" [level=3] [ref=f1e944]
+                - paragraph [ref=f1e945]: Guía completa para obtener o renovar tu pasaporte boliviano. Tipos de pasaporte (ordinario, emergencia), requisitos actualizados, costos oficiales, paso a paso del trámite en SEGIP, tiempos de entrega y cómo consultar el estado de tu solicitud.
+            - generic [ref=f1e946]: Leer Artículo
+          - link "Visa para Bolivia 2026 — Requisitos, tipos y cómo tramitarla para extranjeros" [ref=f1e951] [cursor=pointer]:
+            - /url: /guias/guia-visa-bolivia-extranjeros-2026
+            - generic [ref=f1e952]:
+              - generic [ref=f1e956]:
+                - generic [ref=f1e957]: Guías y Trámites
+                - generic [ref=f1e958]: ANÁLISIS
+              - generic [ref=f1e959]:
+                - generic [ref=f1e960]:
+                  - generic [ref=f1e961]: 2026-07-24
+                  - generic [ref=f1e964]: 8 min de lectura
+                - heading "Visa para Bolivia 2026 — Requisitos, tipos y cómo tramitarla para extranjeros" [level=3] [ref=f1e968]
+                - paragraph [ref=f1e969]: Guía completa de visas para extranjeros que desean viajar o residir en Bolivia. Tipos de visa (turista, negocios, residencia), requisitos por país de origen, costos actualizados, paso a paso del trámite consular, prórroga de estadía y cómo regularizar tu situación migratoria.
+            - generic [ref=f1e970]: Leer Artículo
+      - generic [ref=f1e975]:
+        - generic [ref=f1e976]:
+          - generic [ref=f1e977]: Trámites Digitales
+          - generic [ref=f1e979]: "2"
+        - generic [ref=f1e980]:
+          - 'link "Firma digital Bolivia 2026: certificado AGETIC y token" [ref=f1e981] [cursor=pointer]':
+            - /url: /guias/firma-digital-bolivia-2026-certificado-agetic-token
+            - generic [ref=f1e982]:
+              - generic [ref=f1e983]:
+                - generic [ref=f1e986]:
+                  - generic [ref=f1e987]: Guías y Trámites
+                  - generic [ref=f1e988]: ANÁLISIS
+                - generic [ref=f1e989]: NUEVO
+              - generic [ref=f1e990]:
+                - generic [ref=f1e991]:
+                  - generic [ref=f1e992]: 2026-11-22
+                  - generic [ref=f1e995]: 10 min de lectura
+                - 'heading "Firma digital Bolivia 2026: certificado AGETIC y token" [level=3] [ref=f1e999]'
+                - paragraph [ref=f1e1000]: "Desde enero 2026 la firma digital la emite AGETIC, no ADSIB. Certificado Bs 70 al año, token Bs 175: requisitos, pasos y cómo verificarlo en Bolivia."
+            - generic [ref=f1e1001]: Leer Artículo
+          - 'link "Firma digital ADSIB 2026: token de Bs 245, software de Bs 70 y trámite en línea" [ref=f1e1006] [cursor=pointer]':
+            - /url: /guias/firma-digital-adsib-2026-token-245-software-70
+            - generic [ref=f1e1007]:
+              - generic [ref=f1e1011]:
+                - generic [ref=f1e1012]: Guías y Trámites
+                - generic [ref=f1e1013]: ANÁLISIS
+              - generic [ref=f1e1014]:
+                - generic [ref=f1e1015]:
+                  - generic [ref=f1e1016]: 2026-11-02
+                  - generic [ref=f1e1019]: 7 min de lectura
+                - 'heading "Firma digital ADSIB 2026: token de Bs 245, software de Bs 70 y trámite en línea" [level=3] [ref=f1e1023]'
+                - paragraph [ref=f1e1024]: La firma digital de ADSIB se tramita al 100% en línea. El certificado con token cuesta Bs 245 (Bs 70 del certificado y Bs 175 del dispositivo) y la versión por software cuesta Bs 70. Sirve para firmar contratos, facturas electrónicas y documentos con validez legal.
+            - generic [ref=f1e1025]: Leer Artículo
+      - generic [ref=f1e1030]:
+        - generic [ref=f1e1031]:
+          - generic [ref=f1e1032]: Negocios y Tributación
+          - generic [ref=f1e1034]: "6"
+        - generic [ref=f1e1035]:
+          - 'link "Facturación electrónica en Bolivia 2026: qué cambió el 30 de septiembre y cómo cumple tu NIT" [ref=f1e1036] [cursor=pointer]':
+            - /url: /guias/facturacion-electronica-bolivia-2026-siat-que-cambio
+            - generic [ref=f1e1037]:
+              - generic [ref=f1e1041]:
+                - generic [ref=f1e1042]: Guías y Trámites
+                - generic [ref=f1e1043]: ANÁLISIS
+              - generic [ref=f1e1044]:
+                - generic [ref=f1e1045]:
+                  - generic [ref=f1e1046]: 2026-11-05
+                  - generic [ref=f1e1049]: 9 min de lectura
+                - 'heading "Facturación electrónica en Bolivia 2026: qué cambió el 30 de septiembre y cómo cumple tu NIT" [level=3] [ref=f1e1053]'
+                - paragraph [ref=f1e1054]: "El SIN dejó sin efecto el plazo del 1 de octubre para los grupos 9 al 12 y ahora asignará la facturación en línea de forma periódica. Las tres modalidades siguen vigentes: electrónica, computarizada y portal web. Para un negocio pequeño, el Portal Web en Línea es gratuito y cumple la norma."
+            - generic [ref=f1e1055]: Leer Artículo
+          - 'link "Re-IVA 2026: cómo renovar y recuperar el 5% de tus compras con factura" [ref=f1e1060] [cursor=pointer]':
+            - /url: /guias/re-iva-2026-renovacion-devolucion-5-por-ciento-compras
+            - generic [ref=f1e1061]:
+              - generic [ref=f1e1065]:
+                - generic [ref=f1e1066]: Guías y Trámites
+                - generic [ref=f1e1067]: ANÁLISIS
+              - generic [ref=f1e1068]:
+                - generic [ref=f1e1069]:
+                  - generic [ref=f1e1070]: 2026-09-09
+                  - generic [ref=f1e1073]: 8 min de lectura
+                - 'heading "Re-IVA 2026: cómo renovar y recuperar el 5% de tus compras con factura" [level=3] [ref=f1e1077]'
+                - paragraph [ref=f1e1078]: El Re-IVA devuelve el 5% de las compras facturadas a las personas con ingresos de hasta Bs 9.000 al mes. La renovación 2026 se hace en el SIAT, exige una cuenta bancaria actualizada y permite elegir entre el registro automático o el manual con Formulario 111.
+            - generic [ref=f1e1079]: Leer Artículo
+          - link "Cómo registrar tu empresa en Bolivia 2026 — SEPREC (ex FUNDEMPRESA), costos y requisitos" [ref=f1e1084] [cursor=pointer]:
+            - /url: /guias/guia-registro-empresa-seprec-bolivia-2026
+            - generic [ref=f1e1085]:
+              - generic [ref=f1e1089]:
+                - generic [ref=f1e1090]: Guías y Trámites
+                - generic [ref=f1e1091]: ANÁLISIS
+              - generic [ref=f1e1092]:
+                - generic [ref=f1e1093]:
+                  - generic [ref=f1e1094]: 2026-08-01
+                  - generic [ref=f1e1097]: 10 min de lectura
+                - heading "Cómo registrar tu empresa en Bolivia 2026 — SEPREC (ex FUNDEMPRESA), costos y requisitos" [level=3] [ref=f1e1101]
+                - paragraph [ref=f1e1102]: Guía completa para crear y registrar tu empresa en Bolivia en 2026 a través del SEPREC (que reemplazó a FUNDEMPRESA). Tipos de sociedad, requisitos, costos actualizados (unipersonal, SRL, SA), pasos para obtener la matrícula de comercio, el NIT y la licencia de funcionamiento municipal.
+            - generic [ref=f1e1103]: Leer Artículo
+          - link "Cómo registrar una marca en el SENAPI Bolivia 2026 — Costos, pasos y requisitos" [ref=f1e1108] [cursor=pointer]:
+            - /url: /guias/guia-registro-marca-senapi-bolivia-2026
+            - generic [ref=f1e1109]:
+              - generic [ref=f1e1113]:
+                - generic [ref=f1e1114]: Guías y Trámites
+                - generic [ref=f1e1115]: ANÁLISIS
+              - generic [ref=f1e1116]:
+                - generic [ref=f1e1117]:
+                  - generic [ref=f1e1118]: 2026-08-01
+                  - generic [ref=f1e1121]: 10 min de lectura
+                - heading "Cómo registrar una marca en el SENAPI Bolivia 2026 — Costos, pasos y requisitos" [level=3] [ref=f1e1125]
+                - paragraph [ref=f1e1126]: Guía completa para registrar una marca o signo distintivo en el SENAPI de Bolivia en 2026. Costos oficiales (búsqueda Bs 75, solicitud Bs 500, Gaceta Bs 255, título Bs 250), beneficios para MyPEs y artesanos, clasificación de Niza, pasos en el sistema SIPI y plazos reales.
+            - generic [ref=f1e1127]: Leer Artículo
+          - link "Licencia de Funcionamiento Municipal Bolivia 2026 — Requisitos y trámite paso a paso" [ref=f1e1132] [cursor=pointer]:
+            - /url: /guias/guia-licencia-funcionamiento-municipal-bolivia-2026
+            - generic [ref=f1e1133]:
+              - generic [ref=f1e1137]:
+                - generic [ref=f1e1138]: Guías y Trámites
+                - generic [ref=f1e1139]: ANÁLISIS
+              - generic [ref=f1e1140]:
+                - generic [ref=f1e1141]:
+                  - generic [ref=f1e1142]: 2026-08-01
+                  - generic [ref=f1e1145]: 9 min de lectura
+                - heading "Licencia de Funcionamiento Municipal Bolivia 2026 — Requisitos y trámite paso a paso" [level=3] [ref=f1e1149]
+                - paragraph [ref=f1e1150]: Guía completa para obtener la Licencia de Funcionamiento Municipal en Bolivia en 2026. Quién debe tramitarla, dónde se solicita (Unidad de Actividades Económicas del municipio), requisitos por tipo de actividad, cómo hacerlo en línea con iGob 24/7, costos, tiempo de duración y qué pasa con la Patente de Funcionamiento anual.
+            - generic [ref=f1e1151]: Leer Artículo
+          - link "Cómo sacar el NIT en Bolivia 2026 — Requisitos, costos y pasos en Impuestos Nacionales" [ref=f1e1156] [cursor=pointer]:
+            - /url: /guias/guia-nit-sin-bolivia-2026
+            - generic [ref=f1e1157]:
+              - generic [ref=f1e1161]:
+                - generic [ref=f1e1162]: Guías y Trámites
+                - generic [ref=f1e1163]: ANÁLISIS
+              - generic [ref=f1e1164]:
+                - generic [ref=f1e1165]:
+                  - generic [ref=f1e1166]: 2026-07-24
+                  - generic [ref=f1e1169]: 8 min de lectura
+                - heading "Cómo sacar el NIT en Bolivia 2026 — Requisitos, costos y pasos en Impuestos Nacionales" [level=3] [ref=f1e1173]
+                - paragraph [ref=f1e1174]: Guía completa para obtener tu Número de Identificación Tributaria (NIT) en Bolivia. Requisitos para personas naturales y jurídicas, costo gratuito, paso a paso del trámite en el SIN, cómo obtener tu certificado electrónico y cómo inscribirte en el régimen simplificado.
+            - generic [ref=f1e1175]: Leer Artículo
+      - generic [ref=f1e1180]:
+        - generic [ref=f1e1181]:
+          - generic [ref=f1e1182]: Bonos y Subsidios
+          - generic [ref=f1e1184]: "3"
+        - generic [ref=f1e1185]:
+          - 'link "Subsidio Universal Prenatal 2026: cuatro paquetes de Bs 300 y requisitos" [ref=f1e1186] [cursor=pointer]':
+            - /url: /guias/subsidio-universal-prenatal-2026-paquetes-requisitos
+            - generic [ref=f1e1187]:
+              - generic [ref=f1e1191]:
+                - generic [ref=f1e1192]: Guías y Trámites
+                - generic [ref=f1e1193]: ANÁLISIS
+              - generic [ref=f1e1194]:
+                - generic [ref=f1e1195]:
+                  - generic [ref=f1e1196]: 2026-10-30
+                  - generic [ref=f1e1199]: 6 min de lectura
+                - 'heading "Subsidio Universal Prenatal 2026: cuatro paquetes de Bs 300 y requisitos" [level=3] [ref=f1e1203]'
+                - paragraph [ref=f1e1204]: "El Subsidio Universal Prenatal por la Vida entrega cuatro paquetes mensuales de alimentos, cada uno valorado en Bs 300, desde el quinto mes de embarazo. No es dinero en efectivo: se recoge en el establecimiento de salud y exige estar inscrita en el Bono Juana Azurduy y llevar el carnet de control prenatal."
+            - generic [ref=f1e1205]: Leer Artículo
+          - 'link "Bono Juancito Pinto 2026: Bs 300, cronograma por cédula y cómo cobrarlo" [ref=f1e1210] [cursor=pointer]':
+            - /url: /guias/bono-juancito-pinto-2026-monto-300-cronograma-cobro
+            - generic [ref=f1e1211]:
+              - generic [ref=f1e1215]:
+                - generic [ref=f1e1216]: Guías y Trámites
+                - generic [ref=f1e1217]: ANÁLISIS
+              - generic [ref=f1e1218]:
+                - generic [ref=f1e1219]:
+                  - generic [ref=f1e1220]: 2026-10-26
+                  - generic [ref=f1e1223]: 7 min de lectura
+                - 'heading "Bono Juancito Pinto 2026: Bs 300, cronograma por cédula y cómo cobrarlo" [level=3] [ref=f1e1227]'
+                - paragraph [ref=f1e1228]: "El Bono Juancito Pinto 2026 paga Bs 300 por estudiante y comenzó el 26 de octubre. El cronograma urbano se organiza por el último dígito de la cédula del padre, madre o tutor, y hay tres modalidades: ventanilla, cuenta del Banco Unión y billetera Yasta. Desde el 29 de noviembre el cobro es irrestricto."
+            - generic [ref=f1e1229]: Leer Artículo
+          - 'link "Bono Juana Azurduy 2026: Bs 1.820, requisitos y controles de salud" [ref=f1e1234] [cursor=pointer]':
+            - /url: /guias/bono-juana-azurduy-2026-monto-1820-requisitos-controles
+            - generic [ref=f1e1235]:
+              - generic [ref=f1e1239]:
+                - generic [ref=f1e1240]: Guías y Trámites
+                - generic [ref=f1e1241]: ANÁLISIS
+              - generic [ref=f1e1242]:
+                - generic [ref=f1e1243]:
+                  - generic [ref=f1e1244]: 2026-10-24
+                  - generic [ref=f1e1247]: 8 min de lectura
+                - 'heading "Bono Juana Azurduy 2026: Bs 1.820, requisitos y controles de salud" [level=3] [ref=f1e1251]'
+                - paragraph [ref=f1e1252]: "El Bono Juana Azurduy entrega hasta Bs 1.820 por beneficiaria durante 33 meses: Bs 320 para la madre gestante y Bs 1.500 para los controles del niño menor de dos años. No se cobra en ventanilla: se activa con la inscripción y el cumplimiento de los controles en el centro de salud."
+            - generic [ref=f1e1253]: Leer Artículo
+      - generic [ref=f1e1258]:
+        - generic [ref=f1e1259]:
+          - generic [ref=f1e1260]: Salud y Discapacidad
+          - generic [ref=f1e1262]: "1"
+        - 'link "Carnet de discapacidad en Bolivia 2026: requisitos, calificación y renovación" [ref=f1e1264] [cursor=pointer]':
+          - /url: /guias/carnet-discapacidad-bolivia-2026-requisitos-calificacion-renovacion
+          - generic [ref=f1e1265]:
+            - generic [ref=f1e1269]:
+              - generic [ref=f1e1270]: Guías y Trámites
+              - generic [ref=f1e1271]: ANÁLISIS
+            - generic [ref=f1e1272]:
+              - generic [ref=f1e1273]:
+                - generic [ref=f1e1274]: 2026-09-27
+                - generic [ref=f1e1277]: 8 min de lectura
+              - 'heading "Carnet de discapacidad en Bolivia 2026: requisitos, calificación y renovación" [level=3] [ref=f1e1281]'
+              - paragraph [ref=f1e1282]: "El carnet de discapacidad acredita el tipo y grado de discapacidad y abre el acceso a salud, bonos y atención preferencial. No se tramita en línea: exige una calificación médica ante la comisión correspondiente, el registro en el SIPRUNPCD y la entrega del carnet por la UMADIS o el CODEPEDIS."
+          - generic [ref=f1e1283]: Leer Artículo
+      - generic [ref=f1e1288]:
+        - generic [ref=f1e1289]:
+          - generic [ref=f1e1290]: Antecedentes y Seguridad
+          - generic [ref=f1e1292]: "2"
+        - generic [ref=f1e1293]:
+          - link "Cómo sacar el Certificado de Antecedentes Policiales (REAP) en Bolivia 2026" [ref=f1e1294] [cursor=pointer]:
+            - /url: /guias/guia-antecedentes-policiales-reap-bolivia-2026
+            - generic [ref=f1e1295]:
+              - generic [ref=f1e1299]:
+                - generic [ref=f1e1300]: Guías y Trámites
+                - generic [ref=f1e1301]: ANÁLISIS
+              - generic [ref=f1e1302]:
+                - generic [ref=f1e1303]:
+                  - generic [ref=f1e1304]: 2026-07-24
+                  - generic [ref=f1e1307]: 5 min de lectura
+                - heading "Cómo sacar el Certificado de Antecedentes Policiales (REAP) en Bolivia 2026" [level=3] [ref=f1e1311]
+                - paragraph [ref=f1e1312]: Guía completa para obtener el Registro de Antecedentes Policiales (REAP) en Bolivia. Requisitos, costo aproximado, paso a paso presencial y en línea, vigencia del certificado y para qué trámites se requiere.
+            - generic [ref=f1e1313]: Leer Artículo
+          - link "Cómo sacar el Certificado de Antecedentes Penales en Bolivia 2026" [ref=f1e1318] [cursor=pointer]:
+            - /url: /guias/guia-antecedentes-penales-bolivia-2026
+            - generic [ref=f1e1319]:
+              - generic [ref=f1e1323]:
+                - generic [ref=f1e1324]: Guías y Trámites
+                - generic [ref=f1e1325]: ANÁLISIS
+              - generic [ref=f1e1326]:
+                - generic [ref=f1e1327]:
+                  - generic [ref=f1e1328]: 2026-07-24
+                  - generic [ref=f1e1331]: 6 min de lectura
+                - heading "Cómo sacar el Certificado de Antecedentes Penales en Bolivia 2026" [level=3] [ref=f1e1335]
+                - paragraph [ref=f1e1336]: Guía completa para obtener el Certificado de Antecedentes Penales en Bolivia. Emitido por el Tribunal Departamental de Justicia, requisitos, costo, paso a paso presencial, vigencia del documento y para qué trámites se requiere.
+            - generic [ref=f1e1337]: Leer Artículo
+  - contentinfo [ref=f1e50]:
+    - generic [ref=f1e51]:
+      - generic [ref=f1e52]:
+        - generic [ref=f1e53]:
+          - button "Ir a inicio" [ref=f1e54] [cursor=pointer]:
+            - generic [ref=f1e55]: FT
+            - generic [ref=f1e56]: Guzmán
+          - paragraph [ref=f1e57]: Realizador audiovisual y camarógrafo boliviano con más de 15 años capturando momentos históricos, documentales culturales y coberturas periodísticas en alta fidelidad.
+          - generic [ref=f1e58]:
+            - link "LinkedIn" [ref=f1e59] [cursor=pointer]:
+              - /url: https://www.linkedin.com/in/freddyticonaguzman
+            - link "X (Twitter)" [ref=f1e64] [cursor=pointer]:
+              - /url: https://x.com/Freddy_21407
+            - link "Email" [ref=f1e68] [cursor=pointer]:
+              - /url: mailto:freddyticona62@gmail.com
+        - generic [ref=f1e72]:
+          - heading "Navegación" [level=4] [ref=f1e73]
+          - list [ref=f1e74]:
+            - listitem [ref=f1e75]:
+              - button "Inicio" [ref=f1e76] [cursor=pointer]
+            - listitem [ref=f1e77]:
+              - button "Sobre Mí" [ref=f1e78] [cursor=pointer]
+            - listitem [ref=f1e79]:
+              - button "Portafolio" [ref=f1e80] [cursor=pointer]
+            - listitem [ref=f1e81]:
+              - button "CV / Trayectoria" [ref=f1e82] [cursor=pointer]
+            - listitem [ref=f1e83]:
+              - button "Blog" [ref=f1e84] [cursor=pointer]
+            - listitem [ref=f1e85]:
+              - button "Contacto" [ref=f1e86] [cursor=pointer]
+        - generic [ref=f1e87]:
+          - heading "Contacto" [level=4] [ref=f1e88]
+          - list [ref=f1e89]:
+            - listitem [ref=f1e90]:
+              - generic [ref=f1e94]: La Paz, Bolivia
+            - listitem [ref=f1e95]:
+              - link "+591 62408420" [ref=f1e98] [cursor=pointer]:
+                - /url: https://wa.me/59162408420
+            - listitem [ref=f1e99]:
+              - link "freddyticona62@gmail.com" [ref=f1e103] [cursor=pointer]:
+                - /url: mailto:freddyticona62@gmail.com
+      - generic [ref=f1e104]:
+        - generic [ref=f1e105]:
+          - paragraph [ref=f1e106]: © 2026 Freddy Ticona Guzmán. Todos los derechos reservados.
+          - paragraph [ref=f1e107]: Desarrollado con alto estándar estético en React.
+        - button "Volver arriba" [ref=f1e109] [cursor=pointer]
+      - link [ref=f1e114] [cursor=pointer]:
+        - /url: https://letsencrypt.org/
+        - generic [ref=f1e120]:
+          - paragraph [ref=f1e121]: Conexión Segura
+          - paragraph [ref=f1e122]: SSL/TLS · Let's Encrypt · 256-bit
+      - generic [ref=f1e123]:
+        - generic [ref=f1e124]: GDPR Compliant
+        - generic [aria-hidden] [ref=f1e128]: "|"
+        - generic [ref=f1e129]: Ley N° 164 Bolivia
+        - generic [aria-hidden] [ref=f1e133]: "|"
+        - generic [ref=f1e134]: Datos protegidos
+      - button "Política de Privacidad y Cookies" [ref=f1e139] [cursor=pointer]
+      - button "Admin" [ref=f1e144] [cursor=pointer]
+  - button "Abrir chat de WhatsApp" [ref=f1e1344]
+  - button "Asistente Virtual" [ref=f1e1348] [cursor=pointer]
+  - button "Scroll to top"
+  - generic [ref=f1e147]:
+    - generic [ref=f1e149]:
+      - paragraph [ref=f1e150]:
+        - text: Usamos cookies propias y de terceros (Google Analytics) para mejorar tu experiencia y analizar el tráfico del sitio. Cumplimos con el
+        - strong [ref=f1e151]: Reglamento General de Protección de Datos (GDPR)
+        - text: de la UE y la
+        - strong [ref=f1e152]: Ley N° 164 de Protección de Datos Personales
+        - text: de Bolivia. No almacenamos información personal sensible.
+      - button "Ver política de privacidad" [ref=f1e153] [cursor=pointer]
+    - generic [ref=f1e157]:
+      - button "Rechazar" [ref=f1e158] [cursor=pointer]
+      - button "Personalizar" [ref=f1e159] [cursor=pointer]
+      - button "Aceptar" [ref=f1e160] [cursor=pointer]

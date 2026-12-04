@@ -39,6 +39,9 @@ const sections = [
   { path: 'servicios', priority: '0.9', changefreq: 'monthly' },
   { path: 'reservas', priority: '0.7', changefreq: 'monthly' },
   { path: 'contacto', priority: '0.7', changefreq: 'monthly' },
+  { path: 'privacidad', priority: '0.5', changefreq: 'yearly' },
+  { path: 'terminos', priority: '0.5', changefreq: 'yearly' },
+  { path: 'app-tramites-bolivia', priority: '0.8', changefreq: 'monthly' },
 ];
 
 const articles = extractArticles();

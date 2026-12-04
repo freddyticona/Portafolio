@@ -3,11 +3,13 @@
  * SPDX-License-Identifier: Apache-2.0
  *
  * NativeConversionCard — tarjeta nativa al cierre de artículos y guías.
- * Enlaza contextualmente a un servicio real (o a la futura tienda), sin
- * scripts de publicidad externa (skill monetizacion-hibrida).
+ * Para guías de trámites de Bolivia el CTA principal es la App móvil de
+ * Trámites Bolivia (lista de espera / acceso anticipado), no productos ni
+ * servicios comerciales. Para artículos de blog no-guía se mantiene una
+ * sugerencia discreta de servicios.
  */
 import React from 'react';
-import { ArrowRight, Sparkles } from 'lucide-react';
+import { ArrowRight, Sparkles, Phone, AlertCircle } from 'lucide-react';
 import { PortfolioEvents } from '../lib/analytics';
 
 interface Props {
@@ -17,52 +19,95 @@ interface Props {
   isGuide?: boolean;
 }
 
-/** Destino contextual: producto digital de la tienda o servicio real. */
-export function serviceForPost(title: string, isGuide: boolean): { href: string; labelEs: string; labelEn: string; isStore: boolean } {
+interface AppCta {
+  kind: 'app';
+  href: string;
+  labelEs: string;
+  labelEn: string;
+  copyEs: string;
+  copyEn: string;
+  headingEs: string;
+  headingEn: string;
+}
+
+interface ServiceCta {
+  kind: 'service';
+  href: string;
+  labelEs: string;
+  labelEn: string;
+  isStore: boolean;
+}
+
+type CtaDestination = AppCta | ServiceCta;
+
+/** Destino contextual. Guías de trámites → App móvil de Trámites Bolivia. */
+export function serviceForPost(title: string, isGuide: boolean): CtaDestination {
   const t = (title || '').toLowerCase();
   const has = (...words: string[]) => words.some(w => t.includes(w));
 
-  // Trámites en Bolivia → compendio PDF de guías.
+  // Trámites en Bolivia → App móvil (embudo principal, sin presión comercial).
   if (isGuide) {
-    return { href: '/tienda/compendio-guias-bolivia-2026', labelEs: 'Compendio de Guías 2026', labelEn: '2026 Guides Compendium', isStore: true };
+    return {
+      kind: 'app',
+      href: '/app-tramites-bolivia',
+      labelEs: 'App Trámites Bolivia',
+      labelEn: 'Bolivia Procedures App',
+      headingEs: 'Trámites Bolivia en tu móvil',
+      headingEn: 'Bolivia Procedures App',
+      copyEs: 'Verifica requisitos offline, calcula costos actualizados y recibe alertas de vencimiento de tu licencia, cédula, pasaporte o vacunación. Únete al acceso anticipado.',
+      copyEn: 'Check requirements offline, calculate updated costs and get expiration alerts for your license, ID, passport or vaccination. Join early access.',
+    };
   }
-  // Guiones, hooks y Reels → pack de guiones.
+  // Guiones, hooks y Reels → pack de guiones (sutil, solo en artículos de blog).
   if (has('guion', 'guión', 'hook', 'script', 'reel', 'viral', 'copy')) {
-    return { href: '/tienda/pack-guiones-hooks-reels', labelEs: 'Pack de Guiones y Hooks', labelEn: 'Scripts & Hooks Pack', isStore: true };
+    return { kind: 'service', href: '/tienda/pack-guiones-hooks-reels', labelEs: 'Pack de Guiones y Hooks', labelEn: 'Scripts & Hooks Pack', isStore: true };
   }
   // Color, LUTs y corrección → pack de LUTs.
   if (has('lut', 'color', 'colorización', 'gradación', 'corrección de color', 'davinci', 'premiere')) {
-    return { href: '/tienda/pack-luts-cinematograficos', labelEs: 'Pack de LUTs', labelEn: 'LUTs Pack', isStore: true };
+    return { kind: 'service', href: '/tienda/pack-luts-cinematograficos', labelEs: 'Pack de LUTs', labelEn: 'LUTs Pack', isStore: true };
   }
-  // El resto enlaza a servicios reales.
+  // El resto enlaza a servicios reales (discreto, sin presión).
   if (has('ia', 'inteligencia artificial', 'ai', 'motion', 'animacion', 'animación')) {
-    return { href: '/servicios/animacion-ia', labelEs: 'Animación con IA', labelEn: 'AI animation', isStore: false };
+    return { kind: 'service', href: '/servicios/animacion-ia', labelEs: 'Animación con IA', labelEn: 'AI animation', isStore: false };
   }
   if (has('edicion', 'edición', 'montaje', 'editing')) {
-    return { href: '/servicios/edicion-preexistente', labelEs: 'Edición de video', labelEn: 'Video editing', isStore: false };
+    return { kind: 'service', href: '/servicios/edicion-preexistente', labelEs: 'Edición de video', labelEn: 'Video editing', isStore: false };
   }
   if (has('foto', 'camara', 'cámara', 'luz', 'iluminacion', 'iluminación', 'photography')) {
-    return { href: '/servicios/cobertura-fotografica', labelEs: 'Cobertura fotográfica', labelEn: 'Photo coverage', isStore: false };
+    return { kind: 'service', href: '/servicios/cobertura-fotografica', labelEs: 'Cobertura fotográfica', labelEn: 'Photo coverage', isStore: false };
   }
   if (has('documental', 'reportaje', 'cobertura', 'periodism', 'documentary')) {
-    return { href: '/servicios/reportaje-impacto', labelEs: 'Reportajes de impacto', labelEn: 'Impact reportages', isStore: false };
+    return { kind: 'service', href: '/servicios/reportaje-impacto', labelEs: 'Reportajes de impacto', labelEn: 'Impact reportages', isStore: false };
   }
-  return { href: '/servicios/plan-capsulas-difusion', labelEs: 'Cápsulas y difusión', labelEn: 'Short-form video & distribution', isStore: false };
+  return { kind: 'service', href: '/servicios/plan-capsulas-difusion', labelEs: 'Cápsulas y difusión', labelEn: 'Short-form video & distribution', isStore: false };
 }
 
 export default function NativeConversionCard({ lang, title, category, isGuide }: Props) {
   const es = lang === 'es';
-  const service = serviceForPost(title, Boolean(isGuide));
-  const heading = es
-    ? (service.isStore ? 'Llévatelo en formato digital' : 'Lleva esto a tu marca')
-    : (service.isStore ? 'Get the digital version' : 'Put this to work for your brand');
-  const copy = es
-    ? (service.isStore
-        ? `Descarga ${service.labelEs.toLowerCase()} al instante y úsalo hoy mismo. Pago local por WhatsApp o tarjeta internacional.`
-        : `Trabajo de forma personalizada en La Paz y todo Bolivia. Cotiza ${service.labelEs.toLowerCase()} con precios claros y entrega en 3 a 5 días.`)
-    : (service.isStore
-        ? `Download ${service.labelEn.toLowerCase()} instantly and use it today. Local WhatsApp payment or international card.`
-        : `I work one-on-one in La Paz and across Bolivia. Quote ${service.labelEn.toLowerCase()} with clear prices and a 3 to 5 day turnaround.`);
+  const cta = serviceForPost(title, Boolean(isGuide));
+
+  let heading: string;
+  let copy: string;
+  let label: string;
+  let href: string;
+  let isApp = false;
+  let isStore = false;
+
+  if (cta.kind === 'app') {
+    isApp = true;
+    href = cta.href;
+    label = es ? cta.labelEs : cta.labelEn;
+    heading = es ? cta.headingEs : cta.headingEn;
+    copy = es ? cta.copyEs : cta.copyEn;
+  } else {
+    isStore = cta.isStore;
+    href = cta.href;
+    label = es ? cta.labelEs : cta.labelEn;
+    heading = es ? 'Lleva esto a tu marca' : 'Put this to work for your brand';
+    copy = es
+      ? `Trabajo de forma personalizada en La Paz y todo Bolivia. Cotiza ${cta.labelEs.toLowerCase()} con precios claros y entrega en 3 a 5 días.`
+      : `I work one-on-one in La Paz and across Bolivia. Quote ${cta.labelEn.toLowerCase()} with clear prices and a 3 to 5 day turnaround.`;
+  }
 
   return (
     <aside className="mt-10 bg-gold/[0.04] border border-gold/25 rounded-sm p-5 md:p-6 space-y-4">
@@ -74,31 +119,55 @@ export default function NativeConversionCard({ lang, title, category, isGuide }:
         <h3 className="text-lg font-bold text-white font-display">{heading}</h3>
         <p className="text-sm text-stone-300 leading-relaxed">{copy}</p>
       </div>
-      <div className="flex flex-wrap items-center gap-3">
-        <a
-          href={service.href}
-          onClick={() => service.isStore
-            ? PortfolioEvents.viewItem(service.labelEs)
-            : PortfolioEvents.selectService(service.labelEs, undefined)}
-          className="inline-flex items-center gap-2 px-5 py-2.5 bg-gold hover:bg-gold-hover text-black font-bold rounded-sm transition-colors"
-        >
-          {es
-            ? (service.isStore ? `Ver ${service.labelEs.toLowerCase()}` : `Cotizar ${service.labelEs.toLowerCase()}`)
-            : (service.isStore ? `View ${service.labelEn.toLowerCase()}` : `Quote ${service.labelEn.toLowerCase()}`)}
-          <ArrowRight className="w-4 h-4" />
-        </a>
-        <a
-          href={service.isStore ? '/tienda' : '/servicios'}
-          className="text-xs font-mono font-bold uppercase tracking-widest text-gold hover:text-gold-hover transition-colors"
-        >
-          {service.isStore
-            ? (es ? 'Ver toda la tienda →' : 'See the whole store →')
-            : (es ? 'Ver todos los servicios →' : 'See all services →')}
-        </a>
-      </div>
-      {category && (
+      {isApp ? (
+        <div className="flex flex-wrap items-center gap-3">
+          <a
+            href={href}
+            onClick={() => PortfolioEvents.viewItem(label)}
+            className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-5 py-3 bg-[#25D366] hover:bg-[#1ebe5b] text-black font-bold rounded-sm transition-colors"
+          >
+            <Phone className="w-4 h-4" />
+            {es ? 'Unirme al acceso anticipado' : 'Join early access'}
+            <ArrowRight className="w-4 h-4" />
+          </a>
+          <a
+            href={href}
+            className="text-xs font-mono font-bold uppercase tracking-widest text-gold hover:text-gold-hover transition-colors"
+          >
+            {es ? 'Más sobre la App →' : 'More about the App →'}
+          </a>
+        </div>
+      ) : (
+        <div className="flex flex-wrap items-center gap-3">
+          <a
+            href={href}
+            onClick={() => isStore ? PortfolioEvents.viewItem(label) : PortfolioEvents.selectService(label, undefined)}
+            className="inline-flex items-center gap-2 px-5 py-2.5 bg-gold hover:bg-gold-hover text-black font-bold rounded-sm transition-colors"
+          >
+            {es
+              ? (isStore ? `Ver ${label.toLowerCase()}` : `Cotizar ${label.toLowerCase()}`)
+              : (isStore ? `View ${label.toLowerCase()}` : `Quote ${label.toLowerCase()}`)}
+            <ArrowRight className="w-4 h-4" />
+          </a>
+          <a
+            href={isStore ? '/tienda' : '/servicios'}
+            className="text-xs font-mono font-bold uppercase tracking-widest text-gold hover:text-gold-hover transition-colors"
+          >
+            {isStore
+              ? (es ? 'Ver toda la tienda →' : 'See the whole store →')
+              : (es ? 'Ver todos los servicios →' : 'See all services →')}
+          </a>
+        </div>
+      )}
+      {!isApp && category && (
         <p className="text-[10px] font-mono text-stone-500">
           {es ? 'Relacionado con' : 'Related to'}: {category}
+        </p>
+      )}
+      {isApp && (
+        <p className="text-[10px] font-mono text-stone-500 flex items-center gap-1.5">
+          <AlertCircle className="w-3 h-3 text-stone-500" />
+          {es ? 'La App es un proyecto independiente; no representa a entidades estatales de Bolivia.' : 'The App is an independent project; it does not represent Bolivian public entities.'}
         </p>
       )}
     </aside>

@@ -32,7 +32,7 @@
     },
     {
       "source": "/noticias/guia-licencia-conducir-bolivia-2026",
-      "destination": "/guias/guia-licencia-conducir-bolivia-2026",
+      "destination": "/guias/guia-renovacion-licencia-conducir-bolivia-2026",
       "permanent": true
     },
     {
@@ -58,6 +58,11 @@
     {
       "source": "/blog/guia-antecedentes-penales-bolivia-2026",
       "destination": "/guias/guia-antecedentes-penales-bolivia-2026",
+      "permanent": true
+    },
+    {
+      "source": "/blog/tutorial-cortes-invisibles-j-l-cut",
+      "destination": "/blog/j-cut-l-cut-sonido-cruza-corte",
       "permanent": true
     },
     {

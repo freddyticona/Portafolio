@@ -1,0 +1,456 @@
+- generic [ref=f6e5]:
+  - link "Saltar al contenido principal" [ref=f6e6] [cursor=pointer]:
+    - /url: "#main-content"
+  - navigation "Navegación principal" [ref=f6e7]:
+    - generic [ref=f6e9]:
+      - button "Ir a inicio" [ref=f6e10] [cursor=pointer]:
+        - generic [aria-hidden] [ref=f6e11]: FT
+        - generic [ref=f6e12]:
+          - generic [ref=f6e13]: Freddy Ticona
+          - generic [ref=f6e14]: Realizador Audiovisual
+      - generic [ref=f6e15]:
+        - button "Activar modo cine" [ref=f6e16]
+        - button "Cambiar a inglés" [ref=f6e19]:
+          - generic [ref=f6e23]: EN
+        - button "Abrir menú" [ref=f6e24]
+  - main [ref=f6e26]:
+    - generic [ref=f6e133]:
+      - generic [ref=f6e134]:
+        - generic [ref=f6e135]: Servicios Premium
+        - heading "Servicios Profesionales" [level=1] [ref=f6e138]
+        - paragraph [ref=f6e139]: Soluciones audiovisuales completas en La Paz, Bolivia
+        - generic [ref=f6e140]:
+          - button "Agendar" [ref=f6e141] [cursor=pointer]
+          - button "Consultar" [ref=f6e144] [cursor=pointer]
+      - generic [ref=f6e148]:
+        - heading "Por qué elegir mis servicios" [level=2] [ref=f6e149]
+        - generic [ref=f6e150]:
+          - generic [ref=f6e156]:
+            - heading "Premio Nacional Abaroa 2017" [level=3] [ref=f6e157]
+            - paragraph [ref=f6e158]: Reconocimiento por excelencia en periodismo cultural
+          - generic [ref=f6e164]:
+            - heading "15+ Años de Experiencia" [level=3] [ref=f6e165]
+            - paragraph [ref=f6e166]: Trayectoria en Bolivia TV, Red Uno, RTP
+          - generic [ref=f6e172]:
+            - heading "Cobertura Nacional" [level=3] [ref=f6e173]
+            - paragraph [ref=f6e174]: Disponible en todo el departamento de La Paz
+          - generic [ref=f6e180]:
+            - heading "Calidad Full HD" [level=3] [ref=f6e181]
+            - paragraph [ref=f6e182]: Equipo profesional Nikon D5100 doble cámara
+      - generic [ref=f6e183]:
+        - generic [ref=f6e184]:
+          - heading "Catálogo de Servicios" [level=2] [ref=f6e185]
+          - paragraph [ref=f6e186]: Precio cerrado por producto entregado. Cada tarifa incluye preproducción, grabación multicámara en Full HD (2 cámaras Nikon D5100), audio profesional, edición, corrección de color y entrega final. Contáctame para una cotización personalizada.
+        - generic [ref=f6e187]:
+          - generic [ref=f6e189]:
+            - generic [ref=f6e194]:
+              - generic [ref=f6e195]: Bs.1200
+              - paragraph [ref=f6e196]: / video Full HD 1080p (2-3 min)
+            - generic [ref=f6e197]:
+              - heading "Video Historia de Vida" [level=3] [ref=f6e198]
+              - paragraph [ref=f6e199]: Grabación multicámara de entrevistas y material de apoyo con narrativa emotiva e impacto humano. Audio con micrófono inalámbrico Rode Wireless GO 3.
+            - list [ref=f6e200]:
+              - listitem [ref=f6e201]: Grabación multicámara (2 cámaras Nikon D5100)
+              - listitem [ref=f6e205]: Entrevistas en profundidad
+              - listitem [ref=f6e209]: B-roll y material de apoyo
+              - listitem [ref=f6e213]: Audio con micrófono inalámbrico Rode Wireless GO 3
+            - generic [ref=f6e217]:
+              - link "Ver detalles y precios →" [ref=f6e218] [cursor=pointer]:
+                - /url: /servicios/video-historia-de-vida
+              - link "Cotizar por WhatsApp" [ref=f6e219] [cursor=pointer]:
+                - /url: https://wa.me/59162408420?text=Hola%20Freddy%2C%20me%20interesa%20%22Video%20Historia%20de%20Vida%22%20(Bs.%201200).%20%C2%BFPodemos%20coordinar%3F
+              - button "Solicitar cotización formal" [ref=f6e222] [cursor=pointer]
+          - generic [ref=f6e224]:
+            - generic [ref=f6e233]:
+              - generic [ref=f6e234]: Bs.850
+              - paragraph [ref=f6e235]: / video Full HD 1080p (2-3 min)
+            - generic [ref=f6e236]:
+              - heading "Cobertura de Evento" [level=3] [ref=f6e237]
+              - paragraph [ref=f6e238]: Registro multicámara de actividades, eventos institucionales o talleres con edición dinámica y testimonios.
+            - list [ref=f6e239]:
+              - listitem [ref=f6e240]: 2 cámaras simultáneas (Nikon D5100)
+              - listitem [ref=f6e244]: Testimonios de participantes
+              - listitem [ref=f6e248]: Edición dinámica con música
+              - listitem [ref=f6e252]: Textos y gráfica institucional
+            - generic [ref=f6e256]:
+              - link "Ver detalles y precios →" [ref=f6e257] [cursor=pointer]:
+                - /url: /servicios/cobertura-evento
+              - link "Cotizar por WhatsApp" [ref=f6e258] [cursor=pointer]:
+                - /url: https://wa.me/59162408420?text=Hola%20Freddy%2C%20me%20interesa%20%22Cobertura%20de%20Evento%22%20(Bs.%20850).%20%C2%BFPodemos%20coordinar%3F
+              - button "Solicitar cotización formal" [ref=f6e261] [cursor=pointer]
+          - generic [ref=f6e263]:
+            - generic [ref=f6e269]:
+              - generic [ref=f6e270]: Bs.650
+              - paragraph [ref=f6e271]: / cápsula Full HD 1080p (1-2 min)
+            - generic [ref=f6e272]:
+              - heading "Video Noticioso / Cápsula Ágil" [level=3] [ref=f6e273]
+              - paragraph [ref=f6e274]: Cobertura periodística rápida y edición ágil optimizada para redes sociales. Audio con micrófono inalámbrico Rode Wireless GO 3.
+            - list [ref=f6e275]:
+              - listitem [ref=f6e276]: Grabación rápida de 1 entrevista principal
+              - listitem [ref=f6e280]: 2-3 tomas de apoyo
+              - listitem [ref=f6e284]: Cortes directos y titulares en pantalla
+              - listitem [ref=f6e288]: Música de fondo
+            - generic [ref=f6e292]:
+              - link "Ver detalles y precios →" [ref=f6e293] [cursor=pointer]:
+                - /url: /servicios/video-noticioso
+              - link "Cotizar por WhatsApp" [ref=f6e294] [cursor=pointer]:
+                - /url: https://wa.me/59162408420?text=Hola%20Freddy%2C%20me%20interesa%20%22Video%20Noticioso%20%2F%20C%C3%A1psula%20%C3%81gil%22%20(Bs.%20650).%20%C2%BFPodemos%20coordinar%3F
+              - button "Solicitar cotización formal" [ref=f6e297] [cursor=pointer]
+          - generic [ref=f6e299]:
+            - generic [ref=f6e305]:
+              - generic [ref=f6e306]: Bs.1100
+              - paragraph [ref=f6e307]: / video Full HD 1080p (3-5 min)
+            - generic [ref=f6e308]:
+              - heading "Noticiero Corporativo" [level=3] [ref=f6e309]
+              - paragraph [ref=f6e310]: Gestión y montaje multicámara de clips de distintas sedes con identidad y gráfica corporativa.
+            - list [ref=f6e311]:
+              - listitem [ref=f6e312]: Montaje de material de varias sedes
+              - listitem [ref=f6e316]: Titulares animados con identidad corporativa
+              - listitem [ref=f6e320]: Separadores de sección
+              - listitem [ref=f6e324]: Música corporativa y logo
+            - generic [ref=f6e328]:
+              - link "Ver detalles y precios →" [ref=f6e329] [cursor=pointer]:
+                - /url: /servicios/noticiero-corporativo
+              - link "Cotizar por WhatsApp" [ref=f6e330] [cursor=pointer]:
+                - /url: https://wa.me/59162408420?text=Hola%20Freddy%2C%20me%20interesa%20%22Noticiero%20Corporativo%22%20(Bs.%201100).%20%C2%BFPodemos%20coordinar%3F
+              - button "Solicitar cotización formal" [ref=f6e333] [cursor=pointer]
+          - generic [ref=f6e334]:
+            - generic [ref=f6e335]: Popular
+            - generic [ref=f6e336]:
+              - generic [ref=f6e341]:
+                - generic [ref=f6e342]: Bs.2200
+                - paragraph [ref=f6e343]: / video Full HD 1080p (3-5 min)
+              - generic [ref=f6e344]:
+                - heading "Reportaje Audiovisual de Impacto" [level=3] [ref=f6e345]
+                - paragraph [ref=f6e346]: Producción en profundidad con guionismo, investigación visual y rodaje multicámara. Audio profesional inalámbrico Rode Wireless GO 3.
+              - list [ref=f6e347]:
+                - listitem [ref=f6e348]: Preproducción con guion narrativo
+                - listitem [ref=f6e352]: 2-3 entrevistas en profundidad
+                - listitem [ref=f6e356]: Cámara en trípode + cámara en movimiento
+                - listitem [ref=f6e360]: B-roll de entorno y detalles
+              - generic [ref=f6e364]:
+                - link "Ver detalles y precios →" [ref=f6e365] [cursor=pointer]:
+                  - /url: /servicios/reportaje-impacto
+                - link "Cotizar por WhatsApp" [ref=f6e366] [cursor=pointer]:
+                  - /url: https://wa.me/59162408420?text=Hola%20Freddy%2C%20me%20interesa%20%22Reportaje%20Audiovisual%20de%20Impacto%22%20(Bs.%202200).%20%C2%BFPodemos%20coordinar%3F
+                - button "Solicitar cotización formal" [ref=f6e369] [cursor=pointer]
+          - generic [ref=f6e371]:
+            - generic [ref=f6e380]:
+              - generic [ref=f6e381]: Bs.600
+              - paragraph [ref=f6e382]: / video Full HD 1080p (2-3 min)
+            - generic [ref=f6e383]:
+              - heading "Edición de Material Preexistente" [level=3] [ref=f6e384]
+              - paragraph [ref=f6e385]: Montaje de video con archivo existente, limpieza de audio, corrección de color y gráficos institucionales.
+            - list [ref=f6e386]:
+              - listitem [ref=f6e387]: Selección y montaje del material
+              - listitem [ref=f6e391]: Limpieza de audio
+              - listitem [ref=f6e395]: Corrección de color
+              - listitem [ref=f6e399]: Titulares y gráfica institucional
+            - generic [ref=f6e403]:
+              - link "Ver detalles y precios →" [ref=f6e404] [cursor=pointer]:
+                - /url: /servicios/edicion-preexistente
+              - link "Cotizar por WhatsApp" [ref=f6e405] [cursor=pointer]:
+                - /url: https://wa.me/59162408420?text=Hola%20Freddy%2C%20me%20interesa%20%22Edici%C3%B3n%20de%20Material%20Preexistente%22%20(Bs.%20600).%20%C2%BFPodemos%20coordinar%3F
+              - button "Solicitar cotización formal" [ref=f6e408] [cursor=pointer]
+          - generic [ref=f6e410]:
+            - generic [ref=f6e416]:
+              - generic [ref=f6e417]: Bs.450
+              - paragraph [ref=f6e418]: / pack 20-30 fotos editadas
+            - generic [ref=f6e419]:
+              - heading "Cobertura Fotográfica Profesional" [level=3] [ref=f6e420]
+              - paragraph [ref=f6e421]: Registro fotográfico profesional de eventos o proyectos con sensor CMOS de alta calidad (Nikon D5100, 16.2 MP).
+            - list [ref=f6e422]:
+              - listitem [ref=f6e423]: Fotografía de momentos representativos
+              - listitem [ref=f6e427]: Retratos y detalles simbólicos
+              - listitem [ref=f6e431]: Edición de exposición, contraste y color
+              - listitem [ref=f6e435]: 20-30 fotos en alta resolución
+            - generic [ref=f6e439]:
+              - link "Ver detalles y precios →" [ref=f6e440] [cursor=pointer]:
+                - /url: /servicios/cobertura-fotografica
+              - link "Cotizar por WhatsApp" [ref=f6e441] [cursor=pointer]:
+                - /url: https://wa.me/59162408420?text=Hola%20Freddy%2C%20me%20interesa%20%22Cobertura%20Fotogr%C3%A1fica%20Profesional%22%20(Bs.%20450).%20%C2%BFPodemos%20coordinar%3F
+              - button "Solicitar cotización formal" [ref=f6e444] [cursor=pointer]
+          - generic [ref=f6e446]:
+            - generic [ref=f6e452]:
+              - generic [ref=f6e453]: Bs.850
+              - paragraph [ref=f6e454]: / pack 50 fotos editadas
+            - generic [ref=f6e455]:
+              - heading "Fotoreportaje de Impacto Social" [level=3] [ref=f6e456]
+              - paragraph [ref=f6e457]: "Serie fotográfica narrativa que cuenta una historia visual completa: retratos de familias y su entorno cotidiano."
+            - list [ref=f6e458]:
+              - listitem [ref=f6e459]: Visita al hogar o comunidad
+              - listitem [ref=f6e463]: Retratos ambientales
+              - listitem [ref=f6e467]: Fotografía de vida cotidiana
+              - listitem [ref=f6e471]: Secuencia con coherencia narrativa
+            - generic [ref=f6e475]:
+              - link "Ver detalles y precios →" [ref=f6e476] [cursor=pointer]:
+                - /url: /servicios/fotoreportaje-impacto
+              - link "Cotizar por WhatsApp" [ref=f6e477] [cursor=pointer]:
+                - /url: https://wa.me/59162408420?text=Hola%20Freddy%2C%20me%20interesa%20%22Fotoreportaje%20de%20Impacto%20Social%22%20(Bs.%20850).%20%C2%BFPodemos%20coordinar%3F
+              - button "Solicitar cotización formal" [ref=f6e480] [cursor=pointer]
+          - generic [ref=f6e482]:
+            - generic [ref=f6e488]:
+              - generic [ref=f6e489]: Bs.300
+              - paragraph [ref=f6e490]: / 1 reel vertical (15-60 seg)
+            - generic [ref=f6e491]:
+              - heading "Reel / Video Vertical para Redes" [level=3] [ref=f6e492]
+              - paragraph [ref=f6e493]: Grabación o edición de contenido vertical optimizado para Instagram Reels, TikTok y Facebook Stories. Incluye música, textos animados y subtítulos.
+            - list [ref=f6e494]:
+              - listitem [ref=f6e495]: Formato vertical 9:16
+              - listitem [ref=f6e499]: Música con buen ritmo
+              - listitem [ref=f6e503]: Textos animados y subtítulos
+              - listitem [ref=f6e507]: Mensaje captado en los primeros 3 segundos
+            - generic [ref=f6e511]:
+              - link "Ver detalles y precios →" [ref=f6e512] [cursor=pointer]:
+                - /url: /servicios/reel-vertical
+              - link "Cotizar por WhatsApp" [ref=f6e513] [cursor=pointer]:
+                - /url: https://wa.me/59162408420?text=Hola%20Freddy%2C%20me%20interesa%20%22Reel%20%2F%20Video%20Vertical%20para%20Redes%22%20(Bs.%20300).%20%C2%BFPodemos%20coordinar%3F
+              - button "Solicitar cotización formal" [ref=f6e516] [cursor=pointer]
+          - generic [ref=f6e518]:
+            - generic [ref=f6e524]:
+              - generic [ref=f6e525]: Bs.1800
+              - paragraph [ref=f6e526]: / 8 reels/mes
+            - generic [ref=f6e527]:
+              - heading "Pack Mensual de Reels (8 piezas)" [level=3] [ref=f6e528]
+              - paragraph [ref=f6e529]: Producción mensual de 8 Reels verticales con línea gráfica institucional, subtítulos y música. Ideal para mantener presencia constante en redes.
+            - list [ref=f6e530]:
+              - listitem [ref=f6e531]: Línea gráfica mensual unificada
+              - listitem [ref=f6e535]: 2 Reels por semana con temáticas variadas
+              - listitem [ref=f6e539]: Testimonios, datos y efemérides
+              - listitem [ref=f6e543]: Subtítulos y música incluidos
+            - generic [ref=f6e547]:
+              - link "Ver detalles y precios →" [ref=f6e548] [cursor=pointer]:
+                - /url: /servicios/pack-reels-mensual
+              - link "Cotizar por WhatsApp" [ref=f6e549] [cursor=pointer]:
+                - /url: https://wa.me/59162408420?text=Hola%20Freddy%2C%20me%20interesa%20%22Pack%20Mensual%20de%20Reels%20(8%20piezas)%22%20(Bs.%201800).%20%C2%BFPodemos%20coordinar%3F
+              - button "Solicitar cotización formal" [ref=f6e552] [cursor=pointer]
+          - generic [ref=f6e554]:
+            - generic [ref=f6e559]:
+              - generic [ref=f6e560]: Bs.500
+              - paragraph [ref=f6e561]: / 1 pieza animada (15-30 seg)
+            - generic [ref=f6e562]:
+              - heading "Animación con IA (pieza individual)" [level=3] [ref=f6e563]
+              - paragraph [ref=f6e564]: Video animado generado con inteligencia artificial (motion graphics, personajes o escenas ilustradas) con edición y posproducción profesional.
+            - list [ref=f6e565]:
+              - listitem [ref=f6e566]: Escenas animadas generadas con IA
+              - listitem [ref=f6e570]: Narración o voz en off
+              - listitem [ref=f6e574]: Música y textos
+              - listitem [ref=f6e578]: Corrección de color y edición final
+            - generic [ref=f6e582]:
+              - link "Ver detalles y precios →" [ref=f6e583] [cursor=pointer]:
+                - /url: /servicios/animacion-ia
+              - link "Cotizar por WhatsApp" [ref=f6e584] [cursor=pointer]:
+                - /url: https://wa.me/59162408420?text=Hola%20Freddy%2C%20me%20interesa%20%22Animaci%C3%B3n%20con%20IA%20(pieza%20individual)%22%20(Bs.%20500).%20%C2%BFPodemos%20coordinar%3F
+              - button "Solicitar cotización formal" [ref=f6e587] [cursor=pointer]
+          - generic [ref=f6e589]:
+            - generic [ref=f6e594]:
+              - generic [ref=f6e595]: Bs.1500
+              - paragraph [ref=f6e596]: / 4 videos animados (15-30 seg c/u)
+            - generic [ref=f6e597]:
+              - heading "Pack Animaciones IA para Campaña" [level=3] [ref=f6e598]
+              - paragraph [ref=f6e599]: Producción de 4 piezas animadas con IA para campañas de sensibilización o difusión, con identidad visual unificada y música.
+            - list [ref=f6e600]:
+              - listitem [ref=f6e601]: Concepto y identidad visual de campaña
+              - listitem [ref=f6e605]: 4 piezas complementarias
+              - listitem [ref=f6e609]: Música, textos y llamado a la acción
+              - listitem [ref=f6e613]: Uso individual o como secuencia
+            - generic [ref=f6e617]:
+              - link "Ver detalles y precios →" [ref=f6e618] [cursor=pointer]:
+                - /url: /servicios/pack-animaciones-ia
+              - link "Cotizar por WhatsApp" [ref=f6e619] [cursor=pointer]:
+                - /url: https://wa.me/59162408420?text=Hola%20Freddy%2C%20me%20interesa%20%22Pack%20Animaciones%20IA%20para%20Campa%C3%B1a%22%20(Bs.%201500).%20%C2%BFPodemos%20coordinar%3F
+              - button "Solicitar cotización formal" [ref=f6e622] [cursor=pointer]
+          - generic [ref=f6e624]:
+            - generic [ref=f6e632]:
+              - generic [ref=f6e633]: Bs.2350
+              - paragraph [ref=f6e634]: / paquete institucional
+            - generic [ref=f6e635]:
+              - 'heading "PLAN 1: Cápsulas y Difusión Rápida" [level=3] [ref=f6e636]'
+              - paragraph [ref=f6e637]: "2 Videos Historias de Vida Full HD + 1 Cobertura Fotográfica Profesional. Precio regular por separado: Bs. 2.850 — Ahorro real: Bs. 500."
+            - list [ref=f6e638]:
+              - listitem [ref=f6e639]: 2 Videos Historias de Vida Full HD (2 x Bs. 1.200)
+              - listitem [ref=f6e643]: 1 Cobertura Fotográfica Profesional (Bs. 450)
+              - listitem [ref=f6e647]: Ahorro real de Bs. 500
+            - generic [ref=f6e651]:
+              - link "Ver detalles y precios →" [ref=f6e652] [cursor=pointer]:
+                - /url: /servicios/plan-capsulas-difusion
+              - link "Cotizar por WhatsApp" [ref=f6e653] [cursor=pointer]:
+                - /url: https://wa.me/59162408420?text=Hola%20Freddy%2C%20me%20interesa%20%22PLAN%201%3A%20C%C3%A1psulas%20y%20Difusi%C3%B3n%20R%C3%A1pida%22%20(Bs.%202350).%20%C2%BFPodemos%20coordinar%3F
+              - button "Solicitar cotización formal" [ref=f6e656] [cursor=pointer]
+          - generic [ref=f6e657]:
+            - generic [ref=f6e658]: Popular
+            - generic [ref=f6e659]:
+              - generic [ref=f6e667]:
+                - generic [ref=f6e668]: Bs.2500
+                - paragraph [ref=f6e669]: / paquete institucional
+              - generic [ref=f6e670]:
+                - 'heading "PLAN 2: Cobertura e Historias de Impacto" [level=3] [ref=f6e671]'
+                - paragraph [ref=f6e672]: "1 Historia de Vida + 1 Cobertura de Evento + 1 Cápsula + 1 Pack Fotográfico. Precio regular por separado: Bs. 3.150 — Ahorro real: Bs. 650."
+              - list [ref=f6e673]:
+                - listitem [ref=f6e674]: 1 Video Historia de Vida Full HD (Bs. 1.200)
+                - listitem [ref=f6e678]: 1 Cobertura de Evento en Video (Bs. 850)
+                - listitem [ref=f6e682]: 1 Video Noticioso / Cápsula (Bs. 650)
+                - listitem [ref=f6e686]: 1 Pack Fotográfico 30 fotos (Bs. 450)
+              - generic [ref=f6e690]:
+                - link "Ver detalles y precios →" [ref=f6e691] [cursor=pointer]:
+                  - /url: /servicios/plan-cobertura-impacto
+                - link "Cotizar por WhatsApp" [ref=f6e692] [cursor=pointer]:
+                  - /url: https://wa.me/59162408420?text=Hola%20Freddy%2C%20me%20interesa%20%22PLAN%202%3A%20Cobertura%20e%20Historias%20de%20Impacto%22%20(Bs.%202500).%20%C2%BFPodemos%20coordinar%3F
+                - button "Solicitar cotización formal" [ref=f6e695] [cursor=pointer]
+          - generic [ref=f6e697]:
+            - generic [ref=f6e705]:
+              - generic [ref=f6e706]: Bs.4200
+              - paragraph [ref=f6e707]: / paquete institucional
+            - generic [ref=f6e708]:
+              - 'heading "PLAN 3: Campaña Audiovisual Completa" [level=3] [ref=f6e709]'
+              - paragraph [ref=f6e710]: "1 Reportaje de Impacto + 2 Historias de Vida + 1 Fotoreportaje 50 fotos. Precio regular por separado: Bs. 5.450 — Ahorro real: Bs. 1.250."
+            - list [ref=f6e711]:
+              - listitem [ref=f6e712]: 1 Reportaje Audiovisual de Impacto (Bs. 2.200)
+              - listitem [ref=f6e716]: 2 Videos Historias de Vida (2 x Bs. 1.200)
+              - listitem [ref=f6e720]: 1 Fotoreportaje de Impacto Social 50 fotos (Bs. 850)
+              - listitem [ref=f6e724]: Ahorro real de Bs. 1.250
+            - generic [ref=f6e728]:
+              - link "Ver detalles y precios →" [ref=f6e729] [cursor=pointer]:
+                - /url: /servicios/plan-campana-completa
+              - link "Cotizar por WhatsApp" [ref=f6e730] [cursor=pointer]:
+                - /url: https://wa.me/59162408420?text=Hola%20Freddy%2C%20me%20interesa%20%22PLAN%203%3A%20Campa%C3%B1a%20Audiovisual%20Completa%22%20(Bs.%204200).%20%C2%BFPodemos%20coordinar%3F
+              - button "Solicitar cotización formal" [ref=f6e733] [cursor=pointer]
+          - generic [ref=f6e735]:
+            - generic [ref=f6e743]:
+              - generic [ref=f6e744]: Bs.2800
+              - paragraph [ref=f6e745]: / paquete institucional
+            - generic [ref=f6e746]:
+              - 'heading "PLAN 4: Redes Sociales + Animaciones IA" [level=3] [ref=f6e747]'
+              - paragraph [ref=f6e748]: "1 Pack Mensual de 8 Reels + 4 Animaciones IA para campaña. Precio regular por separado: Bs. 3.300 — Ahorro real: Bs. 500."
+            - list [ref=f6e749]:
+              - listitem [ref=f6e750]: 1 Pack Mensual de 8 Reels verticales (Bs. 1.800)
+              - listitem [ref=f6e754]: 4 Animaciones con IA para campaña (Bs. 1.500)
+              - listitem [ref=f6e758]: Ahorro real de Bs. 500
+            - generic [ref=f6e762]:
+              - link "Ver detalles y precios →" [ref=f6e763] [cursor=pointer]:
+                - /url: /servicios/plan-redes-animaciones
+              - link "Cotizar por WhatsApp" [ref=f6e764] [cursor=pointer]:
+                - /url: https://wa.me/59162408420?text=Hola%20Freddy%2C%20me%20interesa%20%22PLAN%204%3A%20Redes%20Sociales%20%2B%20Animaciones%20IA%22%20(Bs.%202800).%20%C2%BFPodemos%20coordinar%3F
+              - button "Solicitar cotización formal" [ref=f6e767] [cursor=pointer]
+        - generic [ref=f6e769]:
+          - generic [ref=f6e770]:
+            - generic [ref=f6e771]: Solicita tu Cotización
+            - heading "¿Tienes un proyecto en mente?" [level=3] [ref=f6e774]
+            - paragraph [ref=f6e775]: Cuéntame tu idea y te preparo una cotización personalizada sin compromiso. Respondo en menos de 24 horas.
+          - generic [ref=f6e776]:
+            - link "WhatsApp +591 62408420 Escribir ahora →" [ref=f6e777] [cursor=pointer]:
+              - /url: https://wa.me/59162408420?text=Hola%20Freddy%2C%20me%20interesa%20cotizar%20un%20servicio%20audiovisual.
+              - generic [ref=f6e781]:
+                - generic [ref=f6e782]: WhatsApp
+                - generic [ref=f6e783]: +591 62408420
+              - generic [ref=f6e784]: Escribir ahora →
+            - link "Email freddyticona62@gmail.com Enviar correo →" [ref=f6e785] [cursor=pointer]:
+              - /url: mailto:freddyticona62@gmail.com?subject=Cotizaci%C3%B3n%20de%20Servicio%20Audiovisual
+              - generic [ref=f6e790]:
+                - generic [ref=f6e791]: Email
+                - generic [ref=f6e792]: freddyticona62@gmail.com
+              - generic [ref=f6e793]: Enviar correo →
+            - link "Llamada +591 62408420 Llamar ahora →" [ref=f6e794] [cursor=pointer]:
+              - /url: tel:+59162408420
+              - generic [ref=f6e798]:
+                - generic [ref=f6e799]: Llamada
+                - generic [ref=f6e800]: +591 62408420
+              - generic [ref=f6e801]: Llamar ahora →
+          - paragraph [ref=f6e802]: ⚡ Respuesta garantizada en menos de 24 horas — Sin compromisos, sin costos ocultos
+      - generic [ref=f6e803]:
+        - heading "Cómo trabajo" [level=2] [ref=f6e804]
+        - generic [ref=f6e805]:
+          - generic [ref=f6e806]:
+            - generic [ref=f6e807]: "1"
+            - heading "Consulta" [level=4] [ref=f6e808]
+            - paragraph [ref=f6e809]: Discutimos tu proyecto y objetivos
+          - generic [ref=f6e810]:
+            - generic [ref=f6e811]: "2"
+            - heading "Planificación" [level=4] [ref=f6e812]
+            - paragraph [ref=f6e813]: Definimos fechas, locaciones y estrategia
+          - generic [ref=f6e814]:
+            - generic [ref=f6e815]: "3"
+            - heading "Producción" [level=4] [ref=f6e816]
+            - paragraph [ref=f6e817]: Rodaje con doble cámara Nikon D5100 Full HD
+          - generic [ref=f6e818]:
+            - generic [ref=f6e819]: "4"
+            - heading "Entrega" [level=4] [ref=f6e820]
+            - paragraph [ref=f6e821]: Recibe tu video en los formatos que necesitas
+      - generic [ref=f6e822]:
+        - heading "Preguntas Frecuentes" [level=2] [ref=f6e823]
+        - generic [ref=f6e824]:
+          - group [ref=f6e825]:
+            - generic "¿Cuánto tiempo toma la entrega?" [ref=f6e826] [cursor=pointer]
+          - group [ref=f6e829]:
+            - generic "¿Viajas a otras ciudades?" [ref=f6e830] [cursor=pointer]
+          - group [ref=f6e833]:
+            - generic "¿Qué incluye el precio?" [ref=f6e834] [cursor=pointer]
+      - generic [ref=f6e837]:
+        - heading "¿Listo para comenzar tu proyecto?" [level=2] [ref=f6e838]
+        - paragraph [ref=f6e839]: Contáctame hoy para discutir cómo puedo ayudarte a capturar tu visión.
+        - generic [ref=f6e840]:
+          - button "Agendar Ahora" [ref=f6e841] [cursor=pointer]
+          - link "+591 62408420" [ref=f6e844] [cursor=pointer]:
+            - /url: tel:+59162408420
+  - contentinfo [ref=f6e33]:
+    - generic [ref=f6e34]:
+      - generic [ref=f6e35]:
+        - generic [ref=f6e36]:
+          - button "Ir a inicio" [ref=f6e37] [cursor=pointer]:
+            - generic [ref=f6e38]: FT
+            - generic [ref=f6e39]: Guzmán
+          - paragraph [ref=f6e40]: Realizador audiovisual y camarógrafo boliviano con más de 15 años capturando momentos históricos, documentales culturales y coberturas periodísticas en alta fidelidad.
+          - generic [ref=f6e41]:
+            - link "LinkedIn" [ref=f6e42] [cursor=pointer]:
+              - /url: https://www.linkedin.com/in/freddyticonaguzman
+            - link "X (Twitter)" [ref=f6e47] [cursor=pointer]:
+              - /url: https://x.com/Freddy_21407
+            - link "Email" [ref=f6e51] [cursor=pointer]:
+              - /url: mailto:freddyticona62@gmail.com
+        - generic [ref=f6e55]:
+          - heading "Navegación" [level=4] [ref=f6e56]
+          - list [ref=f6e57]:
+            - listitem [ref=f6e58]:
+              - button "Inicio" [ref=f6e59] [cursor=pointer]
+            - listitem [ref=f6e60]:
+              - button "Sobre Mí" [ref=f6e61] [cursor=pointer]
+            - listitem [ref=f6e62]:
+              - button "Portafolio" [ref=f6e63] [cursor=pointer]
+            - listitem [ref=f6e64]:
+              - button "CV / Trayectoria" [ref=f6e65] [cursor=pointer]
+            - listitem [ref=f6e66]:
+              - button "Blog" [ref=f6e67] [cursor=pointer]
+            - listitem [ref=f6e68]:
+              - button "Contacto" [ref=f6e69] [cursor=pointer]
+        - generic [ref=f6e70]:
+          - heading "Contacto" [level=4] [ref=f6e71]
+          - list [ref=f6e72]:
+            - listitem [ref=f6e73]:
+              - generic [ref=f6e77]: La Paz, Bolivia
+            - listitem [ref=f6e78]:
+              - link "+591 62408420" [ref=f6e81] [cursor=pointer]:
+                - /url: https://wa.me/59162408420
+            - listitem [ref=f6e82]:
+              - link "freddyticona62@gmail.com" [ref=f6e86] [cursor=pointer]:
+                - /url: mailto:freddyticona62@gmail.com
+      - generic [ref=f6e87]:
+        - generic [ref=f6e88]:
+          - paragraph [ref=f6e89]: © 2026 Freddy Ticona Guzmán. Todos los derechos reservados.
+          - paragraph [ref=f6e90]: Desarrollado con alto estándar estético en React.
+        - button "Volver arriba" [ref=f6e92] [cursor=pointer]
+      - link [ref=f6e97] [cursor=pointer]:
+        - /url: https://letsencrypt.org/
+        - generic [ref=f6e103]:
+          - paragraph [ref=f6e104]: Conexión Segura
+          - paragraph [ref=f6e105]: SSL/TLS · Let's Encrypt · 256-bit
+      - generic [ref=f6e106]:
+        - generic [ref=f6e107]: GDPR Compliant
+        - generic [aria-hidden] [ref=f6e111]: "|"
+        - generic [ref=f6e112]: Ley N° 164 Bolivia
+        - generic [aria-hidden] [ref=f6e116]: "|"
+        - generic [ref=f6e117]: Datos protegidos
+      - button "Política de Privacidad y Cookies" [ref=f6e122] [cursor=pointer]
+      - button "Admin" [ref=f6e127] [cursor=pointer]
+  - button "Abrir chat de WhatsApp" [ref=f6e848]
+  - button "Asistente Virtual" [ref=f6e128] [cursor=pointer]
+  - button "Scroll to top"

@@ -1,0 +1,14 @@
+const fs = require('fs');
+const s = fs.readFileSync('src/data/blogPosts.ts', 'utf8');
+const ids = [...s.matchAll(/^\s*id:\s*"(\d+)"/gm)].map(m => m[1]);
+console.log('count', ids.length);
+console.log('max', Math.max(...ids.map(Number)));
+console.log('last15', ids.slice(-15).join(','));
+const cats = [...s.matchAll(/^\s*categoryEs:\s*"([^"]+)"/gm)].map(m => m[1]);
+const cnt = {};
+cats.forEach(c => { cnt[c] = (cnt[c] || 0) + 1; });
+console.log(cnt);
+const types = [...s.matchAll(/^\s*contentType:\s*"([^"]+)"/gm)].map(m => m[1]);
+const tcnt = {};
+types.forEach(c => { tcnt[c] = (tcnt[c] || 0) + 1; });
+console.log('types', tcnt);
