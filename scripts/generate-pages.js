@@ -301,11 +301,6 @@ const pages = {
     desc: 'Términos de uso de freddydev.net: las guías de trámites de Bolivia son informativas. freddydev.net no tiene afiliación ni representa a SEGIP, SERECÍ, Migración, Policía Boliviana ni SEPREC.',
     path: '/terminos'
   },
-  'app-tramites-bolivia': {
-    title: 'Verificador de Trámites Bolivia — App Móvil (Acceso Anticipado)',
-    desc: 'Verifica requisitos, calcula costos en Bs. y lleva el checklist de tus trámites de Bolivia en el móvil. Licencia, cédula, pasaporte, matrimonio, vacunación y empresa.',
-    path: '/app-tramites-bolivia'
-  }
 };
 
 // Artículos del blog y noticias — extraídos dinámicamente de src/data/blogPosts.ts

@@ -711,6 +711,8 @@ export default function BlogDetail({ post, lang, t, onBack, onNavigate, allPosts
           title={lang === 'es' ? post.titleEs : post.titleEn}
           category={lang === 'es' ? post.categoryEs : post.categoryEn}
           isGuide={post.categoryEs === 'Guías y Trámites'}
+          slug={post.slug}
+          onNavigate={onNavigate}
         />
       )}
 

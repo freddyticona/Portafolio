@@ -66,6 +66,11 @@
       "permanent": true
     },
     {
+      "source": "/app-tramites-bolivia",
+      "destination": "/guias",
+      "permanent": true
+    },
+    {
       "source": "/noticias/:path*",
       "destination": "/blog",
       "permanent": true

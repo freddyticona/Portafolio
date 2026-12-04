@@ -167,21 +167,6 @@ export default function Footer({ handleNavToTab, lang, t, onOpenPrivacy }: Foote
               </li>
             </ul>
           </div>
-          <div className="space-y-3">
-            <h3 className="text-xs font-bold uppercase tracking-widest text-gold">
-              Verificador de trámites
-            </h3>
-            <ul className="space-y-2 text-sm font-medium">
-              <li>
-                <button
-                  onClick={() => handleNavClick('app-tramites-bolivia')}
-                  className="hover:text-gold transition-colors duration-200 text-left cursor-pointer"
-                >
-                  App Móvil de Trámites Bolivia
-                </button>
-              </li>
-            </ul>
-          </div>
         </div>
 
         {/* Bottom Section */}

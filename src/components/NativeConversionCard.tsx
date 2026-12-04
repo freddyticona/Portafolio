@@ -1,33 +1,25 @@
 /**
- * @license
- * SPDX-License-Identifier: Apache-2.0
+ * @license SPDX-License-Identifier: Apache-2.0
  *
- * NativeConversionCard — tarjeta nativa al cierre de artículos y guías.
- * Para guías de trámites de Bolivia el CTA principal es la App móvil de
- * Trámites Bolivia (lista de espera / acceso anticipado), no productos ni
- * servicios comerciales. Para artículos de blog no-guía se mantiene una
- * sugerencia discreta de servicios.
+ * NativeConversionCard — tarjeta editorial al cierre de artículos y guías.
+ * Objetivo: reciclaje interno de audiencia para AdSense. Para guías muestra las
+ * 2 o 3 guías relacionadas (mismo ecosistema de trámites) para que el lector
+ * consuma más páginas por sesión en lugar de partir tras leer una. Para
+ * artículos de blog mantiene sugerencias editoriales de servicios (packs/LUTs).
  */
-import React from 'react';
-import { ArrowRight, Sparkles, Phone, AlertCircle } from 'lucide-react';
+import React, { useMemo } from 'react';
+import { ArrowRight, Sparkles, AlertCircle, BookOpen } from 'lucide-react';
 import { PortfolioEvents } from '../lib/analytics';
+import { blogPosts } from '../data/blogPosts';
+import type { BlogPost } from '../types';
 
 interface Props {
   lang: 'es' | 'en';
   title: string;
   category?: string;
   isGuide?: boolean;
-}
-
-interface AppCta {
-  kind: 'app';
-  href: string;
-  labelEs: string;
-  labelEn: string;
-  copyEs: string;
-  copyEn: string;
-  headingEs: string;
-  headingEn: string;
+  slug?: string;
+  onNavigate?: (post: BlogPost) => void;
 }
 
 interface ServiceCta {
@@ -38,26 +30,63 @@ interface ServiceCta {
   isStore: boolean;
 }
 
-type CtaDestination = AppCta | ServiceCta;
+const GUIDE_CATEGORY = 'Guías y Trámites';
 
-/** Destino contextual. Guías de trámites → App móvil de Trámites Bolivia. */
-export function serviceForPost(title: string, isGuide: boolean): CtaDestination {
+const STOP_WORDS = new Set([
+  'como', 'sacar', 'guia', 'guias', '2026', 'certificado', 'requisitos', 'costos', 'paso', 'para',
+  'del', 'la', 'el', 'los', 'las', 'en', 'de', 'un', 'una', 'todo', 'sobre', 'viaje', 'viajes',
+  'permiso', 'permisos', 'viajero', 'ciudadania', 'extranjero', 'extranjera', 'menor', 'menores',
+  'nacimiento', 'defuncion', 'matrimonio', 'trabajo', 'laboral', 'estado', 'procedimiento', 'procedimientos',
+]);
+
+function tokenize(text: string): Set<string> {
+  return new Set(
+    ((text || '').toLowerCase().match(/[a-záéíóúñü]{3,}/g) || [])
+      .map((w) => w.normalize('NFD').replace(/[\u0300-\u036f]/g, ''))
+      .filter((w) => w.length > 2 && !STOP_WORDS.has(w))
+  );
+}
+
+/**
+ * Calcula las guías relacionadas (2-3) para el ecosistema de trámites:
+ * puntuación por solapamiento de palabras clave entre el título actual y los
+ * candidatos (mismo idioma + categoría "Guías y Trámites"), excluyendo la propia.
+ */
+export function getRelatedGuides(
+  title: string,
+  category: string | undefined,
+  isGuide: boolean,
+  currentSlug?: string,
+  count = 3
+): BlogPost[] {
+  if (!isGuide) return [];
+  const pool = blogPosts.filter((p) => (p.categoryEs || '').trim().toLowerCase() === GUIDE_CATEGORY.toLowerCase());
+  const currentTokens = tokenize(`${title} ${category || ''}`);
+  const scored = pool
+    .filter((p) => p.slug !== currentSlug)
+    .map((p) => {
+      const pTokens = tokenize(`${p.titleEs} ${p.titleEn} ${p.excerptEs} ${p.excerptEn}`);
+      let score = 0;
+      for (const t of currentTokens) if (pTokens.has(t)) score += 2;
+      for (const t of pTokens) if (currentTokens.has(t)) score += 1;
+      return { p, score };
+    })
+    .sort((a, b) => b.score - a.score || new Date(b.p.date).getTime() - new Date(a.p.date).getTime());
+
+  const related = scored.filter((s) => s.score > 0).slice(0, count).map((s) => s.p);
+  if (related.length > 0) return related;
+  // Fallback: otros guías ordenados por fecha.
+  return pool
+    .filter((p) => p.slug !== currentSlug)
+    .sort((a, b) => +new Date(b.date) - +new Date(a.date))
+    .slice(0, count);
+}
+
+/** Destino contextual para artículos de blog (packs, LUTs, servicios). Sin App móvil. */
+export function serviceForPost(title: string): ServiceCta {
   const t = (title || '').toLowerCase();
-  const has = (...words: string[]) => words.some(w => t.includes(w));
+  const has = (...words: string[]) => words.some((w) => t.includes(w));
 
-  // Trámites en Bolivia → App móvil Radar Trámites Bolivia (embudo principal).
-  if (isGuide) {
-    return {
-      kind: 'app',
-      href: '/app-tramites-bolivia',
-      labelEs: 'Radar Trámites Bolivia',
-      labelEn: 'Radar Bolivia Procedures',
-      headingEs: 'Recibe alertas de tus trámites en el móvil',
-      headingEn: 'Get procedure alerts on your phone',
-      copyEs: 'Únete al acceso anticipado de Radar Trámites Bolivia: te avisamos cuando inicien o estén por vencer plazos de SOAT, licencia, cédula, pasaporte, impuestos y más. Nunca más pagues multas por olvidar una fecha.',
-      copyEn: 'Join early access to Radar Trámites Bolivia: we alert you when deadlines start or are about to expire for SOAT, license, ID card, passport, taxes and more. Never pay fines for forgetting a date again.',
-    };
-  }
   // Guiones, hooks y Reels → pack de guiones (sutil, solo en artículos de blog).
   if (has('guion', 'guión', 'hook', 'script', 'reel', 'viral', 'copy')) {
     return { kind: 'service', href: '/tienda/pack-guiones-hooks-reels', labelEs: 'Pack de Guiones y Hooks', labelEn: 'Scripts & Hooks Pack', isStore: true };
@@ -82,32 +111,80 @@ export function serviceForPost(title: string, isGuide: boolean): CtaDestination 
   return { kind: 'service', href: '/servicios/plan-capsulas-difusion', labelEs: 'Cápsulas y difusión', labelEn: 'Short-form video & distribution', isStore: false };
 }
 
-export default function NativeConversionCard({ lang, title, category, isGuide }: Props) {
+export default function NativeConversionCard({ lang, title, category, isGuide, slug, onNavigate }: Props) {
   const es = lang === 'es';
-  const cta = serviceForPost(title, Boolean(isGuide));
 
-  let heading: string;
-  let copy: string;
-  let label: string;
-  let href: string;
-  let isApp = false;
-  let isStore = false;
+  // ─── Guías: módulo de Guías Relacionadas y Siguiente Paso ────────────────
+  const relatedGuides = useMemo(
+    () => getRelatedGuides(title, category, Boolean(isGuide), slug, 3),
+    [title, category, isGuide, slug]
+  );
 
-  if (cta.kind === 'app') {
-    isApp = true;
-    href = cta.href;
-    label = es ? cta.labelEs : cta.labelEn;
-    heading = es ? cta.headingEs : cta.headingEn;
-    copy = es ? cta.copyEs : cta.copyEn;
-  } else {
-    isStore = cta.isStore;
-    href = cta.href;
-    label = es ? cta.labelEs : cta.labelEn;
-    heading = es ? 'Lleva esto a tu marca' : 'Put this to work for your brand';
-    copy = es
-      ? `Trabajo de forma personalizada en La Paz y todo Bolivia. Cotiza ${cta.labelEs.toLowerCase()} con precios claros y entrega en 3 a 5 días.`
-      : `I work one-on-one in La Paz and across Bolivia. Quote ${cta.labelEn.toLowerCase()} with clear prices and a 3 to 5 day turnaround.`;
+  if (isGuide) {
+    const heading = es ? 'Sigue con estas guías' : 'Keep going with these guides';
+    const copy = es
+      ? 'Estos trámites suelen encadenarse: mientras gestionas una fecha, revisa los complementarios que van apareciendo en el mismo organismo.'
+      : 'These procedures often chain: while you manage one deadline, check the complementary ones that keep appearing at the same agency.';
+
+    return (
+      <aside className="mt-10 bg-gold/[0.04] border border-gold/25 rounded-sm p-5 md:p-6 space-y-5">
+        <span className="inline-flex items-center gap-2 text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-gold">
+          <BookOpen className="w-3.5 h-3.5" />
+          {es ? 'Guías relacionadas' : 'Related guides'}
+        </span>
+        <div className="space-y-2">
+          <h3 className="text-lg font-bold text-white font-display">{heading}</h3>
+          <p className="text-sm text-stone-300 leading-relaxed">{copy}</p>
+        </div>
+        {relatedGuides.length > 0 ? (
+          <ul className="space-y-3">
+            {relatedGuides.map((g, i) => (
+              <li key={g.id}>
+                <a
+                  href={`/guias/${g.slug}`}
+                  onClick={(e) => { e.preventDefault(); onNavigate?.(g); }}
+                  className="group block bg-white/[0.02] border border-white/10 hover:border-gold/40 rounded-sm p-3 transition-all duration-200"
+                >
+                  <span className="text-[9px] font-mono uppercase tracking-widest text-gold/70">
+                    {es ? `Guía relacionada ${String(i + 1).padStart(2, '0')}` : `Related guide ${String(i + 1).padStart(2, '0')}`}
+                  </span>
+                  <span className="mt-1 block text-sm font-semibold text-white group-hover:text-gold transition-colors font-display leading-snug">
+                    {es ? g.titleEs : g.titleEn}
+                  </span>
+                  <span className="mt-1.5 block text-[11px] text-stone-400 leading-relaxed line-clamp-2">
+                    {es ? g.excerptEs : g.excerptEn}
+                  </span>
+                  <span className="mt-2 inline-flex items-center gap-1 text-[10px] font-mono font-bold uppercase tracking-widest text-gold group-hover:text-gold-hover transition-colors">
+                    {es ? 'Leer guía' : 'Read guide'}
+                    <ArrowRight className="w-3 h-3" />
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <a
+            href="/guias"
+            className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-widest text-gold hover:text-gold-hover transition-colors"
+          >
+            {es ? 'Ver todas las guías' : 'See all guides'}
+            <ArrowRight className="w-3 h-3" />
+          </a>
+        )}
+        <p className="text-[10px] font-mono text-stone-500 flex items-center gap-1.5">
+          <AlertCircle className="w-3 h-3 text-stone-500" />
+          {es
+            ? 'La información es independiente y no representa a entidades del Estado Pluriniano de Bolivia; verifica siempre en fuentes oficiales.'
+            : 'Information is independent and does not represent Plurinational State of Bolivia entities; always verify with official sources.'}
+        </p>
+      </aside>
+    );
   }
+
+  // ─── Artículos de blog: sugerencia editorial de servicio ────────────────
+  const cta = serviceForPost(title);
+  const href = cta.href;
+  const label = es ? cta.labelEs : cta.labelEn;
 
   return (
     <aside className="mt-10 bg-gold/[0.04] border border-gold/25 rounded-sm p-5 md:p-6 space-y-4">
@@ -116,58 +193,36 @@ export default function NativeConversionCard({ lang, title, category, isGuide }:
         {es ? 'Recomendado para ti' : 'Recommended for you'}
       </span>
       <div className="space-y-2">
-        <h3 className="text-lg font-bold text-white font-display">{heading}</h3>
-        <p className="text-sm text-stone-300 leading-relaxed">{copy}</p>
+        <h3 className="text-lg font-bold text-white font-display">{es ? 'Lleva esto a tu marca' : 'Put this to work for your brand'}</h3>
+        <p className="text-sm text-stone-300 leading-relaxed">
+          {es
+            ? `Trabajo de forma personalizada en La Paz y todo Bolivia. Cotiza ${cta.labelEs.toLowerCase()} con precios claros y entrega en 3 a 5 días.`
+            : `I work one-on-one in La Paz and across Bolivia. Quote ${cta.labelEn.toLowerCase()} with clear prices and a 3 to 5 day turnaround.`}
+        </p>
       </div>
-      {isApp ? (
-        <div className="flex flex-wrap items-center gap-3">
-          <a
-            href={href}
-            onClick={() => PortfolioEvents.viewItem(label)}
-            className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-5 py-3 bg-[#25D366] hover:bg-[#1ebe5b] text-black font-bold rounded-sm transition-colors"
-          >
-            <Phone className="w-4 h-4" />
-            {es ? 'Unirme al acceso anticipado' : 'Join early access'}
-            <ArrowRight className="w-4 h-4" />
-          </a>
-          <a
-            href={href}
-            className="text-xs font-mono font-bold uppercase tracking-widest text-gold hover:text-gold-hover transition-colors"
-          >
-            {es ? 'Más sobre la App →' : 'More about the App →'}
-          </a>
-        </div>
-      ) : (
-        <div className="flex flex-wrap items-center gap-3">
-          <a
-            href={href}
-            onClick={() => isStore ? PortfolioEvents.viewItem(label) : PortfolioEvents.selectService(label, undefined)}
-            className="inline-flex items-center gap-2 px-5 py-2.5 bg-gold hover:bg-gold-hover text-black font-bold rounded-sm transition-colors"
-          >
-            {es
-              ? (isStore ? `Ver ${label.toLowerCase()}` : `Cotizar ${label.toLowerCase()}`)
-              : (isStore ? `View ${label.toLowerCase()}` : `Quote ${label.toLowerCase()}`)}
-            <ArrowRight className="w-4 h-4" />
-          </a>
-          <a
-            href={isStore ? '/tienda' : '/servicios'}
-            className="text-xs font-mono font-bold uppercase tracking-widest text-gold hover:text-gold-hover transition-colors"
-          >
-            {isStore
-              ? (es ? 'Ver toda la tienda →' : 'See the whole store →')
-              : (es ? 'Ver todos los servicios →' : 'See all services →')}
-          </a>
-        </div>
-      )}
-      {!isApp && category && (
+      <div className="flex flex-wrap items-center gap-3">
+        <a
+          href={href}
+          onClick={() => (cta.isStore ? PortfolioEvents.viewItem(label) : PortfolioEvents.selectService(label, undefined))}
+          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-gold hover:bg-gold-hover text-black font-bold rounded-sm transition-colors"
+        >
+          {es
+            ? (cta.isStore ? `Ver ${cta.labelEs.toLowerCase()}` : `Cotizar ${cta.labelEs.toLowerCase()}`)
+            : (cta.isStore ? `View ${cta.labelEn.toLowerCase()}` : `Quote ${cta.labelEn.toLowerCase()}`)}
+          <ArrowRight className="w-4 h-4" />
+        </a>
+        <a
+          href={cta.isStore ? '/tienda' : '/servicios'}
+          className="text-xs font-mono font-bold uppercase tracking-widest text-gold hover:text-gold-hover transition-colors"
+        >
+          {cta.isStore
+            ? (es ? 'Ver toda la tienda →' : 'See the whole store →')
+            : (es ? 'Ver todos los servicios →' : 'See all services →')}
+        </a>
+      </div>
+      {category && (
         <p className="text-[10px] font-mono text-stone-500">
           {es ? 'Relacionado con' : 'Related to'}: {category}
-        </p>
-      )}
-      {isApp && (
-        <p className="text-[10px] font-mono text-stone-500 flex items-center gap-1.5">
-          <AlertCircle className="w-3 h-3 text-stone-500" />
-          {es ? 'La App es un proyecto independiente; no representa a entidades estatales de Bolivia.' : 'The App is an independent project; it does not represent Bolivian public entities.'}
         </p>
       )}
     </aside>
