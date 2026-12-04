@@ -56,3 +56,10 @@ images-report.json
 .bundle.html
 stats.html
 coverage/
+
+# Limpiar archivos temporales y de trabajo locales (no commitear)
+.playwright-mcp/
+*.err
+*.xlsx
+*.pdf
+!public/**/*.pdf

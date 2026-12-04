@@ -1,9 +1,0 @@
-09:54:13.759884 exec-cmd.c:266          trace: resolved executable dir: C:/Program Files/Git/mingw64/bin
-09:54:13.776043 git.c:502               trace: built-in: git ls-remote origin
-09:54:13.778043 run-command.c:673       trace: run_command: GIT_DIR=.git git remote-https origin https://github.com/freddyticona/Portafolio.git
-09:54:13.779044 run-command.c:934       trace: start_command: git remote-https origin https://github.com/freddyticona/Portafolio.git
-09:54:13.817114 exec-cmd.c:266          trace: resolved executable dir: C:/Program Files/Git/mingw64/libexec/git-core
-09:54:13.823660 git.c:810               trace: exec: git-remote-https origin https://github.com/freddyticona/Portafolio.git
-09:54:13.824661 run-command.c:673       trace: run_command: git-remote-https origin https://github.com/freddyticona/Portafolio.git
-09:54:13.824661 run-command.c:934       trace: start_command: git-remote-https origin https://github.com/freddyticona/Portafolio.git
-09:54:13.865279 exec-cmd.c:266          trace: resolved executable dir: C:/Program Files/Git/mingw64/libexec/git-core
