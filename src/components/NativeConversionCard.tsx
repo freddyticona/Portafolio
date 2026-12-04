@@ -45,17 +45,17 @@ export function serviceForPost(title: string, isGuide: boolean): CtaDestination 
   const t = (title || '').toLowerCase();
   const has = (...words: string[]) => words.some(w => t.includes(w));
 
-  // Trámites en Bolivia → App móvil (embudo principal, sin presión comercial).
+  // Trámites en Bolivia → App móvil Radar Trámites Bolivia (embudo principal).
   if (isGuide) {
     return {
       kind: 'app',
       href: '/app-tramites-bolivia',
-      labelEs: 'App Trámites Bolivia',
-      labelEn: 'Bolivia Procedures App',
-      headingEs: 'Trámites Bolivia en tu móvil',
-      headingEn: 'Bolivia Procedures App',
-      copyEs: 'Verifica requisitos offline, calcula costos actualizados y recibe alertas de vencimiento de tu licencia, cédula, pasaporte o vacunación. Únete al acceso anticipado.',
-      copyEn: 'Check requirements offline, calculate updated costs and get expiration alerts for your license, ID, passport or vaccination. Join early access.',
+      labelEs: 'Radar Trámites Bolivia',
+      labelEn: 'Radar Bolivia Procedures',
+      headingEs: 'Recibe alertas de tus trámites en el móvil',
+      headingEn: 'Get procedure alerts on your phone',
+      copyEs: 'Únete al acceso anticipado de Radar Trámites Bolivia: te avisamos cuando inicien o estén por vencer plazos de SOAT, licencia, cédula, pasaporte, impuestos y más. Nunca más pagues multas por olvidar una fecha.',
+      copyEn: 'Join early access to Radar Trámites Bolivia: we alert you when deadlines start or are about to expire for SOAT, license, ID card, passport, taxes and more. Never pay fines for forgetting a date again.',
     };
   }
   // Guiones, hooks y Reels → pack de guiones (sutil, solo en artículos de blog).

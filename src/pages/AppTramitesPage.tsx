@@ -1,37 +1,36 @@
 /**
  * @license SPDX-License-Identifier: Apache-2.0
  *
- * AppTramitesPage — MVP del Verificador de Trámites Bolivia (/app-tramites-bolivia).
- *
- * Arquitectura compartida para web y futura app móvil (PWA / React Native):
- * los datos viven en src/data/tramitesData.ts. El MVP es interactivo y
- * móvil-primero: buscador, filtro por institución, checklist de requisitos
- * con progreso guardado en localStorage, calculadora de presupuesto en Bs.,
- * enlace a la guía completa (retención de tráfico en /guias/* con AdSense) y
- * botón de acceso anticipado / instalación PWA.
+ * AppTramitesPage — Landing de lanzamiento de la App móvil "Radar Trámites Bolivia".
+ * Móvil-primero: hero con propuesta de valor, grid de categorías, cómo funciona
+ * y CTA de lista de espera / acceso anticipado.
  */
-import React, { useState, useMemo, useEffect, useCallback } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
-  Search,
-  Filter,
-  Check,
+  ArrowRight,
+  Bell,
+  Calendar,
   CheckCircle2,
   ChevronRight,
   ExternalLink,
   Phone,
-  Download,
-  RefreshCw,
+  Shield,
+  Truck,
+  MapPin,
+  FileText,
+  GraduationCap,
+  Building2,
+  CreditCard,
 } from 'lucide-react';
 import { updateMetaTags } from '../lib/seo';
-import { TRAMITES, INSTITUCIONES, type TramiteItem } from '../data/tramitesData';
 
 export default function AppTramitesPage() {
-  // SEO y canonical para la ruta del MVP.
   const t = {
-    title: 'Verificador de Trámites Bolivia — App Móvil (Acceso Anticipado)',
-    desc: 'Verifica requisitos, calcula costos en Bs. y lleva el checklist de tus trámites de Bolivia en el móvil. Licencia, cédula, pasaporte, matrimonio, vacunación y empresa. Prueba el acceso anticipado.',
+    title: 'Radar Trámites Bolivia — Nunca más pagues multas por olvidar una fecha',
+    desc: 'Radar Trámites Bolivia te avisa cuando inicien o estén por cerrar plazos de SOAT, ITV, licencia de conducir, impuestos municipales, pasaportes, diploma de bachiller, convocatorias y trámites ministeriales. Únete al acceso anticipado.',
   };
 
+  // SEO y canonical.
   // eslint-disable-next-line react-hooks/rules-of-hooks
   React.useEffect(() => {
     document.title = t.title;
@@ -61,93 +60,63 @@ export default function AppTramitesPage() {
     return () => {};
   }, []);
 
-  // ─── Estado ──────────────────────────────────────────────────────────
-  const [searchTerm, setSearchTerm] = useState('');
-  const [institutionFilter, setInstitutionFilter] = useState<'todos' | TramiteItem['institucion']>('todos');
-  const [checkedReqs, setCheckedReqs] = useState<Record<string, boolean>>({});
+  const [modalOpen, setModalOpen] = useState(false);
 
-  // Cargar checklist guardado en localStorage al montar (consulta offline).
-  useEffect(() => {
-    try {
-      const raw = localStorage.getItem('tramites-bolivia:checked');
-      if (raw) setCheckedReqs(JSON.parse(raw));
-    } catch {}
-  }, []);
+  // ─── Categorías de la App ────────────────────────────────────────────
+  const categorias = [
+    {
+      icon: Truck,
+      titulo: 'Vehículos y Transporte',
+      items: ['SOAT (inicio/cierre)', 'ITV por placa', 'Impuestos RUAT', 'Vencimiento de licencia'],
+    },
+    {
+      icon: Building2,
+      titulo: 'Vivienda e Inmuebles',
+      items: ['Impuestos municipales (La Paz, El Alto, SC, Cochabamba)', 'Catastro', 'Derechos Reales'],
+    },
+    {
+      icon: FileText,
+      titulo: 'Identidad, Certificados y Viajes',
+      items: ['Cédula SEGIP', 'Pasaporte DIGEMIG', 'Permisos de viaje menores', 'Certificados SERECÍ / REJAP'],
+    },
+    {
+      icon: GraduationCap,
+      titulo: 'Educación, Diplomas y Ministerios',
+      items: ['Diploma de bachiller', 'Título en provisión nacional', 'Apostilla Cancillería', 'Convocatorias oficiales'],
+    },
+    {
+      icon: CreditCard,
+      titulo: 'Impuestos y Negocios',
+      items: ['SIAT / SIN (último dígito NIT)', 'Matrícula de comercio SEPREC'],
+    },
+  ];
 
-  // Persistir cambios en localStorage.
-  useEffect(() => {
-    try {
-      localStorage.setItem('tramites-bolivia:checked', JSON.stringify(checkedReqs));
-    } catch {}
-  }, [checkedReqs]);
+  // ─── Cómo funciona ───────────────────────────────────────────────────
+  const pasos = [
+    {
+      numero: '1',
+      titulo: 'Elige tu perfil',
+      desc: 'Vehículo, Vivienda, Viajes, Estudiante/Profesional o Negocio, y tu departamento.',
+    },
+    {
+      numero: '2',
+      titulo: 'Activa alertas',
+      desc: 'Selecciona tus documentos personales: CI, licencia, SOAT, pasaporte, NIT.',
+    },
+    {
+      numero: '3',
+      titulo: 'Recibe notificaciones',
+      desc: 'Te avisamos antes de que venzan plazos o descuentos, y cuando inicien trámites.',
+    },
+  ];
 
-  const toggleRequirement = useCallback((tramiteId: string, reqId: string) => {
-    setCheckedReqs((prev) => ({
-      ...prev,
-      [`${tramiteId}:${reqId}`]: !prev[`${tramiteId}:${reqId}`],
-    }));
-  }, []);
+  const whatsappMsg = encodeURIComponent(
+    'Hola Freddy, me interesa el acceso anticipado de la App Radar Trámites Bolivia. Quiero recibir alertas de vencimiento de mis trámites.'
+  );
 
-  // ─── Datos filtrados ─────────────────────────────────────────────────
-  const filteredTramites = useMemo(() => {
-    return TRAMITES.filter((t) => {
-      const matchSearch =
-        t.titulo.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        t.institucion.toLowerCase().includes(searchTerm.toLowerCase());
-      const matchInst = institutionFilter === 'todos' || t.institucion === institutionFilter;
-      return matchSearch && matchInst;
-    });
-  }, [searchTerm, institutionFilter]);
-
-  // ─── Cálculo de progreso y presupuesto por trámite ─────────────────
-  const tramiteStats = useMemo(() => {
-    return filteredTramites.map((t) => {
-      const total = t.requisitos.length;
-      let checked = 0;
-      let subtotal = 0;
-      t.requisitos.forEach((r) => {
-        const key = `${t.id}:${r.id}`;
-        if (checkedReqs[key]) {
-          checked += 1;
-          subtotal += r.costoBs;
-        }
-      });
-      const progress = total === 0 ? 0 : Math.round((checked / total) * 100);
-      return { tramite: t, checked, total, progress, subtotal };
-    });
-  }, [filteredTramites, checkedReqs]);
-
-  const totalPresupuesto = tramiteStats.reduce((acc, s) => acc + s.subtotal, 0);
-  const totalRequisitos = tramiteStats.reduce((acc, s) => acc + s.checked, 0);
-  const totalRequisitosGlobales = tramiteStats.reduce((acc, s) => acc + s.total, 0);
-
-  // ─── PWA install ─────────────────────────────────────────────────────
-  const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
-  const [pwaSupported, setPwaSupported] = useState(false);
-
-  useEffect(() => {
-    const handleBeforeInstall = (e: Event) => {
-      e.preventDefault();
-      setDeferredPrompt(e);
-      setPwaSupported(true);
-    };
-    window.addEventListener('beforeinstallprompt', handleBeforeInstall);
-    return () => window.removeEventListener('beforeinstallprompt', handleBeforeInstall);
-  }, []);
-
-  const installPWA = async () => {
-    if (!deferredPrompt) return;
-    deferredPrompt.prompt();
-    const { outcome } = await deferredPrompt.userChoice;
-    if (outcome === 'accepted') {
-      setDeferredPrompt(null);
-    }
-  };
-
-  // ─── Render ──────────────────────────────────────────────────────────
   return (
     <div className="min-h-screen bg-[#050505] text-stone-300">
-      {/* Header móvil-primero */}
+      {/* Header */}
       <header className="sticky top-0 z-40 bg-[#050505]/80 backdrop-blur-md border-b border-white/5">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <div className="flex items-center justify-between gap-3">
@@ -155,265 +124,197 @@ export default function AppTramitesPage() {
               href="/guias"
               className="inline-flex items-center gap-2 text-[11px] font-mono font-bold uppercase tracking-widest text-gold hover:text-gold-hover transition-colors"
             >
-              <span>← Guías de trámites</span>
+              <ChevronRight size={14} /> Volver a guías web
             </a>
             <span className="text-gold font-mono text-[11px] font-bold uppercase tracking-[0.2em]">
-              Verificador Bolivia
+              Radar Trámites Bolivia
             </span>
             <button
-              onClick={installPWA}
-              disabled={!pwaSupported}
-              className="flex items-center gap-2 px-3 py-1.5 rounded-sm border border-white/10 text-[11px] font-mono font-bold uppercase tracking-widest text-stone-300 hover:text-gold hover:border-gold/40 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              onClick={() => setModalOpen(true)}
+              className="flex items-center gap-2 px-3 py-1.5 rounded-sm border border-white/10 text-[11px] font-mono font-bold uppercase tracking-widest text-stone-300 hover:text-gold hover:border-gold/40 transition-colors"
             >
-              <Download className="w-3 h-3" />
-              {pwaSupported ? 'Instalar App' : 'App disponible pronto'}
+              <Phone className="w-3 h-3" />
+              Lista de espera
             </button>
           </div>
         </div>
       </header>
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12 space-y-8">
-        <header className="space-y-3">
-          <span className="text-gold font-mono text-[10px] font-bold uppercase tracking-[0.2em]">
-            App Móvil · Acceso Anticipado
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-16 space-y-12">
+        {/* ─── HERO ─── */}
+        <section className="bg-gold/[0.03] border border-gold/20 rounded-sm p-6 md:p-10 space-y-6 text-center">
+          <span className="inline-flex items-center gap-2 text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-gold bg-gold/10 border border-gold/20 px-3 py-1 rounded-sm">
+            <Bell className="w-3 h-3" />
+            App móvil — Acceso anticipado
           </span>
-          <h1 className="text-3xl md:text-4xl font-extrabold text-white tracking-tight font-display">
-            Verificador de Trámites de Bolivia
+          <h1 className="text-3xl md:text-5xl lg:text-6xl font-extrabold text-white tracking-tight font-display leading-[1.1]">
+            Radar Trámites Bolivia
           </h1>
-          <p className="text-sm text-stone-400 leading-relaxed max-w-2xl">
-            Requisitos, costos actualizados en Bs. y checklist interactivo para tus trámites en
-            SEGIP, SERECÍ, DIGEMIG, Salud y SEPREC. Marca lo que ya tienes y calcula tu presupuesto.
+          <p className="text-lg md:text-xl text-stone-400 leading-relaxed max-w-2xl mx-auto">
+            Nunca más pagues multas por olvidar una fecha.
           </p>
-        </header>
-
-        {/* Resumen de progreso */}
-        <div className="bg-gold/[0.03] border border-gold/20 rounded-sm p-5 md:p-6 space-y-4">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs font-mono">
-            <div className="space-y-1">
-              <span className="text-stone-500 uppercase tracking-wider">Progreso</span>
-              <span className="text-xl font-black text-white font-display">
-                {totalRequisitosGlobales > 0
-                  ? Math.round((totalRequisitos / totalRequisitosGlobales) * 100) + '%'
-                  : '0%'}
-              </span>
-            </div>
-            <div className="flex-1 space-y-1">
-              <span className="text-stone-500 uppercase tracking-wider">Presupuesto estimado</span>
-              <span className="text-xl font-black text-gold font-display">
-                Bs. {totalPresupuesto}
-              </span>
-            </div>
+          <p className="text-base md:text-lg text-stone-300 leading-relaxed max-w-2xl mx-auto mt-4">
+            Recibe alertas en tu celular cuando inicien o estén por cerrar plazos de impuestos,
+            SOAT, ITV, renovaciones de carnet y licencia, permisos de viaje, convocatorias de
+            diplomas y trámites ministeriales en toda Bolivia.
+          </p>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
             <button
-              onClick={() => {
-                setCheckedReqs({});
-              }}
-              className="px-4 py-2 rounded-sm border border-white/10 text-[11px] font-mono font-bold uppercase text-stone-400 hover:text-gold hover:border-gold/40 transition-colors"
+              onClick={() => setModalOpen(true)}
+              className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-[#25D366] hover:bg-[#1ebe5b] text-black font-bold rounded-sm text-base font-mono tracking-widest uppercase transition-colors"
             >
-              Reiniciar checklist
-            </button>
-          </div>
-          <div className="w-full bg-white/[0.03] rounded-sm h-2 overflow-hidden">
-            <div
-              className="bg-gold h-full rounded-sm transition-all duration-300"
-              style={{
-                width:
-                  totalRequisitosGlobales > 0
-                    ? `${(totalRequisitos / totalRequisitosGlobales) * 100}%`
-                    : '0%',
-              }}
-            />
-          </div>
-        </div>
-
-        {/* Buscador y filtros */}
-        <div className="bg-white/[0.02] border border-white/5 rounded-sm p-4 md:p-5 space-y-4">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
-            <div className="md:col-span-8 relative">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-stone-500" />
-              <input
-                type="text"
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                placeholder="Buscar trámite, institución o requisito…"
-                className="w-full pl-9 pr-3 py-2.5 bg-black/60 border border-white/10 rounded-sm text-sm text-stone-200 placeholder-stone-500 focus:outline-none focus:border-gold transition-colors"
-              />
-            </div>
-            <div className="md:col-span-4">
-              <select
-                value={institutionFilter}
-                onChange={(e) =>
-                  setInstitutionFilter(e.target.value as 'todos' | TramiteItem['institucion'])
-                }
-                className="w-full pl-3 pr-10 py-2.5 bg-black/60 border border-white/10 rounded-sm text-sm text-stone-200 focus:outline-none focus:border-gold transition-colors appearance-none"
-              >
-                <option value="todos">Todas las instituciones</option>
-                {INSTITUCIONES.map((inst) => (
-                  <option key={inst.value} value={inst.value}>
-                    {inst.label}
-                  </option>
-                ))}
-              </select>
-              <Filter className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-stone-500" />
-            </div>
-          </div>
-        </div>
-
-        {/* Lista de trámites */}
-        <div className="space-y-4">
-          {filteredTramites.length === 0 ? (
-            <div className="text-center py-16 bg-white/[0.01] border border-white/5 rounded-sm space-y-3">
-              <Filter className="w-10 h-10 text-stone-600 mx-auto" />
-              <p className="text-stone-400 text-sm font-semibold">
-                No se encontraron trámites con esos criterios.
-              </p>
-            </div>
-          ) : (
-            filteredTramites.map((tramite) => {
-              const stats = tramiteStats.find((s) => s.tramite.id === tramite.id)!;
-              return (
-                <div
-                  key={tramite.id}
-                  className="bg-white/[0.02] border border-white/5 rounded-sm overflow-hidden transition-all hover:border-gold/40"
-                >
-                  <div className="p-4 md:p-5 space-y-4">
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-center gap-2 mb-1">
-                          <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase text-gold bg-gold/10 border border-gold/20">
-                            {tramite.institucion}
-                          </span>
-                          {tramite.vigenciaAnios && (
-                            <span className="text-[10px] font-mono text-stone-500">
-                              Vigencia: {tramite.vigenciaAnios} años
-                            </span>
-                          )}
-                        </div>
-                        <h3 className="text-lg font-bold text-white font-display">{tramite.titulo}</h3>
-                        <p className="text-sm text-stone-400">
-                          {tramite.tiempoEstimado} · costo base Bs. {tramite.costoTotalBs}
-                        </p>
-                      </div>
-                      <a
-                        href={`/guias/${tramite.slugGuia}`}
-                        className="inline-flex items-center gap-1.5 px-3 py-2 bg-gold text-black text-[11px] font-mono font-bold uppercase rounded-sm hover:bg-gold-hover transition-colors"
-                      >
-                        <ChevronRight className="w-3 h-3" />
-                        Leer guía completa
-                      </a>
-                    </div>
-
-                    {/* Checklist de requisitos */}
-                    <div className="space-y-2">
-                      <div className="flex items-center justify-between">
-                        <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-stone-500">
-                          Requisitos ({stats.checked}/{stats.total})
-                        </span>
-                        <span className="text-[10px] font-mono font-bold text-gold">
-                          Bs. {stats.subtotal}
-                        </span>
-                      </div>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                        {tramite.requisitos.map((req) => {
-                          const key = `${tramite.id}:${req.id}`;
-                          const isChecked = !!checkedReqs[key];
-                          return (
-                            <label
-                              key={req.id}
-                              className={`flex items-start gap-2 p-2 rounded-sm border cursor-pointer transition-colors ${
-                                isChecked
-                                  ? 'bg-gold/10 border-gold/30'
-                                  : 'bg-white/[0.02] border-white/10 hover:border-gold/50'
-                              }`}
-                            >
-                              <input
-                                type="checkbox"
-                                checked={isChecked}
-                                onChange={() => toggleRequirement(tramite.id, req.id)}
-                                className="w-4 h-4 rounded border-stone-600 text-gold focus:ring-0"
-                              />
-                              <div className="min-w-0 flex-1 space-y-0.5">
-                                <span className="text-xs font-semibold text-white leading-tight">
-                                  {req.nombre}
-                                </span>
-                                <span className="text-[9px] font-mono text-stone-500">
-                                  {req.costoBs > 0 ? `Bs. ${req.costoBs}` : 'Gratis'} · {req.dondeObtener}
-                                </span>
-                                {req.nota && (
-                                  <span className="text-[9px] font-mono text-stone-500 italic">
-                                    {req.nota}
-                                  </span>
-                                )}
-                              </div>
-                              {isChecked && (
-                                <CheckCircle2 className="w-4 h-4 text-gold shrink-0" />
-                              )}
-                            </label>
-                          );
-                        })}
-                      </div>
-                    </div>
-
-                    {/* Enlaces oficiales */}
-                    <div className="flex flex-wrap gap-2 pt-2 border-t border-white/5">
-                      {tramite.enlacesOficiales.map((enlace, i) => (
-                        <a
-                          key={i}
-                          href={enlace.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 px-2.5 py-1 bg-white/[0.03] border border-white/10 rounded text-[10px] font-mono text-stone-400 hover:text-gold hover:border-gold/40 transition-colors"
-                        >
-                          <ExternalLink className="w-3 h-3" />
-                          {enlace.nombre}
-                        </a>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              );
-            })
-          )}
-        </div>
-
-        {/* CTA acceso anticipado / PWA */}
-        <div className="bg-gold/[0.05] border border-gold/30 rounded-sm p-6 md:p-8 space-y-5">
-          <div className="space-y-3">
-            <span className="text-gold font-mono text-[10px] font-bold uppercase tracking-[0.2em]">
-              Versión móvil nativa
-            </span>
-            <h3 className="text-xl font-bold text-white font-display">
-              ¿Quieres llevar los trámites en el móvil?
-            </h3>
-            <p className="text-sm text-stone-400 leading-relaxed">
-              Prueba el acceso anticipado de la App de Trámites de Bolivia: verificación offline de
-              requisitos, recordatorios de vencimiento y notificaciones de cambios de costo.
-            </p>
-          </div>
-          <div className="flex flex-col sm:flex-row gap-3">
-            <button
-              onClick={installPWA}
-              disabled={!pwaSupported}
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#25D366] hover:bg-[#1ebe5b] text-black font-bold rounded-sm transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              <Download className="w-4 h-4" />
-              {pwaSupported ? 'Instalar App (PWA)' : 'Próximamente en tiendas'}
+              <Phone className="w-5 h-5" />
+              Únete a la lista de espera
             </button>
             <a
-              href="https://wa.me/59162408420?text=Hola Freddy, me interesa el acceso anticipado de la App de Trámites de Bolivia."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-white/5 border border-white/10 hover:border-gold/50 text-stone-300 hover:text-white rounded-sm text-[11px] font-mono font-bold uppercase transition-colors"
+              href="/guias"
+              className="inline-flex items-center justify-center gap-2 px-8 py-4 border border-white/10 hover:border-gold/50 text-stone-300 hover:text-white rounded-sm text-base font-mono tracking-widest uppercase transition-colors"
             >
-              <Phone className="w-4 h-4" />
-              Únete por WhatsApp
+              Explorar guías web →
             </a>
           </div>
-          <p className="text-[10px] font-mono text-stone-500">
-            Proyecto independiente. No representa a entidades estatales de Bolivia. Verifica siempre
-            en la fuente oficial antes de tramitar.
+        </section>
+
+        {/* ─── CATEGORÍAS ─── */}
+        <section className="space-y-8">
+          <div className="flex items-center justify-between">
+            <h2 className="text-2xl font-bold text-white font-display">
+              Qué cubre la App
+            </h2>
+            <span className="text-[10px] font-mono text-stone-500 uppercase tracking-widest">
+              5 categorías · Todo Bolivia
+            </span>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {categorias.map((cat, i) => (
+              <div
+                key={i}
+                className="bg-white/[0.02] border border-white/5 rounded-sm p-5 hover:border-gold/40 transition-colors group"
+              >
+                <div className="w-10 h-10 rounded-sm bg-gold/10 border border-gold/20 flex items-center justify-center mb-4 group-hover:bg-gold group-hover:text-black transition-colors">
+                  <cat.icon className="w-5 h-5 text-gold group-hover:text-black" />
+                </div>
+                <h3 className="text-lg font-bold text-white font-display mb-2">{cat.titulo}</h3>
+                <ul className="text-xs text-stone-400 space-y-1.5 leading-relaxed">
+                  {cat.items.map((item, j) => (
+                    <li key={j} className="flex items-start gap-1.5">
+                      <span className="text-[8px] font-mono text-gold/60 shrink-0 mt-0.5">•</span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* ─── CÓMO FUNCIONA ─── */}
+        <section className="space-y-6">
+          <h2 className="text-2xl font-bold text-white font-display text-center">
+            Cómo funciona
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {pasos.map((paso) => (
+              <div key={paso.numero} className="bg-white/[0.02] border border-white/5 rounded-sm p-6 text-center">
+                <div className="w-10 h-10 rounded-full bg-gold text-black flex items-center justify-center mx-auto mb-4 font-bold font-mono text-lg">
+                  {paso.numero}
+                </div>
+                <h3 className="text-lg font-bold text-white font-display mb-2">{paso.titulo}</h3>
+                <p className="text-sm text-stone-400 leading-relaxed">{paso.desc}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* ─── DESCARGO LEGAL ─── */}
+        <section className="bg-white/[0.01] border border-white/5 rounded-sm p-6 md:p-8 space-y-4">
+          <h3 className="text-sm font-bold text-gold font-mono uppercase tracking-widest">
+            Descargo legal
+          </h3>
+          <p className="text-[10px] text-stone-500 leading-relaxed">
+            Radar Trámites Bolivia es una herramienta informativa independiente. No representa ni
+            tiene afiliación con el Estado Plurinacional de Bolivia ni con sus instituciones
+            (SEGIP, SERECÍ, DIGEMIG, SIN/SIAT, SEPREC, gobiernos municipales, etc.). Verifica
+            siempre los requisitos, costos y vigencia en la fuente oficial antes de realizar
+            cualquier trámite.
           </p>
-        </div>
+        </section>
       </main>
+
+      {/* ─── MODAL LISTA DE ESPERA ─── */}
+      {modalOpen && (
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+          onClick={() => setModalOpen(false)}
+        >
+          <div
+            className="max-w-md w-full bg-[#0a0a0a] border border-white/10 rounded-sm p-6 md:p-8 shadow-2xl max-h-[90vh] overflow-y-auto"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between mb-6">
+              <h2 className="text-lg font-bold text-white font-display flex items-center gap-2">
+                <Bell className="w-5 h-5 text-gold" />
+                Lista de espera — Acceso anticipado
+              </h2>
+              <button onClick={() => setModalOpen(false)} className="p-2 hover:bg-white/5 rounded-sm transition-colors cursor-pointer" aria-label="Cerrar">
+                <span className="text-stone-400">✕</span>
+              </button>
+            </div>
+
+            <p className="text-sm text-stone-400 mb-6">
+              Déjanos tu correo o WhatsApp para ser de los primeros en probar la App de Radar
+              Trámites Bolivia cuando esté disponible en Android e iOS.
+            </p>
+
+            <div className="space-y-4">
+              <button
+                className="w-full inline-flex items-center justify-center gap-2 px-6 py-4 bg-[#25D366] hover:bg-[#1ebe5b] text-black font-bold rounded-sm text-sm font-mono tracking-widest transition-colors"
+                onClick={() => {
+                  window.open(`https://wa.me/59162408420?text=${whatsappMsg}`, '_blank');
+                  setModalOpen(false);
+                }}
+              >
+                <Phone className="w-4 h-4" />
+                Quiero acceso por WhatsApp
+              </button>
+              <button
+                className="w-full inline-flex items-center justify-center gap-2 px-6 py-4 border border-white/10 hover:border-gold/50 text-stone-300 hover:text-white rounded-sm text-sm font-mono tracking-widest transition-colors"
+                onClick={() => {
+                  // Placeholder: aquí iría el formulario de email cuando se conecte el backend
+                  setModalOpen(false);
+                  alert('Formulario de correo próximamente. Por ahora únete por WhatsApp.');
+                }}
+              >
+                <MailAlt className="w-4 h-4" />
+                Regístrate con correo
+              </button>
+            </div>
+
+            <p className="mt-6 text-[9px] text-stone-500 text-center">
+              Al registrarte aceptas recibir notificaciones sobre el lanzamiento de la App. Proyecto
+              independiente, sin afiliación al Estado boliviano.
+            </p>
+          </div>
+        </div>
+      )}
     </div>
+  );
+}
+
+// Ícono de correo local para evitar dependencia extra de lucide.
+function MailAlt({ className }: { className?: string }) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      className={`w-4 h-4 ${className ?? ''}`}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+      <polyline points="22,6 12,13 2,6" />
+    </svg>
   );
 }
