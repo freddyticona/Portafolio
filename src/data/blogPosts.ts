@@ -231,6 +231,8 @@ export const blogPosts: BlogPost[] = [
 <p>El plazo habitual es de 15 a 30 días, aunque algunas oficinas pueden emitirlo en un plazo menor.</p>
 <h2 class="report-chapter">Guías relacionadas</h2>
 <p>Para casos afines: <a href="/guias/guia-soat-bolivia-2026">SOAT</a> · <a href="/guias/guia-duplicado-cedula-identidad-bolivia-2026">Duplicado de cédula de identidad</a> · <a href="/guias/guia-pasaporte-boliviano-2026">Pasaporte boliviano</a>.</p>
+<h2>Documentación del comprador y del vendedor</h2>
+<p>El vendedor debe presentar la cédula de identidad, el RUAT original y el SOAT vigente; el comprador debe presentar su cédula y comprobante de residencia. Ambas partes deben estar presentes en el trámite con la documentación completa para la emisión del nuevo CRPVA.</p>
 `,
     contentEn: `<h1>Vehicle Transfer and RUAT in Bolivia: Requirements, Taxes and Step-by-Step</h1>
 <p class="lead"><em>The Single Vehicle Registry (RUAT) records vehicle ownership in Bolivia. Without a valid RUAT you cannot transfer a car, buy insurance or drive legally. Vehicle transfer and registry name change cost between Bs 150 and Bs 300.</em></p>
@@ -287,6 +289,8 @@ export const blogPosts: BlogPost[] = [
 <p>The usual timeline is 15 to 30 days, though some offices may issue it faster.</p>
 <h2 class="report-chapter">Related guides</h2>
 <p>For related cases: <a href="/guias/guia-soat-bolivia-2026">SOAT</a> · <a href="/guias/guia-duplicado-cedula-identidad-bolivia-2026">Duplicate ID card</a> · <a href="/guias/guia-pasaporte-boliviano-2026">Bolivian passport</a>.</p>
+<h2>Buyer and seller documentation</h2>
+<p>The seller must present the ID card, the original RUAT and the valid SOAT; the buyer must present their ID and proof of residence. Both parties must attend the procedure with complete documentation for the new CRPVA issuance.</p>
 `
   },
   {
@@ -3197,6 +3201,10 @@ export const blogPosts: BlogPost[] = [
 <p>En los puntos de inspección autorizados por la Policía Boliviana y la Dirección Nacional de Fiscalización y Recaudaciones, con agenda previa.</p>
 <h2 class="report-chapter">Guías relacionadas</h2>
 <p>Complementa con: <a href="/guias/guia-renovacion-licencia-conducir-bolivia-2026">Renovación de licencia de conducir</a> · <a href="/guias/guia-soat-bolivia-2026">SOAT</a> · <a href="/guias/guia-duplicado-cedula-identidad-bolivia-2026">Duplicado de cédula de identidad</a>.</p>
+<h2>Documentación y requisitos detallados para la ITV</h2>
+<p>La inspección se realiza con el vehículo físico en el punto designado por la autoridad. El titular o conductor debe presentar la cédula de identidad vigente, el RUAT original o fotocopia legalizada, la boleta de depósito y el SOAT vigente. Cuando el vehículo está a nombre de una empresa o arrendatario, la documentación del representante legal o del arrendatario es requerida.</p>
+<h2>Plazos y ficha de inspección</h2>
+<p>La ficha de inspección se emite tras aprobar el control técnico. Su vigencia se expira según el calendario de fiscalización vigente; se recomienda consultar la vigencia del vehículo antes de programar la inspección.</p>
 `,
     contentEn: `<h1>Bolivia Vehicle Technical Inspection (ITV): Requirements, Cost and Inspection Slot Reservation</h1>
 <p class="lead"><em>The Bolivia Vehicle Technical Inspection (ITV) is the mandatory control that verifies the mechanical, safety and emission state of a vehicle. In Bolivia it is applied by the Bolivian Police and the National Directorate of Fiscalization and Collection, and it is a mandatory requirement to circulate legally.</em></p>
@@ -3258,6 +3266,10 @@ export const blogPosts: BlogPost[] = [
 <p>At inspection points authorized by the Bolivian Police and the National Directorate of Fiscalization and Collection, with prior agenda.</p>
 <h2 class="report-chapter">Related guides</h2>
 <p>Complement with: <a href="/guias/guia-renovacion-licencia-conducir-bolivia-2026">Driver license renewal</a> · <a href="/guias/guia-soat-bolivia-2026">SOAT</a> · <a href="/guias/guia-duplicado-cedula-identidad-bolivia-2026">Duplicate ID card</a>.</p>
+<h2>Detailed documentation and requirements for the ITV</h2>
+<p>The inspection takes place with the physical vehicle at the designated authority point. The holder or driver must present the valid ID card, the original RUAT or legalized copy, the deposit receipt and the valid SOAT. When the vehicle is owned by a company or renter, the legal representative documentation is required.</p>
+<h2>Inspection timelines and records</h2>
+<p>The inspection record is issued once the technical check is approved. Its validity expires according to the current inspection calendar; check the vehicle validity before scheduling.</p>
 `
   },
   {
@@ -3326,6 +3338,10 @@ export const blogPosts: BlogPost[] = [
 <p>La póliza debe actualizarse o renovarse ante el cambio de titularidad o de placa para mantener la cobertura vigente.</p>
 <h2 class="report-chapter">Guías relacionadas</h2>
 <p>Complementa con: <a href="/guias/guia-inspeccion-tecnica-vehicular-itv-bolivia">Inspección Técnica Vehicular</a> · <a href="/guias/guia-renovacion-licencia-conducir-bolivia-2026">Renovación de licencia</a> · <a href="/guias/guia-ruat-transferencia-vehicular-bolivia-2026">Transferencia vehicular RUAT</a>.</p>
+<h2>Cobertura y condiciones de la póliza</h2>
+<p>La póliza del SOAT se contrata por periodo anual y cubre la atención médica, la incapacidad y el fallecimiento derivados del accidente de tránsito. Los suministros médicos y el tratamiento están sujetos a la red de prestadores autorizados por la aseguradora.</p>
+<h2>Verificación y renovación de la vigencia</h2>
+<p>La vigencia del SOAT se renueva anualmente y se debe renovar antes de la fecha de vencimiento. La verificación del SOAT por placa se puede realizar en línea o mediante la app móvil habilitada antes de viajar o comprar un vehículo usado.</p>
 `
   },
 ];
