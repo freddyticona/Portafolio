@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { extractArticles, escapeXml } from './extract-articles.js';
+import { marked } from 'marked';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -75,6 +76,82 @@ function loadArticleBody(id) {
   }
   return result;
 }
+
+// ─── Contenido estático visible sin JS ────────────────────────────────
+// Estilos inline (el CSS de Tailwind se aplica vía onload; sin JS no carga).
+// Texto claro sobre el fondo #050505, enlaces en dorado institucional.
+const STATIC_CSS = `<style>
+#static-article{max-width:760px;margin:0 auto;padding:24px 20px;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.7;color:#e5e5e5}
+#static-article h1{font-size:1.9em;line-height:1.25;margin:0 0 8px;color:#ffffff}
+#static-article h2{font-size:1.35em;margin:1.4em 0 .5em;color:#ffffff}
+#static-article h3{font-size:1.15em;margin:1.2em 0 .4em;color:#f0f0f0}
+#static-article a{color:#D4AF37;text-decoration:underline}
+#static-article a:hover{color:#e8c847}
+#static-article p{margin:0 0 16px}
+#static-article ul,#static-article ol{margin:0 0 16px;padding-left:24px}
+#static-article li{margin-bottom:6px}
+#static-article img{max-width:100%;height:auto;border-radius:8px}
+#static-article figure{margin:0 0 16px}
+#static-article figcaption{font-size:13px;color:#9ca3af;margin-top:6px}
+#static-article table{width:100%;border-collapse:collapse;margin:0 0 16px;font-size:.95em}
+#static-article th,#static-article td{border:1px solid #3f3f46;padding:8px 10px;text-align:left;color:#e5e5e5}
+#static-article th{background:#18181b;color:#ffffff}
+#static-article blockquote{border-left:3px solid #D4AF37;margin:0 0 16px;padding:4px 14px;color:#c9c9c9}
+#static-article code{background:#18181b;padding:2px 5px;border-radius:4px;font-size:.9em}
+#static-article pre{background:#18181b;padding:12px;overflow:auto;border-radius:6px;color:#e5e5e5}
+#static-article hr{border:none;border-top:1px solid #3f3f46;margin:20px 0}
+</style>`;
+
+// Inyecta el contenido DENTRO de #root: al montar, React reemplaza sus hijos
+// completos, así que el bloque estático nunca queda duplicado en el DOM.
+function injectStatic(html, inner) {
+  return html.replace(
+    '<div id="root"></div>',
+    `<div id="root">
+${STATIC_CSS}
+<div id="static-article">
+${inner}
+</div>
+  </div>`
+  );
+}
+
+// Markdown → HTML igual que BlogDetail.tsx: marked con breaks:true, se elimina
+// el primer H1 (el título ya va en el encabezado del bloque) y los H1 restantes
+// se degradan a H2 para dejar un solo H1 por página.
+function prepareBody(raw) {
+  if (!raw) return '';
+  const parsed = marked.parse(raw, { breaks: true });
+  let html = typeof parsed === 'string' ? parsed : '';
+  html = html.replace(/^\s*<h1[^>]*>[\s\S]*?<\/h1>\s*/i, '');
+  html = html.replace(/<(\/?)(h1)(\s[^>]*)?>/gi, '<$1h2$2>');
+  return html;
+}
+
+// Extrae el texto visible de una página React (.tsx) para reproducir su
+// contenido en el HTML estático desde la misma fuente que usa React.
+function extractTsxText(relPath) {
+  const src = fs.readFileSync(path.join(__dirname, '..', 'src', 'pages', relPath), 'utf-8');
+  const start = src.lastIndexOf('return (');
+  if (start === -1) return '';
+  let body = src.slice(start);
+  body = body.replace(/\{\/\*[\s\S]*?\*\/\}/g, ' ');              // comentarios JSX
+  body = body.replace(/<\/?\w[^>]*>/g, '\n');                        // tags de bloque → salto
+  body = body.replace(/<[^>]*>/g, ' ');                              // tags restantes (multilínea)
+  body = body.replace(/\{[^{}]*\}/g, ' ');                          // expresiones JSX
+  body = body
+    .replace(/&quot;/g, '"').replace(/&nbsp;/g, ' ').replace(/&ldquo;/g, '"')
+    .replace(/&rdquo;/g, '"').replace(/&amp;/g, '&').replace(/&apos;/g, "'").replace(/&#39;/g, "'");
+  return body
+    .split('\n')
+    .map(s => s.replace(/\s+/g, ' ').trim())
+    .filter(s => s.length > 60)
+    .filter(s => !/[{};]|=>|^\)|^(?:export|const|import|return|let|document\.|className|href)\b/.test(s))
+    .filter((s, i, arr) => arr.indexOf(s) === i)
+    .map(s => `<p>${escapeXml(s)}</p>`)
+    .join('\n');
+}
+
 
 const escapeAttr = (s) => String(s)
   .replace(/&/g, '&amp;')
@@ -367,7 +444,13 @@ if (!fs.existsSync(distDir)) {
   process.exit(1);
 }
 
-const indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf-8');
+// Plantilla: dist/index.html tras el build de Vite (enlaces con hash). Para
+// que el script sea idempotente, #root se restablece a vacío: si una corrida
+// anterior dejó contenido estático dentro de #root, todas las páginas lo
+// heredarían y los injectStatic posteriores harían no-op.
+const indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf-8')
+  .replace(/<div id="root"><\/div>/, '<div id="root"></div>')
+  .replace(/<div id="root">[\s\S]*?<\/div>(\s*)(?=<script|<\/body>)/, '<div id="root"></div>$1');
 
 // Identidad editorial de la sección de noticias (debe coincidir con
 // src/lib/structuredData.ts para que el HTML estático que lee Googlebot
@@ -503,10 +586,19 @@ for (const [key, meta] of Object.entries(pages)) {
   </head>`
   );
 
-  // Home: H1 estático para crawlers que no ejecutan JS (el hero se monta después).
-  if (key === '') {
-    const homeBody = `<div id="seo-content" style="display:none"><h1>${escapeXml(pages[''].title)}</h1><p>${escapeXml(pages[''].desc)}</p></div>`;
-    html = html.replace('<div id="root"></div>', `<div id="root"></div>\n    ${homeBody}`);
+  // Home: contenido real visible sin JS (hero textual + servicios + artículos).
+  if (key === '') { console.log('DEBUG home key=' + JSON.stringify(key));
+    const homeInner =
+      `<h1>${escapeXml(pages[''].title)}</h1>` +
+      `<p>${escapeXml(pages[''].desc)}</p>` +
+      `<h2>Servicios audiovisuales en La Paz</h2>` +
+      `<ul>${SERVICES_PRICING.slice(0, 10).map(s =>
+        `<li><a href="/servicios/${s.id}">${escapeXml(s.nameEs)}</a>${s.basePrice ? ` — desde Bs. ${s.basePrice}` : ''}</li>`).join('')}</ul>` +
+      `<h2>Últimos artículos y guías</h2>` +
+      `<ul>${articles.slice(0, 10).map(a =>
+        `<li><a href="/${primaryPage(a)}/${a.slug}">${escapeXml(a.title)}</a></li>`).join('')}</ul>` +
+      `<p><a href="/servicios">Ver todos los servicios</a> · <a href="/guias">Ver las guías de trámites</a></p>`;
+    html = injectStatic(html, homeInner);
   }
 
   // /guias: metadatos propios, JSON-LD del índice y cuerpo estático legible
@@ -560,7 +652,7 @@ for (const [key, meta] of Object.entries(pages)) {
     <p>Trámites explicados paso a paso: requisitos, costos actualizados y enlaces oficiales. ${guiaArticles.length} guías disponibles.</p>
     ${guiaSections}
   </div>`;
-    html = html.replace('<div id="root"></div>', `<div id="root"></div>\n    ${guiaBody}`);
+    html = injectStatic(html, guiaBody);
 
     const guiaSchema = {
       '@context': 'https://schema.org',
@@ -594,6 +686,17 @@ for (const [key, meta] of Object.entries(pages)) {
       ]
     };
     html = html.replace('</head>', `    <script type="application/ld+json">${JSON.stringify(guiaSchema)}</script>\n  </head>`);
+  }
+
+  // /blog: listado visible de artículos sin JS (mismos metadatos que React).
+  if (key === 'blog') { console.log('DEBUG blog key=' + JSON.stringify(key));
+    const blogInner =
+      `<h1>${escapeXml(pages['blog'].title)}</h1>` +
+      `<p>${escapeXml(pages['blog'].desc)}</p>` +
+      `<h2>Artículos (${articles.length})</h2>` +
+      `<ul>${articles.map(a =>
+        `<li><a href="/${primaryPage(a)}/${a.slug}">${escapeXml(a.title)}</a> — ${escapeXml(a.date)}</li>`).join('')}</ul>`;
+    html = injectStatic(html, blogInner);
   }
 
   // VideoObject JSON-LD para la página dedicada del showreel
@@ -710,7 +813,48 @@ for (const [key, meta] of Object.entries(pages)) {
     );
   }
 
+    // /servicios: listado visible del catálogo real (servicesPricing.json).
+    if (key === 'servicios') {
+      const serviciosInner =
+        `<h1>${escapeXml(pages['servicios'].title)}</h1>` +
+        `<p>${escapeXml(pages['servicios'].desc)}</p>` +
+        `<h2>Catálogo de servicios (${SERVICES_PRICING.length})</h2>` +
+        `<ul>${SERVICES_PRICING.map(s => {
+          const price = s.basePrice === 0 ? 'Gratis' : `desde Bs. ${s.basePrice}`;
+          return `<li><a href="/servicios/${s.id}">${escapeXml(s.nameEs)}</a> — ${price} · ${escapeXml(s.descriptionEs)}</li>`;
+        }).join('')}</ul>`;
+      html = injectStatic(html, serviciosInner);
+    }
+
+    // Resto de rutas: contenido real visible sin JS.
+    if (key && !['guias', 'servicios', 'blog', 'tienda'].includes(key)) {
+      let genericInner = `<h1>${escapeXml(meta.title)}</h1>` +
+        `<p>${escapeXml(meta.desc)}</p>`;
+      if (key === 'contacto') {
+        genericInner += `
+          <h2>Contacto directo</h2>
+          <ul>
+            <li>WhatsApp: <a href="https://wa.me/59162408420">+591 62408420</a></li>
+            <li>Email: <a href="mailto:freddyticona62@gmail.com">freddyticona62@gmail.com</a></li>
+            <li>Horario: lunes a viernes 09:00–19:00, sábados 09:00–14:00 (hora Bolivia)</li>
+            <li>Ubicación: La Paz, Bolivia — coberturas en todo el país</li>
+          </ul>`;
+      }
+      if (key === 'galeria') {
+        genericInner += `
+          <h2>Coberturas y documentales</h2>
+          <p>Fotografías reales de coberturas periodísticas, documentales y televisivas: TIPNIS, Gran Poder, Moscú, Potosí, Trinidad y más.</p>
+          <p><a href="/portafolio">Ver el portafolio completo con fichas por proyecto</a></p>`;
+      }
+      if (key === 'privacidad' || key === 'terminos') {
+        const tsxText = extractTsxText(key === 'privacidad' ? 'PrivacyPage.tsx' : 'TermsPage.tsx');
+        if (tsxText) genericInner += tsxText;
+      }
+      html = injectStatic(html, genericInner);
+    }
+
   // Write the file
+  { const _h1 = (html.match(/<h1[^>]*>([^<]*)<\/h1>/) || [])[1] || '(ninguno)'; console.log('DEBUG write key=' + JSON.stringify(key) + ' h1=' + _h1.slice(0, 50)); }
   if (key === '') {
     // Root page — overwrite index.html
     fs.writeFileSync(path.join(distDir, 'index.html'), html, 'utf-8');
@@ -834,16 +978,16 @@ for (const article of articles) {
   // HTML servido. El bloque vive DENTRO del div#root: al montar, React
   // (createRoot().render()) reemplaza sus hijos completos, así que el cuerpo
   // estático nunca queda duplicado junto al render de BlogDetail.
-  const articleBodyHtml = (typeof loadArticleBody === 'function') ? loadArticleBody(article.id) : null;
+  const articleBodyHtml = prepareBody((typeof loadArticleBody === 'function') ? loadArticleBody(article.id) : null);
   const coverSrc = article.imageUrl
     ? (/^https?:\/\//i.test(article.imageUrl) ? article.imageUrl : `${SITE}${article.imageUrl}`)
     : '';
   const byline = [article.categoryEs, article.date].filter(Boolean).map(v => escapeXml(v)).join(' · ');
   const staticArticle = `
-  <div id="static-article" style="max-width:760px;margin:0 auto;padding:24px 20px;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.7;color:#1f2937">
-    ${coverSrc ? `<figure style="margin:0 0 16px"><img src="${escapeAttr(coverSrc)}" alt="${escapeAttr(article.imageCaption || article.title)}" style="width:100%;height:auto;border-radius:8px" />${article.imageCaption ? `<figcaption style="font-size:13px;color:#6b7280;margin-top:6px">${escapeXml(article.imageCaption)}</figcaption>` : ''}</figure>` : ''}
+  <div id="static-article">
+    ${coverSrc ? `<figure style="margin:0 0 16px"><img src="${escapeAttr(coverSrc)}" alt="${escapeAttr(article.imageCaption || article.title)}" style="width:100%;height:auto;border-radius:8px" />${article.imageCaption ? `<figcaption style="font-size:13px;color:#9ca3af;margin-top:6px">${escapeXml(article.imageCaption)}</figcaption>` : ''}</figure>` : ''}
     <h1 style="font-size:1.9em;line-height:1.25;margin:0 0 8px">${escapeXml(article.title)}</h1>
-    <p style="font-size:0.95em;color:#6b7280;margin:0 0 12px">${byline}${article.source ? ` · Fuente: ${escapeXml(article.source)}` : ''}</p>
+    <p style="font-size:0.95em;color:#9ca3af;margin:0 0 12px">${byline}${article.source ? ` · Fuente: ${escapeXml(article.source)}` : ''}</p>
     <p style="margin:0 0 16px"><em>${escapeXml(article.desc)}</em></p>
     ${articleBodyHtml ? `<article>${articleBodyHtml}</article>` : ''}
     ${route === 'guias' ? (() => {
@@ -859,7 +1003,7 @@ for (const article of articles) {
       return `<section><h2>Guías relacionadas</h2><ul>${related.map(a => `<li><a href="/guias/${a.slug}">${escapeXml(a.title)}</a></li>`).join('')}</ul></section>`;
     })() : ''}
   </div>`.trim();
-  html = html.replace('<div id="root"></div>', `<div id="root">\n    ${staticArticle}\n  </div>`);
+  html = injectStatic(html, staticArticle);
   fs.writeFileSync(path.join(dir, 'index.html'), html, 'utf-8');
   console.log(`✅ /${route}/${article.slug}`);
 }
@@ -955,7 +1099,7 @@ for (const service of servicesCatalog) {
     </section>`}
     <p><a href="/servicios">Ver todos los servicios</a></p>
   </div>`.trim();
-  html = html.replace('<div id="root"></div>', `<div id="root"></div>\n    ${bodyContent}`);
+  html = injectStatic(html, bodyContent);
   fs.writeFileSync(path.join(dir, 'index.html'), html, 'utf-8');
   console.log(`✅ /servicios/${service.id}`);
 }
@@ -979,7 +1123,7 @@ for (const service of servicesCatalog) {
   html = html.replace('</head>',
     `    <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Tienda Digital', url: `${SITE}/tienda`, description: desc })}</script>\n  </head>`);
   const cards = STORE_PRODUCTS.map(p => `<article><h2><a href="/tienda/${p.slug}">${escapeXml(p.nameEs)}</a></h2><p>${escapeXml(p.descriptionEs)}</p><p>Bs. ${p.priceBob} / USD ${p.priceUsd}</p></article>`).join('');
-  html = html.replace('<div id="root"></div>', `<div id="root"></div>\n    <div class="max-w-5xl mx-auto px-4 py-16"><h1>Tienda Digital</h1>${cards}</div>`);
+  html = injectStatic(html, `<h1>Tienda Digital</h1><p>${escapeXml(desc)}</p>${cards}`);
   fs.writeFileSync(path.join(dir, 'index.html'), html, 'utf-8');
   console.log('✅ /tienda');
 }
@@ -1033,12 +1177,40 @@ for (const product of STORE_PRODUCTS) {
     <p><a href="https://wa.me/59162408420">Comprar por WhatsApp / QR (Bolivia)</a></p>
     <p>Pago con tarjeta próximamente.</p>
   </div>`.trim();
-  html = html.replace('<div id="root"></div>', `<div id="root"></div>\n    ${body}`);
+  html = injectStatic(html, body);
   fs.writeFileSync(path.join(dir, 'index.html'), html, 'utf-8');
   console.log(`✅ /tienda/${product.slug}`);
 }
 
-const total = Object.keys(pages).length + articles.length + servicesCatalog.length + STORE_PRODUCTS.length + 1;
+// Rutas sin ficha en `pages`: /showreel (enlazada en la navegación) y /admin
+// (privada, noindex). Sin Puppeteer en CI, generate-pages debe emitirlas para
+// que la eliminación del rewrite catch-all no las convierta en 404.
+{
+  const showreelDir = path.join(distDir, 'showreel');
+  fs.mkdirSync(showreelDir, { recursive: true });
+  let html = cleanIndexHtml;
+  html = html.replace(/<title>.*?<\/title>/, `<title>Showreel | Freddy Ticona, Camarógrafo en Bolivia</title>`);
+  const showreelInner = `<h1>Showreel — Freddy Ticona</h1>` +
+    `<p>Reel profesional de filmación y documental: coberturas para Abya Yala TV, RTP, Bolivia TV y proyectos internacionales. Más de 15 años de experiencia audiovisual en La Paz, Bolivia.</p>` +
+    `<p>El reproductor del video se carga con JavaScript; también puedes verlo en <a href="https://www.youtube.com/watch?v=MK4au-qQcsw" target="_blank" rel="noopener noreferrer">YouTube</a>.</p>` +
+    `<p><a href="/portafolio">Ver el portafolio completo</a></p>`;
+  html = injectStatic(html, showreelInner);
+  fs.writeFileSync(path.join(showreelDir, 'index.html'), html, 'utf-8');
+  console.log('✅ /showreel');
+}
+{
+  const adminDir = path.join(distDir, 'admin');
+  fs.mkdirSync(adminDir, { recursive: true });
+  let html = cleanIndexHtml;
+  html = html.replace(/<title>.*?<\/title>/, `<title>Administración | FreddyDev.net</title>`);
+  html = html.replace(/<meta name="robots" content=".*?"/, `<meta name="robots" content="noindex, nofollow"`);
+  const adminInner = `<h1>Administración</h1>` + `<p>Panel privado de gestión de contenidos. Esta página no está indexada.</p>`;
+  html = injectStatic(html, adminInner);
+  fs.writeFileSync(path.join(adminDir, 'index.html'), html, 'utf-8');
+  console.log('✅ /admin');
+}
+
+const total = Object.keys(pages).length + articles.length + servicesCatalog.length + STORE_PRODUCTS.length + 3;
 console.log(`\n🎉 ${total} páginas pre-renderizadas en dist/`);
 console.log(`📄 ${articles.length} artículos extraídos dinámicamente de blogPosts.ts`);
 console.log(`💼 ${servicesCatalog.length} fichas de servicio con schema Service + FAQ`);
