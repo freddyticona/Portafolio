@@ -63,3 +63,9 @@ coverage/
 *.xlsx
 *.pdf
 !public/**/*.pdf
+
+# Artefactos de build y pruebas locales
+.tmp-static/
+_npmci_test/
+_shots/
+_*
