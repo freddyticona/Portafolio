@@ -63,3 +63,6 @@ coverage/
 *.xlsx
 *.pdf
 !public/**/*.pdf
+
+# Documentos personales (no commitear, copia local conservada)
+Cotizacion_Aldeas_Infantiles_SOS_FTProducciones - 2026.docx

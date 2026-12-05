@@ -320,6 +320,25 @@ const articles = _rawArticles.map(a => ({
   imageCaption: a.imageCaption || '',
   categoryEs: a.categoryEs || '',
 }));
+
+// Validación dura: el build FALLA si algún artículo queda sin cuerpo.
+// El cuerpo se busca en src/data/blogContent/group-XX.ts (XX = id % 39) y,
+// como respaldo, en un contentEs inline dentro de blogPosts.ts.
+const _postsRaw = fs.readFileSync(path.join(__dirname, '..', 'src', 'data', 'blogPosts.ts'), 'utf-8');
+function hasInlineBody(id) {
+  const m = _postsRaw.match(new RegExp('id: "' + id + '",\\s*[\\s\\S]*?contentEs: `([\\s\\S]*?)`'));
+  return m ? m[1] : null;
+}
+const missingBody = [];
+for (const a of articles) {
+  const body = loadArticleBody(a.id) || hasInlineBody(a.id);
+  const textLen = body ? body.replace(/<[^>]+>/g, '').replace(/\s+/g, '').length : 0;
+  if (textLen < 50) missingBody.push(`${a.id || '?'} (${a.slug})`);
+}
+if (missingBody.length) {
+  throw new Error(`Artículos sin cuerpo (sin entrada en group-XX.ts ni contentEs inline): ${missingBody.join(', ')}`);
+}
+
 const distDir = path.join(__dirname, '..', 'dist');
 
 // Catálogo real de servicios y precios — misma fuente que la app y el
@@ -810,19 +829,22 @@ for (const article of articles) {
   html = html.replace('</head>', `    <link rel="alternate" hreflang="es" href="${esUrl}" />
     <link rel="alternate" hreflang="x-default" href="${esUrl}" />
   </head>`);
-  // Incluir contenido visible para Googlebot pre-renderizado.
-  // Además del resumen (H1 + descripción), se inyecta el cuerpo completo del
-  // artículo extraído de src/data/blogContent/group-XX.ts, para que crawlers
-  // que no ejecutan JS (Googlebot en modo sin render, crawlers de IA, etc.)
-  // vean el texto real y no solo el teaser.
+  // Incluir contenido VISIBLE dentro de #root para crawlers que no ejecutan
+  // JS (Googlebot sin render, crawlers de IA) y para AdSense, que revisa el
+  // HTML servido. El bloque vive DENTRO del div#root: al montar, React
+  // (createRoot().render()) reemplaza sus hijos completos, así que el cuerpo
+  // estático nunca queda duplicado junto al render de BlogDetail.
   const articleBodyHtml = (typeof loadArticleBody === 'function') ? loadArticleBody(article.id) : null;
-  const bodyContent = `
-  <div id="seo-content" style="display:none">
-    <h1>${article.title}</h1>
-    <p>${article.desc}</p>
-    <p>Fecha: ${article.date}</p>
-    <p>Categoría: ${article.categoryEs}</p>
-    ${article.source ? `<p>Fuente: ${escapeXml(article.source)}${article.sourceUrl ? ` — ${escapeXml(article.sourceUrl)}` : ''}</p>` : ''}
+  const coverSrc = article.imageUrl
+    ? (/^https?:\/\//i.test(article.imageUrl) ? article.imageUrl : `${SITE}${article.imageUrl}`)
+    : '';
+  const byline = [article.categoryEs, article.date].filter(Boolean).map(v => escapeXml(v)).join(' · ');
+  const staticArticle = `
+  <div id="static-article" style="max-width:760px;margin:0 auto;padding:24px 20px;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.7;color:#1f2937">
+    ${coverSrc ? `<figure style="margin:0 0 16px"><img src="${escapeAttr(coverSrc)}" alt="${escapeAttr(article.imageCaption || article.title)}" style="width:100%;height:auto;border-radius:8px" />${article.imageCaption ? `<figcaption style="font-size:13px;color:#6b7280;margin-top:6px">${escapeXml(article.imageCaption)}</figcaption>` : ''}</figure>` : ''}
+    <h1 style="font-size:1.9em;line-height:1.25;margin:0 0 8px">${escapeXml(article.title)}</h1>
+    <p style="font-size:0.95em;color:#6b7280;margin:0 0 12px">${byline}${article.source ? ` · Fuente: ${escapeXml(article.source)}` : ''}</p>
+    <p style="margin:0 0 16px"><em>${escapeXml(article.desc)}</em></p>
     ${articleBodyHtml ? `<article>${articleBodyHtml}</article>` : ''}
     ${route === 'guias' ? (() => {
       const stop = new Set(['como','sacar','bolivia','guia','guias','2026','certificado','requisitos','costos','paso','para','del','la','el','los','las','en','de','un','una','todo','sobre']);
@@ -837,7 +859,7 @@ for (const article of articles) {
       return `<section><h2>Guías relacionadas</h2><ul>${related.map(a => `<li><a href="/guias/${a.slug}">${escapeXml(a.title)}</a></li>`).join('')}</ul></section>`;
     })() : ''}
   </div>`.trim();
-  html = html.replace('<div id="root"></div>', `<div id="root"></div>\n    ${bodyContent}`);
+  html = html.replace('<div id="root"></div>', `<div id="root">\n    ${staticArticle}\n  </div>`);
   fs.writeFileSync(path.join(dir, 'index.html'), html, 'utf-8');
   console.log(`✅ /${route}/${article.slug}`);
 }

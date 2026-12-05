@@ -13,10 +13,6 @@ export const IMAGE_DIMENSIONS: Record<string, { width: number; height: number }>
     "width": 1200,
     "height": 630
   },
-  "/images/portadas/GUIA_SOAT_BOLIVIA_2026.WEBP": {
-    "width": 1200,
-    "height": 630
-  },
   "/images/portadas/GUIA_ANTECEDENTES_PENALES_BOLIVIA_2026.WEBP": {
     "width": 1200,
     "height": 630
@@ -350,6 +346,10 @@ export const IMAGE_DIMENSIONS: Record<string, { width: number; height: number }>
     "height": 1350
   },
   "/images/portadas/GUIA_CEDULA_IDENTIDAD_SEGIP_BOLIVIA_2026.WEBP": {
+    "width": 1200,
+    "height": 630
+  },
+  "/images/portadas/GUIA_SOAT_BOLIVIA_2026.WEBP": {
     "width": 1200,
     "height": 630
   },

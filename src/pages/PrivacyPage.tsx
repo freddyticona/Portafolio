@@ -122,12 +122,13 @@ export default function PrivacyPage() {
               funcionamiento del sitio (preferencias de idioma, consentimiento de cookies).
             </li>
             <li>
-              <strong className="text-white">Cookies de terceros (publicidad y analítica):</strong>
-              el Sitio puede mostrar anuncios a través de <strong className="text-white">Google
-              AdSense</strong> y medir tráfico con <strong className="text-white">Google
-              Analytics</strong>. Estas terceras empresas pueden instalar cookies en tu
-              navegador para personalizar anuncios y medir su rendimiento. Puedes desactivarlas
-              desde el banner de cookies o la configuración de tu navegador.
+              <strong className="text-white">Cookies de terceros (analítica y publicidad):</strong>
+              el Sitio mide tráfico con <strong className="text-white">Google Analytics</strong>.
+              Además, el Sitio <strong className="text-white">podría mostrar publicidad mediante
+              Google AdSense en el futuro</strong>, una vez que ese servicio se encuentre activo;
+              en ese caso, terceras empresas podrían instalar cookies en tu navegador para
+              personalizar anuncios y medir su rendimiento, y podrás desactivarlas desde el
+              banner de cookies o la configuración de tu navegador.
             </li>
           </ul>
         </section>
@@ -159,12 +160,22 @@ export default function PrivacyPage() {
             4. Uso de Google AdSense y Google Analytics
           </h2>
           <p>
-            Este sitio participa en el programa de publicidad de <strong className="text-white">Google
-            AdSense</strong>. Google, como proveedor externo, utiliza cookies para publicar
-            anuncios en este sitio. La cookie de DART de Google le permite publicar anuncios
-            basados en tu visita a este y otros sitios de Internet. Puedes desactivar el uso de
-            la cookie DART visitando la página de privacidad de la red de contenido y los
-            anuncios de Google.
+            Este sitio <strong className="text-white">prevé el uso de Google AdSense</strong> como
+            plataforma de publicidad para futuras implementaciones. Cuando el servicio se
+            active, Google —como proveedor externo— podrá utilizar cookies para publicar
+            anuncios en este sitio, incluidos anuncios basados en visitas anteriores a este y
+            otros sitios de Internet. Puedes obtener más información sobre cómo Google utiliza
+            los datos en la{' '}
+            <a
+              href="https://policies.google.com/technologies/ads"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-gold hover:text-gold/80 underline"
+            >
+              política publicitaria de Google
+            </a>{' '}
+            y desactivar la publicidad personalizada desde la configuración de anuncios de tu
+            cuenta de Google o del banner de cookies de este sitio.
           </p>
           <p>
             Asimismo usamos <strong className="text-white">Google Analytics</strong> para
