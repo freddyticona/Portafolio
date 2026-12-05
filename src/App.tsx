@@ -55,10 +55,6 @@ const GuiasPage = lazy(() => import('./pages/GuiasPage'));
 const GalleryPage = lazy(() => import('./pages/GalleryPage'));
 
 const Eclipse2026Page = lazy(() => import('./pages/Eclipse2026Page'));
-const IranReportPage = lazy(() => import('./pages/IranReportPage'));
-const GazaReportPage = lazy(() => import('./pages/GazaReportPage'));
-const UkraineReportPage = lazy(() => import('./pages/UkraineReportPage'));
-const MalvinasReportPage = lazy(() => import('./pages/MalvinasReportPage'));
 
 const ContactPage = lazy(() => import('./pages/OtherPages').then(m => ({ default: m.ContactPage })));
 const BookingPage = lazy(() => import('./pages/OtherPages').then(m => ({ default: m.BookingPage })));
@@ -81,7 +77,7 @@ const Chatbot = lazy(() => import('./components/Chatbot'));
 const VALID_PAGES: PageId[] = [
   'inicio', 'sobre-mi', 'portafolio', 'cv',
   'blog', 'guias', 'galeria', 'contacto', 'reservas', 'servicios', 'tienda', 'admin', 'privacidad', 'terminos',
-  'eclipse-2026', 'reportaje-iran-furia-epica', 'reportaje-gaza-desarme', 'reportaje-ucrania-estancamiento', 'reportaje-malvinas-historia',
+  'eclipse-2026',    
 ];
 
 /** Resuelve la sección de la SPA a partir del pathname actual. */
@@ -407,38 +403,6 @@ export default function App() {
               blogPosts={blogPosts}
               handleArticleClick={handleArticleClick}
               onBackToNews={() => handleNavToTab('blog')}
-            />
-          );
-        case 'reportaje-iran-furia-epica':
-          return (
-            <IranReportPage
-              lang={lang}
-              onBackToNews={() => handleNavToTab('blog')}
-              onNavigate={(p) => handleNavToTab(p)}
-            />
-          );
-        case 'reportaje-gaza-desarme':
-          return (
-            <GazaReportPage
-              lang={lang}
-              onBackToNews={() => handleNavToTab('blog')}
-              onNavigate={(p) => handleNavToTab(p)}
-            />
-          );
-        case 'reportaje-ucrania-estancamiento':
-          return (
-            <UkraineReportPage
-              lang={lang}
-              onBackToNews={() => handleNavToTab('blog')}
-              onNavigate={(p) => handleNavToTab(p)}
-            />
-          );
-        case 'reportaje-malvinas-historia':
-          return (
-            <MalvinasReportPage
-              lang={lang}
-              onBackToNews={() => handleNavToTab('blog')}
-              onNavigate={(p) => handleNavToTab(p)}
             />
           );
         case 'contacto':

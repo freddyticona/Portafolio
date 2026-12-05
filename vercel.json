@@ -129,6 +129,26 @@
       "source": "/noticias/:path*",
       "destination": "/blog",
       "permanent": true
+    },
+    {
+      "source": "/reportaje-iran-furia-epica",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/reportaje-gaza-desarme",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/reportaje-ucrania-estancamiento",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/reportaje-malvinas-historia",
+      "destination": "/blog",
+      "permanent": true
     }
   ],
   "headers": [

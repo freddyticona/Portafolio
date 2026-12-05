@@ -4,6 +4,9 @@
    la app React monta (main.tsx añade .js al <html>) para evitar duplicados. */
 .js #prerender-guias { display: none; }
 .js #seo-content { display: none; }
+
+/* Tablas envueltas: sin scroll horizontal en móvil (estático y React). */
+.table-wrap { overflow-x: auto; max-width: 100%; }
 #prerender-guias h1 { font-size: 2rem; font-weight: 700; color: #fff; margin-bottom: 1rem; }
 #prerender-guias h2 { font-size: 1.25rem; font-weight: 700; color: #D4AF37; margin: 2rem 0 0.75rem; }
 #prerender-guias p { color: #a8a29e; line-height: 1.6; }

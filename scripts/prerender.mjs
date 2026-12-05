@@ -11,7 +11,7 @@ import http from 'http';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const distDir = join(__dirname, '..', 'dist');
-const ROUTES = ['/', '/sobre-mi', '/portafolio', '/cv', '/blog', '/guias', '/galeria', '/showreel', '/contacto', '/reservas', '/servicios', '/admin', '/privacidad', '/terminos', '/eclipse-2026', '/reportaje-iran-furia-epica', '/reportaje-gaza-desarme', '/reportaje-ucrania-estancamiento', '/reportaje-malvinas-historia'];
+const ROUTES = ['/', '/sobre-mi', '/portafolio', '/cv', '/blog', '/guias', '/galeria', '/showreel', '/contacto', '/reservas', '/servicios', '/admin', '/privacidad', '/terminos', '/eclipse-2026'];
 const PORT = 4173;
 const BASE = `http://localhost:${PORT}`;
 

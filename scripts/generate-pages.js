@@ -3,6 +3,8 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { extractArticles, escapeXml } from './extract-articles.js';
 import { marked } from 'marked';
+import { build as esbuildBuild } from 'esbuild';
+import { pathToFileURL } from 'url';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -81,7 +83,8 @@ function loadArticleBody(id) {
 // Estilos inline (el CSS de Tailwind se aplica vía onload; sin JS no carga).
 // Texto claro sobre el fondo #050505, enlaces en dorado institucional.
 const STATIC_CSS = `<style>
-#static-article{max-width:760px;margin:0 auto;padding:24px 20px;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.7;color:#e5e5e5}
+#static-article{max-width:760px;margin:0 auto;padding:24px 20px;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.7;color:#e5e5e5;overflow-wrap:anywhere}
+#static-article .table-wrap{overflow-x:auto;width:100%}
 #static-article h1{font-size:1.9em;line-height:1.25;margin:0 0 8px;color:#ffffff}
 #static-article h2{font-size:1.35em;margin:1.4em 0 .5em;color:#ffffff}
 #static-article h3{font-size:1.15em;margin:1.2em 0 .4em;color:#f0f0f0}
@@ -125,31 +128,51 @@ function prepareBody(raw) {
   let html = typeof parsed === 'string' ? parsed : '';
   html = html.replace(/^\s*<h1[^>]*>[\s\S]*?<\/h1>\s*/i, '');
   html = html.replace(/<(\/?)(h1)(\s[^>]*)?>/gi, '<$1h2$2>');
+  // Pasada defensiva: **negrita** que marked no procesa dentro de bloques HTML.
+  html = html.replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>');
+  // Tablas envueltas para que no generen scroll horizontal en móvil.
+  html = html.replace(/<table(\s[^>]*)?>/gi, (m) => `<div class="table-wrap">${m}`);
+  html = html.replace(/<\/table>/gi, '</table></div>');
   return html;
 }
 
-// Extrae el texto visible de una página React (.tsx) para reproducir su
-// contenido en el HTML estático desde la misma fuente que usa React.
-function extractTsxText(relPath) {
-  const src = fs.readFileSync(path.join(__dirname, '..', 'src', 'pages', relPath), 'utf-8');
-  const start = src.lastIndexOf('return (');
-  if (start === -1) return '';
-  let body = src.slice(start);
-  body = body.replace(/\{\/\*[\s\S]*?\*\/\}/g, ' ');              // comentarios JSX
-  body = body.replace(/<\/?\w[^>]*>/g, '\n');                        // tags de bloque → salto
-  body = body.replace(/<[^>]*>/g, ' ');                              // tags restantes (multilínea)
-  body = body.replace(/\{[^{}]*\}/g, ' ');                          // expresiones JSX
-  body = body
-    .replace(/&quot;/g, '"').replace(/&nbsp;/g, ' ').replace(/&ldquo;/g, '"')
-    .replace(/&rdquo;/g, '"').replace(/&amp;/g, '&').replace(/&apos;/g, "'").replace(/&#39;/g, "'");
-  return body
-    .split('\n')
-    .map(s => s.replace(/\s+/g, ' ').trim())
-    .filter(s => s.length > 60)
-    .filter(s => !/[{};]|=>|^\)|^(?:export|const|import|return|let|document\.|className|href)\b/.test(s))
-    .filter((s, i, arr) => arr.indexOf(s) === i)
-    .map(s => `<p>${escapeXml(s)}</p>`)
-    .join('\n');
+// Renderiza páginas React (.tsx) a HTML estático con react-dom/server vía
+// esbuild. Los módulos que tocan document/window (seo, structuredData,
+// analytics) se sustituyen por stubs: sus efectos corren solo en el cliente,
+// así que el HTML servidor no los necesita.
+const TSX_TMP_DIR = path.join(__dirname, '..', '.tmp-static');
+
+async function renderTsxPage(relPath) {
+  const outfile = path.join(TSX_TMP_DIR, relPath.replace(/[^\w.-]/g, '_') + '.mjs');
+  const stubBrowserLibs = {
+    name: 'stub-browser-libs',
+    setup(build) {
+      build.onResolve({ filter: /lib\/(seo|structuredData|analytics)$/ }, args => ({ path: args.path, namespace: 'stub' }));
+      build.onLoad({ filter: /.*/, namespace: 'stub' }, () => ({
+        contents: 'export const updateMetaTags=()=>{};export const injectStructuredData=()=>{};' +
+          'export const generateContactStructuredData=()=>{};export const trackPageView=()=>{};' +
+          'export const updatePageStructuredData=()=>{};',
+        loader: 'js',
+      }));
+    },
+  };
+  await esbuildBuild({
+    entryPoints: [path.join(__dirname, '..', 'src', 'pages', relPath)],
+    outfile,
+    bundle: true,
+    format: 'esm',
+    platform: 'node',
+    jsx: 'automatic',
+    external: ['react', 'react-dom', 'react/jsx-runtime'],
+    banner: { js: 'import { createRequire } from "module"; const require = createRequire(import.meta.url);' },
+    logLevel: 'silent',
+    loader: { '.css': 'empty' },
+    plugins: [stubBrowserLibs],
+  });
+  const { default: Page } = await import(pathToFileURL(outfile).href);
+  const React = (await import('react')).default;
+  const { renderToStaticMarkup } = await import('react-dom/server');
+  return renderToStaticMarkup(React.createElement(Page));
 }
 
 
@@ -324,30 +347,10 @@ const pages = {
     ogTitle: 'Especial Eclipse Solar Total 2026 | 10 Noticias y Galería',
     path: '/eclipse-2026'
   },
-  'reportaje-iran-furia-epica': {
-    title: 'Irán 2026 | Operación Furia Épica',
-    desc: 'Reportaje especial sobre la Operación Furia Épica: cronología, actores y consecuencias del conflicto que reconfiguró Oriente Medio. Léelo ahora.',
-    ogTitle: 'Operación Furia Épica | Reportaje Especial Irán',
-    path: '/reportaje-iran-furia-epica'
-  },
-  'reportaje-gaza-desarme': {
-    title: 'Gaza | Desarme en Disputa',
-    desc: 'Reportaje especial sobre la tregua en Gaza: desarme de Hamás, retirada israelí y el Consejo de Paz. Análisis y cronología actualizada. Léelo ahora.',
-    ogTitle: 'Gaza: Desarme en Disputa | Reportaje Especial',
-    path: '/reportaje-gaza-desarme'
-  },
-  'reportaje-ucrania-estancamiento': {
-    title: 'Ucrania | Negociaciones Estancadas',
-    desc: 'Reportaje especial sobre el estancamiento de las negociaciones Rusia-Ucrania y la escalada militar de 2026. Cronología y análisis. Léelo ahora.',
-    ogTitle: 'Ucrania: Negociaciones Estancadas | Reportaje Especial',
-    path: '/reportaje-ucrania-estancamiento'
-  },
-  'reportaje-malvinas-historia': {
-    title: 'Malvinas | 192 Años de Disputa',
-    desc: 'Reportaje especial sobre la disputa por las Islas Malvinas: de la ocupación británica de 1833 a la base naval de 2026. Historia y análisis completo.',
-    ogTitle: 'Malvinas: 192 Años de Disputa | Reportaje Especial',
-    path: '/reportaje-malvinas-historia'
-  },
+
+
+
+
   'servicios': {
     title: 'Servicios Audiovisuales en La Paz | Freddy Ticona',
     desc: 'Filmación Full HD, edición, documentales y reels en La Paz desde Bs. 400. Precios reales, entregas en 3 a 5 días y cotización directa por WhatsApp.',
@@ -414,6 +417,16 @@ for (const a of articles) {
 }
 if (missingBody.length) {
   throw new Error(`Artículos sin cuerpo (sin entrada en group-XX.ts ni contentEs inline): ${missingBody.join(', ')}`);
+}
+
+// Render estático de las páginas legales (una sola vez, antes del bucle).
+const TSX_STATIC = {};
+try {
+  TSX_STATIC['privacidad'] = await renderTsxPage('PrivacyPage.tsx');
+  TSX_STATIC['terminos'] = await renderTsxPage('TermsPage.tsx');
+  console.log('✅ privacidad y términos renderizados con react-dom/server');
+} catch (e) {
+  console.warn('⚠️ No se pudo renderizar privacidad/términos:', e.message);
 }
 
 const distDir = path.join(__dirname, '..', 'dist');
@@ -587,8 +600,8 @@ for (const [key, meta] of Object.entries(pages)) {
   );
 
   // Home: contenido real visible sin JS (hero textual + servicios + artículos).
-  if (key === '') { console.log('DEBUG home key=' + JSON.stringify(key));
-    const homeInner =
+    if (key === '') {
+  const homeInner =
       `<h1>${escapeXml(pages[''].title)}</h1>` +
       `<p>${escapeXml(pages[''].desc)}</p>` +
       `<h2>Servicios audiovisuales en La Paz</h2>` +
@@ -689,7 +702,7 @@ for (const [key, meta] of Object.entries(pages)) {
   }
 
   // /blog: listado visible de artículos sin JS (mismos metadatos que React).
-  if (key === 'blog') { console.log('DEBUG blog key=' + JSON.stringify(key));
+    if (key === 'blog') {
     const blogInner =
       `<h1>${escapeXml(pages['blog'].title)}</h1>` +
       `<p>${escapeXml(pages['blog'].desc)}</p>` +
@@ -846,15 +859,15 @@ for (const [key, meta] of Object.entries(pages)) {
           <p>Fotografías reales de coberturas periodísticas, documentales y televisivas: TIPNIS, Gran Poder, Moscú, Potosí, Trinidad y más.</p>
           <p><a href="/portafolio">Ver el portafolio completo con fichas por proyecto</a></p>`;
       }
-      if (key === 'privacidad' || key === 'terminos') {
-        const tsxText = extractTsxText(key === 'privacidad' ? 'PrivacyPage.tsx' : 'TermsPage.tsx');
-        if (tsxText) genericInner += tsxText;
+      if (TSX_STATIC[key]) {
+        // El componente real ya incluye su H1 y toda la estructura: se inyecta
+        // tal cual dentro del contenedor estático.
+        genericInner = TSX_STATIC[key];
       }
       html = injectStatic(html, genericInner);
     }
 
   // Write the file
-  { const _h1 = (html.match(/<h1[^>]*>([^<]*)<\/h1>/) || [])[1] || '(ninguno)'; console.log('DEBUG write key=' + JSON.stringify(key) + ' h1=' + _h1.slice(0, 50)); }
   if (key === '') {
     // Root page — overwrite index.html
     fs.writeFileSync(path.join(distDir, 'index.html'), html, 'utf-8');

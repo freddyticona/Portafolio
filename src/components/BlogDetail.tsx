@@ -185,6 +185,11 @@ export default function BlogDetail({ post, lang, t, onBack, onNavigate, allPosts
     // inicial del contenido para no duplicarlo y se degradan los restantes.
     html = html.replace(/^\s*<h1[^>]*>[\s\S]*?<\/h1>\s*/i, '');
     html = html.replace(/<(\/?)h1(\s[^>]*)?>/gi, '<$1h2$2>');
+    // Pasada defensiva: **negrita** dentro de bloques HTML (marked no la procesa).
+    html = html.replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>');
+    // Tablas envueltas para evitar scroll horizontal en móvil.
+    html = html.replace(/<table(\s[^>]*)?>/gi, (m) => `<div class="table-wrap">${m}`);
+    html = html.replace(/<\/table>/gi, '</table></div>');
     // Mejorar IDs para TOC con contenido limpio
     let idx = 0;
     html = html.replace(/<h2([^>]*)>(.*?)<\/h2>/gi, (_match, attrs, p1) => {
