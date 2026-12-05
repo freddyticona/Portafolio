@@ -9,12 +9,19 @@
     <atom:link href="https://freddydev.net/rss.xml" rel="self" type="application/rss+xml" />
     <description><![CDATA[Camerógrafo y Realizador Audiovisual - Blog de reflexiones y técnicas audiovisuales]]></description>
     <language>es</language>
-    <lastBuildDate>Fri, 04 Dec 2026 23:05:50 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 00:16:36 GMT</lastBuildDate>
     <item>
       <title><![CDATA[Transferencia Vehicular y RUAT en Bolivia: Requisitos, Impuestos y Paso a Paso]]></title>
       <link>https://freddydev.net/guias/guia-ruat-transferencia-vehicular-bolivia-2026</link>
       <guid isPermaLink="true">https://freddydev.net/guias/guia-ruat-transferencia-vehicular-bolivia-2026</guid>
       <description><![CDATA[Guía completa del Registro Único de Automotores (RUAT) en Bolivia. Cómo transferir un vehículo, requisitos para compra-venta, costos actualizados, paso a paso en SEGIP, cambio de nombre en el registro, impuesto municipal IMT y cómo consultar la deuda vehicular.]]></description>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title><![CDATA[Apostilla en Bolivia (Cancillería): Requisitos, Costo y Trámite Digital Paso a Paso]]></title>
+      <link>https://freddydev.net/guias/guia-apostilla-documentos-bolivia-2026</link>
+      <guid isPermaLink="true">https://freddydev.net/guias/guia-apostilla-documentos-bolivia-2026</guid>
+      <description><![CDATA[Guía completa de la Apostilla de La Haya en Bolivia: qué es, qué documentos se pueden apostillar, costos oficiales por tipo de documento, trámite digital paso a paso en la Cancillería con e-Apostilla y firma digital, errores frecuentes y FAQ.]]></description>
       <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
@@ -848,13 +855,6 @@
       <link>https://freddydev.net/blog/tutorial-subtitulos-doblaje-ia-pipeline-completo</link>
       <guid isPermaLink="true">https://freddydev.net/blog/tutorial-subtitulos-doblaje-ia-pipeline-completo</guid>
       <description><![CDATA[Tutorial práctico para añadir subtítulos automáticos y doblaje con voz clonada a tus videos usando herramientas gratuitas de IA. Cómo transcribir con Whisper, traducir con modelos de lenguaje, corregir, clonar la voz y quemar los subtítulos en el video final.]]></description>
-      <pubDate>Sat, 01 Aug 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title><![CDATA[Apostilla de documentos en Bolivia 2026 — Cómo apostillar paso a paso (Cancillería)]]></title>
-      <link>https://freddydev.net/guias/guia-apostilla-documentos-bolivia-2026</link>
-      <guid isPermaLink="true">https://freddydev.net/guias/guia-apostilla-documentos-bolivia-2026</guid>
-      <description><![CDATA[Guía completa para apostillar documentos en Bolivia en 2026. Qué es la Apostilla de La Haya, qué documentos se pueden apostillar, cuánto cuesta, dónde hacer el trámite (La Paz, Cochabamba, Santa Cruz y en línea), plazos y qué hacer si tu documento fue emitido en el exterior. Requisitos del portal apostilla.rree.gob.bo.]]></description>
       <pubDate>Sat, 01 Aug 2026 00:00:00 GMT</pubDate>
     </item>
     <item>

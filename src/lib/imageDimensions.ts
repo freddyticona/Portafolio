@@ -5,6 +5,10 @@ export const IMAGE_DIMENSIONS: Record<string, { width: number; height: number }>
     "width": 1200,
     "height": 630
   },
+  "/images/portadas/GUIA_APOSTILLA_DOCUMENTOS_BOLIVIA_2026.WEBP": {
+    "width": 1200,
+    "height": 630
+  },
   "/images/portadas/GUIA_LICENCIA_CONDUCIR_BOLIVIA_2026.WEBP": {
     "width": 1200,
     "height": 630
@@ -334,10 +338,6 @@ export const IMAGE_DIMENSIONS: Record<string, { width: number; height: number }>
     "height": 630
   },
   "/images/portadas/GUIA_PADRON_ELECTORAL_BOLIVIA_2026.WEBP": {
-    "width": 1200,
-    "height": 630
-  },
-  "/images/portadas/GUIA_APOSTILLA_DOCUMENTOS_BOLIVIA_2026.WEBP": {
     "width": 1200,
     "height": 630
   },

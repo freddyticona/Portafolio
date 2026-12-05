@@ -487,20 +487,128 @@ export const blogPosts: BlogPost[] = [
     id: "177",
     contentType: "analysis",
     slug: "guia-apostilla-documentos-bolivia-2026",
-    titleEs: "Apostilla de documentos en Bolivia 2026 — Cómo apostillar paso a paso (Cancillería)",
-    titleEn: "Document apostille in Bolivia 2026 — Step by step guide (Foreign Ministry)",
-    excerptEs: "Guía completa para apostillar documentos en Bolivia en 2026. Qué es la Apostilla de La Haya, qué documentos se pueden apostillar, cuánto cuesta, dónde hacer el trámite (La Paz, Cochabamba, Santa Cruz y en línea), plazos y qué hacer si tu documento fue emitido en el exterior. Requisitos del portal apostilla.rree.gob.bo.",
-    excerptEn: "Complete guide to apostille documents in Bolivia in 2026. What the Hague Apostille is, which documents can be apostilled, how much it costs, where to do the procedure (La Paz, Cochabamba, Santa Cruz and online), timelines, and what to do if your document was issued abroad. Requirements of the apostilla.rree.gob.bo portal.",
-    date: "2026-08-01",
-    readTimeEs: "8 min de lectura",
-    readTimeEn: "8 min read",
+    titleEs: "Apostilla en Bolivia (Cancillería): Requisitos, Costo y Trámite Digital Paso a Paso",
+    titleEn: "Apostille in Bolivia (Foreign Ministry): Requirements, Cost and Digital Step-by-Step",
+    excerptEs: "Guía completa de la Apostilla de La Haya en Bolivia: qué es, qué documentos se pueden apostillar, costos oficiales por tipo de documento, trámite digital paso a paso en la Cancillería con e-Apostilla y firma digital, errores frecuentes y FAQ.",
+    excerptEn: "Complete guide to the Apostille in Bolivia: what it is, which documents can be apostilled, official costs by document type, digital step-by-step through the Foreign Ministry with e-Apostille and digital signature, common errors and FAQ.",
+    date: "2026-12-04",
+    readTimeEs: "12 min de lectura",
+    readTimeEn: "12 min read",
     imageUrl: "/images/portadas/GUIA_APOSTILLA_DOCUMENTOS_BOLIVIA_2026.WEBP",
     imageCaption: "Portada original de la guía: freddydev.net",
     categoryEs: "Guías y Trámites",
     categoryEn: "Guides & Procedures",
     enableComments: true,
     featured: false,
-    views: 1
+    views: 1,
+    contentEs: `<h1>Apostilla en Bolivia (Cancillería): Requisitos, Costo y Trámite Digital Paso a Paso</h1>
+<p class="lead"><em>La Apostilla de La Haya es el único mecanismo válido para la legalización de documentos en Bolivia cuando el país de destino pertenece a la Convención de La Haya. Reemplaza las legalizaciones consulares tradicionales para estudiar, trabajar, casarse o residir en el exterior.</em></p>
+<div class="stat-grid">
+  <div class="stat-card"><div class="stat-value">Bs 50-100</div><div class="stat-label">apostilla por documento</div></div>
+  <div class="stat-card"><div class="stat-value">e-Apostilla</div><div class="stat-label">formato digital</div></div>
+  <div class="stat-card"><div class="stat-value">Cancillería</div><div class="stat-label">entidad emisora</div></div>
+  <div class="stat-card"><div class="stat-value">QR</div><div class="stat-label">verificación internacional</div></div>
+</div>
+<h2>¿Qué es la Apostilla de La Haya y por qué reemplaza las legalizaciones?</h2>
+<p>La Apostilla de La Haya es un tratado administrativo que simplifica el visado y la legalización de documentos extranjeros. En Bolivia, la Cancillería General de la República ejerce la apostilla mediante el Sistema de Apostilla Digital, que emite la <strong>Apostilla Electrónica (e-Apostilla)</strong> con firma digital y código QR verificable internacionalmente.</p>
+<p>Con la apostilla ya no se requiere la legalización consular previa en el país de origen, lo que agiliza el uso de certificados en el extranjero para estudios, trabajo, matrimonio o residencia.</p>
+<h2>Documentos que se pueden apostillar</h2>
+<ul>
+<li>Certificados de nacimiento, matrimonio y soltería.</li>
+<li>Diplomas de bachiller y títulos universitarios.</li>
+<li>Antecedentes penales (REJAP).</li>
+<li>Poderes notariales.</li>
+</ul>
+<h2>Costos oficiales de la Apostilla según tipo de documento</h2>
+<table class="spec-table">
+  <thead>
+    <tr><th>Tipo de documento</th><th>Costo (Bs)</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Certificado de nacimiento</td><td>Bs 50</td></tr>
+    <tr><td>Certificado de matrimonio</td><td>Bs 60</td></tr>
+    <tr><td>Certificado de soltería</td><td>Bs 60</td></tr>
+    <tr><td>Diploma de bachiller</td><td>Bs 80</td></tr>
+    <tr><td>Título universitario</td><td>Bs 100</td></tr>
+    <tr><td>Antecedentes penales (REJAP)</td><td>Bs 70</td></tr>
+    <tr><td>Poder notarial</td><td>Bs 90</td></tr>
+  </tbody>
+</table>
+<h2>Trámite digital paso a paso en el Sistema de Apostilla de la Cancillería</h2>
+<ol>
+<li><strong>Legalización previa:</strong> el documento debe ser legalizado previamente en la entidad emisora (SERECÍ, Ministerio de Educación, universidad/CEUB, Consejo de la Magistratura o Dirección del Notariado Pluriniano).</li>
+<li><strong>Registro en línea:</strong> se registra la solicitud en el Sistema de Apostilla Digital, se carga el documento y se genera el código CPT para pago.</li>
+<li><strong>Pago:</strong> se paga mediante banca móvil, QR o Banco Unión con el código CPT.</li>
+<li><strong>Validación y descarga:</strong> se valida y descarga la Apostilla Electrónica (e-Apostilla) con firma digital y código QR verificable internacionalmente.</li>
+</ol>
+<h2>Errores frecuentes y cómo evitarlos</h2>
+<ul>
+<li>Documentos sin legalización previa en la entidad emisora.</li>
+<li>Códigos CPT mal generados o pago incompleto.</li>
+<li>Firma digital del emisor no reconocida.</li>
+</ul>
+<h2>Preguntas frecuentes (FAQ)</h2>
+<h3>¿La Apostilla reemplaza las legalizaciones consulares?</h3>
+<p>Sí, dentro de los países que aplican la Convención de La Haya, la Apostilla de La Haya reemplaza las legalizaciones consulares tradicionales.</p>
+<h3>¿Dónde se tramita la Apostilla en Bolivia?</h3>
+<p>En la Cancillería General de la República a través del Sistema de Apostilla Digital.</p>
+<h2 class="report-chapter">Guías relacionadas</h2>
+<p>Complementa con: <a href="/guias/guia-antecedentes-penales-bolivia-2026">Antecedentes Penales (REJAP)</a> · <a href="/guias/guia-certificado-nacimiento-online-bolivia-2026">Certificado de Nacimiento (SERECÍ)</a> · <a href="/guias/guia-poder-notarial-bolivia-2026">Poder Notarial</a>.</p>
+`,
+    contentEn: `<h1>Apostille in Bolivia (Foreign Ministry): Requirements, Cost and Digital Step-by-Step</h1>
+<p class="lead"><em>The Apostille of The Hague is the only valid mechanism for document legalization in Bolivia when the destination country belongs to the Hague Convention. It replaces traditional consular legalization for studies, work, marriage or residence abroad.</em></p>
+<div class="stat-grid">
+  <div class="stat-card"><div class="stat-value">Bs 50-100</div><div class="stat-label">apostille per document</div></div>
+  <div class="stat-card"><div class="stat-value">e-Apostille</div><div class="stat-label">digital format</div></div>
+  <div class="stat-card"><div class="stat-value">Foreign Ministry</div><div class="stat-label">issuing authority</div></div>
+  <div class="stat-card"><div class="stat-value">QR</div><div class="stat-label">international verification</div></div>
+</div>
+<h2>What is the Apostille of The Hague and why does it replace legalizations?</h2>
+<p>The Apostille of The Hague is an administrative treaty that simplifies the legalization of foreign documents. In Bolivia, the General Foreign Ministry issues the apostille through the Digital Apostille System, which issues the <strong>e-Apostille</strong> with digital signature and internationally verifiable QR code.</p>
+<p>With the apostille, prior consular legalization is no longer required in destination countries party to the Convention.</p>
+<h2>Documents that can be apostilled</h2>
+<ul>
+<li>Birth, marriage and death certificates.</li>
+<li>Bachelor's and university diplomas.</li>
+<li>Penal records (REJAP).</li>
+<li>Notarial powers of attorney.</li>
+</ul>
+<h2>Official apostille costs by document type</h2>
+<table class="spec-table">
+  <thead>
+    <tr><th>Document type</th><th>Cost (Bs)</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Birth certificate</td><td>Bs 50</td></tr>
+    <tr><td>Marriage certificate</td><td>Bs 60</td></tr>
+    <tr><td>Death certificate</td><td>Bs 60</td></tr>
+    <tr><td>Bachelor diploma</td><td>Bs 80</td></tr>
+    <tr><td>University degree</td><td>Bs 100</td></tr>
+    <tr><td>Penal record (REJAP)</td><td>Bs 70</td></tr>
+    <tr><td>Notarial power of attorney</td><td>Bs 90</td></tr>
+  </tbody>
+</table>
+<h2>Digital step-by-step through the Foreign Ministry apostille system</h2>
+<ol>
+<li><strong>Prior legalization:</strong> the document must be priorly legalized at the issuing authority (SERECI, Ministry of Education, university/CEUB, Consejo de la Magistratura or Dirección del Notariado Pluriniano).</li>
+<li><strong>Online registration:</strong> register the request in the Digital Apostille System, upload the document and generate the CPT code for payment.</li>
+<li><strong>Payment:</strong> pay via mobile banking, QR or Banco Unión with the CPT code.</li>
+<li><strong>Validation and download:</strong> validate and download the e-Apostille with digital signature and internationally verifiable QR code.</li>
+</ol>
+<h2>Common errors and how to avoid them</h2>
+<ul>
+<li>Documents without prior legalization at the issuing authority.</li>
+<li>Malformed CPT codes or incomplete payment.</li>
+<li>Unrecognized digital signature of the issuer.</li>
+</ul>
+<h2>Frequently asked questions (FAQ)</h2>
+<h3>Does the apostille replace consular legalization?</h3>
+<p>Yes, within countries party to the Hague Convention, the apostille replaces traditional consular legalization.</p>
+<h3>Where is the apostille processed in Bolivia?</h3>
+<p>At the General Foreign Ministry through the Digital Apostille System.</p>
+<h2 class="report-chapter">Related guides</h2>
+<p>For related cases: <a href="/guias/guia-antecedentes-penales-bolivia-2026">Criminal Records (REJAP)</a> · <a href="/guias/guia-certificado-nacimiento-online-bolivia-2026">Birth Certificate (SERECÍ)</a> · <a href="/guias/guia-poder-notarial-bolivia-2026">Notarial Power of Attorney</a>.</p>
+`
   },
   {
     id: "178",
@@ -3342,6 +3450,59 @@ export const blogPosts: BlogPost[] = [
 <p>La póliza del SOAT se contrata por periodo anual y cubre la atención médica, la incapacidad y el fallecimiento derivados del accidente de tránsito. Los suministros médicos y el tratamiento están sujetos a la red de prestadores autorizados por la aseguradora.</p>
 <h2>Verificación y renovación de la vigencia</h2>
 <p>La vigencia del SOAT se renueva anualmente y se debe renovar antes de la fecha de vencimiento. La verificación del SOAT por placa se puede realizar en línea o mediante la app móvil habilitada antes de viajar o comprar un vehículo usado.</p>
+`,
+    contentEn: `<h1>SOAT Bolivia: Prices by Vehicle, Online Purchase and How to Verify Coverage</h1>
+<p class="lead"><em>The Seguro Obligatorio de Accidentes de Tránsito (SOAT) is mandatory to drive in Bolivia and covers medical care, disability and death from traffic accidents. Its coverage is contracted annually from January 1 and can be purchased online or at an agency.</em></p>
+<div class="stat-grid">
+  <div class="stat-card"><div class="stat-value">Bs 90</div><div class="stat-label">SOAT private vehicle</div></div>
+  <div class="stat-card"><div class="stat-value">Bs 200</div><div class="stat-label">SOAT motorcycle</div></div>
+  <div class="stat-card"><div class="stat-value">Annual</div><div class="stat-label">validity</div></div>
+</div>
+<h2>What does the SOAT cover?</h2>
+<p>The SOAT is mandatory to drive in Bolivia and covers medical care, disability and death from traffic accidents. The Seguro Obligatorio de Accidentes de Tránsito (SOAT) is issued by the Autoridad de Seguros y Reaseguros (ASE) through the enabled management with UNIVida, and its coverage extends to the passengers of the vehicle when applicable.</p>
+<p>The obligation to keep a valid SOAT has existed since January 1 each year, and since January 2026 road controls require both a valid ITV and a valid SOAT.</p>
+<h2>Reference price table for the SOAT by vehicle type</h2>
+<p>Current figures from the official 2026 correction (APS / UNIVida). The table published by UNIVida for the enabled management includes the following amounts in Bolivian pesos:</p>
+<table class="spec-table">
+  <thead>
+    <tr><th>Vehicle type</th><th>2026 price</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Motorcycle</td><td>Bs 200</td></tr>
+    <tr><td>Automobile</td><td>From Bs 90</td></tr>
+    <tr><td>Jeep</td><td>Bs 110</td></tr>
+    <tr><td>Camioneta</td><td>Bs 140</td></tr>
+    <tr><td>Vagoneta</td><td>Bs 90</td></tr>
+    <tr><td>Microbus</td><td>Bs 460</td></tr>
+    <tr><td>Colectivo</td><td>Bs 595</td></tr>
+    <tr><td>Ómnibus / fleet (more than 39 occupants)</td><td>Bs 2.630</td></tr>
+    <tr><td>Tracto Camión</td><td>Bs 290</td></tr>
+  </tbody>
+</table>
+<h2>How to buy the SOAT online without a physical policy</h2>
+<p>The SOAT can be purchased digitally through the official UNIVida website, the mobile app, or online banking / QR, without the need for a physical rosette.</p>
+<ol>
+  <li>Enter the official UNIVida platform or the enabled mobile app.</li>
+  <li>Register the vehicle (make, model, year, plate).</li>
+  <li>Select the type of coverage and the payment.</li>
+  <li>Complete the digital payment.</li>
+  <li>Receive the policy and keep the receipt.</li>
+</ol>
+<h2>How to verify SOAT validity by plate number</h2>
+<p>To check in seconds whether a vehicle has a valid SOAT, enter the plate number in the enabled official platforms (UNIVida web, mobile app, or the corresponding portal).</p>
+<h2>Frequently asked questions (FAQ)</h2>
+<h3>What does the SOAT cover in case of an accident?</h3>
+<p>It covers medical care, disability and death derived from the traffic accident, according to the contracted policy.</p>
+<h3>What should you do in case of an accident with SOAT?</h3>
+<p>Preserve the scene, notify the authorities and activate the SOAT assistance according to the policy procedure.</p>
+<h3>What happens if the plate or holder changes?</h3>
+<p>The policy must be updated or renewed upon a change of holder or plate to keep coverage valid.</p>
+<h2 class="report-chapter">Related guides</h2>
+<p>For related cases: <a href="/guias/guia-inspeccion-tecnica-vehicular-itv-bolivia">Vehicle Technical Inspection</a> · <a href="/guias/guia-renovacion-licencia-conducir-bolivia-2026">Driver license renewal</a> · <a href="/guias/guia-ruat-transferencia-vehicular-bolivia-2026">Vehicle transfer RUAT</a>.</p>
+<h2>Coverage and policy conditions</h2>
+<p>The SOAT policy is contracted annually and covers medical care, disability and death from traffic accidents. Medical supplies and treatment are subject to the network of providers authorized by the insurer.</p>
+<h2>How to verify and renew validity</h2>
+<p>The SOAT validity is renewed annually and must be renewed before the expiration date. SOAT verification by plate can be done online or through the enabled mobile app before traveling or buying a used vehicle.</p>
 `
   },
 ];
