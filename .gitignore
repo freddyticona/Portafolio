@@ -66,3 +66,9 @@ coverage/
 
 # Documentos personales (no commitear, copia local conservada)
 Cotizacion_Aldeas_Infantiles_SOS_FTProducciones - 2026.docx
+
+# Artefactos de build y pruebas locales
+.tmp-static/
+_npmci_test/
+_shots/
+_*
