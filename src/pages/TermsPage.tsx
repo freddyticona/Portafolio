@@ -93,7 +93,7 @@ export default function TermsPage() {
             2. Naturaleza informativa del Sitio
           </h2>
           <p>
-            El Sitio es un medio informativo independiente dedicado a la producción audiovisual,
+            El Sitio es un portafolio y blog independiente dedicado a la producción audiovisual,
             tutoriales de edición y guías de trámites de Bolivia. El contenido tiene fines
             exclusivamente informativos y educativos.
           </p>

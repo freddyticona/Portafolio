@@ -6,7 +6,7 @@
 // Service Worker para Portafolio Freddy Ticona - PWA v2.0
 // Proporciona funcionalidad offline, caché inteligente y sincronización
 
-const CACHE_VERSION = '3.4.0';
+const CACHE_VERSION = '3.5.0';
 const CACHE_NAME = `freddy-ticona-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `freddy-ticono-runtime-${CACHE_VERSION}`;
 const IMAGE_CACHE = `freddy-ticono-images-${CACHE_VERSION}`;
@@ -97,12 +97,15 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Para archivos HTML - Network First con fallback a cache
+  // Para archivos HTML - Network First: la red manda y los estados HTTP (404,
+  // 500...) se devuelven tal cual; el respaldo a cache/offline solo aplica
+  // cuando la petición falla a nivel de red (fetch rechazado).
   if (request.mode === 'navigate') {
     event.respondWith(
       fetch(request, { cache: 'no-store' })
         .then((response) => {
-          if (!response.ok) throw new Error('Network response was not ok');
+          // 404 real u otro error HTTP: responder con esa página del servidor.
+          if (!response.ok) return response;
           const responseClone = response.clone();
           caches.open(RUNTIME_CACHE).then((cache) => {
             cache.put(request, responseClone);
@@ -110,7 +113,7 @@ self.addEventListener('fetch', (event) => {
           return response;
         })
         .catch(() => {
-          // Si falla la red, buscar en cache
+          // Fallo de red: buscar en cache
           return caches.match(request).then((cached) => {
             if (cached) {
               // Si servimos HTML cacheados, notificar al cliente para que recargue
