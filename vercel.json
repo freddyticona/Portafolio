@@ -56,13 +56,63 @@
       "permanent": true
     },
     {
-      "source": "/blog/guia-antecedentes-penales-bolivia-2026",
-      "destination": "/guias/guia-antecedentes-penales-bolivia-2026",
+      "source": "/guias/guia-antecedentes-penales-bolivia-2026",
+      "destination": "/guias/guia-antecedentes-penales-rejap-policiales-bolivia",
       "permanent": true
     },
     {
-      "source": "/blog/tutorial-cortes-invisibles-j-l-cut",
-      "destination": "/blog/j-cut-l-cut-sonido-cruza-corte",
+      "source": "/guias/guia-antecedentes-policiales-reap-bolivia-2026",
+      "destination": "/guias/guia-antecedentes-penales-rejap-policiales-bolivia",
+      "permanent": true
+    },
+    {
+      "source": "/blog/guia-antecedentes-penales-bolivia-2026",
+      "destination": "/guias/guia-antecedentes-penales-rejap-policiales-bolivia",
+      "permanent": true
+    },
+    {
+      "source": "/guias/guia-certificado-nacimiento-online-bolivia-2026",
+      "destination": "/guias/guia-certificados-sereci-nacimiento-solteria-bolivia",
+      "permanent": true
+    },
+    {
+      "source": "/guias/guia-certificado-solteria-bolivia-2026",
+      "destination": "/guias/guia-certificados-sereci-nacimiento-solteria-bolivia",
+      "permanent": true
+    },
+    {
+      "source": "/blog/j-cut-l-cut-sonido-cruza-corte",
+      "destination": "/blog/tutorial-cortes-invisibles-j-l-cut",
+      "permanent": true
+    },
+    {
+      "source": "/blog/corte-ritmo-video-tecnica-narrativa",
+      "destination": "/blog/tutorial-match-cut-ritmo-montaje",
+      "permanent": true
+    },
+    {
+      "source": "/blog/montaje-continuo-eje-accion-180-grados",
+      "destination": "/blog/tutorial-match-cut-ritmo-montaje",
+      "permanent": true
+    },
+    {
+      "source": "/blog/color-gradacion-scopes-luts-orden",
+      "destination": "/blog/tutorial-correccion-color-davinci-resolve",
+      "permanent": true
+    },
+    {
+      "source": "/blog/audio-mezcla-eq-compresion-loudness-video",
+      "destination": "/blog/tutorial-mezcla-audio-video-niveles",
+      "permanent": true
+    },
+    {
+      "source": "/blog/keyframes-easing-animacion-curvas-video",
+      "destination": "/blog/keyframes-easing-agentes-ia-anicraft",
+      "permanent": true
+    },
+    {
+      "source": "/blog/speed-ramping-slow-motion-interpolacion-frames",
+      "destination": "/blog/tutorial-speed-ramps-time-remapping",
       "permanent": true
     },
     {

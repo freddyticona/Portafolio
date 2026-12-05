@@ -9,7 +9,7 @@
     <atom:link href="https://freddydev.net/rss.xml" rel="self" type="application/rss+xml" />
     <description><![CDATA[Camerógrafo y Realizador Audiovisual - Blog de reflexiones y técnicas audiovisuales]]></description>
     <language>es</language>
-    <lastBuildDate>Sat, 05 Dec 2026 00:16:36 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 03:20:33 GMT</lastBuildDate>
     <item>
       <title><![CDATA[Transferencia Vehicular y RUAT en Bolivia: Requisitos, Impuestos y Paso a Paso]]></title>
       <link>https://freddydev.net/guias/guia-ruat-transferencia-vehicular-bolivia-2026</link>
@@ -36,6 +36,20 @@
       <link>https://freddydev.net/guias/guia-soat-bolivia-precios-compra-verificacion</link>
       <guid isPermaLink="true">https://freddydev.net/guias/guia-soat-bolivia-precios-compra-verificacion</guid>
       <description><![CDATA[Guía completa del SOAT en Bolivia: cobertura, tabla de precios por tipo de vehículo, compra digital en UNIVida sin roseta, verificación de vigencia por placa y preguntas frecuentes.]]></description>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title><![CDATA[Antecedentes Penales (REJAP) y Policiales en Bolivia 2026: Requisitos, Costo y Paso a Paso]]></title>
+      <link>https://freddydev.net/guias/guia-antecedentes-penales-rejap-policiales-bolivia</link>
+      <guid isPermaLink="true">https://freddydev.net/guias/guia-antecedentes-penales-rejap-policiales-bolivia</guid>
+      <description><![CDATA[Guía completa de los antecedentes penales (REJAP) y antecedentes policiales (REAP/FELCC) en Bolivia 2026: diferencias, requisitos, costos, vigencia, dónde tramitarlos en cada departamento, errores comunes y qué hacer si aparece un registro.]]></description>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title><![CDATA[Certificados SERECÍ en Bolivia 2026: Nacimiento en línea (Bs 17) y Soltería — Requisitos, Costo y Paso a Paso]]></title>
+      <link>https://freddydev.net/guias/guia-certificados-sereci-nacimiento-solteria-bolivia</link>
+      <guid isPermaLink="true">https://freddydev.net/guias/guia-certificados-sereci-nacimiento-solteria-bolivia</guid>
+      <description><![CDATA[Guía completa de los certificados del SERECÍ en Bolivia 2026: certificado de nacimiento en línea por Bs 17 desde el portal del SEGIP con PDF verificable, y certificado de soltería (libertad de estado civil) con declaración jurada. Requisitos, costos, vigencia, errores comunes y qué hacer si tu registro no aparece.]]></description>
       <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
@@ -99,13 +113,6 @@
       <link>https://freddydev.net/guias/guia-duplicado-cedula-identidad-bolivia-2026</link>
       <guid isPermaLink="true">https://freddydev.net/guias/guia-duplicado-cedula-identidad-bolivia-2026</guid>
       <description><![CDATA[¿Perdiste o te robaron la cédula? Tramita el duplicado en SEGIP Bolivia 2026: documentos a llevar, costo (Bs 17 único), tiempo de entrega y oficina en La Paz.]]></description>
-      <pubDate>Sun, 22 Nov 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title><![CDATA[Certificado de soltería en Bolivia 2026: requisitos y costo]]></title>
-      <link>https://freddydev.net/guias/guia-certificado-solteria-bolivia-2026</link>
-      <guid isPermaLink="true">https://freddydev.net/guias/guia-certificado-solteria-bolivia-2026</guid>
-      <description><![CDATA[Qué es, para qué sirve y cómo sacar el certificado de soltería o libertad de estado civil en SERECÍ 2026: requisitos, costo, vigencia y paso a paso.]]></description>
       <pubDate>Sun, 22 Nov 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
@@ -319,27 +326,6 @@
       <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
-      <title><![CDATA[J-cut y L-cut: la técnica de sonido que hace que tus cortes fluyan sin que nadie sepa por qué]]></title>
-      <link>https://freddydev.net/blog/j-cut-l-cut-sonido-cruza-corte</link>
-      <guid isPermaLink="true">https://freddydev.net/blog/j-cut-l-cut-sonido-cruza-corte</guid>
-      <description><![CDATA[Cuando el audio no corta exactamente donde corta la imagen, la edición respira. Los J-cut y L-cut son la técnica de continuidad sonora que usa todo editor profesional: el sonido entra antes del corte o se extiende después de él. Aquí va el mapa completo, con casos de uso y errores comunes.]]></description>
-      <pubDate>Sat, 14 Nov 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title><![CDATA[Keyframes y easing: por qué tus animaciones se ven robóticas y cómo arreglarlo con las curvas]]></title>
-      <link>https://freddydev.net/blog/keyframes-easing-animacion-curvas-video</link>
-      <guid isPermaLink="true">https://freddydev.net/blog/keyframes-easing-animacion-curvas-video</guid>
-      <description><![CDATA[Un movimiento lineal entre dos keyframes delata al editor amateur en medio segundo. El easing —la aceleración y desaceleración de cada propiedad— es lo que separa el movimiento natural del robótico. Esta guía desarma el graph editor: curvas de posición, escala y opacidad, y cuándo exagerarlas.]]></description>
-      <pubDate>Sat, 14 Nov 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title><![CDATA[Speed ramping y cámara lenta: cómo cambiar la velocidad de un plano sin que se vea barato]]></title>
-      <link>https://freddydev.net/blog/speed-ramping-slow-motion-interpolacion-frames</link>
-      <guid isPermaLink="true">https://freddydev.net/blog/speed-ramping-slow-motion-interpolacion-frames</guid>
-      <description><![CDATA[El cambio de velocidad es una de las técnicas más efectivas y más mal ejecutadas del montaje: un slow motion con frames duplicados tiembla, un ramp brusco corta la respiración. Esta guía explica los métodos de interpolación (optical flow, frame blending), cómo construir el ramp con el speed graph y cuándo la cámara lenta es narrativa y cuándo es disfraz.]]></description>
-      <pubDate>Sat, 14 Nov 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
       <title><![CDATA[Organiza el proyecto antes de cortar: estructura de carpetas, proxies y la regla 3-2-1 que salva entregas]]></title>
       <link>https://freddydev.net/blog/organizacion-proyecto-video-proxies-backup-321</link>
       <guid isPermaLink="true">https://freddydev.net/blog/organizacion-proyecto-video-proxies-backup-321</guid>
@@ -359,34 +345,6 @@
       <guid isPermaLink="true">https://freddydev.net/blog/exportacion-codecs-bitrate-entrega-plataformas</guid>
       <description><![CDATA[Toda la edición, el color y el audio se comprimen en un último clic, y ese clic decide si el trabajo llega como se construyó. Esta guía ordena la exportación: H.264 vs H.265, bitrate por plataforma (12 Mb/s para YouTube 1080p, 8 para Instagram, 50-100 para máster), VBR de dos pasadas, audio AAC a -14 LUFS y la checklist final anti-sorpresa.]]></description>
       <pubDate>Sat, 14 Nov 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title><![CDATA[El corte como decisión narrativa: cómo controlar el ritmo de tu edición sin reloj]]></title>
-      <link>https://freddydev.net/blog/corte-ritmo-video-tecnica-narrativa</link>
-      <guid isPermaLink="true">https://freddydev.net/blog/corte-ritmo-video-tecnica-narrativa</guid>
-      <description><![CDATA[El corte no es un empalme técnico: es la unidad mínima de significado del montaje. Esta guía reparte el tiempo de los planos en función de la emoción —acción, diálogo, contemplación— y te da criterios concretos para decidir cuándo cortar y cuándo resistirte.]]></description>
-      <pubDate>Fri, 13 Nov 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title><![CDATA[El eje de acción y los 180 grados: la regla de continuidad que tu espectador siente pero no ve]]></title>
-      <link>https://freddydev.net/blog/montaje-continuo-eje-accion-180-grados</link>
-      <guid isPermaLink="true">https://freddydev.net/blog/montaje-continuo-eje-accion-180-grados</guid>
-      <description><![CDATA[Cruzar el eje de acción es el error invisible más caro del montaje: los personajes cambian de lado en pantalla y el espectador pierde el mapa espacial. Esta guía explica la regla de los 180 grados, cuándo conviene cruzar el eje de forma deliberada y cómo salvar tomas que ya lo cruzaron.]]></description>
-      <pubDate>Fri, 13 Nov 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title><![CDATA[Del balance de blancos al look: el orden correcto de la cadena de color que casi todos editan al revés]]></title>
-      <link>https://freddydev.net/blog/color-gradacion-scopes-luts-orden</link>
-      <guid isPermaLink="true">https://freddydev.net/blog/color-gradacion-scopes-luts-orden</guid>
-      <description><![CDATA[Aplicar un LUT antes de corregir es el error número uno del color en video. Esta guía ordena la cadena —balance de blancos, exposición, LUT técnico, look creativo— y explica por qué los scopes (waveform y vectorscope) son más confiables que tus ojos, que se adaptan a todo en 90 segundos.]]></description>
-      <pubDate>Fri, 13 Nov 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title><![CDATA[La mitad invisible: EQ, compresión y loudness para que tu video suene profesional en cualquier dispositivo]]></title>
-      <link>https://freddydev.net/blog/audio-mezcla-eq-compresion-loudness-video</link>
-      <guid isPermaLink="true">https://freddydev.net/blog/audio-mezcla-eq-compresion-loudness-video</guid>
-      <description><![CDATA[El espectador perdona una imagen borrosa pero abandona un audio ininteligible. Esta guía recorre la mezcla mínima profesional —EQ del diálogo, compresión, ducking de música y objetivos de loudness (-14 LUFS web, -23 LUFS broadcast)— y los errores que arruinan el sonido en los parlantes del celular.]]></description>
-      <pubDate>Fri, 13 Nov 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
       <title><![CDATA[Seguridad con MCP: inyección de prompts, permisos mínimos y el arte de no dar tu NAS al asistente]]></title>
@@ -981,27 +939,6 @@
       <link>https://freddydev.net/guias/guia-nit-sin-bolivia-2026</link>
       <guid isPermaLink="true">https://freddydev.net/guias/guia-nit-sin-bolivia-2026</guid>
       <description><![CDATA[Guía completa para obtener tu Número de Identificación Tributaria (NIT) en Bolivia. Requisitos para personas naturales y jurídicas, costo gratuito, paso a paso del trámite en el SIN, cómo obtener tu certificado electrónico y cómo inscribirte en el régimen simplificado.]]></description>
-      <pubDate>Fri, 24 Jul 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title><![CDATA[Cómo sacar el Certificado de Nacimiento en línea Bolivia 2026 — SEGIP Digital]]></title>
-      <link>https://freddydev.net/guias/guia-certificado-nacimiento-online-bolivia-2026</link>
-      <guid isPermaLink="true">https://freddydev.net/guias/guia-certificado-nacimiento-online-bolivia-2026</guid>
-      <description><![CDATA[Guía completa para obtener tu certificado de nacimiento en línea desde la página del SEGIP. Costo, requisitos, paso a paso para descargar el PDF, cómo pagar con Tigo Money o Banco Unión, y qué hacer si tu registro no aparece en el sistema.]]></description>
-      <pubDate>Fri, 24 Jul 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title><![CDATA[Cómo sacar el Certificado de Antecedentes Policiales (REAP) en Bolivia 2026]]></title>
-      <link>https://freddydev.net/guias/guia-antecedentes-policiales-reap-bolivia-2026</link>
-      <guid isPermaLink="true">https://freddydev.net/guias/guia-antecedentes-policiales-reap-bolivia-2026</guid>
-      <description><![CDATA[Guía completa para obtener el Registro de Antecedentes Policiales (REAP) en Bolivia. Requisitos, costo aproximado, paso a paso presencial y en línea, vigencia del certificado y para qué trámites se requiere.]]></description>
-      <pubDate>Fri, 24 Jul 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title><![CDATA[Cómo sacar el Certificado de Antecedentes Penales en Bolivia 2026]]></title>
-      <link>https://freddydev.net/guias/guia-antecedentes-penales-bolivia-2026</link>
-      <guid isPermaLink="true">https://freddydev.net/guias/guia-antecedentes-penales-bolivia-2026</guid>
-      <description><![CDATA[Guía completa para obtener el Certificado de Antecedentes Penales en Bolivia. Emitido por el Tribunal Departamental de Justicia, requisitos, costo, paso a paso presencial, vigencia del documento y para qué trámites se requiere.]]></description>
       <pubDate>Fri, 24 Jul 2026 00:00:00 GMT</pubDate>
     </item>
     <item>

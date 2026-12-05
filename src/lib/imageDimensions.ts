@@ -17,6 +17,14 @@ export const IMAGE_DIMENSIONS: Record<string, { width: number; height: number }>
     "width": 1200,
     "height": 630
   },
+  "/images/portadas/GUIA_ANTECEDENTES_PENALES_BOLIVIA_2026.WEBP": {
+    "width": 1200,
+    "height": 630
+  },
+  "/images/portadas/GUIA_CERTIFICADO_NACIMIENTO_ONLINE_BOLIVIA_2026.WEBP": {
+    "width": 1200,
+    "height": 630
+  },
   "/images/blog/2026-11/gaming/BLACK_FRIDAY_GAMING_2026.WEBP": {
     "width": 1200,
     "height": 630
@@ -50,10 +58,6 @@ export const IMAGE_DIMENSIONS: Record<string, { width: number; height: number }>
     "height": 630
   },
   "/images/portadas/GUIA_DUPLICADO_CEDULA_IDENTIDAD_BOLIVIA_2026.WEBP": {
-    "width": 1200,
-    "height": 630
-  },
-  "/images/portadas/GUIA_CERTIFICADO_SOLTERIA_BOLIVIA_2026.WEBP": {
     "width": 1200,
     "height": 630
   },
@@ -177,27 +181,7 @@ export const IMAGE_DIMENSIONS: Record<string, { width: number; height: number }>
     "width": 1200,
     "height": 630
   },
-  "/images/blog/2026-11/edicion/j-cut-l-cut-sonido-cruza-corte.jpg": {
-    "width": 1600,
-    "height": 900
-  },
-  "/images/blog/2026-11/edicion/speed-ramping-slow-motion-interpolacion.jpg": {
-    "width": 1600,
-    "height": 900
-  },
   "/images/blog/2026-11/edicion/organizacion-proyecto-proxies-backup-321.jpg": {
-    "width": 1600,
-    "height": 900
-  },
-  "/images/blog/2026-11/edicion/tecnicas-corte-ritmo.jpg": {
-    "width": 1600,
-    "height": 900
-  },
-  "/images/blog/2026-11/edicion/montaje-continuo-eje-accion-180.jpg": {
-    "width": 1600,
-    "height": 900
-  },
-  "/images/blog/2026-11/edicion/color-gradacion-scopes-luts.jpg": {
     "width": 1600,
     "height": 900
   },
@@ -374,18 +358,6 @@ export const IMAGE_DIMENSIONS: Record<string, { width: number; height: number }>
     "height": 630
   },
   "/images/portadas/GUIA_NIT_SIN_BOLIVIA_2026.WEBP": {
-    "width": 1200,
-    "height": 630
-  },
-  "/images/portadas/GUIA_CERTIFICADO_NACIMIENTO_ONLINE_BOLIVIA_2026.WEBP": {
-    "width": 1200,
-    "height": 630
-  },
-  "/images/portadas/GUIA_ANTECEDENTES_POLICIALES_REAP_BOLIVIA_2026.WEBP": {
-    "width": 1200,
-    "height": 630
-  },
-  "/images/portadas/GUIA_ANTECEDENTES_PENALES_BOLIVIA_2026.WEBP": {
     "width": 1200,
     "height": 630
   },
@@ -936,6 +908,26 @@ export const IMAGE_DIMENSIONS: Record<string, { width: number; height: number }>
   "/images/blog/20190302_203628.webp": {
     "width": 1920,
     "height": 1440
+  },
+  "/images/blog/2026-11/edicion/color-gradacion-scopes-luts.jpg": {
+    "width": 1600,
+    "height": 900
+  },
+  "/images/blog/2026-11/edicion/j-cut-l-cut-sonido-cruza-corte.jpg": {
+    "width": 1600,
+    "height": 900
+  },
+  "/images/blog/2026-11/edicion/montaje-continuo-eje-accion-180.jpg": {
+    "width": 1600,
+    "height": 900
+  },
+  "/images/blog/2026-11/edicion/speed-ramping-slow-motion-interpolacion.jpg": {
+    "width": 1600,
+    "height": 900
+  },
+  "/images/blog/2026-11/edicion/tecnicas-corte-ritmo.jpg": {
+    "width": 1600,
+    "height": 900
   },
   "/images/blog/24072012043.jpg": {
     "width": 1600,
@@ -2578,6 +2570,14 @@ export const IMAGE_DIMENSIONS: Record<string, { width: number; height: number }>
     "height": 60
   },
   "/images/OG/OG_GUIAS.jpg": {
+    "width": 1200,
+    "height": 630
+  },
+  "/images/portadas/GUIA_ANTECEDENTES_POLICIALES_REAP_BOLIVIA_2026.WEBP": {
+    "width": 1200,
+    "height": 630
+  },
+  "/images/portadas/GUIA_CERTIFICADO_SOLTERIA_BOLIVIA_2026.WEBP": {
     "width": 1200,
     "height": 630
   },
