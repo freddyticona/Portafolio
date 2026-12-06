@@ -84,6 +84,8 @@ const VALID_PAGES: PageId[] = [
 function pageFromPath(pathname: string): PageId {
   const parts = pathname.split('/').filter(Boolean);
   const pageStr = parts[0] || 'inicio';
+  // /cookies es un alias de la política legal que ya cubre cookies y privacidad.
+  if (pageStr === 'cookies') return 'privacidad';
   return VALID_PAGES.includes(pageStr as PageId) ? (pageStr as PageId) : 'inicio';
 }
 
@@ -557,7 +559,7 @@ export default function App() {
       <SpeedInsights />
 
       {/* Cookie Consent Banner (GDPR + Ley 164) */}
-      <CookieConsent lang={lang} onOpenPrivacy={() => setShowPrivacy(true)} />
+      <CookieConsent lang={lang} />
 
       {/* Privacy & Cookies Policy Modal */}
       {showPrivacy && (
