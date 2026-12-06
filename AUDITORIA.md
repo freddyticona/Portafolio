@@ -400,6 +400,39 @@ Se corrigieron los tres artículos (ids 1528, 1529 y 1530) con redacción neutra
 
 La franja «Certificado por» del hero usaba un `flex` de una sola línea y en 390 px desbordaba: 415 px de contenido dentro de 350 px, con la etiqueta empezando en x = -49 y el último logo terminando en x = 431. Se cambió a `flex-col` en móvil, con la etiqueta centrada en su propia línea y los cuatro logos en un contenedor `flex-wrap` con anchos máximos. Verificado en 390 px (`scrollWidth = clientWidth = 350`, todos los logos dentro del contenedor) y en 320 px (los logos pasan a dos filas sin desbordamiento). `tsc --noEmit` 0 errores y build correcto.
 
+## Secretos en historial — 2026-12-06
+
+Auditoría del historial completo de git (`git log -p --all` + patrones de claves conocidas). Solo `.env.example` estuvo trackeado alguna vez, siempre con placeholders; `.gitignore` cubre `.env*` y excluye `.env.example`.
+
+### Hallazgo 1 — Web3Forms Access Key `…4590`
+
+- **Archivos que la contuvieron**: `src/config.ts`, `CLAUDE_CONTEXT.md`, `CONTEXTO_PROYECTO.md`.
+- **Introducida**: `416c555` (2026-07-20) · **retirada del código**: `f155b1a` (2026-07-23) · **retirada de docs**: `692ffed` (2026-07-24).
+- **Estado actual**: no aparece en `HEAD` ni en `dist/`; permanece en el historial.
+- **Decisión: RIESGO ACEPTADO.**
+
+> **Nota técnica**: La Access Key de Web3Forms no es un secreto de seguridad. Su función es enrutar correos al destinatario. Está diseñada para ser pública. El riesgo real es solo spam, mitigado por los filtros de Web3Forms. Se decide no rotar para evitar romper el flujo de despliegue actual.
+
+- **Fecha de decisión**: 2026-12-06 · **Responsable**: Freddy Ticona.
+
+### Hallazgo 2 — Google Maps key de terceros (OEP) `…-PA0`
+
+- **Archivo**: `assets/fuentes-oficiales/matrimonio/OEP_SERVICIOS_REGISTRO_CIVIL_2026-11-25.html` (copia archivada del sitio del OEP; la clave es de terceros, no del proyecto).
+- **Introducida**: `0aff86b` (2026-11-25) · **redactada**: `2f57185` (2026-11-25).
+- **Estado actual**: no aparece en `HEAD`. No requiere rotación por parte del proyecto.
+
+### Falsos positivos descartados
+
+Coincidencias `AIza…` dentro de base64 de imágenes (`report8m.json` histórico, `public/lqip.json`), el color hex `#1B2027` y nombres de archivo con «2027». Sin hallazgos para AWS, Stripe, GitHub, Slack, SendGrid, npm, GitLab, claves privadas, `service_account`, Sentry DSN real, Vercel Blob token ni Firebase hardcodeado.
+
+## Deuda de dependencias — 2026-12-06
+
+`npm audit --audit-level=high` reporta **42 vulnerabilidades**: **4 críticas**, **28 altas** y **10 moderadas**. Es deuda preexistente; no se actualizó ninguna dependencia en esta auditoría.
+
+Críticas: `cross-spawn`, `jspdf`, `proxy-addr`, `websocket-driver`. Altas destacadas: `@vercel/blob`/`@vercel/oidc`, `firebase`/`@grpc/grpc-js`, `puppeteer`/`chromium-bidi`, `brace-expansion`, `dompurify`, `js-yaml`, `minimatch`, `path-to-regexp`, `tar`, `undici`, `ws`, `zod`.
+
+**Plan sugerido (no ejecutado)**: abrir una rama `chore/deps-update` en una tarea separada. Actualizar primero las 4 críticas y correr `npm test` + e2e (`npx playwright test smoke.spec.ts accessibility.spec.ts`) antes de continuar; después las altas, en lotes pequeños. Evitar saltos de versión mayor en React, Vite y Tailwind sin decisión explícita.
+
 ## Plan de ataque
 
 1. **Prioridad 0** (señaladas por el usuario): licencia tipo P, duplicado de cédula, SOAT 2026, apostilla.
