@@ -32,13 +32,20 @@ const siteConfig = {
 
 const blogPosts = extractArticles();
 
+/**
+ * Ruta primaria de cada artículo. La sección /noticias fue retirada del sitio
+ * (sus URLs redirigen 301 a /blog), así que solo existen blog y guías.
+ */
 function primaryPage(article) {
   if (article.categoryEs === 'Guías y Trámites') return 'guias';
-  if (article.source) return 'noticias';
   return 'blog';
 }
 
-const rssItems = blogPosts.map(post => {
+// Salvaguarda: nunca emitir una URL bajo una sección retirada.
+const RETIRED_SECTIONS = new Set(['noticias']);
+const isRetired = (route) => RETIRED_SECTIONS.has(route);
+
+const rssItems = blogPosts.filter(post => !isRetired(primaryPage(post))).map(post => {
   const link = `${siteConfig.url}/${primaryPage(post)}/${post.slug}`;
   const guid = link;
   const safeTitle = escapeXml(post.titleEs);

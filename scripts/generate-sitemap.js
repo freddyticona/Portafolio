@@ -49,10 +49,16 @@ const articles = extractArticles();
 const SITE_MAX_DATE = articles.filter(a => /^\d{4}-\d{2}-\d{2}$/.test(a.date))
   .map(a => a.date).sort().reverse()[0] || TODAY;
 
+/**
+ * Ruta primaria de cada artículo. La sección /noticias fue retirada del sitio
+ * y no debe reaparecer en el sitemap (sus URLs redirigen 301 a /blog).
+ */
 function primaryPage(article) {
   if (article.categoryEs === 'Guías y Trámites') return 'guias';
   return 'blog';
 }
+
+const RETIRED_SECTIONS = new Set(['noticias']);
 
 let xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
@@ -77,6 +83,7 @@ xml += `\n  <!-- Artículos (cada uno en su ruta primaria) -->\n`;
 
 for (const article of articles) {
   const route = primaryPage(article);
+  if (RETIRED_SECTIONS.has(route)) continue;
   const priority = route === 'guias' ? '0.7' : '0.6';
   const articleDate = (article.date && /^\d{4}-\d{2}-\d{2}$/.test(article.date)) ? article.date : TODAY;
   xml += `  <url>
