@@ -93,7 +93,7 @@ export default defineConfig(() => {
     },
     reportCompressedSize: true,
     test: {
-      exclude: ['e2e/**', 'node_modules/**'],
+      exclude: ['**/.opencode/**', '**/e2e/**', '**/node_modules/**'],
     },
   };
 });
