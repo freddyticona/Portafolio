@@ -343,8 +343,8 @@ const pages = {
   },
   'eclipse-2026': {
     title: 'Eclipse Solar 2026 | Especial y Galería',
-    desc: 'Especial del eclipse solar total del 12 de agosto de 2026: noticias por país, fotos, trayectoria y horarios. Sigue la cobertura completa ahora.',
-    ogTitle: 'Especial Eclipse Solar Total 2026 | 10 Noticias y Galería',
+    desc: 'Especial del eclipse solar total del 12 de agosto de 2026: crónicas por país, fotos, trayectoria y horarios. Sigue la cobertura completa ahora.',
+    ogTitle: 'Especial Eclipse Solar Total 2026 | 10 Crónicas y Galería',
     path: '/eclipse-2026'
   },
 
@@ -383,7 +383,7 @@ const pages = {
   },
 };
 
-// Artículos del blog y noticias — extraídos dinámicamente de src/data/blogPosts.ts
+// Artículos del blog y guías — extraídos dinámicamente de src/data/blogPosts.ts
 const _rawArticles = extractArticles();
 const articles = _rawArticles.map(a => ({
   id: a.id || '',
@@ -395,8 +395,6 @@ const articles = _rawArticles.map(a => ({
   publishedAt: a.publishedAt || '',
   dateModified: a.dateModified || '',
   imageUrl: a.imageUrl || '',
-  source: a.source || '',
-  sourceUrl: a.sourceUrl || '',
   imageCaption: a.imageCaption || '',
   categoryEs: a.categoryEs || '',
 }));
@@ -465,13 +463,11 @@ const indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf-8')
   .replace(/<div id="root"><\/div>/, '<div id="root"></div>')
   .replace(/<div id="root">[\s\S]*?<\/div>(\s*)(?=<script|<\/body>)/, '<div id="root"></div>$1');
 
-// Identidad editorial de la sección de noticias (debe coincidir con
-// src/lib/structuredData.ts para que el HTML estático que lee Googlebot
-// sea idéntico al schema inyectado en cliente).
-const NEWS_PUBLICATION_NAME = 'FreddyDev Noticias';
-const NEWS_ORGANIZATION_LOGO = 'https://freddydev.net/images/news-logo.png';
-const NEWS_LOGO_WIDTH = 600;
-const NEWS_LOGO_HEIGHT = 60;
+// Identidad del publisher del sitio para el JSON-LD de los artículos.
+const PUBLISHER_NAME = 'Freddy Ticona - Servicios Audiovisuales';
+const PUBLISHER_LOGO = `${SITE}/icon-512.png`;
+const PUBLISHER_LOGO_WIDTH = 512;
+const PUBLISHER_LOGO_HEIGHT = 512;
 
 // Mapa de dimensiones reales de las imágenes (públicas, generadas por
 // generate-image-dimensions.mjs antes del build).
@@ -890,7 +886,7 @@ for (const article of articles) {
   let html = cleanIndexHtml;
   const articleUrl = `${SITE}/${route}/${article.slug}`;
   const imgUrl = article.imageUrl ? (article.imageUrl.startsWith('http') ? article.imageUrl : `${SITE}${article.imageUrl}`) : 'https://freddydev.net/og-image.jpg';
-  const articleType = route === 'guias' ? 'TechArticle' : route === 'blog' ? 'BlogPosting' : 'NewsArticle';
+  const articleType = route === 'guias' ? 'TechArticle' : 'BlogPosting';
   const articleTitle = fitTitle(`${article.title} | Freddy Ticona`);
   const articleDesc = fitDescription(article.desc);
   html = html.replace(/<title>.*?<\/title>/, `<title>${articleTitle}</title>`);
@@ -905,15 +901,14 @@ for (const article of articles) {
   html = html.replace(/<meta name="twitter:url" content=".*?"/, `<meta name="twitter:url" content="${articleUrl}"`);
   html = html.replace(/<meta name="twitter:image" content=".*?"/, `<meta name="twitter:image" content="${imgUrl}"`);
   html = html.replace(/<link rel="canonical" href=".*?"/, `<link rel="canonical" href="${articleUrl}"`);
-  // Identidad: la sección de noticias no debe heredar la marca del portafolio
-  // (auditoría SEO). og:site_name refleja la sección según la ruta primaria.
-  const siteName = route === 'noticias' ? 'FreddyDev - Noticias' : 'Freddy Ticona Guzmán';
+  // Identidad: todas las páginas de artículo conservan la marca del sitio.
+  const siteName = 'Freddy Ticona Guzmán';
   html = html.replace(/<meta property="og:site_name" content=".*?"/, `<meta property="og:site_name" content="${siteName}"`);
   // og:image:alt descriptivo del artículo (evita heredar "Camarógrafo Profesional")
   const imgAlt = escapeAttr(article.imageCaption || article.title);
   html = html.replace(/<meta property="og:image:alt" content=".*?"/, `<meta property="og:image:alt" content="${imgAlt}"`);
-  // meta keywords derivados del artículo (evita keywords del portafolio en noticias)
-  const keywords = [article.categoryEs, article.source, article.title.split(/\s+/).slice(0, 6).join(' ')].filter(Boolean).join(', ');
+  // meta keywords derivados del artículo (evita heredar las del portafolio)
+  const keywords = [article.categoryEs, article.title.split(/\s+/).slice(0, 6).join(' ')].filter(Boolean).join(', ');
   html = html.replace(/<meta name="keywords" content=".*?"/, `<meta name="keywords" content="${escapeAttr(keywords)}"`);
   // Twitter image alt para consistencia con og:image:alt
   html = html.replace(/<meta name="twitter:image:alt" content=".*?"/, `<meta name="twitter:image:alt" content="${imgAlt}"`);
@@ -946,23 +941,12 @@ for (const article of articles) {
       jobTitle: 'Camarógrafo y Realizador Audiovisual',
       url: SITE,
     },
-    publisher:
-      route === 'noticias'
-        ? {
-            '@type': 'NewsMediaOrganization',
-            '@id': `${SITE}/#news-organization`,
-            name: NEWS_PUBLICATION_NAME,
-            url: `${SITE}/noticias`,
-            description: 'Redacción de noticias de FreddyDev especializada en actualidad boliviana, cobertura internacional y análisis de medios. Contenido verificado, con atribución transparente de fuentes.',
-            logo: { '@type': 'ImageObject', url: NEWS_ORGANIZATION_LOGO, width: NEWS_LOGO_WIDTH, height: NEWS_LOGO_HEIGHT },
-          }
-        : {
-            '@type': 'Organization',
-            name: 'Freddy Ticona - Servicios Audiovisuales',
-            logo: { '@type': 'ImageObject', url: NEWS_ORGANIZATION_LOGO, width: NEWS_LOGO_WIDTH, height: NEWS_LOGO_HEIGHT },
-          },
+    publisher: {
+      '@type': 'Organization',
+      name: PUBLISHER_NAME,
+      logo: { '@type': 'ImageObject', url: PUBLISHER_LOGO, width: PUBLISHER_LOGO_WIDTH, height: PUBLISHER_LOGO_HEIGHT },
+    },
     ...(article.categoryEs ? { articleSection: article.categoryEs } : {}),
-    ...(route === 'noticias' ? { dateline: 'La Paz, Bolivia', inLanguage: 'es' } : {}),
   };
 
   // Un único bloque JSON-LD por página: las guías añaden el FAQPage al array
@@ -1000,7 +984,7 @@ for (const article of articles) {
   <div id="static-article">
     ${coverSrc ? `<figure style="margin:0 0 16px"><img src="${escapeAttr(coverSrc)}" alt="${escapeAttr(article.imageCaption || article.title)}" style="width:100%;height:auto;border-radius:8px" />${article.imageCaption ? `<figcaption style="font-size:13px;color:#9ca3af;margin-top:6px">${escapeXml(article.imageCaption)}</figcaption>` : ''}</figure>` : ''}
     <h1 style="font-size:1.9em;line-height:1.25;margin:0 0 8px">${escapeXml(article.title)}</h1>
-    <p style="font-size:0.95em;color:#9ca3af;margin:0 0 12px">${byline}${article.source ? ` · Fuente: ${escapeXml(article.source)}` : ''}</p>
+    <p style="font-size:0.95em;color:#9ca3af;margin:0 0 12px">${byline}</p>
     <p style="margin:0 0 16px"><em>${escapeXml(article.desc)}</em></p>
     ${articleBodyHtml ? `<article>${articleBodyHtml}</article>` : ''}
     ${route === 'guias' ? (() => {
