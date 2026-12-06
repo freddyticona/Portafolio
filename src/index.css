@@ -844,7 +844,7 @@ blockquote.twitter-tweet a:hover {
   border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-/* Cronología horizontal de artículos de noticias */
+/* Cronología vertical de artículos */
 .article-content .news-timeline {
   max-width: 720px;
   margin: 1.75rem auto 2.25rem;

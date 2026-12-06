@@ -489,7 +489,7 @@ export default function BlogDetail({ post, lang, t, onBack, onNavigate, allPosts
           <span>{lang === 'es' ? 'Inicio' : 'Home'}</span>
         </button>
         <ChevronRight className="w-3 h-3 text-stone-600" />
-        <span className="text-stone-400">{lang === 'es' ? (post.categoryEs || 'Noticias') : (post.categoryEn || 'News')}</span>
+        <span className="text-stone-400">{lang === 'es' ? (post.categoryEs || 'Blog') : (post.categoryEn || 'Blog')}</span>
         <ChevronRight className="w-3 h-3 text-stone-600" />
         <span className="text-gold/60 truncate max-w-[200px]">{lang === 'es' ? post.titleEs : post.titleEn}</span>
       </nav>
