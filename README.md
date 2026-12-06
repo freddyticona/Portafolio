@@ -21,7 +21,6 @@
 - **Portafolio** — 8 coberturas/documentales reales (TIPNIS, Gran Poder, Moscú, etc.)
 - **CV / Trayectoria** — Timeline profesional, 18 certificaciones
 - **Blog** — Artículos de tecnología y producción audiovisual
-- **Noticias** — 83+ artículos de medios bolivianos e internacionales
 - **Guías** — Trámites y servicios en Bolivia
 - **Galería** — Detrás de cámaras
 - **Contacto / Reservas** — Formulario + WhatsApp
@@ -30,7 +29,7 @@
 
 ```bash
 npm run dev          # Servidor local (puerto 3000)
-npm run build        # Build de producción (189 páginas estáticas)
+npm run build        # Build de producción (174 páginas estáticas)
 npm run test         # Tests unitarios (Vitest)
 npm run test:e2e     # Tests E2E (Playwright)
 npm run lint         # Typecheck (tsc --noEmit)
@@ -41,9 +40,9 @@ npm run preview      # Preview del build
 
 ```
 src/
-  components/    # UI components (57 archivos)
+  components/    # UI components (51 archivos)
   pages/         # Páginas modulares (HomePage, AboutPage, CVPage, etc.)
-  translations.ts # Datos: portfolio, blog, noticias, servicios
+  translations.ts # Datos: portfolio, blog, servicios
   lib/           # Firebase, SEO, structured data, analytics
   hooks/         # useGsapAnimations, useDarkMode, useServiceWorker
 public/
