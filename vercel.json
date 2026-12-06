@@ -26,6 +26,11 @@
       "permanent": true
     },
     {
+      "source": "/cookies",
+      "destination": "/privacidad",
+      "permanent": true
+    },
+    {
       "source": "/noticias",
       "destination": "/blog",
       "permanent": true

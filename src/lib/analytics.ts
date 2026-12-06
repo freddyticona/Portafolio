@@ -13,6 +13,115 @@
 
 export const GA_MEASUREMENT_ID = 'G-XRW2HZHB69'; // Freddy Ticona Portafolio GA4
 
+/** Clave única de consentimiento: 'granted' | 'denied'. */
+export const CONSENT_STORAGE_KEY = 'cookie-consent';
+
+export type ConsentStatus = 'granted' | 'denied';
+
+/**
+ * Consent Mode v2: todo denegado hasta que la persona acepte. Se declara
+ * antes de insertar gtag.js para que ninguna etiqueta envíe hits antes.
+ */
+const CONSENT_DENIED = {
+  analytics_storage: 'denied',
+  ad_storage: 'denied',
+  ad_user_data: 'denied',
+  ad_personalization: 'denied'
+} as const;
+
+let gaScriptLoaded = false;
+let gaConfigured = false;
+
+/** Lee la decisión guardada por el banner (o null si aún no decidió). */
+export const getStoredConsent = (): ConsentStatus | null => {
+  if (typeof window === 'undefined') return null;
+  try {
+    const value = window.localStorage.getItem(CONSENT_STORAGE_KEY);
+    return value === 'granted' || value === 'denied' ? value : null;
+  } catch {
+    return null;
+  }
+};
+
+const ensureGtag = () => {
+  if (typeof window === 'undefined') return null;
+  window.dataLayer = window.dataLayer || [];
+  if (typeof window.gtag !== 'function') {
+    window.gtag = function () {
+      window.dataLayer.push(arguments);
+    };
+  }
+  return window.gtag;
+};
+
+/**
+ * Define el estado por defecto denegado. Debe ejecutarse antes de cargar
+ * gtag.js; initGA() lo hace antes de insertar el script.
+ */
+export const initConsentMode = () => {
+  const gtag = ensureGtag();
+  if (!gtag) return;
+  gtag('consent', 'default', CONSENT_DENIED);
+};
+
+const configureGA = () => {
+  const gtag = ensureGtag();
+  if (!gtag || gaConfigured) return;
+  gaConfigured = true;
+
+  gtag('js', new Date());
+  // La navegación es SPA (pushState). Desactivamos el page_view automático
+  // de Enhanced Measurement: con él, cada vista interna se registraba con el
+  // título de la home (134 vistas de la home con 4 usuarios en el informe del
+  // 22/10 al 18/11) porque React actualiza el <title> después del pushState.
+  // En su lugar enviamos un page_view manual con el título ya correcto.
+  gtag('config', GA_MEASUREMENT_ID, {
+    send_page_view: false,
+    page_location: window.location.href,
+    page_path: window.location.pathname || '/',
+    page_title: document.title
+  });
+};
+
+const loadGAScript = () => {
+  if (gaScriptLoaded || typeof document === 'undefined') return;
+  // Mantiene GA4 apagado en desarrollo y en pruebas locales, aunque la
+  // persona acepte cookies: solo se mide en el dominio real.
+  if (import.meta.env.DEV) return;
+  if (['localhost', '127.0.0.1', '0.0.0.0'].includes(window.location.hostname)) return;
+  gaScriptLoaded = true;
+
+  const script = document.createElement('script');
+  script.async = true;
+  script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
+  document.head.appendChild(script);
+  configureGA();
+};
+
+/**
+ * Actualiza Consent Mode v2 y carga GA4 solo cuando hay consentimiento.
+ * `preferences` permite conservar la elección granular del panel de cookies.
+ */
+export const setAnalyticsConsent = (
+  granted: boolean,
+  preferences?: { analytics?: boolean; marketing?: boolean }
+) => {
+  const gtag = ensureGtag();
+  if (!gtag) return;
+
+  const analytics = preferences?.analytics ?? granted;
+  const marketing = preferences?.marketing ?? granted;
+
+  gtag('consent', 'update', {
+    analytics_storage: analytics ? 'granted' : 'denied',
+    ad_storage: marketing ? 'granted' : 'denied',
+    ad_user_data: marketing ? 'granted' : 'denied',
+    ad_personalization: marketing ? 'granted' : 'denied'
+  });
+
+  if (granted) loadGAScript();
+};
+
 /**
  * Última combinación ruta+título enviada como page_view.
  * Evita duplicados cuando una navegación cambia de sección y de artículo.
@@ -37,34 +146,19 @@ export const initGA = () => {
   }
 
   try {
-    // Cargar gtag.js
-    const script = document.createElement('script');
-    script.async = true;
-    script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
-    document.head.appendChild(script);
+    // Consent Mode v2: denegado por defecto y definido ANTES de gtag.js.
+    initConsentMode();
 
-    // Configurar gtag
-    (window as any).dataLayer = (window as any).dataLayer || [];
-    (window as any).gtag = function() {
-      (window as any).dataLayer.push(arguments);
-    };
+    // Sin consentimiento no se descarga gtag.js ni se envía ningún hit.
+    if (getStoredConsent() !== 'granted') {
+      console.log('[GA] Consent not granted - GA4 not loaded');
+      return;
+    }
 
-    (window as any).gtag('js', new Date());
-    // La navegación es SPA (pushState). Desactivamos el page_view automático
-    // de Enhanced Measurement: con él, cada vista interna se registraba con el
-    // título de la home (134 vistas de la home con 4 usuarios en el informe del
-    // 22/10 al 18/11) porque React actualiza el <title> después del pushState.
-    // En su lugar enviamos un page_view manual con el título ya correcto.
-    (window as any).gtag('config', GA_MEASUREMENT_ID, {
-      send_page_view: false,
-      page_location: window.location.href,
-      page_path: window.location.pathname || '/',
-      page_title: document.title
-    });
-
-    // La vista de página NO se envía aquí: la emite src/lib/seo.ts en el
-    // momento en que el <title> de la ruta ya es el correcto. Enviarla en
-    // este punto registraría el título por defecto del index.html.
+    // setAnalyticsConsent actualiza Consent Mode, configura GA4 y descarga
+    // gtag.js (solo la primera vez). La vista de página NO se envía aquí:
+    // la emite src/lib/seo.ts cuando el <title> de la ruta ya es correcto.
+    setAnalyticsConsent(true);
 
     console.log('[GA] Google Analytics 4 inicializado');
   } catch (error) {
@@ -81,6 +175,9 @@ export const initGA = () => {
 export const trackPageView = (path: string, title: string) => {
   if (import.meta.env.DEV) return;
   if (typeof window === 'undefined') return;
+
+  // Consent Mode: sin analíticas aceptadas no se encola ningún page_view.
+  if (getStoredConsent() !== 'granted') return;
 
   // Si gtag todavía no está listo (script en vuelo) no se marca la clave como
   // enviada: así el siguiente intento no se descarta por el dedupe.
@@ -115,9 +212,12 @@ export const trackEvent = (
     return;
   }
 
+  // Consent Mode: sin consentimiento no se envían eventos.
+  if (typeof window === 'undefined' || getStoredConsent() !== 'granted') return;
+
   // GA4 se desactiva en localhost (ver initGA): en ese caso window.gtag no
   // existe y llamarlo lanzaba "gtag is not a function" en la consola.
-  if (typeof window === 'undefined' || typeof window.gtag !== 'function') return;
+  if (typeof window.gtag !== 'function') return;
 
   try {
     window.gtag('event', eventName, parameters);

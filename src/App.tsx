@@ -25,7 +25,7 @@ import { EMPTY_FILTERS, type FilterState } from './components/PortfolioFilters';
 
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
-import { CONTACT_INFO, SERVICES_PRICING } from './config';
+import { SERVICES_PRICING } from './config';
 import { STORE_PRODUCTS } from './data/storeProducts';
 import { updateMetaTags } from './lib/seo';
 import { scrollToTop } from './lib/scroll';
@@ -80,10 +80,15 @@ const VALID_PAGES: PageId[] = [
   'eclipse-2026',    
 ];
 
+/** El botón flotante de WhatsApp solo aparece en páginas comerciales. */
+const WHATSAPP_PAGES: PageId[] = ['inicio', 'servicios', 'portafolio', 'contacto'];
+
 /** Resuelve la sección de la SPA a partir del pathname actual. */
 function pageFromPath(pathname: string): PageId {
   const parts = pathname.split('/').filter(Boolean);
   const pageStr = parts[0] || 'inicio';
+  // /cookies es un alias de la política legal que ya cubre cookies y privacidad.
+  if (pageStr === 'cookies') return 'privacidad';
   return VALID_PAGES.includes(pageStr as PageId) ? (pageStr as PageId) : 'inicio';
 }
 
@@ -537,9 +542,11 @@ export default function App() {
       <Footer handleNavToTab={handleNavToTab} lang={lang} t={t} onOpenPrivacy={() => setShowPrivacy(true)} />
 
       {/* Componentes flotantes globales */}
-      <Suspense fallback={null}>
-        <WhatsAppButton phoneNumber={CONTACT_INFO.phoneNumber} lang={lang} />
-      </Suspense>
+      {WHATSAPP_PAGES.includes(activePage) && (
+        <Suspense fallback={null}>
+          <WhatsAppButton lang={lang} />
+        </Suspense>
+      )}
       <Suspense fallback={null}>
         <Chatbot lang={lang} t={t} onNavigate={handleNavToTab} />
       </Suspense>
@@ -557,7 +564,7 @@ export default function App() {
       <SpeedInsights />
 
       {/* Cookie Consent Banner (GDPR + Ley 164) */}
-      <CookieConsent lang={lang} onOpenPrivacy={() => setShowPrivacy(true)} />
+      <CookieConsent lang={lang} />
 
       {/* Privacy & Cookies Policy Modal */}
       {showPrivacy && (
