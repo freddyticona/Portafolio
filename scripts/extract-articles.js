@@ -2,7 +2,7 @@
  * extract-articles.js
  *
  * Helper compartido por los scripts de build (generate-rss, generate-sitemap,
- * generate-pages, generate-news-sitemap) para extraer dinámicamente los
+ * generate-pages) para extraer dinámicamente los
  * artículos desde src/data/blogPosts.ts sin tener que sincronizar a mano los
  * slugs/títulos/fechas en cada script.
  *

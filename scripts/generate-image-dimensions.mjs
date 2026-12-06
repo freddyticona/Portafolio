@@ -3,7 +3,7 @@
  *
  * Genera un mapa estático `src/lib/imageDimensions.ts` con las dimensiones
  * reales (width/height) de cada imagen referenciada por los artículos, para
- * poder emitir width/height en el ImageObject del schema NewsArticle.
+ * poder emitir width/height en el ImageObject del schema de cada artículo.
  *
  * Se ejecuta antes del build y produce un módulo TS inmutable.
  */
