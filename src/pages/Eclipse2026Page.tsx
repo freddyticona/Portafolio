@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  *
  * Eclipse2026Page — Página dedicada al eclipse solar total del 12 de agosto de 2026.
- * Reúne las 10 noticias del evento con hero, galería por país, trayectoria y horarios.
+ * Reúne las 10 crónicas del evento con hero, galería por país, trayectoria y horarios.
  */
 
 import React, { useState } from 'react';
@@ -269,7 +269,7 @@ export default function Eclipse2026Page({ lang, t, blogPosts, handleArticleClick
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 space-y-16 animate-fadeIn">
 
-      {/* Botón volver a noticias */}
+      {/* Botón volver al blog */}
       {onBackToNews && (
         <button
           onClick={onBackToNews}
@@ -301,7 +301,7 @@ export default function Eclipse2026Page({ lang, t, blogPosts, handleArticleClick
           </h1>
           <p className="text-base md:text-lg text-stone-300 font-light leading-relaxed">
             {lang === 'es'
-              ? 'El 12 de agosto de 2026, la sombra de la Luna recorrió el planeta desde la Siberia rusa hasta las Baleares. Este especial reúne las 10 noticias, la galería por país, la trayectoria y los horarios del fenómeno que cruzó Groenlandia, Islandia y la península ibérica.'
+              ? 'El 12 de agosto de 2026, la sombra de la Luna recorrió el planeta desde la Siberia rusa hasta las Baleares. Este especial reúne las 10 crónicas, la galería por país, la trayectoria y los horarios del fenómeno que cruzó Groenlandia, Islandia y la península ibérica.'
               : 'On August 12, 2026, the Moon\'s shadow crossed the planet from Russian Siberia to the Balearic Islands. This special gathers the 10 stories, the country gallery, the trajectory and the times of the phenomenon that crossed Greenland, Iceland and the Iberian peninsula.'}
           </p>
           <div className="flex flex-wrap gap-3 pt-2">
@@ -327,7 +327,7 @@ export default function Eclipse2026Page({ lang, t, blogPosts, handleArticleClick
       {/* ESTADÍSTICAS RÁPIDAS */}
       <section className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {[
-          { n: '10', labelEs: 'noticias del evento', labelEn: 'stories this special' },
+          { n: '10', labelEs: 'crónicas del evento', labelEn: 'stories this special' },
           { n: '5', labelEs: 'países en la totalidad', labelEn: 'countries in totality' },
           { n: fullTimes('13'), labelEs: 'comunidades españolas', labelEn: 'Spanish regions' },
           { n: '~2\'30"', labelEs: 'máx. duración', labelEn: 'max. duration' },
@@ -476,10 +476,10 @@ export default function Eclipse2026Page({ lang, t, blogPosts, handleArticleClick
         </div>
       </section>
 
-      {/* TARJETAS DE LAS 10 NOTICIAS */}
+      {/* TARJETAS DE LAS 10 CRÓNICAS */}
       <section className="space-y-6">
         <div className="space-y-2">
-          <span className="text-gold font-mono text-xs font-bold uppercase tracking-widest">Noticias del especial / Special stories</span>
+          <span className="text-gold font-mono text-xs font-bold uppercase tracking-widest">Crónicas del especial / Special stories</span>
           <h2 className="text-2xl md:text-3xl font-extrabold text-white tracking-tight font-display">
             {lang === 'es' ? 'Las 10 notas del eclipse' : 'The 10 eclipse stories'}
           </h2>
@@ -564,7 +564,7 @@ export default function Eclipse2026Page({ lang, t, blogPosts, handleArticleClick
               onClick={onBackToNews}
               className="inline-flex items-center gap-2 border border-white/20 text-white text-xs font-bold font-mono uppercase tracking-widest px-5 py-3 rounded-sm hover:border-gold hover:text-gold transition-colors"
             >
-              {lang === 'es' ? 'Todas las noticias' : 'All the news'}
+              {lang === 'es' ? 'Todas las crónicas' : 'All the news'}
             </button>
           )}
         </div>
