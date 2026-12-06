@@ -32,6 +32,11 @@ const siteConfig = {
 
 const blogPosts = extractArticles();
 
+// Clamp defensivo: ninguna fecha publicada por el feed debe superar la de
+// generación. La comparación lexicográfica es segura para ISO YYYY-MM-DD.
+const TODAY = new Date().toISOString().slice(0, 10);
+const clampDate = (date) => (date && date > TODAY ? TODAY : date);
+
 function primaryPage(article) {
   if (article.categoryEs === 'Guías y Trámites') return 'guias';
   if (article.source) return 'noticias';
@@ -43,7 +48,7 @@ const rssItems = blogPosts.map(post => {
   const guid = link;
   const safeTitle = escapeXml(post.titleEs);
   const safeExcerpt = escapeXml(post.excerpt);
-  const pubDate = post.date ? new Date(post.date).toUTCString() : new Date().toUTCString();
+  const pubDate = post.date ? new Date(clampDate(post.date)).toUTCString() : new Date().toUTCString();
   const authorTag = siteConfig.author.email
     ? `      <author>${siteConfig.author.email} (${siteConfig.author.name})</author>`
     : '';
@@ -68,7 +73,7 @@ const rss = `<?xml version="1.0" encoding="UTF-8"?>
     <atom:link href="${siteConfig.url}/rss.xml" rel="self" type="application/rss+xml" />
     <description><![CDATA[${siteConfig.description}]]></description>
     <language>${siteConfig.language}</language>
-    <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>${siteConfig.author.email ? `
+    <lastBuildDate>${new Date(clampDate(TODAY)).toUTCString()}</lastBuildDate>${siteConfig.author.email ? `
     <managingEditor>${siteConfig.author.email} (${siteConfig.author.name})</managingEditor>
     <webMaster>${siteConfig.author.email} (${siteConfig.author.name})</webMaster>` : ''}
 ${rssItems}

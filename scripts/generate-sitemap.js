@@ -17,6 +17,10 @@ const __dirname = path.dirname(__filename);
 const SITE = 'https://freddydev.net';
 const TODAY = new Date().toISOString().slice(0, 10);
 
+// Clamp defensivo: un lastmod nunca debe superar la fecha de generación.
+// La comparación lexicográfica es segura para strings ISO YYYY-MM-DD.
+const clampDate = (date) => (date && date > TODAY ? TODAY : date);
+
 // Encontrar la fecha más reciente de artículos por sección
 function maxDate(articles, route, fallback) {
   const posts = articles.filter(a => primaryPage(a) === route);
@@ -46,8 +50,8 @@ const sections = [
 const articles = extractArticles();
 
 // Fecha más reciente del sitio para páginas sin contenido asociado
-const SITE_MAX_DATE = articles.filter(a => /^\d{4}-\d{2}-\d{2}$/.test(a.date))
-  .map(a => a.date).sort().reverse()[0] || TODAY;
+const SITE_MAX_DATE = clampDate(articles.filter(a => /^\d{4}-\d{2}-\d{2}$/.test(a.date))
+  .map(a => a.date).sort().reverse()[0]) || TODAY;
 
 function primaryPage(article) {
   if (article.categoryEs === 'Guías y Trámites') return 'guias';
@@ -65,9 +69,10 @@ for (const section of sections) {
   const loc = section.path === '' ? SITE : `${SITE}/${section.path}`;
   const sectionSlug = section.path || 'inicio';
   const sectionDate = (sectionSlug !== 'inicio') ? maxDate(articles, sectionSlug, SITE_MAX_DATE) : SITE_MAX_DATE;
+  const clampedSectionDate = clampDate(sectionDate);
   xml += `  <url>
     <loc>${loc}</loc>
-    <lastmod>${sectionDate}</lastmod>
+    <lastmod>${clampedSectionDate}</lastmod>
     <changefreq>${section.changefreq}</changefreq>
     <priority>${section.priority}</priority>
   </url>\n`;
@@ -81,7 +86,7 @@ for (const article of articles) {
   const articleDate = (article.date && /^\d{4}-\d{2}-\d{2}$/.test(article.date)) ? article.date : TODAY;
   xml += `  <url>
     <loc>${SITE}/${route}/${article.slug}</loc>
-    <lastmod>${articleDate}</lastmod>
+    <lastmod>${clampDate(articleDate)}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>${priority}</priority>
   </url>\n`;
