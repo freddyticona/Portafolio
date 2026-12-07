@@ -216,6 +216,19 @@ export default function HomePage({
             {lang === 'es' ? 'Ver todos los servicios y precios' : 'See all services and prices'}
             <ChevronRight className="w-4 h-4" />
           </button>
+          <div>
+            <button
+              onClick={() => {
+                window.history.pushState({}, '', '/servicios/turismo');
+                window.dispatchEvent(new PopStateEvent('popstate'));
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              className="inline-flex items-center gap-1 text-xs font-mono font-bold text-stone-300 hover:text-gold transition-colors cursor-pointer"
+            >
+              {lang === 'es' ? 'Turistas y creadores de contenido' : 'Tourists and content creators'}
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          </div>
         </div>
       </section>
 

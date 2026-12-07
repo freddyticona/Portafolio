@@ -16,8 +16,8 @@
       "permanent": true
     },
     {
-      "source": "/en/:path*",
-      "destination": "/:path*",
+      "source": "/en/:path((?!tourism/?$).*)",
+      "destination": "/:path",
       "permanent": true
     },
     {

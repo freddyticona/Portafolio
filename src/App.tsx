@@ -65,8 +65,9 @@ const StorePage = lazy(() => import('./pages/StorePages').then(m => ({ default: 
 const StoreProductPage = lazy(() => import('./pages/StorePages').then(m => ({ default: m.StoreProductPage })));
 const PrivacyPage = lazy(() => import('./pages/PrivacyPage'));
 const TermsPage = lazy(() => import('./pages/TermsPage'));
+const TourismServicePage = lazy(() => import('./pages/TourismServicePage'));
 
-// Componentes flotantes globales — lazy loaded
+// Componentes flotantes globales - lazy loaded
 const WhatsAppButton = lazy(() => import('./components/WhatsAppButton'));
 const Chatbot = lazy(() => import('./components/Chatbot'));
 
@@ -77,7 +78,8 @@ const Chatbot = lazy(() => import('./components/Chatbot'));
 const VALID_PAGES: PageId[] = [
   'inicio', 'sobre-mi', 'portafolio', 'cv',
   'blog', 'guias', 'galeria', 'contacto', 'reservas', 'servicios', 'tienda', 'admin', 'privacidad', 'terminos',
-  'eclipse-2026',    
+  'eclipse-2026',
+  'turismo',
 ];
 
 /** El botón flotante de WhatsApp solo aparece en páginas comerciales. */
@@ -86,6 +88,10 @@ const WHATSAPP_PAGES: PageId[] = ['inicio', 'servicios', 'portafolio', 'contacto
 /** Resuelve la sección de la SPA a partir del pathname actual. */
 function pageFromPath(pathname: string): PageId {
   const parts = pathname.split('/').filter(Boolean);
+  // /en/tourism (o /en/tourism/...)
+  if (parts[0] === 'en' && parts[1] === 'tourism') return 'turismo';
+  // /servicios/turismo
+  if (parts[0] === 'servicios' && parts[1] === 'turismo') return 'turismo';
   const pageStr = parts[0] || 'inicio';
   // /cookies es un alias de la política legal que ya cubre cookies y privacidad.
   if (pageStr === 'cookies') return 'privacidad';
@@ -104,7 +110,9 @@ function isArticlePath(pathname: string = window.location.pathname): boolean {
 
 /** El detalle de servicio pone su propio <title>, canonical y JSON-LD. */
 function isServicePath(pathname: string = window.location.pathname): boolean {
-  return /^\/servicios\/[^/]+\/?$/.test(pathname);
+  if (!/^\/servicios\/[^/]+\/?$/.test(pathname)) return false;
+  const parts = pathname.split('/').filter(Boolean);
+  return parts[1] !== 'turismo';
 }
 
 /** El detalle de producto gestiona su propio <title>, canonical y JSON-LD Product. */
@@ -171,8 +179,14 @@ export default function App() {
     typeof window !== 'undefined' ? pageFromPath(window.location.pathname) : 'inicio'
   );
   const [lang, setLang] = useState<'es' | 'en'>(() => {
-    const saved = typeof window !== 'undefined' ? localStorage.getItem('lang') : null;
-    return (saved === 'es' || saved === 'en') ? saved : 'es';
+    if (typeof window !== 'undefined') {
+      const p = window.location.pathname;
+      if (p.startsWith('/en/tourism')) return 'en';
+      if (p === '/servicios/turismo' || p.startsWith('/servicios/turismo/')) return 'es';
+      const saved = localStorage.getItem('lang');
+      return (saved === 'es' || saved === 'en') ? saved : 'es';
+    }
+    return 'es';
   });
   const [dimmed, setDimmed] = useState(false);
   const [showPrivacy, setShowPrivacy] = useState(false);
@@ -233,7 +247,27 @@ export default function App() {
   // ─── Sincronizar URL con estado en mount y popstate ───────────────────────
   useEffect(() => {
     const handlePopState = () => {
-      const parts = window.location.pathname.split('/').filter(Boolean);
+      const pathname = window.location.pathname;
+      const parts = pathname.split('/').filter(Boolean);
+
+      if (parts[0] === 'en' && parts[1] === 'tourism') {
+        setLang('en');
+        setActivePage('turismo');
+        setActiveCaseStudyId(null);
+        setActiveBlogPostId(null);
+        setActiveServiceId(null);
+        setActiveProductId(null);
+        return;
+      }
+      if (parts[0] === 'servicios' && parts[1] === 'turismo') {
+        setLang('es');
+        setActivePage('turismo');
+        setActiveCaseStudyId(null);
+        setActiveBlogPostId(null);
+        setActiveServiceId(null);
+        setActiveProductId(null);
+        return;
+      }
 
       if (parts.length === 2 && parts[0] === 'tienda' && STORE_PRODUCTS.some(p => p.slug === parts[1])) {
         setActivePage('tienda');
@@ -421,6 +455,20 @@ export default function App() {
           );
         case 'reservas':
           return <BookingPage lang={lang} t={t} />;
+        case 'turismo':
+          return (
+            <TourismServicePage
+              lang={lang}
+              onChangeLang={(nextLang) => {
+                setLang(nextLang);
+                const target = nextLang === 'en' ? '/en/tourism' : '/servicios/turismo';
+                if (window.location.pathname !== target) {
+                  window.history.pushState({}, '', target);
+                }
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+            />
+          );
         case 'servicios': {
           const activeService = activeServiceId
             ? SERVICES_PRICING.find(s => s.id === activeServiceId)

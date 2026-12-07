@@ -202,6 +202,19 @@ export default function ServiceLanding({ lang, t, onContact, onBooking }: Servic
           {st.subtitle}
         </p>
 
+        <a
+          href="/servicios/turismo"
+          onClick={(e) => {
+            e.preventDefault();
+            window.history.pushState({}, '', '/servicios/turismo');
+            window.dispatchEvent(new PopStateEvent('popstate'));
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
+          className="inline-flex items-center gap-2 px-5 py-2.5 border border-gold/40 text-gold hover:bg-gold/10 rounded-sm text-xs font-mono font-bold uppercase tracking-widest transition-colors"
+        >
+          {lang === 'es' ? 'Turistas y creadores de contenido' : 'Tourists and content creators'}
+        </a>
+
         <div className="flex items-center justify-center gap-4">
           <button
             onClick={onBooking}

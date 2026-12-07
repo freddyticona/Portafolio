@@ -356,6 +356,11 @@ const pages = {
     desc: 'Filmación Full HD, edición, documentales y reels en La Paz desde Bs. 400. Precios reales, entregas en 3 a 5 días y cotización directa por WhatsApp.',
     path: '/servicios'
   },
+  'servicios/turismo': {
+    title: 'Turistas y creadores de contenido en La Paz | Freddy Ticona',
+    desc: 'Sesiones de foto y video para turistas y creadores en La Paz: photo walks, reels y contenido con o sin dron. Escríbeme con tu fecha.',
+    path: '/servicios/turismo'
+  },
   'tienda': {
     title: 'Tienda Digital | Recursos para Creadores',
     desc: 'Compra guiones para Reels, LUTs cinematográficos y el compendio de guías de Bolivia 2026. Descarga inmediata y pago local por WhatsApp.',
@@ -839,14 +844,32 @@ for (const [key, meta] of Object.entries(pages)) {
     if (key && !['guias', 'servicios', 'blog', 'tienda'].includes(key)) {
       let genericInner = `<h1>${escapeXml(meta.title)}</h1>` +
         `<p>${escapeXml(meta.desc)}</p>`;
+      if (key === 'servicios/turismo') {
+        genericInner += `
+          <p><strong>Disponible para sesiones en La Paz. Escríbeme con tu fecha.</strong></p>
+          <h2>Paquetes (desde)</h2>
+          <ul>
+            <li><strong>Foto Paseo La Paz</strong> (principal): Bs 550. 3 horas, 40 fotos editadas, teleférico y centro.</li>
+            <li><strong>Reel de Viajero</strong>: Bs 900. Medio día, 1 reel vertical y 20 fotos.</li>
+            <li><strong>Influencer sin dron</strong>: Bs 1800. 1 día, 3 reels, 50 fotos y material en bruto.</li>
+            <li><strong>Influencer con dron</strong>: Bs 2500. Lo anterior más tomas aéreas (sujeto a DGAC, ubicación y clima).</li>
+            <li><strong>Expedición Titicaca o Uyuni</strong>: a cotizar.</li>
+          </ul>
+          <h2>Notas</h2>
+          <ul>
+            <li>Transporte, entradas y alimentación no están incluidos.</li>
+            <li>Las tomas con dron están sujetas a autorización de la DGAC, ubicación y clima.</li>
+          </ul>
+          <p><a href="https://wa.me/59162408420?text=${encodeURIComponent('Hola Freddy, visito Bolivia el ___ y me interesa el paquete ___.')}">Contactar por WhatsApp</a></p>`;
+      }
       if (key === 'contacto') {
         genericInner += `
           <h2>Contacto directo</h2>
           <ul>
             <li>WhatsApp: <a href="https://wa.me/59162408420">+591 62408420</a></li>
             <li>Email: <a href="mailto:freddyticona62@gmail.com">freddyticona62@gmail.com</a></li>
-            <li>Horario: lunes a viernes 09:00–19:00, sábados 09:00–14:00 (hora Bolivia)</li>
-            <li>Ubicación: La Paz, Bolivia — coberturas en todo el país</li>
+            <li>Horario: lunes a viernes 09:00-19:00, sábados 09:00-14:00 (hora Bolivia)</li>
+            <li>Ubicación: La Paz, Bolivia - coberturas en todo el país</li>
           </ul>`;
       }
       if (key === 'galeria') {
@@ -863,9 +886,27 @@ for (const [key, meta] of Object.entries(pages)) {
       html = injectStatic(html, genericInner);
     }
 
+  // Canonical + hreflang for tourism pages (robust, single block)
+  if (key === 'servicios/turismo') {
+    html = html.replace(/<link[^>]+rel=["']alternate["'][^>]*hreflang=["'][^"']+["'][^>]*>\s*/gi, '');
+    html = html.replace(/<link[^>]+hreflang=["'][^"']+["'][^>]*rel=["']alternate["'][^>]*>\s*/gi, '');
+    html = html.replace(/<link[^>]+rel=["']canonical["'][^>]*>\s*/gi, '');
+    const alternatesBlock = [
+      `<link rel="canonical" href="${SITE}/servicios/turismo" />`,
+      `<link rel="alternate" hreflang="es" href="${SITE}/servicios/turismo" />`,
+      `<link rel="alternate" hreflang="en" href="${SITE}/en/tourism" />`,
+      `<link rel="alternate" hreflang="x-default" href="${SITE}/servicios/turismo" />`,
+    ].join('\n    ');
+    if (html.includes('</head>')) {
+      html = html.replace('</head>', `    ${alternatesBlock}\n  </head>`);
+    } else {
+      html = html.replace(/<head([^>]*)>/i, (m) => `${m}\n    ${alternatesBlock}`);
+    }
+  }
+
   // Write the file
   if (key === '') {
-    // Root page — overwrite index.html
+    // Root page - overwrite index.html
     fs.writeFileSync(path.join(distDir, 'index.html'), html, 'utf-8');
     console.log(`✅ / → ${meta.title}`);
   } else {
@@ -1181,6 +1222,58 @@ for (const product of STORE_PRODUCTS) {
 
 // Rutas sin ficha en `pages`: /showreel (enlazada en la navegación) y /admin
 // (privada, noindex). Sin Puppeteer en CI, generate-pages debe emitirlas para
+// /en/tourism (página estática en inglés)
+{
+  const enDir = path.join(distDir, 'en', 'tourism');
+  fs.mkdirSync(enDir, { recursive: true });
+  let html = cleanIndexHtml;
+  const title = fitTitle('Tourists and content creators in La Paz | Freddy Ticona');
+  const desc = fitDescription('Photo and video sessions for tourists and creators in La Paz: photo walks, reels and content with or without drone. Message me with your date.');
+  html = html.replace(/<html lang="es"/, '<html lang="en"');
+  html = html.replace(/<title>.*?<\/title>/, `<title>${escapeXml(title)}</title>`);
+  html = html.replace(/<meta name="description" content=".*?"/, `<meta name="description" content="${escapeXml(desc)}"`);
+  html = html.replace(/<meta property="og:title" content=".*?"/, `<meta property="og:title" content="${escapeXml(title)}"`);
+  html = html.replace(/<meta property="og:description" content=".*?"/, `<meta property="og:description" content="${escapeXml(desc)}"`);
+  html = html.replace(/<meta property="og:url" content=".*?"/, `<meta property="og:url" content="${SITE}/en/tourism"`);
+  html = html.replace(/<meta name="twitter:title" content=".*?"/, `<meta name="twitter:title" content="${escapeXml(title)}"`);
+  html = html.replace(/<meta name="twitter:description" content=".*?"/, `<meta name="twitter:description" content="${escapeXml(desc)}"`);
+  // Remove existing hreflang links, then add canonical + hreflang block (single canonical, exactly 3 alternates)
+  html = html.replace(/<link[^>]+rel=["']alternate["'][^>]*hreflang=["'][^"']+["'][^>]*>\s*/gi, '');
+  html = html.replace(/<link[^>]+hreflang=["'][^"']+["'][^>]*rel=["']alternate["'][^>]*>\s*/gi, '');
+  html = html.replace(/<link[^>]+rel=["']canonical["'][^>]*>\s*/gi, '');
+  const alternatesBlock = [
+    `<link rel="canonical" href="${SITE}/en/tourism" />`,
+    `<link rel="alternate" hreflang="es" href="${SITE}/servicios/turismo" />`,
+    `<link rel="alternate" hreflang="en" href="${SITE}/en/tourism" />`,
+    `<link rel="alternate" hreflang="x-default" href="${SITE}/servicios/turismo" />`,
+  ].join('\n    ');
+  if (html.includes('</head>')) {
+    html = html.replace('</head>', `    ${alternatesBlock}\n  </head>`);
+  } else {
+    html = html.replace(/<head([^>]*)>/i, (m) => `${m}\n    ${alternatesBlock}`);
+  }
+  const inner = `<h1>${escapeXml('Tourists and content creators in La Paz')}</h1>` +
+    `<p><strong>Available for sessions in La Paz. Message me with your date.</strong></p>` +
+    `<h2>Packages (from)</h2>` +
+    `<ul>` +
+    `<li><strong>La Paz Photo Walk</strong> (featured): Bs 550. 3 hours, 40 edited photos, cable car and downtown.</li>` +
+    `<li><strong>Traveler Reel</strong>: Bs 900. Half day, 1 vertical reel and 20 photos.</li>` +
+    `<li><strong>Creator Day</strong>: Bs 1800. 1 day, 3 reels, 50 photos and raw footage/material.</li>` +
+    `<li><strong>Creator Day + Drone</strong>: Bs 2500. Above plus aerial shots (subject to DGAC authorization, location and weather).</li>` +
+    `<li><strong>Titicaca or Uyuni Expedition</strong>: quote on request.</li>` +
+    `</ul>` +
+    `<h2>Notes</h2>` +
+    `<ul>` +
+    `<li>Transport, entrance fees and meals are not included.</li>` +
+    `<li>Drone shots are subject to DGAC authorization, location and weather.</li>` +
+    `</ul>` +
+    `<p>I speak Spanish. We can chat in English by WhatsApp using a translator.</p>` +
+    `<p><a href="https://wa.me/59162408420?text=${encodeURIComponent("Hi Freddy, I'm visiting Bolivia on ___ and I'm interested in the ___ package.")}">Message on WhatsApp</a></p>`;
+  html = injectStatic(html, inner);
+  fs.writeFileSync(path.join(enDir, 'index.html'), html, 'utf-8');
+  console.log('✅ /en/tourism');
+}
+
 // que la eliminación del rewrite catch-all no las convierta en 404.
 {
   const showreelDir = path.join(distDir, 'showreel');

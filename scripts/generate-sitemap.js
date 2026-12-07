@@ -41,6 +41,8 @@ const sections = [
   { path: 'galeria', priority: '0.7', changefreq: 'monthly' },
   { path: 'eclipse-2026', priority: '0.9', changefreq: 'weekly' },
   { path: 'servicios', priority: '0.9', changefreq: 'monthly' },
+  { path: 'servicios/turismo', priority: '0.8', changefreq: 'monthly' },
+  { path: 'en/tourism', priority: '0.8', changefreq: 'monthly' },
   { path: 'reservas', priority: '0.7', changefreq: 'monthly' },
   { path: 'contacto', priority: '0.7', changefreq: 'monthly' },
   { path: 'privacidad', priority: '0.5', changefreq: 'yearly' },
