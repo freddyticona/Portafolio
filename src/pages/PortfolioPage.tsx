@@ -3,23 +3,16 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { Suspense, lazy, useState, useEffect } from 'react';
-import { Clapperboard, Palette } from 'lucide-react';
-import { PageId } from '../types';
+import React, { Suspense, lazy } from 'react';
 import { TranslationT } from '../types.translation';
 import { portfolioItems, caseStudies } from '../translations';
-import PortfolioFilters, { EMPTY_FILTERS, FilterState } from '../components/PortfolioFilters';
-import PortfolioShowcase from '../components/PortfolioShowcase';
+import PortfolioFilters, { FilterState } from '../components/PortfolioFilters';
 import { scrollToTop } from '../lib/scroll';
 
 const PortfolioGrid = lazy(() => import('../components/PortfolioGrid'));
 const CaseStudyDetail = lazy(() => import('../components/CaseStudyDetail'));
 
-type Seccion = 'audiovisual' | 'diseno';
 
-function seccionDesdeUrl(): Seccion {
-  return new URLSearchParams(window.location.search).get('seccion') === 'diseno' ? 'diseno' : 'audiovisual';
-}
 
 function LoadingFallback() {
   return (
@@ -47,32 +40,7 @@ export default function PortfolioPage({
   setPortfolioFilters,
 }: PortfolioPageProps) {
   const activeCaseStudy = activeCaseStudyId ? caseStudies[activeCaseStudyId] : null;
-  const [seccion, setSeccion] = useState<Seccion>(seccionDesdeUrl);
 
-  // Sincroniza la pestaña con el URL (?seccion=diseno) al navegar con back/forward
-  useEffect(() => {
-    const sincronizar = () => setSeccion(seccionDesdeUrl());
-    window.addEventListener('popstate', sincronizar);
-    return () => window.removeEventListener('popstate', sincronizar);
-  }, []);
-
-  const seleccionarSeccion = (siguiente: Seccion) => {
-    if (siguiente === seccion) return;
-    setSeccion(siguiente);
-    window.history.pushState(
-      null,
-      '',
-      siguiente === 'diseno' ? '/portafolio?seccion=diseno' : '/portafolio'
-    );
-    scrollToTop();
-  };
-
-  const botonTab = (activo: boolean) =>
-    `group relative flex-1 min-w-0 flex items-center gap-3 px-5 py-4 sm:px-7 sm:py-5 rounded-lg text-left transition-all duration-300 cursor-pointer border ${
-      activo
-        ? 'bg-gold text-black border-gold shadow-[0_0_30px_rgba(212,175,55,0.18)]'
-        : 'bg-white/[0.02] text-stone-400 border-white/10 hover:border-gold/50 hover:text-gold'
-    }`;
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 space-y-10 md:space-y-12 animate-fadeIn">
@@ -103,80 +71,30 @@ export default function PortfolioPage({
             </p>
           </div>
 
-          {/* Pestañas principales: visibles sin scrollear */}
-          <div role="tablist" aria-label={lang === 'es' ? 'Secciones del portafolio' : 'Portfolio sections'}
-            className="flex flex-col sm:flex-row gap-2 sm:gap-3 p-1.5 rounded-xl border border-white/10 bg-white/[0.02] shadow-2xl">
-            <button
-              id="tab-audiovisual"
-              role="tab"
-              aria-selected={seccion === 'audiovisual'}
-              aria-controls="panel-audiovisual"
-              onClick={() => seleccionarSeccion('audiovisual')}
-              className={botonTab(seccion === 'audiovisual')}
-            >
-              <Clapperboard className={`w-6 h-6 sm:w-7 sm:h-7 shrink-0 ${seccion === 'audiovisual' ? 'text-black' : 'text-gold'}`} />
-              <span className="min-w-0">
-                <span className="block text-sm sm:text-base font-extrabold font-display uppercase tracking-tight">
-                  {lang === 'es' ? 'Producción Audiovisual' : 'Audiovisual Production'}
-                </span>
-                <span className={`block text-[10px] sm:text-xs font-mono tracking-widest uppercase mt-0.5 ${seccion === 'audiovisual' ? 'text-black/70' : 'text-stone-500'}`}>
-                  {lang === 'es' ? 'Coberturas y Documentales' : 'Coverage & Documentaries'}
-                </span>
-              </span>
-            </button>
+          <div className="space-y-10 md:space-y-12">
+            <h2 className="text-xl font-bold text-white font-display tracking-tight">
+              {lang === 'es' ? 'Proyectos audiovisuales' : 'Audiovisual projects'}
+            </h2>
+            <PortfolioFilters
+              lang={lang}
+              items={portfolioItems}
+              filters={portfolioFilters}
+              onFilterChange={setPortfolioFilters}
+            />
 
-            <button
-              id="tab-diseno"
-              role="tab"
-              aria-selected={seccion === 'diseno'}
-              aria-controls="panel-diseno"
-              onClick={() => seleccionarSeccion('diseno')}
-              className={botonTab(seccion === 'diseno')}
-            >
-              <Palette className={`w-6 h-6 sm:w-7 sm:h-7 shrink-0 ${seccion === 'diseno' ? 'text-black' : 'text-gold'}`} />
-              <span className="min-w-0">
-                <span className="block text-sm sm:text-base font-extrabold font-display uppercase tracking-tight">
-                  {lang === 'es' ? 'Diseño Gráfico & Identidad' : 'Graphic Design & Identity'}
-                </span>
-                <span className={`block text-[10px] sm:text-xs font-mono tracking-widest uppercase mt-0.5 ${seccion === 'diseno' ? 'text-black/70' : 'text-stone-500'}`}>
-                  {lang === 'es' ? 'Catálogo de Diseño' : 'Design Catalog'}
-                </span>
-              </span>
-            </button>
-          </div>
-
-          <div id="panel-audiovisual" role="tabpanel" aria-labelledby="tab-audiovisual" hidden={seccion !== 'audiovisual'}>
-            {seccion === 'audiovisual' && (
-              <div className="space-y-10 md:space-y-12">
-                <h2 className="text-xl font-bold text-white font-display tracking-tight">
-                  {lang === 'es' ? 'Proyectos audiovisuales' : 'Audiovisual projects'}
-                </h2>
-                <PortfolioFilters
-                  lang={lang}
-                  items={portfolioItems}
-                  filters={portfolioFilters}
-                  onFilterChange={setPortfolioFilters}
-                />
-
-                <Suspense fallback={<LoadingFallback />}>
-                  <PortfolioGrid
-                    items={portfolioItems}
-                    lang={lang}
-                    t={t}
-                    filters={portfolioFilters}
-                    onFilterChange={setPortfolioFilters}
-                    onViewCaseStudy={(id) => {
-                      setActiveCaseStudyId(id);
-                      scrollToTop();
-                    }}
-                  />
-                </Suspense>
-              </div>
-            )}
-          </div>
-
-          <div id="panel-diseno" role="tabpanel" aria-labelledby="tab-diseno" hidden={seccion !== 'diseno'}>
-            {seccion === 'diseno' && <PortfolioShowcase />}
+            <Suspense fallback={<LoadingFallback />}>
+              <PortfolioGrid
+                items={portfolioItems}
+                lang={lang}
+                t={t}
+                filters={portfolioFilters}
+                onFilterChange={setPortfolioFilters}
+                onViewCaseStudy={(id) => {
+                  setActiveCaseStudyId(id);
+                  scrollToTop();
+                }}
+              />
+            </Suspense>
           </div>
         </>
       )}
