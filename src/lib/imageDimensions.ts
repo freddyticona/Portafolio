@@ -2509,13 +2509,13 @@ export const IMAGE_DIMENSIONS: Record<string, { width: number; height: number }>
     "width": 480,
     "height": 726
   },
-  "/images/tourism/gal-cdm-3-900w.webp": {
-    "width": 900,
-    "height": 1359
+  "/images/tourism/gal-cdm-3-800w.webp": {
+    "width": 800,
+    "height": 1208
   },
   "/images/tourism/gal-cdm-3-full.webp": {
-    "width": 1600,
-    "height": 2416
+    "width": 1200,
+    "height": 1812
   },
   "/images/tourism/gal-coroico-1-1200w.webp": {
     "width": 1080,

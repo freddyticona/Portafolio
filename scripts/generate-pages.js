@@ -357,7 +357,7 @@ const pages = {
     path: '/servicios'
   },
   'servicios/turismo': {
-    title: 'Turistas y creadores de contenido en La Paz | Freddy Ticona',
+    title: 'Turistas y creadores de contenido en Bolivia | Freddy Ticona',
     desc: 'Sesiones de foto y video para turistas y creadores en La Paz: photo walks, reels y contenido con o sin dron. Escríbeme con tu fecha.',
     path: '/servicios/turismo'
   },
@@ -846,7 +846,7 @@ for (const [key, meta] of Object.entries(pages)) {
         `<p>${escapeXml(meta.desc)}</p>`;
       if (key === 'servicios/turismo') {
         genericInner += `
-          <p><strong>Disponible para sesiones en La Paz. Escríbeme con tu fecha.</strong></p>
+          <p><strong>Disponible para sesiones en todo Bolivia. Escríbeme con tu fecha.</strong></p>
           <h2>Paquetes (desde)</h2>
           <ul>
             <li><strong>Foto Paseo La Paz</strong> (principal): Desde Bs 450 / US$ 38 (referencial). Precio en dólares referencial; se confirma al reservar. 3 horas, 40 fotos editadas, teleférico y centro.</li>
@@ -856,7 +856,7 @@ for (const [key, meta] of Object.entries(pages)) {
             <li><strong>Expedición Titicaca o Uyuni</strong>: a cotizar.</li>
           </ul>
           <h2>Lugares</h2>
-          <p>Los paquetes son en La Paz; otros destinos se coordinan y cotizan aparte (galería de referencia en la página).</p>
+          <p>Sesiones y fotografía en todo Bolivia; coordinamos destinos y cotización según tu viaje.</p>
           <h2>Notas</h2>
           <ul>
             <li>Transporte, entradas y alimentación no están incluidos.</li>
@@ -1229,7 +1229,7 @@ for (const product of STORE_PRODUCTS) {
   const enDir = path.join(distDir, 'en', 'tourism');
   fs.mkdirSync(enDir, { recursive: true });
   let html = cleanIndexHtml;
-  const title = fitTitle('Tourists and content creators in La Paz | Freddy Ticona');
+  const title = fitTitle('Tourists and content creators in Bolivia | Freddy Ticona');
   const desc = fitDescription('Photo and video sessions for tourists and creators in La Paz: photo walks, reels and content with or without drone. Message me with your date.');
   html = html.replace(/<html lang="es"/, '<html lang="en"');
   html = html.replace(/<title>.*?<\/title>/, `<title>${escapeXml(title)}</title>`);
@@ -1254,8 +1254,8 @@ for (const product of STORE_PRODUCTS) {
   } else {
     html = html.replace(/<head([^>]*)>/i, (m) => `${m}\n    ${alternatesBlock}`);
   }
-  const inner = `<h1>${escapeXml('Tourists and content creators in La Paz')}</h1>` +
-    `<p><strong>Available for sessions in La Paz. Message me with your date.</strong></p>` +
+  const inner = `<h1>${escapeXml('Tourists and content creators in Bolivia')}</h1>` +
+    `<p><strong>Available for sessions across Bolivia. Message me with your date.</strong></p>` +
     `<h2>Packages (from)</h2>` +
     `<ul>` +
     `<li><strong>La Paz Photo Walk</strong> (featured): From US$ 38 / Bs 450 (approximate). USD price is approximate; confirmed at booking. 3 hours, 40 edited photos, cable car and downtown.</li>` +
@@ -1265,7 +1265,7 @@ for (const product of STORE_PRODUCTS) {
     `<li><strong>Titicaca or Uyuni Expedition</strong>: quote on request.</li>` +
     `</ul>` +
     `<h2>Places</h2>` +
-    `<p>Packages are in La Paz; other destinations are arranged and quoted separately (reference gallery shown in the interactive page).</p>` +
+    `<p>Sessions and photography across Bolivia; we coordinate destinations and pricing based on your trip.</p>` +
     `<h2>Notes</h2>` +
     `<ul>` +
     `<li>Transport, entrance fees and meals are not included.</li>` +

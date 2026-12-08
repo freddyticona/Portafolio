@@ -25,7 +25,51 @@ function setMeta(attr: 'name' | 'property', key: string, value: string) {
 export default function TourismServicePage({ lang, onChangeLang }: Props) {
   const isEs = lang === 'es';
   const waNumber = CONTACT_INFO.phoneNumber.replace(/\\D/g, '');
-  const [lbImg, setLbImg] = useState<{ src: string; alt: string; cap: string } | null>(null);
+  type GalleryItem = {
+    groupId: 'lapaz' | 'valluna' | 'granpoder' | 'coroico' | 'sucre' | 'santacruz' | 'cdm' | 'tipnis';
+    thumb480: string;
+    thumbSrcSet: string;
+    full: string;
+    altEs: string;
+    altEn: string;
+    labelEs: string;
+    labelEn: string;
+  };
+  const galleryItems: GalleryItem[] = [
+    // La Paz (grouped: illimani/calle jaen/la paz originals we had earlier + new lapaz assets if any) - keep existing curated ones
+    { groupId: 'lapaz', thumb480: '/images/tourism/gal-lapaz-1.webp', thumbSrcSet: '/images/tourism/gal-lapaz-1-800w.webp 800w', full: '/images/tourism/gal-lapaz-1.webp', altEs: 'Vista de La Paz', altEn: 'View of La Paz', labelEs: 'La Paz', labelEn: 'La Paz' },
+    { groupId: 'lapaz', thumb480: '/images/tourism/paseo-calle-jaen.webp', thumbSrcSet: '/images/tourism/paseo-calle-jaen-600w.webp 600w, /images/tourism/paseo-calle-jaen-900w.webp 900w', full: '/images/tourism/paseo-calle-jaen.webp', altEs: 'Calle Jaén en La Paz', altEn: 'Calle Jaén in La Paz', labelEs: 'La Paz', labelEn: 'La Paz' },
+    { groupId: 'lapaz', thumb480: '/images/tourism/hero-illimani-panoramica.webp', thumbSrcSet: '/images/tourism/hero-illimani-panoramica-1200w.webp 1200w', full: '/images/tourism/hero-illimani-panoramica.webp', altEs: 'Illimani desde La Paz', altEn: 'Illimani from La Paz', labelEs: 'La Paz', labelEn: 'La Paz' },
+    { groupId: 'valluna', thumb480: '/images/tourism/gal-vl-2.webp', thumbSrcSet: '/images/tourism/gal-vl-2-800w.webp 800w', full: '/images/tourism/gal-vl-2.webp', altEs: 'Valle de la Luna', altEn: 'Valley of the Moon', labelEs: 'Valle de la Luna', labelEn: 'Valley of the Moon' },
+    { groupId: 'granpoder', thumb480: '/images/tourism/galeria-gran-poder.webp', thumbSrcSet: '/images/tourism/galeria-gran-poder-900w.webp 900w', full: '/images/tourism/galeria-gran-poder.webp', altEs: 'Gran Poder, La Paz', altEn: 'Gran Poder, La Paz', labelEs: 'Gran Poder', labelEn: 'Gran Poder' },
+    { groupId: 'coroico', thumb480: '/images/tourism/gal-coroico-1.webp', thumbSrcSet: '/images/tourism/gal-coroico-1-600w.webp 600w, /images/tourism/gal-coroico-1-900w.webp 900w', full: '/images/tourism/gal-coroico-1.webp', altEs: 'Paisaje en Coroico', altEn: 'Landscape in Coroico', labelEs: 'Coroico', labelEn: 'Coroico' },
+    { groupId: 'sucre', thumb480: '/images/tourism/gal-sucre-2.webp', thumbSrcSet: '/images/tourism/gal-sucre-2-800w.webp 800w', full: '/images/tourism/gal-sucre-2.webp', altEs: 'Sucre, Bolivia', altEn: 'Sucre, Bolivia', labelEs: 'Sucre', labelEn: 'Sucre' },
+    { groupId: 'santacruz', thumb480: '/images/tourism/gal-santacruz-2.webp', thumbSrcSet: '/images/tourism/gal-santacruz-2-800w.webp 800w', full: '/images/tourism/gal-santacruz-2.webp', altEs: 'Santa Cruz de la Sierra', altEn: 'Santa Cruz de la Sierra', labelEs: 'Santa Cruz', labelEn: 'Santa Cruz' },
+    // Camino de la Muerte (max 5, we have 3)
+    { groupId: 'cdm', thumb480: '/images/tourism/gal-cdm-1-480w.webp', thumbSrcSet: '/images/tourism/gal-cdm-1-480w.webp 480w, /images/tourism/gal-cdm-1-900w.webp 900w', full: '/images/tourism/gal-cdm-1-full.webp', altEs: 'Camino de la Muerte, Bolivia', altEn: 'Death Road, Bolivia', labelEs: 'Camino de la Muerte', labelEn: 'Death Road' },
+    { groupId: 'cdm', thumb480: '/images/tourism/gal-cdm-2-480w.webp', thumbSrcSet: '/images/tourism/gal-cdm-2-480w.webp 480w, /images/tourism/gal-cdm-2-900w.webp 900w', full: '/images/tourism/gal-cdm-2-full.webp', altEs: 'Camino de la Muerte, Bolivia', altEn: 'Death Road, Bolivia', labelEs: 'Camino de la Muerte', labelEn: 'Death Road' },
+    { groupId: 'cdm', thumb480: '/images/tourism/gal-cdm-3-480w.webp', thumbSrcSet: '/images/tourism/gal-cdm-3-480w.webp 480w, /images/tourism/gal-cdm-3-800w.webp 800w', full: '/images/tourism/gal-cdm-3-full.webp', altEs: 'Camino de la Muerte, Bolivia', altEn: 'Death Road, Bolivia', labelEs: 'Camino de la Muerte', labelEn: 'Death Road' },
+    // TIPNIS (6 exist, leave out one => use first 5: gal-tipnis-1..5)
+    { groupId: 'tipnis', thumb480: '/images/tourism/gal-tipnis-1-480w.webp', thumbSrcSet: '/images/tourism/gal-tipnis-1-480w.webp 480w, /images/tourism/gal-tipnis-1-900w.webp 900w', full: '/images/tourism/gal-tipnis-1-full.webp', altEs: 'TIPNIS, selva de Bolivia', altEn: 'TIPNIS rainforest, Bolivia', labelEs: 'TIPNIS, selva', labelEn: 'TIPNIS rainforest' },
+    { groupId: 'tipnis', thumb480: '/images/tourism/gal-tipnis-2-480w.webp', thumbSrcSet: '/images/tourism/gal-tipnis-2-480w.webp 480w, /images/tourism/gal-tipnis-2-900w.webp 900w', full: '/images/tourism/gal-tipnis-2-full.webp', altEs: 'TIPNIS, selva de Bolivia', altEn: 'TIPNIS rainforest, Bolivia', labelEs: 'TIPNIS, selva', labelEn: 'TIPNIS rainforest' },
+    { groupId: 'tipnis', thumb480: '/images/tourism/gal-tipnis-3-480w.webp', thumbSrcSet: '/images/tourism/gal-tipnis-3-480w.webp 480w, /images/tourism/gal-tipnis-3-900w.webp 900w', full: '/images/tourism/gal-tipnis-3-full.webp', altEs: 'TIPNIS, selva de Bolivia', altEn: 'TIPNIS rainforest, Bolivia', labelEs: 'TIPNIS, selva', labelEn: 'TIPNIS rainforest' },
+    { groupId: 'tipnis', thumb480: '/images/tourism/gal-tipnis-4-480w.webp', thumbSrcSet: '/images/tourism/gal-tipnis-4-480w.webp 480w, /images/tourism/gal-tipnis-4-900w.webp 900w', full: '/images/tourism/gal-tipnis-4-full.webp', altEs: 'TIPNIS, selva de Bolivia', altEn: 'TIPNIS rainforest, Bolivia', labelEs: 'TIPNIS, selva', labelEn: 'TIPNIS rainforest' },
+    { groupId: 'tipnis', thumb480: '/images/tourism/gal-tipnis-5-480w.webp', thumbSrcSet: '/images/tourism/gal-tipnis-5-480w.webp 480w, /images/tourism/gal-tipnis-5-900w.webp 900w', full: '/images/tourism/gal-tipnis-5-full.webp', altEs: 'TIPNIS, selva de Bolivia', altEn: 'TIPNIS rainforest, Bolivia', labelEs: 'TIPNIS, selva', labelEn: 'TIPNIS rainforest' },
+  ];
+  const groupLabels: Record<string, { es: string; en: string }> = {
+    all: { es: 'Todos', en: 'All' },
+    lapaz: { es: 'La Paz', en: 'La Paz' },
+    valluna: { es: 'Valle de la Luna', en: 'Valley of the Moon' },
+    granpoder: { es: 'Gran Poder', en: 'Gran Poder' },
+    cdm: { es: 'Camino de la Muerte', en: 'Death Road' },
+    tipnis: { es: 'TIPNIS, selva', en: 'TIPNIS rainforest' },
+    coroico: { es: 'Coroico', en: 'Coroico' },
+    sucre: { es: 'Sucre', en: 'Sucre' },
+    santacruz: { es: 'Santa Cruz', en: 'Santa Cruz' },
+  };
+  const [galFilter, setGalFilter] = useState<string>('all');
+  const [lbIndex, setLbIndex] = useState<number | null>(null);
+  const touchStartX = useRef<number | null>(null);
   const galRef = useRef<HTMLDivElement>(null);
 
   const canonicalEs = 'https://freddydev.net/servicios/turismo';
@@ -33,8 +77,8 @@ export default function TourismServicePage({ lang, onChangeLang }: Props) {
   const url = isEs ? canonicalEs : canonicalEn;
 
   useEffect(() => {
-    const title = fitTitle(isEs ? 'Turistas y creadores de contenido en La Paz | Freddy Ticona' : 'Tourists and content creators in La Paz | Freddy Ticona');
-    const desc = fitDescription(isEs ? 'Sesiones de foto y video para turistas y creadores en La Paz: photo walks, reels y contenido con o sin dron. Escríbeme con tu fecha.' : 'Photo and video sessions for tourists and creators in La Paz: photo walks, reels and content with or without drone. Message me with your date.');
+    const title = fitTitle(isEs ? 'Turistas y creadores de contenido en Bolivia | Freddy Ticona' : 'Tourists and content creators in Bolivia | Freddy Ticona');
+    const desc = fitDescription(isEs ? 'Sesiones de foto y video para turistas y creadores en Bolivia: photo walks, reels y contenido en todo el país. Escríbeme con tu fecha.' : 'Photo and video sessions for tourists and creators in Bolivia: photo walks, reels and content across the country. Message me with your date.');
     document.title = title;
     setMeta('name', 'description', desc);
     setMeta('property', 'og:title', title);
@@ -73,9 +117,31 @@ export default function TourismServicePage({ lang, onChangeLang }: Props) {
 
   const waFor = (title: string) => `${waBase}?text=${encodeURIComponent(isEs ? `Hola Freddy, visito Bolivia el ___ y me interesa el paquete ${title}.` : `Hi Freddy, I'm visiting Bolivia on ___ and I'm interested in the ${title} package.`)}`;
 
+  const filteredGallery = galFilter === 'all' ? galleryItems : galleryItems.filter(g => g.groupId === galFilter);
   const scrollGallery = (dir: number) => {
     if (!galRef.current) return;
     galRef.current.scrollBy({ left: dir * 320, behavior: 'smooth' });
+  };
+  const openLightbox = (idx: number) => setLbIndex(idx);
+  const closeLightbox = () => setLbIndex(null);
+  const lbPrev = () => setLbIndex(i => (i == null || filteredGallery.length === 0) ? i : (i - 1 + filteredGallery.length) % filteredGallery.length);
+  const lbNext = () => setLbIndex(i => (i == null || filteredGallery.length === 0) ? i : (i + 1) % filteredGallery.length);
+  useEffect(() => {
+    if (lbIndex == null) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') lbPrev();
+      if (e.key === 'ArrowRight') lbNext();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [lbIndex, filteredGallery.length]);
+  const onLbTouchStart = (e: React.TouchEvent) => { touchStartX.current = e.touches[0].clientX; };
+  const onLbTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartX.current == null) return;
+    const dx = e.changedTouches[0].clientX - touchStartX.current;
+    if (Math.abs(dx) > 50) { if (dx < 0) lbNext(); else lbPrev(); }
+    touchStartX.current = null;
   };
 
   return (
@@ -163,17 +229,17 @@ export default function TourismServicePage({ lang, onChangeLang }: Props) {
       </div>
 
       <header className="t-hero">
-        <img src="/images/tourism/hero-illimani-panoramica.webp" alt={isEs ? 'La ciudad de La Paz con el nevado Illimani' : 'La Paz city with Illimani snow peak'} loading="eager" />
+        <img src="/images/tourism/hero-illimani-panoramica.webp" alt={isEs ? 'Paisaje de Bolivia con el nevado Illimani' : 'Bolivia landscape with Illimani snow peak'} loading="eager" />
         <div className="t-wrap">
-          <h1>{isEs ? (<>{'Tu viaje a '}<span>La Paz</span>{','}<br />en fotos y video</>) : (<>{'Your trip to '}<span>La Paz</span>{','}<br />in photos and video</>)}</h1>
+          <h1>{isEs ? (<>{'Tu viaje por '}<span>Bolivia</span>{','}<br />en fotos y video</>) : (<>{'Your trip through '}<span>Bolivia</span>{','}<br />in photos and video</>)}</h1>
           <div className="t-row">
-            <p>{isEs ? 'Disponible para sesiones en La Paz. Escríbeme con tu fecha.' : 'Available for sessions in La Paz. Message me with your date.'}</p>
+            <p>{isEs ? 'Disponible para sesiones en todo Bolivia. Escríbeme con tu fecha.' : 'Available for sessions across Bolivia. Message me with your date.'}</p>
             <a className="t-btn" href="#paquetes-turismo">{isEs ? 'Ver paquetes' : 'See packages'}</a>
           </div>
         </div>
       </header>
 
-      <div className="t-tira" aria-hidden="true"><div>{isEs ? 'Illimani · Calle Jaén · Teleférico · Valle de la Luna · Gran Poder · Illimani · Calle Jaén · Teleférico · Valle de la Luna · Gran Poder · ' : 'Illimani · Calle Jaén · Cable car · Valley of the Moon · Gran Poder · Illimani · Calle Jaén · Cable car · Valley of the Moon · Gran Poder · '}</div></div>
+      <div className="t-tira" aria-hidden="true"><div>{isEs ? 'Bolivia · Illimani · Uyuni · Salar · Selva · Ciudades · Bolivia · Illimani · Uyuni · Salar · Selva · Ciudades · ' : 'Bolivia · Illimani · Uyuni · Salar · Salt flats · Jungle · Cities · Bolivia · Illimani · Uyuni · Salar · Salt flats · Jungle · Cities · '}</div></div>
 
       <section id="paquetes-turismo"><div className="t-wrap">
         <h2>{isEs ? 'Elige tu experiencia' : 'Choose your experience'}</h2>
@@ -209,15 +275,24 @@ export default function TourismServicePage({ lang, onChangeLang }: Props) {
 
       <section className="t-galeria-sec">
         <div className="t-wrap"><h2>{isEs?'Lugares':'Places'}</h2></div>
-        <div className="t-galeria" ref={galRef}>
-          {[{src:'/images/tourism/gal-lapaz-1.webp',es:'La Paz',en:'La Paz'},{src:'/images/tourism/gal-vl-2.webp',es:'Valle de la Luna',en:'Valley of the Moon'},{src:'/images/tourism/galeria-gran-poder.webp',es:'Gran Poder',en:'Gran Poder'},{src:'/images/tourism/gal-coroico-1.webp',es:'Coroico',en:'Coroico'},{src:'/images/tourism/gal-sucre-2.webp',es:'Sucre',en:'Sucre'},{src:'/images/tourism/gal-santacruz-2.webp',es:'Santa Cruz',en:'Santa Cruz'}].map((g,i)=>(
-            <figure className="t-fig" key={i} onClick={()=>setLbImg({src:g.src,alt:isEs?g.es:g.en,cap:isEs?g.es:g.en})} role="button" tabIndex={0} onKeyDown={(e)=>{if(e.key==='Enter')setLbImg({src:g.src,alt:isEs?g.es:g.en,cap:isEs?g.es:g.en});}}>
-              <img src={g.src} alt={isEs?g.es:g.en} loading="lazy" />
-              <figcaption>{isEs?g.es:g.en}</figcaption>
-            </figure>
+        <div className="t-wrap" style={{display:'flex',flexWrap:'wrap',gap:'8px',marginBottom:'18px'}}>
+          {(['all','lapaz','valluna','granpoder','cdm','tipnis','coroico','sucre','santacruz'] as const).map(k => (
+            <button key={k} type="button" onClick={() => setGalFilter(k)} style={{padding:'8px 14px',borderRadius:'999px',border:'1px solid rgba(244,239,230,.35)',background: galFilter===k?'var(--to)':'transparent',color: galFilter===k?'#111':'var(--tc)',cursor:'pointer',fontWeight:700,fontSize:'13px'}}>{isEs?groupLabels[k].es:groupLabels[k].en}</button>
           ))}
         </div>
-        <div className="t-wrap"><small className="t-nota">{isEs?'Los paquetes son en La Paz; otros destinos se coordinan y cotizan aparte.':'Packages are in La Paz; other destinations are arranged and quoted separately.'}</small></div>
+        <div style={{position:'relative'}}>
+          <button type="button" aria-label={isEs?'Anterior':'Previous'} onClick={()=>scrollGallery(-1)} style={{position:'absolute',left:'8px',top:'40%',zIndex:2,background:'rgba(0,0,0,.6)',color:'#fff',border:'none',borderRadius:'50%',width:'40px',height:'40px',cursor:'pointer',display:'none'}} className="t-gal-arrow">‹</button>
+          <div className="t-galeria" ref={galRef}>
+            {filteredGallery.map((g, i) => (
+              <figure className="t-fig" key={g.groupId+'-'+i} onClick={()=>openLightbox(i)} role="button" tabIndex={0} onKeyDown={(e)=>{if(e.key==='Enter'||e.key===' ')openLightbox(i);}}>
+                <img src={g.thumb480} srcSet={g.thumbSrcSet} sizes="(max-width:800px) 78vw, 380px" alt={isEs?g.altEs:g.altEn} loading="lazy" decoding="async" />
+                <figcaption>{isEs?g.labelEs:g.labelEn}</figcaption>
+              </figure>
+            ))}
+          </div>
+          <button type="button" aria-label={isEs?'Siguiente':'Next'} onClick={()=>scrollGallery(1)} style={{position:'absolute',right:'8px',top:'40%',zIndex:2,background:'rgba(0,0,0,.6)',color:'#fff',border:'none',borderRadius:'50%',width:'40px',height:'40px',cursor:'pointer',display:'none'}} className="t-gal-arrow">›</button>
+        </div>
+        <div className="t-wrap"><small className="t-nota">{isEs?'Sesiones y fotografía en todo Bolivia; coordinamos destinos y cotización según tu viaje.':'Sessions and photography across Bolivia; we coordinate destinations and pricing based on your trip.'}</small></div>
       </section>
 
       <section className="t-claro"><div className="t-wrap">
@@ -240,11 +315,13 @@ export default function TourismServicePage({ lang, onChangeLang }: Props) {
 
       <a className="t-wa-fixed" href={waGeneral} target="_blank" rel="noopener noreferrer" aria-label={isEs?'Escribir por WhatsApp':'Message on WhatsApp'}>WhatsApp</a>
 
-      {lbImg && (
-        <div className="t-lb" role="dialog" aria-modal="true" onClick={() => setLbImg(null)}>
-          <button className="t-lb-close" type="button" onClick={() => setLbImg(null)} aria-label="Cerrar">×</button>
-          <img src={lbImg.src} alt={lbImg.alt} onClick={(e)=>e.stopPropagation()} />
-          <span>{lbImg.cap}</span>
+      {lbIndex != null && filteredGallery[lbIndex] && (
+        <div className="t-lb" role="dialog" aria-modal="true" onClick={closeLightbox} onTouchStart={onLbTouchStart} onTouchEnd={onLbTouchEnd}>
+          <button className="t-lb-close" type="button" onClick={closeLightbox} aria-label={isEs?'Cerrar':'Close'}>×</button>
+          <button type="button" aria-label={isEs?'Anterior':'Previous'} onClick={(e)=>{e.stopPropagation();lbPrev();}} style={{position:'absolute',left:'12px',top:'50%',transform:'translateY(-50%)',background:'rgba(0,0,0,.6)',color:'#fff',border:'none',borderRadius:'50%',width:'44px',height:'44px',fontSize:'28px',cursor:'pointer'}}>‹</button>
+          <img src={filteredGallery[lbIndex].full} alt={isEs?filteredGallery[lbIndex].altEs:filteredGallery[lbIndex].altEn} onClick={(e)=>e.stopPropagation()} />
+          <button type="button" aria-label={isEs?'Siguiente':'Next'} onClick={(e)=>{e.stopPropagation();lbNext();}} style={{position:'absolute',right:'12px',top:'50%',transform:'translateY(-50%)',background:'rgba(0,0,0,.6)',color:'#fff',border:'none',borderRadius:'50%',width:'44px',height:'44px',fontSize:'28px',cursor:'pointer'}}>›</button>
+          <span>{isEs?filteredGallery[lbIndex].labelEs:filteredGallery[lbIndex].labelEn}</span>
         </div>
       )}
     </div>
