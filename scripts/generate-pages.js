@@ -37,22 +37,16 @@ function loadArticleBody(id) {
   if (keyIdx === -1) return null;
   const esIdx = src.indexOf('"es"', keyIdx);
   if (esIdx === -1) return null;
-  // find the colon after "es"
   const colonIdx = src.indexOf(':', esIdx);
   if (colonIdx === -1) return null;
-  // find the opening quote of the value
   let i = colonIdx + 1;
   while (i < src.length && (src[i] === ' ' || src[i] === '\t' || src[i] === '\n' || src[i] === '\r')) i++;
   if (src[i] !== '"') return null;
-  i++; // skip opening quote
-  // scan the string, handling escapes
+  i++;
   let result = '';
   while (i < src.length) {
     const c = src[i];
-    if (c === '"') {
-      // end of string
-      break;
-    }
+    if (c === '"') break;
     if (c === '\\') {
       const next = src[i + 1];
       if (next === 'n') { result += '\n'; i += 2; continue; }
@@ -62,19 +56,49 @@ function loadArticleBody(id) {
       if (next === '\\') { result += '\\'; i += 2; continue; }
       if (next === 'u') {
         const hex = src.slice(i + 2, i + 6);
-        if (/^[0-9a-fA-F]{4}$/.test(hex)) {
-          result += String.fromCharCode(parseInt(hex, 16));
-          i += 6;
-          continue;
-        }
+        if (/^[0-9a-fA-F]{4}$/.test(hex)) { result += String.fromCharCode(parseInt(hex, 16)); i += 6; continue; }
       }
-      // unknown escape: keep backslash and char
-      result += c;
-      i++;
-      continue;
+      result += c; i++; continue;
     }
-    result += c;
-    i++;
+    result += c; i++;
+  }
+  return result;
+}
+function loadArticleBodyEn(id) {
+  const num = parseInt(id, 10);
+  if (!Number.isFinite(num)) return null;
+  const group = num % 39;
+  const groupFile = path.join(__dirname, '..', 'src', 'data', 'blogContent', 'group-' + String(group).padStart(2, '0') + '.ts');
+  if (!fs.existsSync(groupFile)) return null;
+  const src = fs.readFileSync(groupFile, 'utf-8');
+  const keyIdx = src.indexOf('"' + id + '"');
+  if (keyIdx === -1) return null;
+  const enIdx = src.indexOf('"en"', keyIdx);
+  if (enIdx === -1) return null;
+  const colonIdx = src.indexOf(':', enIdx);
+  if (colonIdx === -1) return null;
+  let i = colonIdx + 1;
+  while (i < src.length && (src[i] === ' ' || src[i] === '\t' || src[i] === '\n' || src[i] === '\r')) i++;
+  if (src[i] !== '"') return null;
+  i++;
+  let result = '';
+  while (i < src.length) {
+    const c = src[i];
+    if (c === '"') break;
+    if (c === '\\') {
+      const next = src[i + 1];
+      if (next === 'n') { result += '\n'; i += 2; continue; }
+      if (next === 't') { result += '\t'; i += 2; continue; }
+      if (next === 'r') { result += '\r'; i += 2; continue; }
+      if (next === '"') { result += '"'; i += 2; continue; }
+      if (next === '\\') { result += '\\'; i += 2; continue; }
+      if (next === 'u') {
+        const hex = src.slice(i + 2, i + 6);
+        if (/^[0-9a-fA-F]{4}$/.test(hex)) { result += String.fromCharCode(parseInt(hex, 16)); i += 6; continue; }
+      }
+      result += c; i++; continue;
+    }
+    result += c; i++;
   }
   return result;
 }
@@ -287,6 +311,7 @@ function buildGuideFaq(title, body) {
 
 function primaryPage(article) {
   if (article.categoryEs === 'Guías y Trámites') return 'guias';
+  if (article.categoryEs === 'Turismo en Bolivia') return 'turismo-bolivia';
   return 'blog';
 }
 
@@ -389,19 +414,22 @@ const pages = {
 };
 
 // Artículos del blog y guías — extraídos dinámicamente de src/data/blogPosts.ts
-const _rawArticles = extractArticles();
+const _rawArticles = extractArticles().filter(a => !a.draft);
 const articles = _rawArticles.map(a => ({
   id: a.id || '',
   slug: a.slug,
+  slugEn: a.slugEn || '',
   title: a.titleEs,
   titleEn: a.titleEn || '',
   desc: a.excerpt,
+  excerptEn: a.excerptEn || '',
   date: a.date || '',
   publishedAt: a.publishedAt || '',
   dateModified: a.dateModified || '',
   imageUrl: a.imageUrl || '',
   imageCaption: a.imageCaption || '',
   categoryEs: a.categoryEs || '',
+  categoryEn: a.categoryEn || '',
 }));
 
 // Validación dura: el build FALLA si algún artículo queda sin cuerpo.
@@ -591,14 +619,32 @@ for (const [key, meta] of Object.entries(pages)) {
     );
   }
 
-  // Add hreflang — el contenido se sirve en ambos idiomas en la misma URL (toggle), sin URLs /en
-  const esUrl = canonicalUrl;
-  html = html.replace(
-    '</head>',
-    `    <link rel="alternate" hreflang="es" href="${esUrl}" />
+  // Add hreflang
+  if (key === 'turismo-bolivia') {
+    html = html.replace(
+      '</head>',
+      `    <link rel="alternate" hreflang="es" href="${SITE}/turismo-bolivia" />
+    <link rel="alternate" hreflang="en" href="${SITE}/en/bolivia-travel" />
+    <link rel="alternate" hreflang="x-default" href="${SITE}/turismo-bolivia" />
+  </head>`
+    );
+  } else if (key === 'en/bolivia-travel') {
+    html = html.replace(
+      '</head>',
+      `    <link rel="alternate" hreflang="es" href="${SITE}/turismo-bolivia" />
+    <link rel="alternate" hreflang="en" href="${SITE}/en/bolivia-travel" />
+    <link rel="alternate" hreflang="x-default" href="${SITE}/turismo-bolivia" />
+  </head>`
+    );
+  } else {
+    const esUrl = canonicalUrl;
+    html = html.replace(
+      '</head>',
+      `    <link rel="alternate" hreflang="es" href="${esUrl}" />
     <link rel="alternate" hreflang="x-default" href="${esUrl}" />
   </head>`
-  );
+    );
+  }
 
   // Home: contenido real visible sin JS (hero textual + servicios + artículos).
     if (key === '') {
@@ -711,6 +757,24 @@ for (const [key, meta] of Object.entries(pages)) {
       `<ul>${articles.map(a =>
         `<li><a href="/${primaryPage(a)}/${a.slug}">${escapeXml(a.title)}</a> — ${escapeXml(a.date)}</li>`).join('')}</ul>`;
     html = injectStatic(html, blogInner);
+  }
+
+  // Turismo listados
+  if (key === 'turismo-bolivia') {
+    const turismoArticles = articles.filter(a => a.categoryEs === 'Turismo en Bolivia');
+    const inner = `<h1>Turismo en Bolivia</h1><p>Guías y consejos para viajar y tomar fotos en La Paz y Bolivia.</p>` +
+      (turismoArticles.length
+        ? `<ul>${turismoArticles.map(a => `<li><a href="/turismo-bolivia/${a.slug}">${escapeXml(a.title)}</a></li>`).join('')}</ul>`
+        : `<p>Próximamente: guías de foto y viaje en Bolivia.</p>`);
+    html = injectStatic(html, inner);
+  }
+  if (key === 'en/bolivia-travel') {
+    const turismoArticles = articles.filter(a => a.categoryEs === 'Turismo en Bolivia');
+    const inner = `<h1>Bolivia travel</h1><p>Travel and photo guides for La Paz and Bolivia.</p>` +
+      (turismoArticles.length
+        ? `<ul>${turismoArticles.map(a => `<li><a href="/en/bolivia-travel/${a.slugEn || a.slug}">${escapeXml(a.titleEn || a.title)}</a></li>`).join('')}</ul>`
+        : `<p>Coming soon: photo and travel guides in Bolivia.</p>`);
+    html = injectStatic(html, inner);
   }
 
   // VideoObject JSON-LD para la página dedicada del showreel
@@ -919,6 +983,69 @@ for (const [key, meta] of Object.entries(pages)) {
   }
 }
 
+// Generar listados de turismo solo si hay artículos publicados de turismo
+{
+  const turismoArticles = articles.filter(a => a.categoryEs === 'Turismo en Bolivia');
+  if (turismoArticles.length > 0) {
+    {
+      const meta = {
+        title: 'Turismo en Bolivia | Guías y fotos en La Paz | Freddy Ticona',
+        desc: 'Guías prácticas para viajar y tomar fotos en La Paz y Bolivia: lugares, consejos y rutas. Artículos de turismo con fotos reales.',
+        path: '/turismo-bolivia'
+      };
+      let html = cleanIndexHtml;
+      html = html.replace(/<title>.*?<\/title>/, `<title>${fitTitle(meta.title)}</title>`);
+      html = html.replace(/<meta name="description" content=".*?"/, `<meta name="description" content="${fitDescription(meta.desc)}"`);
+      html = html.replace(/<meta property="og:title" content=".*?"/, `<meta property="og:title" content="${fitTitle(meta.title)}"`);
+      html = html.replace(/<meta property="og:description" content=".*?"/, `<meta property="og:description" content="${fitDescription(meta.desc)}"`);
+      html = html.replace(/<meta property="og:url" content=".*?"/, `<meta property="og:url" content="${SITE}${meta.path}"`);
+      const ogPage = `${SITE}/images/OG/OG_HOME.webp`;
+      html = html.replace(/<meta property="og:image" content=".*?"/, `<meta property="og:image" content="${ogPage}"`);
+      html = html.replace(/<meta name="twitter:image" content=".*?"/, `<meta name="twitter:image" content="${ogPage}"`);
+      html = html.replace(/<link rel="canonical" href=".*?"/, `<link rel="canonical" href="${SITE}${meta.path}"`);
+      html = html.replace('</head>', `    <link rel="alternate" hreflang="es" href="${SITE}/turismo-bolivia" />
+    <link rel="alternate" hreflang="en" href="${SITE}/en/bolivia-travel" />
+    <link rel="alternate" hreflang="x-default" href="${SITE}/turismo-bolivia" />
+  </head>`);
+      const inner = `<h1>Turismo en Bolivia</h1><p>Guías y consejos para viajar y tomar fotos en La Paz y Bolivia.</p>` +
+        `<ul>${turismoArticles.map(a => `<li><a href="/turismo-bolivia/${a.slug}">${escapeXml(a.title)}</a></li>`).join('')}</ul>`;
+      html = injectStatic(html, inner);
+      const dir = path.join(distDir, 'turismo-bolivia');
+      fs.mkdirSync(dir, { recursive: true });
+      fs.writeFileSync(path.join(dir, 'index.html'), html, 'utf-8');
+      console.log(`✅ /turismo-bolivia → ${meta.title}`);
+    }
+    {
+      const meta = {
+        title: 'Bolivia Travel Guides | Photo spots in La Paz | Freddy Ticona',
+        desc: 'Practical travel guides for La Paz and Bolivia: photo spots, tips and routes. Travel articles with real photos.',
+        path: '/en/bolivia-travel'
+      };
+      let html = cleanIndexHtml;
+      html = html.replace(/<title>.*?<\/title>/, `<title>${fitTitle(meta.title)}</title>`);
+      html = html.replace(/<meta name="description" content=".*?"/, `<meta name="description" content="${fitDescription(meta.desc)}"`);
+      html = html.replace(/<meta property="og:title" content=".*?"/, `<meta property="og:title" content="${fitTitle(meta.title)}"`);
+      html = html.replace(/<meta property="og:description" content=".*?"/, `<meta property="og:description" content="${fitDescription(meta.desc)}"`);
+      html = html.replace(/<meta property="og:url" content=".*?"/, `<meta property="og:url" content="${SITE}${meta.path}"`);
+      const ogPage = `${SITE}/images/OG/OG_HOME.webp`;
+      html = html.replace(/<meta property="og:image" content=".*?"/, `<meta property="og:image" content="${ogPage}"`);
+      html = html.replace(/<meta name="twitter:image" content=".*?"/, `<meta name="twitter:image" content="${ogPage}"`);
+      html = html.replace(/<link rel="canonical" href=".*?"/, `<link rel="canonical" href="${SITE}${meta.path}"`);
+      html = html.replace('</head>', `    <link rel="alternate" hreflang="es" href="${SITE}/turismo-bolivia" />
+    <link rel="alternate" hreflang="en" href="${SITE}/en/bolivia-travel" />
+    <link rel="alternate" hreflang="x-default" href="${SITE}/turismo-bolivia" />
+  </head>`);
+      const inner = `<h1>Bolivia travel</h1><p>Travel and photo guides for La Paz and Bolivia.</p>` +
+        `<ul>${turismoArticles.filter(a=>a.slugEn).map(a => `<li><a href="/en/bolivia-travel/${a.slugEn}">${escapeXml(a.titleEn || a.title)}</a></li>`).join('')}</ul>`;
+      html = injectStatic(html, inner);
+      const dir = path.join(distDir, 'en', 'bolivia-travel');
+      fs.mkdirSync(dir, { recursive: true });
+      fs.writeFileSync(path.join(dir, 'index.html'), html, 'utf-8');
+      console.log(`✅ /en/bolivia-travel → ${meta.title}`);
+    }
+  }
+}
+
 // Generate individual article pages (cada artículo en su ruta primaria)
 // Usar cleanIndexHtml sin el schema original para evitar que páginas de artículos
 // hereden VideoObject de contenido no visible (causa "Video is not on a display page")
@@ -1008,11 +1135,26 @@ for (const article of articles) {
     ${article.categoryEs ? `<meta property="article:section" content="${article.categoryEs.replace(/"/g, '&quot;')}" />` : ''}
   `;
   html = html.replace('</head>', `${articleMeta}\n  </head>`);
-  // hreflang — el contenido se sirve en ambos idiomas en la misma URL (toggle), sin URLs /en
-  const esUrl = articleUrl;
-  html = html.replace('</head>', `    <link rel="alternate" hreflang="es" href="${esUrl}" />
+  // hreflang
+  if (route === 'turismo-bolivia') {
+    const esUrl = `${SITE}/turismo-bolivia/${article.slug}`;
+    if (article.slugEn) {
+      const enUrl = `${SITE}/en/bolivia-travel/${article.slugEn}`;
+      html = html.replace('</head>', `    <link rel="alternate" hreflang="es" href="${esUrl}" />
+    <link rel="alternate" hreflang="en" href="${enUrl}" />
     <link rel="alternate" hreflang="x-default" href="${esUrl}" />
   </head>`);
+    } else {
+      html = html.replace('</head>', `    <link rel="alternate" hreflang="es" href="${esUrl}" />
+    <link rel="alternate" hreflang="x-default" href="${esUrl}" />
+  </head>`);
+    }
+  } else {
+    const esUrl = articleUrl;
+    html = html.replace('</head>', `    <link rel="alternate" hreflang="es" href="${esUrl}" />
+    <link rel="alternate" hreflang="x-default" href="${esUrl}" />
+  </head>`);
+  }
   // Incluir contenido VISIBLE dentro de #root para crawlers que no ejecutan
   // JS (Googlebot sin render, crawlers de IA) y para AdSense, que revisa el
   // HTML servido. El bloque vive DENTRO del div#root: al montar, React
@@ -1046,6 +1188,78 @@ for (const article of articles) {
   html = injectStatic(html, staticArticle);
   fs.writeFileSync(path.join(dir, 'index.html'), html, 'utf-8');
   console.log(`✅ /${route}/${article.slug}`);
+
+  // Generar también versión EN para artículos de turismo
+  if (route === 'turismo-bolivia' && article.slugEn) {
+    const dirEn = path.join(distDir, 'en', 'bolivia-travel', article.slugEn);
+    fs.mkdirSync(dirEn, { recursive: true });
+    let htmlEn = cleanIndexHtml;
+    const articleUrlEn = `${SITE}/en/bolivia-travel/${article.slugEn}`;
+    const imgUrlEn = article.imageUrl ? (article.imageUrl.startsWith('http') ? article.imageUrl : `${SITE}${article.imageUrl}`) : 'https://freddydev.net/og-image.jpg';
+    const enTitle = fitTitle(`${article.titleEn || article.title} | Freddy Ticona`);
+    const enDesc = fitDescription(article.excerptEn || article.desc || '');
+    htmlEn = htmlEn.replace(/<title>.*?<\/title>/, `<title>${enTitle}</title>`);
+    htmlEn = htmlEn.replace(/<meta name="description" content=".*?"/, `<meta name="description" content="${escapeAttr(enDesc)}"`);
+    htmlEn = htmlEn.replace(/<meta property="og:title" content=".*?"/, `<meta property="og:title" content="${escapeAttr(enTitle)}"`);
+    htmlEn = htmlEn.replace(/<meta property="og:description" content=".*?"/, `<meta property="og:description" content="${escapeAttr(enDesc)}"`);
+    htmlEn = htmlEn.replace(/<meta property="og:url" content=".*?"/, `<meta property="og:url" content="${articleUrlEn}"`);
+    htmlEn = htmlEn.replace(/<meta property="og:image" content=".*?"/, `<meta property="og:image" content="${imgUrlEn}"`);
+    htmlEn = htmlEn.replace(/<meta property="og:type" content=".*?"/, `<meta property="og:type" content="article"`);
+    htmlEn = htmlEn.replace(/<meta name="twitter:title" content=".*?"/, `<meta name="twitter:title" content="${escapeAttr(enTitle)}"`);
+    htmlEn = htmlEn.replace(/<meta name="twitter:description" content=".*?"/, `<meta name="twitter:description" content="${escapeAttr(enDesc)}"`);
+    htmlEn = htmlEn.replace(/<meta name="twitter:url" content=".*?"/, `<meta name="twitter:url" content="${articleUrlEn}"`);
+    htmlEn = htmlEn.replace(/<meta name="twitter:image" content=".*?"/, `<meta name="twitter:image" content="${imgUrlEn}"`);
+    htmlEn = htmlEn.replace(/<link rel="canonical" href=".*?"/, `<link rel="canonical" href="${articleUrlEn}"`);
+    htmlEn = htmlEn.replace(/<meta property="og:site_name" content=".*?"/, `<meta property="og:site_name" content="Freddy Ticona Guzmán"`);
+    const imgAltEn = escapeAttr(article.imageCaption || article.titleEn || article.title);
+    htmlEn = htmlEn.replace(/<meta property="og:image:alt" content=".*?"/, `<meta property="og:image:alt" content="${imgAltEn}"`);
+    const keywordsEn = [article.categoryEn || 'Bolivia Travel', (article.titleEn || '').split(/\s+/).slice(0, 6).join(' ')].filter(Boolean).join(', ');
+    htmlEn = htmlEn.replace(/<meta name="keywords" content=".*?"/, `<meta name="keywords" content="${escapeAttr(keywordsEn)}"`);
+    htmlEn = htmlEn.replace(/<meta name="twitter:image:alt" content=".*?"/, `<meta name="twitter:image:alt" content="${imgAltEn}"`);
+    const dims = article.imageUrl ? IMAGE_DIMENSIONS[article.imageUrl] : undefined;
+    const published = toFullIsoDateTime(article.publishedAt || article.date, article.slug);
+    const modified = toFullIsoDateTime(article.dateModified || article.publishedAt || article.date, article.slug);
+    const schemaObjEn = {
+      '@context': 'https://schema.org',
+      '@type': 'BlogPosting',
+      headline: article.titleEn || article.title,
+      description: enDesc,
+      image: { '@type': 'ImageObject', url: imgUrlEn, ...(article.imageCaption ? { caption: article.imageCaption } : {}), ...(dims?.width ? { width: dims.width } : {}), ...(dims?.height ? { height: dims.height } : {}) },
+      url: articleUrlEn,
+      datePublished: published,
+      dateModified: modified,
+      mainEntityOfPage: { '@type': 'WebPage', '@id': articleUrlEn },
+      author: { '@type': 'Person', '@id': `${SITE}/#person`, name: 'Freddy Ticona Guzmán', jobTitle: 'Cameraman and audiovisual creator', url: SITE },
+      publisher: { '@type': 'Organization', name: PUBLISHER_NAME, logo: { '@type': 'ImageObject', url: PUBLISHER_LOGO, width: PUBLISHER_LOGO_WIDTH, height: PUBLISHER_LOGO_HEIGHT } },
+      ...(article.categoryEn ? { articleSection: article.categoryEn } : {}),
+    };
+    htmlEn = htmlEn.replace('</head>', `    <script type="application/ld+json">${JSON.stringify(schemaObjEn)}</script>\n  </head>`);
+    htmlEn = htmlEn.replace('</head>', `    <meta property="article:published_time" content="${published}" />
+    <meta property="article:modified_time" content="${modified}" />
+    ${article.categoryEn ? `<meta property="article:section" content="${article.categoryEn.replace(/"/g, '&quot;')}" />` : ''}
+  </head>`);
+    const esUrl = `${SITE}/turismo-bolivia/${article.slug}`;
+    htmlEn = htmlEn.replace('</head>', `    <link rel="alternate" hreflang="es" href="${esUrl}" />
+    <link rel="alternate" hreflang="en" href="${articleUrlEn}" />
+    <link rel="alternate" hreflang="x-default" href="${esUrl}" />
+  </head>`);
+    // Cuerpo estático EN si existe en group files (loadArticleBody carga solo 'es' en generate-pages actual; pero el contenido EN está en los mismos archivos)
+    // Para simplificar, reutilizamos el cuerpo ES como fallback visible? No ideal, pero mejor que nada. O intentamos extraer EN.
+    const bodyEn = (typeof loadArticleBodyEn === 'function') ? loadArticleBodyEn(article.id) : null; // no existe
+    const bodyHtmlEn = bodyEn ? prepareBody(bodyEn) : prepareBody(loadArticleBody(article.id)); // fallback a ES
+    const coverSrcEn = article.imageUrl ? (/^https?:\/\//i.test(article.imageUrl) ? article.imageUrl : `${SITE}${article.imageUrl}`) : '';
+    const bylineEn = [article.categoryEn || 'Bolivia Travel', article.date].filter(Boolean).map(v => escapeXml(v)).join(' · ');
+    const staticArticleEn = `<div id="static-article">
+    ${coverSrcEn ? `<figure style="margin:0 0 16px"><img src="${escapeAttr(coverSrcEn)}" alt="${escapeAttr(article.imageCaption || article.titleEn || article.title)}" style="width:100%;height:auto;border-radius:8px" />${article.imageCaption ? `<figcaption style="font-size:13px;color:#9ca3af;margin-top:6px">${escapeXml(article.imageCaption)}</figcaption>` : ''}</figure>` : ''}
+    <h1 style="font-size:1.9em;line-height:1.25;margin:0 0 8px">${escapeXml(article.titleEn || article.title)}</h1>
+    <p style="font-size:0.95em;color:#9ca3af;margin:0 0 12px">${bylineEn}</p>
+    <p style="margin:0 0 16px"><em>${escapeXml(enDesc)}</em></p>
+    ${bodyHtmlEn ? `<article>${bodyHtmlEn}</article>` : ''}
+  </div>`.trim();
+    htmlEn = injectStatic(htmlEn, staticArticleEn);
+    fs.writeFileSync(path.join(dirEn, 'index.html'), htmlEn, 'utf-8');
+    console.log(`✅ /en/bolivia-travel/${article.slugEn || article.slug}`);
+  }
 }
 
 // Fichas individuales de servicios: URL propia, precio visible y schema

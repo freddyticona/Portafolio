@@ -193,6 +193,18 @@ export const PAGE_METADATA: Record<string, { es: SEOMetadata; en: SEOMetadata }>
       keywords: ['Bolivia procedures guide', 'SEGIP ID card', 'SOAT Bolivia 2026', 'Bolivia driver license', 'Bolivia passport', 'NIT Bolivia', 'Bolivia visa', 'police records Bolivia', 'birth certificate Bolivia'],
     }
   },
+  'turismo-bolivia': {
+    es: {
+      title: 'Turismo en Bolivia | Guías y fotos de viaje | Freddy Ticona',
+      description: 'Guías prácticas para viajar por Bolivia: lugares para fotos en La Paz, consejos y recomendaciones. Artículos de turismo con fotos y rutas.',
+      keywords: ['turismo Bolivia', 'fotos La Paz', 'lugares turísticos La Paz', 'guía de viaje Bolivia', 'fotografía de viaje Bolivia'],
+    },
+    en: {
+      title: 'Bolivia Travel | Guides and photo spots | Freddy Ticona',
+      description: 'Practical guides to travel in Bolivia: photo spots in La Paz, tips and recommendations. Travel articles with photos and routes.',
+      keywords: ['Bolivia travel', 'La Paz photo spots', 'tourism Bolivia', 'travel guide Bolivia', 'travel photography Bolivia'],
+    }
+  },
   tienda: {
     es: {
       title: 'Tienda Digital | Recursos para Creadores',
@@ -214,6 +226,7 @@ const OG_BY_PAGE: Record<string, string> = {
   servicios: 'https://freddydev.net/images/OG/OG_SERVICIOS.webp',
   blog: 'https://freddydev.net/images/OG/OG_BLOG.webp',
   guias: 'https://freddydev.net/images/OG/OG_GUIAS.webp',
+  'turismo-bolivia': 'https://freddydev.net/images/OG/OG_BLOG.webp',
   tienda: 'https://freddydev.net/images/OG/OG_TIENDA.webp',
 };
 
@@ -251,8 +264,8 @@ export function updateMetaTags(pageId: string, lang: 'es' | 'en', additionalData
   updateOrCreateMetaTag('name', 'twitter:image', ogImage);
 
   // Actualizar canonical y Open Graph URL
-  const pagePath = pageId === 'inicio' ? '/' : `/${pageId}`;
-  const canonicalUrl = metadata.canonical || `${SITE_CONFIG.url}${pagePath}`;
+  const pagePath = pageId === 'inicio' ? '/' : (pageId === 'turismo-bolivia' ? window.location.pathname : `/${pageId}`);
+  const canonicalUrl = metadata.canonical || `${SITE_CONFIG.url}${pagePath.startsWith('/') ? pagePath : `/${pagePath}`}`;
   let canonicalLink = document.querySelector('link[rel="canonical"]') as HTMLLinkElement;
   if (!canonicalLink) {
     canonicalLink = document.createElement('link');
@@ -262,11 +275,15 @@ export function updateMetaTags(pageId: string, lang: 'es' | 'en', additionalData
   canonicalLink.href = canonicalUrl;
   updateOrCreateMetaTag('property', 'og:url', canonicalUrl);
 
-  // hreflang para i18n (SEO multilanguage) — el contenido se sirve en ambos
-  // idiomas en la misma URL (toggle), no existen rutas /en/*. Solo apuntamos
-  // a la URL actual para evitar que Google indexe URLs inexistentes.
-  updateOrCreateLinkTag('link', 'alternate', 'hreflang', 'es', `${SITE_CONFIG.url}${pagePath}`);
-  updateOrCreateLinkTag('link', 'alternate', 'hreflang', 'x-default', `${SITE_CONFIG.url}${pagePath}`);
+  // hreflang
+  if (pageId === 'turismo-bolivia') {
+    updateOrCreateLinkTag('link', 'alternate', 'hreflang', 'es', `${SITE_CONFIG.url}/turismo-bolivia`);
+    updateOrCreateLinkTag('link', 'alternate', 'hreflang', 'en', `${SITE_CONFIG.url}/en/bolivia-travel`);
+    updateOrCreateLinkTag('link', 'alternate', 'hreflang', 'x-default', `${SITE_CONFIG.url}/turismo-bolivia`);
+  } else {
+    updateOrCreateLinkTag('link', 'alternate', 'hreflang', 'es', `${SITE_CONFIG.url}${pagePath}`);
+    updateOrCreateLinkTag('link', 'alternate', 'hreflang', 'x-default', `${SITE_CONFIG.url}${pagePath}`);
+  }
 
   // robots tag
   if (metadata.noIndex) {
@@ -288,6 +305,7 @@ export function updateMetaTags(pageId: string, lang: 'es' | 'en', additionalData
  */
 function primaryRoute(post: { source?: string; categoryEs?: string }): string {
   if (post.categoryEs === 'Guías y Trámites') return 'guias';
+  if (post.categoryEs === 'Turismo en Bolivia') return 'turismo-bolivia';
   return 'blog';
 }
 
@@ -305,7 +323,7 @@ export function updateArticleMetaTags(
   const description = fitDescription(rawDescription);
   const ogImage = absoluteImageUrl(post.imageUrl);
   const route = primaryRoute(post);
-  const canonicalUrl = `${SITE_CONFIG.url}/${route}/${post.slug}`;
+  const canonicalUrl = (route === 'turismo-bolivia') ? `${SITE_CONFIG.url}${window.location.pathname}` : `${SITE_CONFIG.url}/${route}/${post.slug}`;
 
   document.title = title;
 

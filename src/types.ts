@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-export type PageId = 'inicio' | 'sobre-mi' | 'portafolio' | 'cv' | 'blog' | 'guias' | 'galeria' | 'contacto' | 'reservas' | 'servicios' | 'tienda' | 'admin' | 'privacidad' | 'terminos' | 'eclipse-2026' | 'turismo';
+export type PageId = 'inicio' | 'sobre-mi' | 'portafolio' | 'cv' | 'blog' | 'guias' | 'galeria' | 'contacto' | 'reservas' | 'servicios' | 'tienda' | 'admin' | 'privacidad' | 'terminos' | 'eclipse-2026' | 'turismo' | 'turismo-bolivia';
 
 /**
  * Servicio preseleccionado que viaja de /servicios al formulario de
@@ -116,6 +116,7 @@ export interface BlogPost {
   source?: string; // Fuente de la noticia (medio)
   sourceUrl?: string; // URL de la fuente original
   region?: 'Bolivia' | 'International' | 'US';
+  draft?: boolean; // Borrador: no publicar en listado/sitemap/rss/páginas hasta aprobar
 }
 
 export interface Testimonial {

@@ -16,7 +16,7 @@
       "permanent": true
     },
     {
-      "source": "/en/:path((?!tourism/?$).*)",
+      "source": "/en/:path((?!tourism/?$|bolivia-travel(?:/.*)?$).*)",
       "destination": "/:path",
       "permanent": true
     },

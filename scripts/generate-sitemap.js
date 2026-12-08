@@ -31,6 +31,9 @@ function maxDate(articles, route, fallback) {
   return dates[0];
 }
 
+const allArticles = extractArticles();
+const articles = allArticles.filter(a => !a.draft);
+const hasTurismoPublished = articles.some(a => a.categoryEs === 'Turismo en Bolivia');
 const sections = [
   { path: '', priority: '1.0', changefreq: 'weekly' },
   { path: 'sobre-mi', priority: '0.9', changefreq: 'monthly' },
@@ -43,13 +46,15 @@ const sections = [
   { path: 'servicios', priority: '0.9', changefreq: 'monthly' },
   { path: 'servicios/turismo', priority: '0.8', changefreq: 'monthly' },
   { path: 'en/tourism', priority: '0.8', changefreq: 'monthly' },
+  ...(hasTurismoPublished ? [
+    { path: 'turismo-bolivia', priority: '0.7', changefreq: 'weekly' },
+    { path: 'en/bolivia-travel', priority: '0.7', changefreq: 'weekly' },
+  ] : []),
   { path: 'reservas', priority: '0.7', changefreq: 'monthly' },
   { path: 'contacto', priority: '0.7', changefreq: 'monthly' },
   { path: 'privacidad', priority: '0.5', changefreq: 'yearly' },
   { path: 'terminos', priority: '0.5', changefreq: 'yearly' },
 ];
-
-const articles = extractArticles();
 
 // Fecha más reciente del sitio para páginas sin contenido asociado
 const SITE_MAX_DATE = clampDate(articles.filter(a => /^\d{4}-\d{2}-\d{2}$/.test(a.date))
@@ -61,6 +66,7 @@ const SITE_MAX_DATE = clampDate(articles.filter(a => /^\d{4}-\d{2}-\d{2}$/.test(
  */
 function primaryPage(article) {
   if (article.categoryEs === 'Guías y Trámites') return 'guias';
+  if (article.categoryEs === 'Turismo en Bolivia') return 'turismo-bolivia';
   return 'blog';
 }
 
@@ -89,16 +95,34 @@ for (const section of sections) {
 xml += `\n  <!-- Artículos (cada uno en su ruta primaria) -->\n`;
 
 for (const article of articles) {
+  if (article.draft) continue;
   const route = primaryPage(article);
   if (RETIRED_SECTIONS.has(route)) continue;
-  const priority = route === 'guias' ? '0.7' : '0.6';
+  const priority = route === 'guias' ? '0.7' : (route === 'turismo-bolivia' ? '0.7' : '0.6');
   const articleDate = (article.date && /^\d{4}-\d{2}-\d{2}$/.test(article.date)) ? article.date : TODAY;
-  xml += `  <url>
+  if (route === 'turismo-bolivia') {
+    xml += `  <url>
+    <loc>${SITE}/turismo-bolivia/${article.slug}</loc>
+    <lastmod>${clampDate(articleDate)}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>${priority}</priority>
+  </url>\n`;
+    if (article.slugEn) {
+      xml += `  <url>
+    <loc>${SITE}/en/bolivia-travel/${article.slugEn}</loc>
+    <lastmod>${clampDate(articleDate)}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>${priority}</priority>
+  </url>\n`;
+    }
+  } else {
+    xml += `  <url>
     <loc>${SITE}/${route}/${article.slug}</loc>
     <lastmod>${clampDate(articleDate)}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>${priority}</priority>
   </url>\n`;
+  }
 }
 
 xml += `\n  <!-- Fichas de servicio -->\n`;

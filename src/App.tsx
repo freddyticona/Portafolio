@@ -66,6 +66,7 @@ const StoreProductPage = lazy(() => import('./pages/StorePages').then(m => ({ de
 const PrivacyPage = lazy(() => import('./pages/PrivacyPage'));
 const TermsPage = lazy(() => import('./pages/TermsPage'));
 const TourismServicePage = lazy(() => import('./pages/TourismServicePage'));
+const TurismoBoliviaPage = lazy(() => import('./pages/TurismoBoliviaPage'));
 
 // Componentes flotantes globales - lazy loaded
 const WhatsAppButton = lazy(() => import('./components/WhatsAppButton'));
@@ -80,6 +81,7 @@ const VALID_PAGES: PageId[] = [
   'blog', 'guias', 'galeria', 'contacto', 'reservas', 'servicios', 'tienda', 'admin', 'privacidad', 'terminos',
   'eclipse-2026',
   'turismo',
+  'turismo-bolivia',
 ];
 
 /** El botón flotante de WhatsApp solo aparece en páginas comerciales. */
@@ -88,12 +90,11 @@ const WHATSAPP_PAGES: PageId[] = ['inicio', 'servicios', 'portafolio', 'contacto
 /** Resuelve la sección de la SPA a partir del pathname actual. */
 function pageFromPath(pathname: string): PageId {
   const parts = pathname.split('/').filter(Boolean);
-  // /en/tourism (o /en/tourism/...)
   if (parts[0] === 'en' && parts[1] === 'tourism') return 'turismo';
-  // /servicios/turismo
+  if (parts[0] === 'en' && parts[1] === 'bolivia-travel') return 'turismo-bolivia';
   if (parts[0] === 'servicios' && parts[1] === 'turismo') return 'turismo';
+  if (parts[0] === 'turismo-bolivia') return 'turismo-bolivia';
   const pageStr = parts[0] || 'inicio';
-  // /cookies es un alias de la política legal que ya cubre cookies y privacidad.
   if (pageStr === 'cookies') return 'privacidad';
   return VALID_PAGES.includes(pageStr as PageId) ? (pageStr as PageId) : 'inicio';
 }
@@ -105,7 +106,7 @@ function pageFromPath(pathname: string): PageId {
  * artículo (y mediría una vista con el título equivocado).
  */
 function isArticlePath(pathname: string = window.location.pathname): boolean {
-  return /^\/(blog|guias)\/[^/]+\/?$/.test(pathname);
+  return /^(?:blog|guias|turismo-bolivia)\/[^/]+\/?$/.test(pathname) || /^\/en\/bolivia-travel\/[^/]+\/?$/.test(pathname);
 }
 
 /** El detalle de servicio pone su propio <title>, canonical y JSON-LD. */
@@ -181,8 +182,9 @@ export default function App() {
   const [lang, setLang] = useState<'es' | 'en'>(() => {
     if (typeof window !== 'undefined') {
       const p = window.location.pathname;
-      if (p.startsWith('/en/tourism')) return 'en';
+      if (p.startsWith('/en/tourism') || p.startsWith('/en/bolivia-travel')) return 'en';
       if (p === '/servicios/turismo' || p.startsWith('/servicios/turismo/')) return 'es';
+      if (p.startsWith('/turismo-bolivia')) return 'es';
       const saved = localStorage.getItem('lang');
       return (saved === 'es' || saved === 'en') ? saved : 'es';
     }
@@ -259,11 +261,50 @@ export default function App() {
         setActiveProductId(null);
         return;
       }
+      if (parts[0] === 'en' && parts[1] === 'bolivia-travel') {
+        setLang('en');
+        if (parts[2]) {
+          const post = blogPostsRef.current.find(p => p.slug === parts[2] && p.categoryEs === 'Turismo en Bolivia');
+          if (post) {
+            setActivePage('turismo-bolivia');
+            setActiveBlogPostId(post.id);
+            setActiveCaseStudyId(null);
+            setActiveServiceId(null);
+            setActiveProductId(null);
+            return;
+          }
+        }
+        setActivePage('turismo-bolivia');
+        setActiveBlogPostId(null);
+        setActiveCaseStudyId(null);
+        setActiveServiceId(null);
+        setActiveProductId(null);
+        return;
+      }
       if (parts[0] === 'servicios' && parts[1] === 'turismo') {
         setLang('es');
         setActivePage('turismo');
         setActiveCaseStudyId(null);
         setActiveBlogPostId(null);
+        setActiveServiceId(null);
+        setActiveProductId(null);
+        return;
+      }
+      if (parts[0] === 'turismo-bolivia') {
+        if (parts[1]) {
+          const post = blogPostsRef.current.find(p => p.slug === parts[1] && p.categoryEs === 'Turismo en Bolivia');
+          if (post) {
+            setActivePage('turismo-bolivia');
+            setActiveBlogPostId(post.id);
+            setActiveCaseStudyId(null);
+            setActiveServiceId(null);
+            setActiveProductId(null);
+            return;
+          }
+        }
+        setActivePage('turismo-bolivia');
+        setActiveBlogPostId(null);
+        setActiveCaseStudyId(null);
         setActiveServiceId(null);
         setActiveProductId(null);
         return;
@@ -366,6 +407,7 @@ export default function App() {
 
   const primaryRoute = (post: BlogPost): PageId => {
     if (post.categoryEs === 'Guías y Trámites') return 'guias';
+    if (post.categoryEs === 'Turismo en Bolivia') return 'turismo-bolivia' as PageId;
     return 'blog';
   };
 
@@ -373,7 +415,11 @@ export default function App() {
     const route = page || primaryRoute(post);
     setActivePage(route);
     setActiveBlogPostId(post.id);
-    window.history.pushState(null, '', `/${route}/${post.slug}`);
+    let url = `/${route}/${post.slug}`;
+    if (route === 'turismo-bolivia') {
+      url = lang === 'en' ? `/en/bolivia-travel/${post.slug}` : `/turismo-bolivia/${post.slug}`;
+    }
+    window.history.pushState(null, '', url);
     scrollToTop();
     setActiveCaseStudyId(null);
     setActiveServiceId(null);
@@ -467,6 +513,17 @@ export default function App() {
                 }
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
+            />
+          );
+        case 'turismo-bolivia':
+          return (
+            <TurismoBoliviaPage
+              lang={lang}
+              t={t}
+              blogPosts={blogPosts}
+              activeBlogPostId={activeBlogPostId}
+              setActiveBlogPostId={setActiveBlogPostId}
+              handleArticleClick={handleArticleClick}
             />
           );
         case 'servicios': {

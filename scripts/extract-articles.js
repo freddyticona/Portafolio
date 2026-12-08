@@ -185,22 +185,35 @@ export function extractArticles() {
     const imageCaption = extractField(line, 'imageCaption');
     if (imageCaption !== null) pending.imageCaption = imageCaption;
 
-    // Cierre de objeto: `},` o `}` (último item). Soporta indentación 0 o más.
+    const slugEn = extractField(line, 'slugEn');
+    if (slugEn !== null) pending.slugEn = slugEn;
+    const excerptEn = extractField(line, 'excerptEn');
+    if (excerptEn !== null) pending.excerptEn = excerptEn;
+    const categoryEn = extractField(line, 'categoryEn');
+    if (categoryEn !== null) pending.categoryEn = categoryEn;
+
+    const draftMatch = line.match(/^\s*["']?draft["']?:\s*(true|false)/i);
+    if (draftMatch) pending.draft = draftMatch[1].toLowerCase() === 'true';
+
     if (/^\s*\},?\s*$/.test(line) && pending.slug) {
       articles.push({
         id: pending.id || '',
         slug: pending.slug,
+        slugEn: pending.slugEn || '',
         titleEs: pending.titleEs || pending.slug,
         titleEn: pending.titleEn || pending.titleEs || pending.slug,
         excerpt: pending.excerpt || '',
+        excerptEn: pending.excerptEn || '',
         date: pending.date || '',
         publishedAt: pending.publishedAt || '',
         dateModified: pending.dateModified || '',
         imageUrl: pending.imageUrl || '',
         categoryEs: pending.categoryEs || '',
+        categoryEn: pending.categoryEn || '',
         source: pending.source || '',
         sourceUrl: pending.sourceUrl || '',
         imageCaption: pending.imageCaption || '',
+        draft: !!pending.draft,
       });
       pending = {};
     }

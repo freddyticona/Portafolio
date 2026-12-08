@@ -307,6 +307,13 @@ export default function TourismServicePage({ lang, onChangeLang }: Props) {
         </div>
       </div></section>
 
+      <section className="t-wrap" style={{paddingBottom:'40px'}}>
+        <p style={{textAlign:'center',color:'var(--tc)'}}>
+          <a href={isEs?'/turismo-bolivia':'/en/bolivia-travel'} style={{color:'var(--to)',textDecoration:'underline'}}>
+            {isEs?'Ver guías de turismo en Bolivia':'Read Bolivia travel guides'}
+          </a>
+        </p>
+      </section>
       <section className="t-fin" id="reserva-turismo"><div className="t-wrap">
         <h2 style={{color:'var(--tc)'}}>{isEs?'¿Cuándo llegas a La Paz?':'When are you arriving in La Paz?'}</h2>
         <a className="t-btn" href={waGeneral} target="_blank" rel="noopener noreferrer">{isEs?'Escribir por WhatsApp':'Message on WhatsApp'}</a>
