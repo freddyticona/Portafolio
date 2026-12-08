@@ -2463,6 +2463,298 @@
     "width": 1280,
     "height": 720
   },
+  "/images/tourism/about-illimani-sentado-1200w.webp": {
+    "width": 1200,
+    "height": 794
+  },
+  "/images/tourism/about-illimani-sentado-600w.webp": {
+    "width": 600,
+    "height": 397
+  },
+  "/images/tourism/about-illimani-sentado-900w.webp": {
+    "width": 900,
+    "height": 596
+  },
+  "/images/tourism/about-illimani-sentado.webp": {
+    "width": 1200,
+    "height": 794
+  },
+  "/images/tourism/gal-coroico-1-1200w.webp": {
+    "width": 1080,
+    "height": 1620
+  },
+  "/images/tourism/gal-coroico-1-600w.webp": {
+    "width": 600,
+    "height": 900
+  },
+  "/images/tourism/gal-coroico-1-900w.webp": {
+    "width": 900,
+    "height": 1350
+  },
+  "/images/tourism/gal-coroico-1.webp": {
+    "width": 1080,
+    "height": 1620
+  },
+  "/images/tourism/gal-lapaz-1-1200w.webp": {
+    "width": 1200,
+    "height": 800
+  },
+  "/images/tourism/gal-lapaz-1-800w.webp": {
+    "width": 800,
+    "height": 533
+  },
+  "/images/tourism/gal-lapaz-1.webp": {
+    "width": 1200,
+    "height": 800
+  },
+  "/images/tourism/gal-lapaz-2-1200w.webp": {
+    "width": 1200,
+    "height": 800
+  },
+  "/images/tourism/gal-lapaz-2-800w.webp": {
+    "width": 800,
+    "height": 533
+  },
+  "/images/tourism/gal-lapaz-2.webp": {
+    "width": 1200,
+    "height": 800
+  },
+  "/images/tourism/gal-lapaz-3-1200w.webp": {
+    "width": 1200,
+    "height": 800
+  },
+  "/images/tourism/gal-lapaz-3-800w.webp": {
+    "width": 800,
+    "height": 533
+  },
+  "/images/tourism/gal-lapaz-3.webp": {
+    "width": 1200,
+    "height": 800
+  },
+  "/images/tourism/gal-santacruz-1-1200w.webp": {
+    "width": 1200,
+    "height": 800
+  },
+  "/images/tourism/gal-santacruz-1-800w.webp": {
+    "width": 800,
+    "height": 533
+  },
+  "/images/tourism/gal-santacruz-1.webp": {
+    "width": 1200,
+    "height": 800
+  },
+  "/images/tourism/gal-santacruz-2-1200w.webp": {
+    "width": 1200,
+    "height": 800
+  },
+  "/images/tourism/gal-santacruz-2-800w.webp": {
+    "width": 800,
+    "height": 533
+  },
+  "/images/tourism/gal-santacruz-2.webp": {
+    "width": 1200,
+    "height": 800
+  },
+  "/images/tourism/gal-santacruz-3-1200w.webp": {
+    "width": 1080,
+    "height": 1620
+  },
+  "/images/tourism/gal-santacruz-3-600w.webp": {
+    "width": 600,
+    "height": 900
+  },
+  "/images/tourism/gal-santacruz-3-900w.webp": {
+    "width": 900,
+    "height": 1350
+  },
+  "/images/tourism/gal-santacruz-3.webp": {
+    "width": 1080,
+    "height": 1620
+  },
+  "/images/tourism/gal-sucre-1-1200w.webp": {
+    "width": 1200,
+    "height": 1812
+  },
+  "/images/tourism/gal-sucre-1-600w.webp": {
+    "width": 600,
+    "height": 906
+  },
+  "/images/tourism/gal-sucre-1-900w.webp": {
+    "width": 900,
+    "height": 1359
+  },
+  "/images/tourism/gal-sucre-1.webp": {
+    "width": 1200,
+    "height": 1812
+  },
+  "/images/tourism/gal-sucre-2-1200w.webp": {
+    "width": 1200,
+    "height": 795
+  },
+  "/images/tourism/gal-sucre-2-800w.webp": {
+    "width": 800,
+    "height": 530
+  },
+  "/images/tourism/gal-sucre-2.webp": {
+    "width": 1200,
+    "height": 795
+  },
+  "/images/tourism/gal-sucre-3-1200w.webp": {
+    "width": 1200,
+    "height": 1812
+  },
+  "/images/tourism/gal-sucre-3-600w.webp": {
+    "width": 600,
+    "height": 906
+  },
+  "/images/tourism/gal-sucre-3-900w.webp": {
+    "width": 900,
+    "height": 1359
+  },
+  "/images/tourism/gal-sucre-3.webp": {
+    "width": 1200,
+    "height": 1812
+  },
+  "/images/tourism/gal-trinidad-1-1200w.webp": {
+    "width": 1200,
+    "height": 800
+  },
+  "/images/tourism/gal-trinidad-1-800w.webp": {
+    "width": 800,
+    "height": 533
+  },
+  "/images/tourism/gal-trinidad-1.webp": {
+    "width": 1200,
+    "height": 800
+  },
+  "/images/tourism/gal-trinidad-2-1200w.webp": {
+    "width": 1080,
+    "height": 1620
+  },
+  "/images/tourism/gal-trinidad-2-600w.webp": {
+    "width": 600,
+    "height": 900
+  },
+  "/images/tourism/gal-trinidad-2-900w.webp": {
+    "width": 900,
+    "height": 1350
+  },
+  "/images/tourism/gal-trinidad-2.webp": {
+    "width": 1080,
+    "height": 1620
+  },
+  "/images/tourism/gal-vl-1-1200w.webp": {
+    "width": 1080,
+    "height": 1620
+  },
+  "/images/tourism/gal-vl-1-600w.webp": {
+    "width": 600,
+    "height": 900
+  },
+  "/images/tourism/gal-vl-1-900w.webp": {
+    "width": 900,
+    "height": 1350
+  },
+  "/images/tourism/gal-vl-1.webp": {
+    "width": 1080,
+    "height": 1620
+  },
+  "/images/tourism/gal-vl-2-1200w.webp": {
+    "width": 1200,
+    "height": 800
+  },
+  "/images/tourism/gal-vl-2-800w.webp": {
+    "width": 800,
+    "height": 533
+  },
+  "/images/tourism/gal-vl-2.webp": {
+    "width": 1200,
+    "height": 800
+  },
+  "/images/tourism/gal-vl-3-1200w.webp": {
+    "width": 1200,
+    "height": 800
+  },
+  "/images/tourism/gal-vl-3-800w.webp": {
+    "width": 800,
+    "height": 533
+  },
+  "/images/tourism/gal-vl-3.webp": {
+    "width": 1200,
+    "height": 800
+  },
+  "/images/tourism/galeria-gran-poder-1200w.webp": {
+    "width": 1200,
+    "height": 800
+  },
+  "/images/tourism/galeria-gran-poder-900w.webp": {
+    "width": 900,
+    "height": 600
+  },
+  "/images/tourism/galeria-gran-poder.webp": {
+    "width": 1200,
+    "height": 800
+  },
+  "/images/tourism/hero-illimani-panoramica-1200w.webp": {
+    "width": 1200,
+    "height": 795
+  },
+  "/images/tourism/hero-illimani-panoramica-1920w.webp": {
+    "width": 1920,
+    "height": 1272
+  },
+  "/images/tourism/hero-illimani-panoramica.webp": {
+    "width": 1920,
+    "height": 1272
+  },
+  "/images/tourism/paseo-calle-jaen-1200w.webp": {
+    "width": 1200,
+    "height": 1812
+  },
+  "/images/tourism/paseo-calle-jaen-600w.webp": {
+    "width": 600,
+    "height": 906
+  },
+  "/images/tourism/paseo-calle-jaen-900w.webp": {
+    "width": 900,
+    "height": 1359
+  },
+  "/images/tourism/paseo-calle-jaen.webp": {
+    "width": 1200,
+    "height": 1812
+  },
+  "/images/tourism/reel-gran-poder-1080w.webp": {
+    "width": 1080,
+    "height": 1620
+  },
+  "/images/tourism/reel-gran-poder-480w.webp": {
+    "width": 480,
+    "height": 720
+  },
+  "/images/tourism/reel-gran-poder-720w.webp": {
+    "width": 720,
+    "height": 1080
+  },
+  "/images/tourism/reel-gran-poder.webp": {
+    "width": 1080,
+    "height": 1620
+  },
+  "/images/tourism/valle-luna-copos-1200w.webp": {
+    "width": 1200,
+    "height": 800
+  },
+  "/images/tourism/valle-luna-copos-600w.webp": {
+    "width": 600,
+    "height": 400
+  },
+  "/images/tourism/valle-luna-copos-900w.webp": {
+    "width": 900,
+    "height": 600
+  },
+  "/images/tourism/valle-luna-copos.webp": {
+    "width": 1200,
+    "height": 800
+  },
   "/images/video-console-dashboard.jpg": {
     "width": 1485,
     "height": 831

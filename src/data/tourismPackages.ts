@@ -75,12 +75,12 @@ export const TOURISM_PACKAGES: TourismPackage[] = [
     durationEs: '1 día',
     durationEn: '1 day',
     includesEs: [
-      'Lo anterior',
-      'Tomas aéreas',
+      '3 reels, 50 fotos y material en bruto',
+      'Tomas aéreas sujetas a autorización DGAC',
     ],
     includesEn: [
-      'The above',
-      'Aerial shots',
+      '3 reels, 50 photos and raw footage/material',
+      'Aerial shots subject to DGAC authorization',
     ],
   },
   {

@@ -855,12 +855,14 @@ for (const [key, meta] of Object.entries(pages)) {
             <li><strong>Influencer con dron</strong>: Bs 2500. Lo anterior más tomas aéreas (sujeto a DGAC, ubicación y clima).</li>
             <li><strong>Expedición Titicaca o Uyuni</strong>: a cotizar.</li>
           </ul>
+          <h2>Lugares</h2>
+          <p>Los paquetes son en La Paz; otros destinos se coordinan y cotizan aparte (galería de referencia en la página).</p>
           <h2>Notas</h2>
           <ul>
             <li>Transporte, entradas y alimentación no están incluidos.</li>
             <li>Las tomas con dron están sujetas a autorización de la DGAC, ubicación y clima.</li>
           </ul>
-          <p><a href="https://wa.me/59162408420?text=${encodeURIComponent('Hola Freddy, visito Bolivia el ___ y me interesa el paquete ___.')}">Contactar por WhatsApp</a></p>`;
+          <p><a href="https://wa.me/59162408420?text=Hola%20Freddy%2C%20visito%20Bolivia%20el%20___%20y%20me%20interesa%20el%20paquete%20___.">Contactar por WhatsApp</a></p>`;
       }
       if (key === 'contacto') {
         genericInner += `
@@ -1262,6 +1264,8 @@ for (const product of STORE_PRODUCTS) {
     `<li><strong>Creator Day + Drone</strong>: Bs 2500. Above plus aerial shots (subject to DGAC authorization, location and weather).</li>` +
     `<li><strong>Titicaca or Uyuni Expedition</strong>: quote on request.</li>` +
     `</ul>` +
+    `<h2>Places</h2>` +
+    `<p>Packages are in La Paz; other destinations are arranged and quoted separately (reference gallery shown in the interactive page).</p>` +
     `<h2>Notes</h2>` +
     `<ul>` +
     `<li>Transport, entrance fees and meals are not included.</li>` +
