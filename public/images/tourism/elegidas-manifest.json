@@ -1,0 +1,371 @@
+[
+  {
+    "group": "lapaz",
+    "folder": "calle jaen",
+    "srcFile": "_DSC0679.jpg",
+    "card": "/images/tourism/elegidas/elj-cj-1-card.webp",
+    "full": "/images/tourism/elegidas/elj-cj-1-full.webp",
+    "cardKB": 117,
+    "fullKB": 238
+  },
+  {
+    "group": "cdm",
+    "folder": "camino de la muerte la paz",
+    "srcFile": "WhatsApp Image 2026-12-07 at 21.18.18.jpeg",
+    "card": "/images/tourism/elegidas/elj-cdm-1-card.webp",
+    "full": "/images/tourism/elegidas/elj-cdm-1-full.webp",
+    "cardKB": 175,
+    "fullKB": 287
+  },
+  {
+    "group": "cdm",
+    "folder": "camino de la muerte la paz",
+    "srcFile": "WhatsApp Image 2026-12-07 at 21.18.20 (1).jpeg",
+    "card": "/images/tourism/elegidas/elj-cdm-2-card.webp",
+    "full": "/images/tourism/elegidas/elj-cdm-2-full.webp",
+    "cardKB": 79,
+    "fullKB": 206
+  },
+  {
+    "group": "cdm",
+    "folder": "camino de la muerte la paz",
+    "srcFile": "WhatsApp Image 2026-12-07 at 21.18.20.jpeg",
+    "card": "/images/tourism/elegidas/elj-cdm-3-card.webp",
+    "full": "/images/tourism/elegidas/elj-cdm-3-full.webp",
+    "cardKB": 149,
+    "fullKB": 288
+  },
+  {
+    "group": "coroico",
+    "folder": "coroico",
+    "srcFile": "IMG-20230102-WA0003.jpg",
+    "card": "/images/tourism/elegidas/elj-coroico-1-card.webp",
+    "full": "/images/tourism/elegidas/elj-coroico-1-full.webp",
+    "cardKB": 146,
+    "fullKB": 279
+  },
+  {
+    "group": "coroico",
+    "folder": "coroico",
+    "srcFile": "PSX_20190907_144554 1.jpg",
+    "card": "/images/tourism/elegidas/elj-coroico-2-card.webp",
+    "full": "/images/tourism/elegidas/elj-coroico-2-full.webp",
+    "cardKB": 115,
+    "fullKB": 224
+  },
+  {
+    "group": "tipnis",
+    "folder": "fotos el tipnis selva",
+    "srcFile": "DSC00034.JPG",
+    "card": "/images/tourism/elegidas/elj-tipnis-1-card.webp",
+    "full": "/images/tourism/elegidas/elj-tipnis-1-full.webp",
+    "cardKB": 150,
+    "fullKB": 277
+  },
+  {
+    "group": "tipnis",
+    "folder": "fotos el tipnis selva",
+    "srcFile": "DSC00036.JPG",
+    "card": "/images/tourism/elegidas/elj-tipnis-2-card.webp",
+    "full": "/images/tourism/elegidas/elj-tipnis-2-full.webp",
+    "cardKB": 71,
+    "fullKB": 183
+  },
+  {
+    "group": "tipnis",
+    "folder": "fotos el tipnis selva",
+    "srcFile": "DSC00041.JPG",
+    "card": "/images/tourism/elegidas/elj-tipnis-3-card.webp",
+    "full": "/images/tourism/elegidas/elj-tipnis-3-full.webp",
+    "cardKB": 75,
+    "fullKB": 217
+  },
+  {
+    "group": "tipnis",
+    "folder": "fotos el tipnis selva",
+    "srcFile": "DSC_0100.JPG",
+    "card": "/images/tourism/elegidas/elj-tipnis-4-card.webp",
+    "full": "/images/tourism/elegidas/elj-tipnis-4-full.webp",
+    "cardKB": 106,
+    "fullKB": 205
+  },
+  {
+    "group": "tipnis",
+    "folder": "fotos el tipnis selva",
+    "srcFile": "DSC_0195.JPG",
+    "card": "/images/tourism/elegidas/elj-tipnis-5-card.webp",
+    "full": "/images/tourism/elegidas/elj-tipnis-5-full.webp",
+    "cardKB": 50,
+    "fullKB": 107
+  },
+  {
+    "group": "tipnis",
+    "folder": "fotos el tipnis selva",
+    "srcFile": "DSC_0426.JPG",
+    "card": "/images/tourism/elegidas/elj-tipnis-6-card.webp",
+    "full": "/images/tourism/elegidas/elj-tipnis-6-full.webp",
+    "cardKB": 83,
+    "fullKB": 203
+  },
+  {
+    "group": "lapaz",
+    "folder": "illimani",
+    "srcFile": "_DSC0708.jpg",
+    "card": "/images/tourism/elegidas/elj-illimani-1-card.webp",
+    "full": "/images/tourism/elegidas/elj-illimani-1-full.webp",
+    "cardKB": 72,
+    "fullKB": 129
+  },
+  {
+    "group": "lapaz",
+    "folder": "illimani",
+    "srcFile": "_DSC0715.jpg",
+    "card": "/images/tourism/elegidas/elj-illimani-2-card.webp",
+    "full": "/images/tourism/elegidas/elj-illimani-2-full.webp",
+    "cardKB": 111,
+    "fullKB": 285
+  },
+  {
+    "group": "lapaz",
+    "folder": "la paz",
+    "srcFile": "PSX_20190503_131130.jpg",
+    "card": "/images/tourism/elegidas/elj-lapaz-1-card.webp",
+    "full": "/images/tourism/elegidas/elj-lapaz-1-full.webp",
+    "cardKB": 119,
+    "fullKB": 325
+  },
+  {
+    "group": "lapaz",
+    "folder": "la paz",
+    "srcFile": "PSX_20190509_134305.jpg",
+    "card": "/images/tourism/elegidas/elj-lapaz-2-card.webp",
+    "full": "/images/tourism/elegidas/elj-lapaz-2-full.webp",
+    "cardKB": 32,
+    "fullKB": 57
+  },
+  {
+    "group": "lapaz",
+    "folder": "la paz",
+    "srcFile": "PSX_20190509_134403.jpg",
+    "card": "/images/tourism/elegidas/elj-lapaz-3-card.webp",
+    "full": "/images/tourism/elegidas/elj-lapaz-3-full.webp",
+    "cardKB": 134,
+    "fullKB": 158
+  },
+  {
+    "group": "lapaz",
+    "folder": "la paz",
+    "srcFile": "PSX_20190509_134540 1.jpg",
+    "card": "/images/tourism/elegidas/elj-lapaz-4-card.webp",
+    "full": "/images/tourism/elegidas/elj-lapaz-4-full.webp",
+    "cardKB": 123,
+    "fullKB": 142
+  },
+  {
+    "group": "lapaz",
+    "folder": "la paz",
+    "srcFile": "PSX_20190510_164332.jpg",
+    "card": "/images/tourism/elegidas/elj-lapaz-5-card.webp",
+    "full": "/images/tourism/elegidas/elj-lapaz-5-full.webp",
+    "cardKB": 58,
+    "fullKB": 104
+  },
+  {
+    "group": "lapaz",
+    "folder": "la paz",
+    "srcFile": "PSX_20190526_084825.jpg",
+    "card": "/images/tourism/elegidas/elj-lapaz-6-card.webp",
+    "full": "/images/tourism/elegidas/elj-lapaz-6-full.webp",
+    "cardKB": 158,
+    "fullKB": 236
+  },
+  {
+    "group": "lapaz",
+    "folder": "la paz",
+    "srcFile": "PSX_20190526_084857 1.jpg",
+    "card": "/images/tourism/elegidas/elj-lapaz-7-card.webp",
+    "full": "/images/tourism/elegidas/elj-lapaz-7-full.webp",
+    "cardKB": 122,
+    "fullKB": 258
+  },
+  {
+    "group": "lapaz",
+    "folder": "la paz",
+    "srcFile": "WhatsApp Image 2026-12-07 at 21.17.10.jpeg",
+    "card": "/images/tourism/elegidas/elj-lapaz-8-card.webp",
+    "full": "/images/tourism/elegidas/elj-lapaz-8-full.webp",
+    "cardKB": 129,
+    "fullKB": 120
+  },
+  {
+    "group": "lapaz",
+    "folder": "la paz",
+    "srcFile": "WhatsApp Image 2026-12-07 at 21.17.11.jpeg",
+    "card": "/images/tourism/elegidas/elj-lapaz-9-card.webp",
+    "full": "/images/tourism/elegidas/elj-lapaz-9-full.webp",
+    "cardKB": 118,
+    "fullKB": 111
+  },
+  {
+    "group": "lapaz",
+    "folder": "la paz",
+    "srcFile": "WhatsApp Image 2026-12-07 at 21.17.15 (1).jpeg",
+    "card": "/images/tourism/elegidas/elj-lapaz-10-card.webp",
+    "full": "/images/tourism/elegidas/elj-lapaz-10-full.webp",
+    "cardKB": 101,
+    "fullKB": 200
+  },
+  {
+    "group": "lapaz",
+    "folder": "la paz",
+    "srcFile": "WhatsApp Image 2026-12-07 at 21.17.15 (2).jpeg",
+    "card": "/images/tourism/elegidas/elj-lapaz-11-card.webp",
+    "full": "/images/tourism/elegidas/elj-lapaz-11-full.webp",
+    "cardKB": 128,
+    "fullKB": 227
+  },
+  {
+    "group": "lapaz",
+    "folder": "la paz",
+    "srcFile": "WhatsApp Image 2026-12-07 at 21.17.15.jpeg",
+    "card": "/images/tourism/elegidas/elj-lapaz-12-card.webp",
+    "full": "/images/tourism/elegidas/elj-lapaz-12-full.webp",
+    "cardKB": 112,
+    "fullKB": 241
+  },
+  {
+    "group": "granpoder",
+    "folder": "la paz entrada gran poder",
+    "srcFile": "PSX_20190617_114146 1.jpg",
+    "card": "/images/tourism/elegidas/elj-granpoder-1-card.webp",
+    "full": "/images/tourism/elegidas/elj-granpoder-1-full.webp",
+    "cardKB": 103,
+    "fullKB": 207
+  },
+  {
+    "group": "granpoder",
+    "folder": "la paz entrada gran poder",
+    "srcFile": "PSX_20190617_114213 1.jpg",
+    "card": "/images/tourism/elegidas/elj-granpoder-2-card.webp",
+    "full": "/images/tourism/elegidas/elj-granpoder-2-full.webp",
+    "cardKB": 157,
+    "fullKB": 286
+  },
+  {
+    "group": "santacruz",
+    "folder": "santa cruz",
+    "srcFile": "PSX_20200229_125122.jpg",
+    "card": "/images/tourism/elegidas/elj-santacruz-1-card.webp",
+    "full": "/images/tourism/elegidas/elj-santacruz-1-full.webp",
+    "cardKB": 152,
+    "fullKB": 309
+  },
+  {
+    "group": "santacruz",
+    "folder": "santa cruz",
+    "srcFile": "PSX_20200229_125149.jpg",
+    "card": "/images/tourism/elegidas/elj-santacruz-2-card.webp",
+    "full": "/images/tourism/elegidas/elj-santacruz-2-full.webp",
+    "cardKB": 144,
+    "fullKB": 223
+  },
+  {
+    "group": "santacruz",
+    "folder": "santa cruz",
+    "srcFile": "PSX_20200229_125227.jpg",
+    "card": "/images/tourism/elegidas/elj-santacruz-3-card.webp",
+    "full": "/images/tourism/elegidas/elj-santacruz-3-full.webp",
+    "cardKB": 129,
+    "fullKB": 292
+  },
+  {
+    "group": "sucre",
+    "folder": "sucre",
+    "srcFile": "PSX_20241208_111121.jpg",
+    "card": "/images/tourism/elegidas/elj-sucre-1-card.webp",
+    "full": "/images/tourism/elegidas/elj-sucre-1-full.webp",
+    "cardKB": 140,
+    "fullKB": 319
+  },
+  {
+    "group": "sucre",
+    "folder": "sucre",
+    "srcFile": "PSX_20241208_111723.jpg",
+    "card": "/images/tourism/elegidas/elj-sucre-2-card.webp",
+    "full": "/images/tourism/elegidas/elj-sucre-2-full.webp",
+    "cardKB": 158,
+    "fullKB": 231
+  },
+  {
+    "group": "sucre",
+    "folder": "sucre",
+    "srcFile": "PSX_20241208_111749.jpg",
+    "card": "/images/tourism/elegidas/elj-sucre-3-card.webp",
+    "full": "/images/tourism/elegidas/elj-sucre-3-full.webp",
+    "cardKB": 123,
+    "fullKB": 308
+  },
+  {
+    "group": "sucre",
+    "folder": "sucre",
+    "srcFile": "PSX_20241208_180531.jpg",
+    "card": "/images/tourism/elegidas/elj-sucre-4-card.webp",
+    "full": "/images/tourism/elegidas/elj-sucre-4-full.webp",
+    "cardKB": 125,
+    "fullKB": 295
+  },
+  {
+    "group": "sucre",
+    "folder": "sucre",
+    "srcFile": "PSX_20241208_180632.jpg",
+    "card": "/images/tourism/elegidas/elj-sucre-5-card.webp",
+    "full": "/images/tourism/elegidas/elj-sucre-5-full.webp",
+    "cardKB": 130,
+    "fullKB": 243
+  },
+  {
+    "group": "sucre",
+    "folder": "sucre",
+    "srcFile": "PSX_20241208_181346.jpg",
+    "card": "/images/tourism/elegidas/elj-sucre-6-card.webp",
+    "full": "/images/tourism/elegidas/elj-sucre-6-full.webp",
+    "cardKB": 165,
+    "fullKB": 373
+  },
+  {
+    "group": "sucre",
+    "folder": "sucre",
+    "srcFile": "PSX_20241208_232822.jpg",
+    "card": "/images/tourism/elegidas/elj-sucre-7-card.webp",
+    "full": "/images/tourism/elegidas/elj-sucre-7-full.webp",
+    "cardKB": 73,
+    "fullKB": 172
+  },
+  {
+    "group": "sucre",
+    "folder": "sucre",
+    "srcFile": "PSX_20241208_233015.jpg",
+    "card": "/images/tourism/elegidas/elj-sucre-8-card.webp",
+    "full": "/images/tourism/elegidas/elj-sucre-8-full.webp",
+    "cardKB": 163,
+    "fullKB": 175
+  },
+  {
+    "group": "sucre",
+    "folder": "sucre",
+    "srcFile": "PSX_20241208_235959.jpg",
+    "card": "/images/tourism/elegidas/elj-sucre-9-card.webp",
+    "full": "/images/tourism/elegidas/elj-sucre-9-full.webp",
+    "cardKB": 59,
+    "fullKB": 138
+  },
+  {
+    "group": "sucre",
+    "folder": "sucre",
+    "srcFile": "PSX_20241209_090706.jpg",
+    "card": "/images/tourism/elegidas/elj-sucre-10-card.webp",
+    "full": "/images/tourism/elegidas/elj-sucre-10-full.webp",
+    "cardKB": 113,
+    "fullKB": 260
+  }
+]

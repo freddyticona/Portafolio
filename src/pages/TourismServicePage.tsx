@@ -2,9 +2,10 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  */
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { CONTACT_INFO } from '../config';
 import { TOURISM_PACKAGES, formatTourismPriceLines } from '../data/tourismPackages';
+import elegidasManifest from '../data/elegidasManifest.json';
 import { fitTitle, fitDescription } from '../lib/seo';
 
 interface Props {
@@ -25,52 +26,47 @@ function setMeta(attr: 'name' | 'property', key: string, value: string) {
 export default function TourismServicePage({ lang, onChangeLang }: Props) {
   const isEs = lang === 'es';
   const waNumber = CONTACT_INFO.phoneNumber.replace(/\\D/g, '');
-  type GalleryItem = {
-    groupId: 'lapaz' | 'valluna' | 'granpoder' | 'coroico' | 'sucre' | 'santacruz' | 'cdm' | 'tipnis';
-    thumb480: string;
-    thumbSrcSet: string;
-    full: string;
-    altEs: string;
-    altEn: string;
-    labelEs: string;
-    labelEn: string;
-  };
-  const galleryItems: GalleryItem[] = [
-    // La Paz (grouped: illimani/calle jaen/la paz originals we had earlier + new lapaz assets if any) - keep existing curated ones
-    { groupId: 'lapaz', thumb480: '/images/tourism/gal-lapaz-1.webp', thumbSrcSet: '/images/tourism/gal-lapaz-1-800w.webp 800w', full: '/images/tourism/gal-lapaz-1.webp', altEs: 'Vista de La Paz', altEn: 'View of La Paz', labelEs: 'La Paz', labelEn: 'La Paz' },
-    { groupId: 'lapaz', thumb480: '/images/tourism/paseo-calle-jaen.webp', thumbSrcSet: '/images/tourism/paseo-calle-jaen-600w.webp 600w, /images/tourism/paseo-calle-jaen-900w.webp 900w', full: '/images/tourism/paseo-calle-jaen.webp', altEs: 'Calle Jaén en La Paz', altEn: 'Calle Jaén in La Paz', labelEs: 'La Paz', labelEn: 'La Paz' },
-    { groupId: 'lapaz', thumb480: '/images/tourism/hero-illimani-panoramica.webp', thumbSrcSet: '/images/tourism/hero-illimani-panoramica-1200w.webp 1200w', full: '/images/tourism/hero-illimani-panoramica.webp', altEs: 'Illimani desde La Paz', altEn: 'Illimani from La Paz', labelEs: 'La Paz', labelEn: 'La Paz' },
-    { groupId: 'valluna', thumb480: '/images/tourism/gal-vl-2.webp', thumbSrcSet: '/images/tourism/gal-vl-2-800w.webp 800w', full: '/images/tourism/gal-vl-2.webp', altEs: 'Valle de la Luna', altEn: 'Valley of the Moon', labelEs: 'Valle de la Luna', labelEn: 'Valley of the Moon' },
-    { groupId: 'granpoder', thumb480: '/images/tourism/galeria-gran-poder.webp', thumbSrcSet: '/images/tourism/galeria-gran-poder-900w.webp 900w', full: '/images/tourism/galeria-gran-poder.webp', altEs: 'Gran Poder, La Paz', altEn: 'Gran Poder, La Paz', labelEs: 'Gran Poder', labelEn: 'Gran Poder' },
-    { groupId: 'coroico', thumb480: '/images/tourism/gal-coroico-1.webp', thumbSrcSet: '/images/tourism/gal-coroico-1-600w.webp 600w, /images/tourism/gal-coroico-1-900w.webp 900w', full: '/images/tourism/gal-coroico-1.webp', altEs: 'Paisaje en Coroico', altEn: 'Landscape in Coroico', labelEs: 'Coroico', labelEn: 'Coroico' },
-    { groupId: 'sucre', thumb480: '/images/tourism/gal-sucre-2.webp', thumbSrcSet: '/images/tourism/gal-sucre-2-800w.webp 800w', full: '/images/tourism/gal-sucre-2.webp', altEs: 'Sucre, Bolivia', altEn: 'Sucre, Bolivia', labelEs: 'Sucre', labelEn: 'Sucre' },
-    { groupId: 'santacruz', thumb480: '/images/tourism/gal-santacruz-2.webp', thumbSrcSet: '/images/tourism/gal-santacruz-2-800w.webp 800w', full: '/images/tourism/gal-santacruz-2.webp', altEs: 'Santa Cruz de la Sierra', altEn: 'Santa Cruz de la Sierra', labelEs: 'Santa Cruz', labelEn: 'Santa Cruz' },
-    // Camino de la Muerte (max 5, we have 3)
-    { groupId: 'cdm', thumb480: '/images/tourism/gal-cdm-1-480w.webp', thumbSrcSet: '/images/tourism/gal-cdm-1-480w.webp 480w, /images/tourism/gal-cdm-1-900w.webp 900w', full: '/images/tourism/gal-cdm-1-full.webp', altEs: 'Camino de la Muerte, Bolivia', altEn: 'Death Road, Bolivia', labelEs: 'Camino de la Muerte', labelEn: 'Death Road' },
-    { groupId: 'cdm', thumb480: '/images/tourism/gal-cdm-2-480w.webp', thumbSrcSet: '/images/tourism/gal-cdm-2-480w.webp 480w, /images/tourism/gal-cdm-2-900w.webp 900w', full: '/images/tourism/gal-cdm-2-full.webp', altEs: 'Camino de la Muerte, Bolivia', altEn: 'Death Road, Bolivia', labelEs: 'Camino de la Muerte', labelEn: 'Death Road' },
-    { groupId: 'cdm', thumb480: '/images/tourism/gal-cdm-3-480w.webp', thumbSrcSet: '/images/tourism/gal-cdm-3-480w.webp 480w, /images/tourism/gal-cdm-3-800w.webp 800w', full: '/images/tourism/gal-cdm-3-full.webp', altEs: 'Camino de la Muerte, Bolivia', altEn: 'Death Road, Bolivia', labelEs: 'Camino de la Muerte', labelEn: 'Death Road' },
-    // TIPNIS (6 exist, leave out one => use first 5: gal-tipnis-1..5)
-    { groupId: 'tipnis', thumb480: '/images/tourism/gal-tipnis-1-480w.webp', thumbSrcSet: '/images/tourism/gal-tipnis-1-480w.webp 480w, /images/tourism/gal-tipnis-1-900w.webp 900w', full: '/images/tourism/gal-tipnis-1-full.webp', altEs: 'TIPNIS, selva de Bolivia', altEn: 'TIPNIS rainforest, Bolivia', labelEs: 'TIPNIS, selva', labelEn: 'TIPNIS rainforest' },
-    { groupId: 'tipnis', thumb480: '/images/tourism/gal-tipnis-2-480w.webp', thumbSrcSet: '/images/tourism/gal-tipnis-2-480w.webp 480w, /images/tourism/gal-tipnis-2-900w.webp 900w', full: '/images/tourism/gal-tipnis-2-full.webp', altEs: 'TIPNIS, selva de Bolivia', altEn: 'TIPNIS rainforest, Bolivia', labelEs: 'TIPNIS, selva', labelEn: 'TIPNIS rainforest' },
-    { groupId: 'tipnis', thumb480: '/images/tourism/gal-tipnis-3-480w.webp', thumbSrcSet: '/images/tourism/gal-tipnis-3-480w.webp 480w, /images/tourism/gal-tipnis-3-900w.webp 900w', full: '/images/tourism/gal-tipnis-3-full.webp', altEs: 'TIPNIS, selva de Bolivia', altEn: 'TIPNIS rainforest, Bolivia', labelEs: 'TIPNIS, selva', labelEn: 'TIPNIS rainforest' },
-    { groupId: 'tipnis', thumb480: '/images/tourism/gal-tipnis-4-480w.webp', thumbSrcSet: '/images/tourism/gal-tipnis-4-480w.webp 480w, /images/tourism/gal-tipnis-4-900w.webp 900w', full: '/images/tourism/gal-tipnis-4-full.webp', altEs: 'TIPNIS, selva de Bolivia', altEn: 'TIPNIS rainforest, Bolivia', labelEs: 'TIPNIS, selva', labelEn: 'TIPNIS rainforest' },
-    { groupId: 'tipnis', thumb480: '/images/tourism/gal-tipnis-5-480w.webp', thumbSrcSet: '/images/tourism/gal-tipnis-5-480w.webp 480w, /images/tourism/gal-tipnis-5-900w.webp 900w', full: '/images/tourism/gal-tipnis-5-full.webp', altEs: 'TIPNIS, selva de Bolivia', altEn: 'TIPNIS rainforest, Bolivia', labelEs: 'TIPNIS, selva', labelEn: 'TIPNIS rainforest' },
-  ];
-  const groupLabels: Record<string, { es: string; en: string }> = {
-    all: { es: 'Todos', en: 'All' },
+  type ElegidaItem = { card: string; full: string };
+  type GalGroup = { id: string; labelEs: string; labelEn: string; photos: ElegidaItem[] };
+  const GROUP_LABELS: Record<string, { es: string; en: string }> = {
     lapaz: { es: 'La Paz', en: 'La Paz' },
-    valluna: { es: 'Valle de la Luna', en: 'Valley of the Moon' },
-    granpoder: { es: 'Gran Poder', en: 'Gran Poder' },
     cdm: { es: 'Camino de la Muerte', en: 'Death Road' },
-    tipnis: { es: 'TIPNIS, selva', en: 'TIPNIS rainforest' },
     coroico: { es: 'Coroico', en: 'Coroico' },
-    sucre: { es: 'Sucre', en: 'Sucre' },
+    tipnis: { es: 'TIPNIS, selva', en: 'TIPNIS rainforest' },
+    granpoder: { es: 'Gran Poder', en: 'Gran Poder' },
     santacruz: { es: 'Santa Cruz', en: 'Santa Cruz' },
+    sucre: { es: 'Sucre', en: 'Sucre' },
   };
-  const [galFilter, setGalFilter] = useState<string>('all');
-  const [lbIndex, setLbIndex] = useState<number | null>(null);
-  const touchStartX = useRef<number | null>(null);
-  const galRef = useRef<HTMLDivElement>(null);
+  const galGroups: GalGroup[] = useMemo(() => {
+    const raw = elegidasManifest as Array<{ group: string; card: string; full: string }>;
+    const map = new Map<string, ElegidaItem[]>();
+    for (const item of raw) {
+      if (!map.has(item.group)) map.set(item.group, []);
+      map.get(item.group)!.push({ card: item.card, full: item.full });
+    }
+    const order = ['lapaz', 'granpoder', 'coroico', 'cdm', 'tipnis', 'sucre', 'santacruz'];
+    const result: GalGroup[] = [];
+    for (const id of order) {
+      const photos = map.get(id);
+      if (photos && photos.length > 0) {
+        const lbl = GROUP_LABELS[id] || { es: id, en: id };
+        result.push({ id, labelEs: lbl.es, labelEn: lbl.en, photos });
+      }
+    }
+    for (const [id, photos] of map.entries()) {
+      if (!order.includes(id) && photos.length > 0) {
+        const lbl = GROUP_LABELS[id] || { es: id, en: id };
+        result.push({ id, labelEs: lbl.es, labelEn: lbl.en, photos });
+      }
+    }
+    return result;
+  }, []);
+  const [galPhotoIndex, setGalPhotoIndex] = useState<Record<string, number>>({});
+  const galPhotoIndexRef = useRef<Record<string, number>>({});
+  const [lbOpen, setLbOpen] = useState<{ groupId: string; photoIdx: number } | null>(null);
+  const galTrackRef = useRef<HTMLDivElement>(null);
+  const galPausedRef = useRef(false);
+  const galFadeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const canonicalEs = 'https://freddydev.net/servicios/turismo';
   const canonicalEn = 'https://freddydev.net/en/tourism';
@@ -117,32 +113,109 @@ export default function TourismServicePage({ lang, onChangeLang }: Props) {
 
   const waFor = (title: string) => `${waBase}?text=${encodeURIComponent(isEs ? `Hola Freddy, visito Bolivia el ___ y me interesa el paquete ${title}.` : `Hi Freddy, I'm visiting Bolivia on ___ and I'm interested in the ${title} package.`)}`;
 
-  const filteredGallery = galFilter === 'all' ? galleryItems : galleryItems.filter(g => g.groupId === galFilter);
-  const scrollGallery = (dir: number) => {
-    if (!galRef.current) return;
-    galRef.current.scrollBy({ left: dir * 320, behavior: 'smooth' });
-  };
-  const openLightbox = (idx: number) => setLbIndex(idx);
-  const closeLightbox = () => setLbIndex(null);
-  const lbPrev = () => setLbIndex(i => (i == null || filteredGallery.length === 0) ? i : (i - 1 + filteredGallery.length) % filteredGallery.length);
-  const lbNext = () => setLbIndex(i => (i == null || filteredGallery.length === 0) ? i : (i + 1) % filteredGallery.length);
+  // Rotate photos inside each group every 4s with crossfade
+  const [galFadingTo, setGalFadingTo] = useState<Record<string, number | null>>({});
   useEffect(() => {
-    if (lbIndex == null) return;
+    galPhotoIndexRef.current = galPhotoIndex;
+  }, [galPhotoIndex]);
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (mq.matches) return;
+    const id = setInterval(() => {
+      const prev = galPhotoIndexRef.current;
+      const fadingTargets: Record<string, number | null> = {};
+      for (const g of galGroups) {
+        if (g.photos.length <= 1) continue;
+        const cur = prev[g.id] ?? 0;
+        const nxt = (cur + 1) % g.photos.length;
+        fadingTargets[g.id] = nxt;
+      }
+      if (Object.keys(fadingTargets).length > 0) {
+        setGalFadingTo(fadingTargets);
+        if (galFadeTimeoutRef.current) clearTimeout(galFadeTimeoutRef.current);
+        galFadeTimeoutRef.current = setTimeout(() => {
+          const old = galPhotoIndexRef.current;
+          const committed = { ...old };
+          for (const g of galGroups) {
+            if (g.photos.length <= 1) continue;
+            const cur = old[g.id] ?? 0;
+            committed[g.id] = (cur + 1) % g.photos.length;
+          }
+          galPhotoIndexRef.current = committed;
+          setGalPhotoIndex(committed);
+          setGalFadingTo({});
+          galFadeTimeoutRef.current = null;
+        }, 520);
+      }
+    }, 4000);
+    return () => {
+      clearInterval(id);
+      if (galFadeTimeoutRef.current) {
+        clearTimeout(galFadeTimeoutRef.current);
+        galFadeTimeoutRef.current = null;
+      }
+    };
+  }, [galGroups]);
+
+  // Auto-scroll groups carousel continuously (very slow) left->right, seamless loop
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (mq.matches) return;
+    let rafId = 0;
+    let last = performance.now();
+    let acc: number | null = null;
+    const speed = 0.12; // px per ms, very slow
+    const step = (now: number) => {
+      const dt = Math.min(now - last, 100);
+      last = now;
+      const el = galTrackRef.current;
+      if (!el) {
+        rafId = requestAnimationFrame(step);
+        return;
+      }
+      if (galPausedRef.current) {
+        acc = el.scrollLeft;
+        rafId = requestAnimationFrame(step);
+        return;
+      }
+      if (acc == null) acc = el.scrollLeft;
+      const half = el.scrollWidth / 2;
+      if (half > 10) {
+        acc += speed * dt;
+        if (acc >= half) {
+          acc -= half;
+        }
+        el.scrollLeft = acc;
+      } else {
+        acc = el.scrollLeft;
+      }
+      rafId = requestAnimationFrame(step);
+    };
+    rafId = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(rafId);
+  }, [galGroups.length]);
+
+  const openLb = (groupId: string, photoIdx: number) => setLbOpen({ groupId, photoIdx });
+  const closeLb = () => setLbOpen(null);
+  const lbGroup = lbOpen ? galGroups.find(g => g.id === lbOpen.groupId) : null;
+  const lbPrev = () => {
+    if (!lbOpen || !lbGroup || lbGroup.photos.length === 0) return;
+    setLbOpen({ groupId: lbOpen.groupId, photoIdx: (lbOpen.photoIdx - 1 + lbGroup.photos.length) % lbGroup.photos.length });
+  };
+  const lbNext = () => {
+    if (!lbOpen || !lbGroup || lbGroup.photos.length === 0) return;
+    setLbOpen({ groupId: lbOpen.groupId, photoIdx: (lbOpen.photoIdx + 1) % lbGroup.photos.length });
+  };
+  useEffect(() => {
+    if (!lbOpen) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'Escape') closeLb();
       if (e.key === 'ArrowLeft') lbPrev();
       if (e.key === 'ArrowRight') lbNext();
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [lbIndex, filteredGallery.length]);
-  const onLbTouchStart = (e: React.TouchEvent) => { touchStartX.current = e.touches[0].clientX; };
-  const onLbTouchEnd = (e: React.TouchEvent) => {
-    if (touchStartX.current == null) return;
-    const dx = e.changedTouches[0].clientX - touchStartX.current;
-    if (Math.abs(dx) > 50) { if (dx < 0) lbNext(); else lbPrev(); }
-    touchStartX.current = null;
-  };
+  }, [lbOpen, lbGroup]);
 
   return (
     <div className="turismo">
@@ -186,24 +259,37 @@ export default function TourismServicePage({ lang, onChangeLang }: Props) {
 .turismo .t-extra a{border:1px solid #444;border-radius:18px;padding:26px;color:var(--tc);text-decoration:none;display:block}
 .turismo .t-extra h3{font-size:28px;font-family:Anton,Impact,sans-serif;text-transform:uppercase}
 .turismo .t-extra .t-precio{font-family:Anton,Impact,sans-serif;font-size:36px}
+.turismo .t-pkg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:24px;margin-top:24px}
+.turismo .t-pkg-card{background:#1a1a1c;border:1px solid #333;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;font-size:16px}
+.turismo .t-pkg-card img{width:100%;height:220px;object-fit:cover}
+.turismo .t-pkg-card .t-pkg-body{padding:20px;flex:1;display:flex;flex-direction:column;gap:10px}
+.turismo .t-pkg-card h3{font-size:28px;font-family:Anton,Impact,sans-serif;text-transform:uppercase;margin:0;color:var(--tc)}
+.turismo .t-pkg-card .t-pkg-ideal{color:var(--to);font-weight:700}
+.turismo .t-pkg-card ul{margin:0;padding-left:20px}
+.turismo .t-pkg-card .t-precio{font-family:Anton,Impact,sans-serif;font-size:36px;color:var(--to);margin-top:auto}
+.turismo .t-pkg-card .t-pkg-btn{display:inline-block;margin-top:12px;background:var(--to);color:#111;font-weight:800;text-decoration:none;padding:12px 20px;border-radius:50px;text-align:center}
 .turismo .t-nota{display:block;margin-top:28px;opacity:.85;font-size:15px}
 .turismo .t-galeria-sec{padding-top:0}
-.turismo .t-galeria{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 22px 18px;-webkit-overflow-scrolling:touch}
+.turismo .t-galeria{display:flex;gap:14px;overflow-x:auto;padding:0 22px 18px;-webkit-overflow-scrolling:touch}
 .turismo .t-galeria::-webkit-scrollbar{height:6px}
 .turismo .t-galeria::-webkit-scrollbar-thumb{background:#444;border-radius:3px}
-.turismo .t-fig{position:relative;flex:0 0 min(78vw,380px);height:500px;border-radius:14px;overflow:hidden;scroll-snap-align:center;margin:0;cursor:pointer}
+.turismo .t-fig{position:relative;flex:0 0 min(78vw,380px);height:500px;border-radius:14px;overflow:hidden;margin:0;cursor:pointer}
 .turismo .t-fig img{width:100%;height:100%;object-fit:cover}
+.turismo .t-fig .t-img-layer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.turismo .t-fig .t-img-base{position:relative;width:100%;height:100%;object-fit:cover}
+@keyframes tFadeIn{from{opacity:0}to{opacity:1}}
+.turismo .t-fig .t-fade-in{animation:tFadeIn .5s ease forwards}
 .turismo .t-fig figcaption{position:absolute;left:14px;bottom:10px;font:32px Anton,Impact,sans-serif;text-transform:uppercase;text-shadow:0 2px 12px #000;color:#fff}
-.turismo .t-claro{background:var(--c);color:#151515}
+.turismo .t-claro{background:#f4efe6;color:#151515}
 .turismo .t-sobre{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:center}
 .turismo .t-sobre figure{height:480px;flex:none;margin:0;border-radius:14px;overflow:hidden}
 .turismo .t-sobre figure img{object-position:75% center}
 .turismo .t-sobre h2,.turismo .t-claro h2{color:#151515}
 .turismo .t-pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:60px}
-.turismo .t-pasos div{font-size:17px}
+.turismo .t-pasos div{font-size:17px;color:#151515}
 .turismo .t-pasos b{display:block;font:60px Anton,Impact,sans-serif;color:var(--tr);line-height:1}
 .turismo .t-fin{text-align:center;padding:80px 0}
-.turismo .t-fin h2{color:var(--c)}
+.turismo .t-fin h2{color:var(--tc)}
 .turismo .t-lb{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;padding:20px;cursor:pointer}
 .turismo .t-lb img{max-width:min(1100px,95vw);max-height:90vh;width:auto;height:auto;object-fit:contain}
 .turismo .t-lb span{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);color:#fff;font:24px Anton,Impact,sans-serif;text-transform:uppercase}
@@ -218,7 +304,11 @@ export default function TourismServicePage({ lang, onChangeLang }: Props) {
 .turismo .t-hero>img{object-position:55% center}
 .turismo .t-wa-fixed{display:inline-flex}
 }
-@media(prefers-reduced-motion:reduce){.turismo *{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){
+.turismo *{animation:none!important;transition:none!important}
+.turismo .t-galeria{scroll-snap-type:x mandatory}
+.turismo .t-fig{scroll-snap-align:center}
+}
 `}</style>
 
       <div className="t-nav" role="navigation" aria-label="Idioma">
@@ -243,62 +333,121 @@ export default function TourismServicePage({ lang, onChangeLang }: Props) {
 
       <section id="paquetes-turismo"><div className="t-wrap">
         <h2>{isEs ? 'Elige tu experiencia' : 'Choose your experience'}</h2>
-        <div className="t-posters">
-          <a className="t-p" href="#reserva-turismo" onClick={(e)=>{e.preventDefault();window.open(waFor(isEs?pkgPaseo.titleEs:pkgPaseo.titleEn),'_blank','noopener,noreferrer');}}>
-            <img src="/images/tourism/paseo-calle-jaen.webp" alt={isEs?'Retrato en una calle colonial':'Portrait on a colonial street'} style={{objectPosition:'60% 60%'}} />
-            <span className="t-tag">{isEs?'PRINCIPAL':'FEATURED'}</span>
-            <div className="t-pc"><h3>{isEs?pkgPaseo.titleEs:pkgPaseo.titleEn}</h3><p>{isEs?'3 horas · 40 fotos editadas · teleférico y centro':'3 hours · 40 edited photos · cable car and downtown'}</p>{(() => { const pl = formatTourismPriceLines(pkgPaseo,lang); return <><p className="t-precio">{pl.primary}{pl.secondary ? <><br/><span style={{fontSize:"0.65em",opacity:0.85}}>{pl.secondary}</span></> : null}</p>{!pl.isQuote && <p style={{fontSize:"12px",opacity:0.8,marginTop:"4px"}}>{pl.note}</p>}</>; })()}</div>
-          </a>
-          <a className="t-p" href="#reserva-turismo" onClick={(e)=>{e.preventDefault();window.open(waFor(isEs?pkgReel.titleEs:pkgReel.titleEn),'_blank','noopener,noreferrer');}}>
+        <p style={{maxWidth:'900px',fontSize:'16px'}}>{isEs?'Los paquetes son en La Paz; otros destinos en Bolivia se cotizan aparte.':'Packages are in La Paz; other destinations in Bolivia are quoted separately.'}</p>
+        <div className="t-pkg-grid">
+          <div className="t-pkg-card">
+            <img src="/images/tourism/about-illimani-sentado.webp" alt={isEs?'Freddy con el Illimani de fondo':'Freddy with Illimani in the background'} style={{objectPosition:'75% center'}} />
+            <div className="t-pkg-body">
+              <h3>{isEs?pkgPaseo.titleEs:pkgPaseo.titleEn}</h3>
+              <p className="t-pkg-ideal">{isEs?'Ideal para: quien quiere buenas fotos de su viaje.':'Ideal for: anyone who wants great photos of their trip.'}</p>
+              <p><strong>{isEs?'Duración':'Duration'}:</strong> {isEs?pkgPaseo.durationEs:pkgPaseo.durationEn}</p>
+              <p><strong>{isEs?'Recibes':'You get'}:</strong></p>
+              <ul>{(isEs?pkgPaseo.includesEs:pkgPaseo.includesEn).map((it,i)=><li key={i}>{it}</li>)}</ul>
+              <p><strong>{isEs?'Entrega':'Delivery'}:</strong> {isEs?'Sin editar, el mismo día; editado, en 2 a 3 días.':'Unedited same day; edited in 2–3 days.'}</p>
+              {(() => { const pl = formatTourismPriceLines(pkgPaseo,lang); return <><p className="t-precio">{pl.primary}{pl.secondary ? <><br/><span style={{fontSize:"0.65em",opacity:0.85}}>{pl.secondary}</span></> : null}</p>{!pl.isQuote && <p style={{fontSize:"12px",opacity:0.8,marginTop:"4px"}}>{pl.note}</p>}</>; })()}
+              <a className="t-pkg-btn" href={waFor(isEs?pkgPaseo.titleEs:pkgPaseo.titleEn)} target="_blank" rel="noopener noreferrer">{isEs?'Reservar por WhatsApp':'Book on WhatsApp'}</a>
+            </div>
+          </div>
+          <div className="t-pkg-card">
             <img src="/images/tourism/reel-gran-poder.webp" alt={isEs?'Retrato con bailarines de morenada':'Portrait with morenada dancers'} style={{objectPosition:'center 15%'}} />
-            <div className="t-pc"><h3>{isEs?pkgReel.titleEs:pkgReel.titleEn}</h3><p>{isEs?'Medio día · 1 reel vertical · 20 fotos':'Half day · 1 vertical reel · 20 photos'}</p>{(() => { const pl = formatTourismPriceLines(pkgReel,lang); return <><p className="t-precio">{pl.primary}{pl.secondary ? <><br/><span style={{fontSize:"0.65em",opacity:0.85}}>{pl.secondary}</span></> : null}</p>{!pl.isQuote && <p style={{fontSize:"12px",opacity:0.8,marginTop:"4px"}}>{pl.note}</p>}</>; })()}</div>
-          </a>
-          <a className="t-p" href="#reserva-turismo" onClick={(e)=>{e.preventDefault();window.open(waFor(isEs?pkgSinDron.titleEs:pkgSinDron.titleEn),'_blank','noopener,noreferrer');}}>
+            <div className="t-pkg-body">
+              <h3>{isEs?pkgReel.titleEs:pkgReel.titleEn}</h3>
+              <p className="t-pkg-ideal">{isEs?'Ideal para: quien quiere un video corto para redes.':'Ideal for: anyone who wants a short video for social media.'}</p>
+              <p><strong>{isEs?'Duración':'Duration'}:</strong> {isEs?pkgReel.durationEs:pkgReel.durationEn}</p>
+              <p><strong>{isEs?'Recibes':'You get'}:</strong></p>
+              <ul>{(isEs?pkgReel.includesEs:pkgReel.includesEn).map((it,i)=><li key={i}>{it}</li>)}</ul>
+              <p><strong>{isEs?'Entrega':'Delivery'}:</strong> {isEs?'Sin editar, el mismo día; editado, en 2 a 3 días.':'Unedited same day; edited in 2–3 days.'}</p>
+              {(() => { const pl = formatTourismPriceLines(pkgReel,lang); return <><p className="t-precio">{pl.primary}{pl.secondary ? <><br/><span style={{fontSize:"0.65em",opacity:0.85}}>{pl.secondary}</span></> : null}</p>{!pl.isQuote && <p style={{fontSize:"12px",opacity:0.8,marginTop:"4px"}}>{pl.note}</p>}</>; })()}
+              <a className="t-pkg-btn" href={waFor(isEs?pkgReel.titleEs:pkgReel.titleEn)} target="_blank" rel="noopener noreferrer">{isEs?'Reservar por WhatsApp':'Book on WhatsApp'}</a>
+            </div>
+          </div>
+          <div className="t-pkg-card">
             <img src="/images/tourism/valle-luna-copos.webp" alt={isEs?'Sesión en el Valle de la Luna':'Session at Valley of the Moon'} style={{objectPosition:'22% center'}} />
-            <div className="t-pc"><h3>{isEs?pkgSinDron.titleEs:pkgSinDron.titleEn}</h3><p>{isEs?'1 día · 3 reels · 50 fotos · material en bruto':'1 day · 3 reels · 50 photos · raw footage/material'}</p>{(() => { const pl = formatTourismPriceLines(pkgSinDron,lang); return <><p className="t-precio">{pl.primary}{pl.secondary ? <><br/><span style={{fontSize:"0.65em",opacity:0.85}}>{pl.secondary}</span></> : null}</p>{!pl.isQuote && <p style={{fontSize:"12px",opacity:0.8,marginTop:"4px"}}>{pl.note}</p>}</>; })()}</div>
-          </a>
+            <div className="t-pkg-body">
+              <h3>{isEs?pkgSinDron.titleEs:pkgSinDron.titleEn}</h3>
+              <p className="t-pkg-ideal">{isEs?'Ideal para: creadores que necesitan varias piezas.':'Ideal for: creators who need several pieces of content.'}</p>
+              <p><strong>{isEs?'Duración':'Duration'}:</strong> {isEs?pkgSinDron.durationEs:pkgSinDron.durationEn}</p>
+              <p><strong>{isEs?'Recibes':'You get'}:</strong></p>
+              <ul>{(isEs?pkgSinDron.includesEs:pkgSinDron.includesEn).map((it,i)=><li key={i}>{it}</li>)}</ul>
+              <p><strong>{isEs?'Entrega':'Delivery'}:</strong> {isEs?'Sin editar, el mismo día; editado, en 2 a 3 días.':'Unedited same day; edited in 2–3 days.'}</p>
+              {(() => { const pl = formatTourismPriceLines(pkgSinDron,lang); return <><p className="t-precio">{pl.primary}{pl.secondary ? <><br/><span style={{fontSize:"0.65em",opacity:0.85}}>{pl.secondary}</span></> : null}</p>{!pl.isQuote && <p style={{fontSize:"12px",opacity:0.8,marginTop:"4px"}}>{pl.note}</p>}</>; })()}
+              <a className="t-pkg-btn" href={waFor(isEs?pkgSinDron.titleEs:pkgSinDron.titleEn)} target="_blank" rel="noopener noreferrer">{isEs?'Reservar por WhatsApp':'Book on WhatsApp'}</a>
+            </div>
+          </div>
+          <div className="t-pkg-card">
+            <div className="t-pkg-body" style={{paddingTop:'20px'}}>
+              <h3>{isEs?pkgConDron.titleEs:pkgConDron.titleEn}</h3>
+              <p className="t-pkg-ideal">{isEs?'Ideal para: sumar tomas aéreas, sujetas a autorización.':'Ideal for: adding aerial shots, subject to authorization.'}</p>
+              <p><strong>{isEs?'Duración':'Duration'}:</strong> {isEs?pkgConDron.durationEs:pkgConDron.durationEn}</p>
+              <p><strong>{isEs?'Recibes':'You get'}:</strong></p>
+              <ul>{(isEs?pkgConDron.includesEs:pkgConDron.includesEn).map((it,i)=><li key={i}>{it}</li>)}</ul>
+              <p><strong>{isEs?'Entrega':'Delivery'}:</strong> {isEs?'Sin editar, el mismo día; editado, en 2 a 3 días.':'Unedited same day; edited in 2–3 days.'}</p>
+              <p style={{fontSize:'14px',opacity:0.9}}>{isEs?'Tomas aéreas sujetas a autorización DGAC.':'Aerial shots subject to DGAC authorization.'}</p>
+              {(() => { const pl = formatTourismPriceLines(pkgConDron,lang); return <><p className="t-precio">{pl.primary}{pl.secondary ? <><br/><span style={{fontSize:"0.65em",opacity:0.85}}>{pl.secondary}</span></> : null}</p>{!pl.isQuote && <p style={{fontSize:"12px",opacity:0.8,marginTop:"4px"}}>{pl.note}</p>}</>; })()}
+              <a className="t-pkg-btn" href={waFor(isEs?pkgConDron.titleEs:pkgConDron.titleEn)} target="_blank" rel="noopener noreferrer">{isEs?'Reservar por WhatsApp':'Book on WhatsApp'}</a>
+            </div>
+          </div>
+          <div className="t-pkg-card">
+            <div className="t-pkg-body" style={{paddingTop:'20px'}}>
+              <h3>{isEs?pkgExp.titleEs:pkgExp.titleEn}</h3>
+              <p className="t-pkg-ideal">{isEs?'Ideal para: viaje a medida.':'Ideal for: a custom trip.'}</p>
+              <p><strong>{isEs?'Duración':'Duration'}:</strong> {isEs?pkgExp.durationEs:pkgExp.durationEn}</p>
+              <p><strong>{isEs?'Recibes':'You get'}:</strong></p>
+              <ul>{(isEs?pkgExp.includesEs:pkgExp.includesEn).map((it,i)=><li key={i}>{it}</li>)}</ul>
+              <p><strong>{isEs?'Entrega':'Delivery'}:</strong> {isEs?'Plazo a coordinar.':'Timeline to be agreed.'}</p>
+              {(() => { const pl = formatTourismPriceLines(pkgExp,lang); return <><p className="t-precio">{pl.primary}{pl.secondary ? <><br/><span style={{fontSize:"0.65em",opacity:0.85}}>{pl.secondary}</span></> : null}</p>{!pl.isQuote && <p style={{fontSize:"12px",opacity:0.8,marginTop:"4px"}}>{pl.note}</p>}</>; })()}
+              <a className="t-pkg-btn" href={waFor(isEs?pkgExp.titleEs:pkgExp.titleEn)} target="_blank" rel="noopener noreferrer">{isEs?'Reservar por WhatsApp':'Book on WhatsApp'}</a>
+            </div>
+          </div>
         </div>
-        <div className="t-extra">
-          <a href="#reserva-turismo" onClick={(e)=>{e.preventDefault();window.open(waFor(isEs?pkgConDron.titleEs:pkgConDron.titleEn),'_blank','noopener,noreferrer');}}>
-            <h3>{isEs?pkgConDron.titleEs:pkgConDron.titleEn}</h3>
-            <p>{isEs?'3 reels, 50 fotos y material en bruto. Tomas aéreas sujetas a autorización DGAC.':'3 reels, 50 photos and raw footage/material. Aerial shots subject to DGAC authorization.'}</p>
-            {(() => { const pl = formatTourismPriceLines(pkgConDron,lang); return <><p className="t-precio">{pl.primary}{pl.secondary ? <><br/><span style={{fontSize:"0.65em",opacity:0.85}}>{pl.secondary}</span></> : null}</p>{!pl.isQuote && <p style={{fontSize:"12px",opacity:0.8,marginTop:"4px"}}>{pl.note}</p>}</>; })()}
-          </a>
-          <a href="#reserva-turismo" onClick={(e)=>{e.preventDefault();window.open(waFor(isEs?pkgExp.titleEs:pkgExp.titleEn),'_blank','noopener,noreferrer');}}>
-            <h3>{isEs?pkgExp.titleEs:pkgExp.titleEn}</h3>
-            <p>{isEs?'Contenido audiovisual a medida.':'Custom audiovisual content.'}</p>
-            {(() => { const pl = formatTourismPriceLines(pkgExp,lang); return <><p className="t-precio">{pl.primary}{pl.secondary ? <><br/><span style={{fontSize:"0.65em",opacity:0.85}}>{pl.secondary}</span></> : null}</p>{!pl.isQuote && <p style={{fontSize:"12px",opacity:0.8,marginTop:"4px"}}>{pl.note}</p>}</>; })()}
-          </a>
-        </div>
-        <small className="t-nota">{isEs?'Precios "desde". Transporte, entradas y alimentación no incluidos. El dron depende de autorización, ubicación y clima.':'“From” prices. Transport, entrance fees and meals not included. Drone depends on authorization, location and weather.'}</small>
+        <small className="t-nota">{isEs?'Los paquetes son en La Paz; otros destinos en Bolivia se cotizan aparte. Transporte, entradas y alimentación no incluidos. El dron depende de autorización, ubicación y clima.':'Packages are in La Paz; other destinations in Bolivia are quoted separately. Transport, entrance fees and meals not included. Drone depends on authorization, location and weather.'}</small>
       </div></section>
 
-      <section className="t-galeria-sec">
+            <section className="t-galeria-sec">
         <div className="t-wrap"><h2>{isEs?'Lugares':'Places'}</h2></div>
-        <div className="t-wrap" style={{display:'flex',flexWrap:'wrap',gap:'8px',marginBottom:'18px'}}>
-          {(['all','lapaz','valluna','granpoder','cdm','tipnis','coroico','sucre','santacruz'] as const).map(k => (
-            <button key={k} type="button" onClick={() => setGalFilter(k)} style={{padding:'8px 14px',borderRadius:'999px',border:'1px solid rgba(244,239,230,.35)',background: galFilter===k?'var(--to)':'transparent',color: galFilter===k?'#111':'var(--tc)',cursor:'pointer',fontWeight:700,fontSize:'13px'}}>{isEs?groupLabels[k].es:groupLabels[k].en}</button>
-          ))}
-        </div>
-        <div style={{position:'relative'}}>
-          <button type="button" aria-label={isEs?'Anterior':'Previous'} onClick={()=>scrollGallery(-1)} style={{position:'absolute',left:'8px',top:'40%',zIndex:2,background:'rgba(0,0,0,.6)',color:'#fff',border:'none',borderRadius:'50%',width:'40px',height:'40px',cursor:'pointer',display:'none'}} className="t-gal-arrow">‹</button>
-          <div className="t-galeria" ref={galRef}>
-            {filteredGallery.map((g, i) => (
-              <figure className="t-fig" key={g.groupId+'-'+i} onClick={()=>openLightbox(i)} role="button" tabIndex={0} onKeyDown={(e)=>{if(e.key==='Enter'||e.key===' ')openLightbox(i);}}>
-                <img src={g.thumb480} srcSet={g.thumbSrcSet} sizes="(max-width:800px) 78vw, 380px" alt={isEs?g.altEs:g.altEn} loading="lazy" decoding="async" />
-                <figcaption>{isEs?g.labelEs:g.labelEn}</figcaption>
-              </figure>
-            ))}
+        <div
+          style={{position:'relative'}}
+          onMouseEnter={() => { galPausedRef.current = true; }}
+          onMouseLeave={() => { galPausedRef.current = false; }}
+          onTouchStart={() => { galPausedRef.current = true; }}
+          onTouchEnd={() => { galPausedRef.current = false; }}
+        >
+          <div className="t-galeria" ref={galTrackRef}>
+            {[...galGroups, ...galGroups].map((g, idx) => {
+              const photoIdx = galPhotoIndex[g.id] ?? 0;
+              const photo = g.photos[photoIdx] || g.photos[0];
+              return (
+                <figure
+                  className="t-fig"
+                  key={g.id + '-' + idx}
+                  onClick={() => openLb(g.id, photoIdx)}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') openLb(g.id, photoIdx); }}
+                >
+                  <div style={{position:'relative',width:'100%',height:'100%'}}>
+                  <img className="t-img-base" src={g.photos[photoIdx].card} alt={isEs ? g.labelEs : g.labelEn} loading="lazy" decoding="async" />
+                  {galFadingTo[g.id] != null && (
+                    <img className="t-img-layer t-fade-in" src={g.photos[galFadingTo[g.id]!].card} alt={isEs ? g.labelEs : g.labelEn} loading="lazy" decoding="async" />
+                  )}
+                </div>
+                  <figcaption>{isEs ? g.labelEs : g.labelEn}</figcaption>
+                </figure>
+              );
+            })}
           </div>
-          <button type="button" aria-label={isEs?'Siguiente':'Next'} onClick={()=>scrollGallery(1)} style={{position:'absolute',right:'8px',top:'40%',zIndex:2,background:'rgba(0,0,0,.6)',color:'#fff',border:'none',borderRadius:'50%',width:'40px',height:'40px',cursor:'pointer',display:'none'}} className="t-gal-arrow">›</button>
         </div>
-        <div className="t-wrap"><small className="t-nota">{isEs?'Sesiones y fotografía en todo Bolivia; coordinamos destinos y cotización según tu viaje.':'Sessions and photography across Bolivia; we coordinate destinations and pricing based on your trip.'}</small></div>
+        <div className="t-wrap"><small className="t-nota">{isEs?'Sesiones y fotograf\u00eda en todo Bolivia; coordinamos destinos y cotizaci\u00f3n seg\u00fan tu viaje.':'Sessions and photography across Bolivia; we coordinate destinations and pricing based on your trip.'}</small></div>
       </section>
 
       <section className="t-claro"><div className="t-wrap">
         <div className="t-sobre">
           <figure><img src="/images/tourism/about-illimani-sentado.webp" alt={isEs?'Freddy Ticona con el Illimani al fondo':'Freddy Ticona with Illimani behind'} /></figure>
-          <div><h2>{isEs?'Hola, soy Freddy':'Hi, I am Freddy'}</h2><p style={{fontSize:'1.1rem',lineHeight:1.7}}>{isEs?'Realizador audiovisual en La Paz. Acompaño a viajeros y creadores para que se lleven fotos y videos listos para sus redes.':'Audiovisual creator in La Paz. I help travelers and creators take home photos and videos ready for their social media.'}</p></div>
+          <div>
+            <h2>{isEs?'Tu fotógrafo y camarógrafo de viaje':'Your travel photographer and videographer'}</h2>
+            <p style={{fontSize:'1.1rem',lineHeight:1.7}}>{isEs?'Soy Freddy, creador de contenido audiovisual freelance. Te acompaño en tu recorrido, te tomo fotos y grabo videos para tus redes sociales. Tú disfrutas el viaje; yo me ocupo de la cámara.':'I\'m Freddy, a freelance audiovisual content creator. I join you on your trip, take photos and record videos for your social media. You enjoy the journey; I handle the camera.'}</p>
+            <p style={{marginTop:'16px',fontWeight:700,fontSize:'1.05rem'}}>{isEs?'Entrega rápida: material sin editar el mismo día. Material editado en 2 a 3 días.':'Fast delivery: unedited material the same day. Edited material in 2 to 3 days.'}</p>
+          </div>
         </div>
         <div className="t-pasos">
           <div><b>1</b>{isEs?'Elige tu paquete.':'Choose your package.'}</div>
@@ -308,20 +457,20 @@ export default function TourismServicePage({ lang, onChangeLang }: Props) {
       </div></section>
 
       <section className="t-fin" id="reserva-turismo"><div className="t-wrap">
-        <h2 style={{color:'var(--tc)'}}>{isEs?'¿Cuándo llegas a La Paz?':'When are you arriving in La Paz?'}</h2>
+        <h2 style={{color:'var(--tc)'}}>{isEs?'¿Cuándo llegas a Bolivia?':'When are you arriving in Bolivia?'}</h2>
         <a className="t-btn" href={waGeneral} target="_blank" rel="noopener noreferrer">{isEs?'Escribir por WhatsApp':'Message on WhatsApp'}</a>
         {!isEs && <p style={{marginTop:'20px',opacity:.9,maxWidth:'560px',marginLeft:'auto',marginRight:'auto'}}>I speak Spanish. We can chat in English by WhatsApp using a translator.</p>}
       </div></section>
 
       <a className="t-wa-fixed" href={waGeneral} target="_blank" rel="noopener noreferrer" aria-label={isEs?'Escribir por WhatsApp':'Message on WhatsApp'}>WhatsApp</a>
 
-      {lbIndex != null && filteredGallery[lbIndex] && (
-        <div className="t-lb" role="dialog" aria-modal="true" onClick={closeLightbox} onTouchStart={onLbTouchStart} onTouchEnd={onLbTouchEnd}>
-          <button className="t-lb-close" type="button" onClick={closeLightbox} aria-label={isEs?'Cerrar':'Close'}>×</button>
-          <button type="button" aria-label={isEs?'Anterior':'Previous'} onClick={(e)=>{e.stopPropagation();lbPrev();}} style={{position:'absolute',left:'12px',top:'50%',transform:'translateY(-50%)',background:'rgba(0,0,0,.6)',color:'#fff',border:'none',borderRadius:'50%',width:'44px',height:'44px',fontSize:'28px',cursor:'pointer'}}>‹</button>
-          <img src={filteredGallery[lbIndex].full} alt={isEs?filteredGallery[lbIndex].altEs:filteredGallery[lbIndex].altEn} onClick={(e)=>e.stopPropagation()} />
-          <button type="button" aria-label={isEs?'Siguiente':'Next'} onClick={(e)=>{e.stopPropagation();lbNext();}} style={{position:'absolute',right:'12px',top:'50%',transform:'translateY(-50%)',background:'rgba(0,0,0,.6)',color:'#fff',border:'none',borderRadius:'50%',width:'44px',height:'44px',fontSize:'28px',cursor:'pointer'}}>›</button>
-          <span>{isEs?filteredGallery[lbIndex].labelEs:filteredGallery[lbIndex].labelEn}</span>
+            {lbOpen && lbGroup && lbGroup.photos[lbOpen.photoIdx] && (
+        <div className="t-lb" role="dialog" aria-modal="true" onClick={closeLb}>
+          <button className="t-lb-close" type="button" onClick={closeLb} aria-label={isEs?'Cerrar':'Close'}>x</button>
+          <button type="button" aria-label={isEs?'Anterior':'Previous'} onClick={(e)=>{e.stopPropagation();lbPrev();}} style={{position:'absolute',left:'12px',top:'50%',transform:'translateY(-50%)',background:'rgba(0,0,0,.6)',color:'#fff',border:'none',borderRadius:'50%',width:'44px',height:'44px',fontSize:'28px',cursor:'pointer'}}>&lt;</button>
+          <img src={lbGroup.photos[lbOpen.photoIdx].full} alt={isEs?lbGroup.labelEs:lbGroup.labelEn} onClick={(e)=>e.stopPropagation()} />
+          <button type="button" aria-label={isEs?'Siguiente':'Next'} onClick={(e)=>{e.stopPropagation();lbNext();}} style={{position:'absolute',right:'12px',top:'50%',transform:'translateY(-50%)',background:'rgba(0,0,0,.6)',color:'#fff',border:'none',borderRadius:'50%',width:'44px',height:'44px',fontSize:'28px',cursor:'pointer'}}>&gt;</button>
+          <span>{isEs?lbGroup.labelEs:lbGroup.labelEn}</span>
         </div>
       )}
     </div>
