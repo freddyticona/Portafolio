@@ -2481,6 +2481,42 @@ export const IMAGE_DIMENSIONS: Record<string, { width: number; height: number }>
     "width": 1200,
     "height": 794
   },
+  "/images/tourism/gal-cdm-1-480w.webp": {
+    "width": 480,
+    "height": 318
+  },
+  "/images/tourism/gal-cdm-1-900w.webp": {
+    "width": 900,
+    "height": 596
+  },
+  "/images/tourism/gal-cdm-1-full.webp": {
+    "width": 1600,
+    "height": 1060
+  },
+  "/images/tourism/gal-cdm-2-480w.webp": {
+    "width": 480,
+    "height": 318
+  },
+  "/images/tourism/gal-cdm-2-900w.webp": {
+    "width": 900,
+    "height": 596
+  },
+  "/images/tourism/gal-cdm-2-full.webp": {
+    "width": 1600,
+    "height": 1060
+  },
+  "/images/tourism/gal-cdm-3-480w.webp": {
+    "width": 480,
+    "height": 726
+  },
+  "/images/tourism/gal-cdm-3-900w.webp": {
+    "width": 900,
+    "height": 1359
+  },
+  "/images/tourism/gal-cdm-3-full.webp": {
+    "width": 1600,
+    "height": 2416
+  },
   "/images/tourism/gal-coroico-1-1200w.webp": {
     "width": 1080,
     "height": 1620
@@ -2616,6 +2652,78 @@ export const IMAGE_DIMENSIONS: Record<string, { width: number; height: number }>
   "/images/tourism/gal-sucre-3.webp": {
     "width": 1200,
     "height": 1812
+  },
+  "/images/tourism/gal-tipnis-1-480w.webp": {
+    "width": 480,
+    "height": 270
+  },
+  "/images/tourism/gal-tipnis-1-900w.webp": {
+    "width": 900,
+    "height": 506
+  },
+  "/images/tourism/gal-tipnis-1-full.webp": {
+    "width": 1600,
+    "height": 900
+  },
+  "/images/tourism/gal-tipnis-2-480w.webp": {
+    "width": 480,
+    "height": 270
+  },
+  "/images/tourism/gal-tipnis-2-900w.webp": {
+    "width": 900,
+    "height": 506
+  },
+  "/images/tourism/gal-tipnis-2-full.webp": {
+    "width": 1600,
+    "height": 900
+  },
+  "/images/tourism/gal-tipnis-3-480w.webp": {
+    "width": 480,
+    "height": 270
+  },
+  "/images/tourism/gal-tipnis-3-900w.webp": {
+    "width": 900,
+    "height": 506
+  },
+  "/images/tourism/gal-tipnis-3-full.webp": {
+    "width": 1600,
+    "height": 900
+  },
+  "/images/tourism/gal-tipnis-4-480w.webp": {
+    "width": 480,
+    "height": 722
+  },
+  "/images/tourism/gal-tipnis-4-900w.webp": {
+    "width": 900,
+    "height": 1354
+  },
+  "/images/tourism/gal-tipnis-4-full.webp": {
+    "width": 1600,
+    "height": 2406
+  },
+  "/images/tourism/gal-tipnis-5-480w.webp": {
+    "width": 480,
+    "height": 319
+  },
+  "/images/tourism/gal-tipnis-5-900w.webp": {
+    "width": 900,
+    "height": 598
+  },
+  "/images/tourism/gal-tipnis-5-full.webp": {
+    "width": 1600,
+    "height": 1064
+  },
+  "/images/tourism/gal-tipnis-6-480w.webp": {
+    "width": 480,
+    "height": 319
+  },
+  "/images/tourism/gal-tipnis-6-900w.webp": {
+    "width": 900,
+    "height": 598
+  },
+  "/images/tourism/gal-tipnis-6-full.webp": {
+    "width": 1600,
+    "height": 1064
   },
   "/images/tourism/gal-trinidad-1-1200w.webp": {
     "width": 1200,

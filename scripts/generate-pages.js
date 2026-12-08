@@ -849,10 +849,10 @@ for (const [key, meta] of Object.entries(pages)) {
           <p><strong>Disponible para sesiones en La Paz. Escríbeme con tu fecha.</strong></p>
           <h2>Paquetes (desde)</h2>
           <ul>
-            <li><strong>Foto Paseo La Paz</strong> (principal): Bs 550. 3 horas, 40 fotos editadas, teleférico y centro.</li>
-            <li><strong>Reel de Viajero</strong>: Bs 900. Medio día, 1 reel vertical y 20 fotos.</li>
-            <li><strong>Influencer sin dron</strong>: Bs 1800. 1 día, 3 reels, 50 fotos y material en bruto.</li>
-            <li><strong>Influencer con dron</strong>: Bs 2500. Lo anterior más tomas aéreas (sujeto a DGAC, ubicación y clima).</li>
+            <li><strong>Foto Paseo La Paz</strong> (principal): Desde Bs 450 / US$ 38 (referencial). Precio en dólares referencial; se confirma al reservar. 3 horas, 40 fotos editadas, teleférico y centro.</li>
+            <li><strong>Reel de Viajero</strong>: Desde Bs 750 / US$ 62 (referencial). Precio en dólares referencial; se confirma al reservar. Medio día, 1 reel vertical y 20 fotos.</li>
+            <li><strong>Influencer sin dron</strong>: Desde Bs 1500 / US$ 125 (referencial). Precio en dólares referencial; se confirma al reservar. 1 día, 3 reels, 50 fotos y material en bruto.</li>
+            <li><strong>Influencer con dron</strong>: Desde Bs 2100 / US$ 175 (referencial). Precio en dólares referencial; se confirma al reservar. 1 día, 3 reels, 50 fotos y material en bruto. Tomas aéreas sujetas a autorización DGAC.</li>
             <li><strong>Expedición Titicaca o Uyuni</strong>: a cotizar.</li>
           </ul>
           <h2>Lugares</h2>
@@ -1258,10 +1258,10 @@ for (const product of STORE_PRODUCTS) {
     `<p><strong>Available for sessions in La Paz. Message me with your date.</strong></p>` +
     `<h2>Packages (from)</h2>` +
     `<ul>` +
-    `<li><strong>La Paz Photo Walk</strong> (featured): Bs 550. 3 hours, 40 edited photos, cable car and downtown.</li>` +
-    `<li><strong>Traveler Reel</strong>: Bs 900. Half day, 1 vertical reel and 20 photos.</li>` +
-    `<li><strong>Creator Day</strong>: Bs 1800. 1 day, 3 reels, 50 photos and raw footage/material.</li>` +
-    `<li><strong>Creator Day + Drone</strong>: Bs 2500. Above plus aerial shots (subject to DGAC authorization, location and weather).</li>` +
+    `<li><strong>La Paz Photo Walk</strong> (featured): From US$ 38 / Bs 450 (approximate). USD price is approximate; confirmed at booking. 3 hours, 40 edited photos, cable car and downtown.</li>` +
+    `<li><strong>Traveler Reel</strong>: From US$ 62 / Bs 750 (approximate). USD price is approximate; confirmed at booking. Half day, 1 vertical reel and 20 photos.</li>` +
+    `<li><strong>Creator Day</strong>: From US$ 125 / Bs 1500 (approximate). USD price is approximate; confirmed at booking. 1 day, 3 reels, 50 photos and raw footage/material.</li>` +
+    `<li><strong>Creator Day + Drone</strong>: From US$ 175 / Bs 2100 (approximate). USD price is approximate; confirmed at booking. 1 day, 3 reels, 50 photos and raw footage/material. Aerial shots subject to DGAC authorization.</li>` +
     `<li><strong>Titicaca or Uyuni Expedition</strong>: quote on request.</li>` +
     `</ul>` +
     `<h2>Places</h2>` +
