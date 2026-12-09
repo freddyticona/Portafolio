@@ -107,6 +107,10 @@ function loadArticleBodyEn(id) {
 // Estilos inline (el CSS de Tailwind se aplica vía onload; sin JS no carga).
 // Texto claro sobre el fondo #050505, enlaces en dorado institucional.
 const STATIC_CSS = `<style>
+/* El bloque SEO solo debe verse cuando NO hay JS. En navegadores con JS se
+   oculta antes del primer paint para evitar el flash de precios/servicios
+   mientras React monta y reemplaza #root. */
+html.js #static-article{display:none!important}
 #static-article{max-width:760px;margin:0 auto;padding:24px 20px;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.7;color:#e5e5e5;overflow-wrap:anywhere}
 #static-article .table-wrap{overflow-x:auto;width:100%}
 #static-article h1{font-size:1.9em;line-height:1.25;margin:0 0 8px;color:#ffffff}
@@ -134,7 +138,8 @@ const STATIC_CSS = `<style>
 function injectStatic(html, inner) {
   return html.replace(
     '<div id="root"></div>',
-    `<div id="root">
+    `<script>document.documentElement.classList.add('js')</script>
+<div id="root">
 ${STATIC_CSS}
 <div id="static-article">
 ${inner}
@@ -493,6 +498,8 @@ if (!fs.existsSync(distDir)) {
 // anterior dejó contenido estático dentro de #root, todas las páginas lo
 // heredarían y los injectStatic posteriores harían no-op.
 const indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf-8')
+  // Quita el guard de corridas anteriores para no acumular <script> duplicados.
+  .replace(/<script>document\.documentElement\.classList\.add\('js'\)<\/script>\s*/g, '')
   .replace(/<div id="root"><\/div>/, '<div id="root"></div>')
   .replace(/<div id="root">[\s\S]*?<\/div>(\s*)(?=<script|<\/body>)/, '<div id="root"></div>$1');
 
@@ -1490,6 +1497,55 @@ for (const product of STORE_PRODUCTS) {
   html = injectStatic(html, inner);
   fs.writeFileSync(path.join(enDir, 'index.html'), html, 'utf-8');
   console.log('✅ /en/tourism');
+}
+
+// /en/services (página estática en inglés para clientes internacionales)
+{
+  const enServicesDir = path.join(distDir, 'en', 'services');
+  fs.mkdirSync(enServicesDir, { recursive: true });
+  let html = cleanIndexHtml;
+  const title = fitTitle('Video Production in Bolivia & Remote Editing | Freddy Ticona');
+  const desc = fitDescription('Documentaries, field production in Bolivia, and remote video editing for international producers, NGOs, and brands. USD rates, Zoom calls (GMT-4).');
+  html = html.replace(/<html lang="es"/, '<html lang="en"');
+  html = html.replace(/<title>.*?<\/title>/, `<title>${escapeXml(title)}</title>`);
+  html = html.replace(/<meta name="description" content=".*?"/, `<meta name="description" content="${escapeXml(desc)}"`);
+  html = html.replace(/<meta property="og:title" content=".*?"/, `<meta property="og:title" content="${escapeXml(title)}"`);
+  html = html.replace(/<meta property="og:description" content=".*?"/, `<meta property="og:description" content="${escapeXml(desc)}"`);
+  html = html.replace(/<meta property="og:url" content=".*?"/, `<meta property="og:url" content="${SITE}/en/services"`);
+  html = html.replace(/<meta name="twitter:title" content=".*?"/, `<meta name="twitter:title" content="${escapeXml(title)}"`);
+  html = html.replace(/<meta name="twitter:description" content=".*?"/, `<meta name="twitter:description" content="${escapeXml(desc)}"`);
+  html = html.replace(/<link[^>]+rel=["']alternate["'][^>]*hreflang=["'][^"']+["'][^>]*>\s*/gi, '');
+  html = html.replace(/<link[^>]+hreflang=["'][^"']+["'][^>]*rel=["']alternate["'][^>]*>\s*/gi, '');
+  html = html.replace(/<link[^>]+rel=["']canonical["'][^>]*>\s*/gi, '');
+  const alternatesBlock = [
+    `<link rel="canonical" href="${SITE}/en/services" />`,
+    `<link rel="alternate" hreflang="es" href="${SITE}/servicios" />`,
+    `<link rel="alternate" hreflang="en" href="${SITE}/en/services" />`,
+    `<link rel="alternate" hreflang="x-default" href="${SITE}/servicios" />`,
+  ].join('\n    ');
+  if (html.includes('</head>')) {
+    html = html.replace('</head>', `    ${alternatesBlock}\n  </head>`);
+  } else {
+    html = html.replace(/<head([^>]*)>/i, (m) => `${m}\n    ${alternatesBlock}`);
+  }
+  const listHtml = SERVICES_PRICING.map(s => {
+    const price = s.basePrice === 0
+      ? 'Free'
+      : s.currency === 'BOB'
+        ? `From US$ ${Math.round(s.basePrice / 12)} (Bs. ${s.basePrice})`
+        : `From ${s.currency} ${s.basePrice}`;
+    return `<li><a href="/servicios/${s.id}">${escapeXml(s.nameEn)}</a> — ${escapeXml(price)} · ${escapeXml(s.descriptionEn)}</li>`;
+  }).join('');
+  const inner = `<h1>${escapeXml('Audiovisual Production in Bolivia & Remote Video Editing')}</h1>` +
+    `<p>${escapeXml(desc)}</p>` +
+    `<h2>Services Catalog (USD & BOB)</h2>` +
+    `<ul>${listHtml}</ul>` +
+    `<h2>International Clients & Payments</h2>` +
+    `<p>Remote video editing worldwide via Frame.io / Google Drive and local cameraman/fixer crew across Bolivia. Calls in GMT-4 (Zoom/Google Meet). Payments accepted via Wise, Payoneer, PayPal, or SWIFT wire.</p>` +
+    `<p><a href="https://wa.me/59162408420?text=${encodeURIComponent("Hi Freddy, I'm reaching out from abroad about an audiovisual production / editing project.")}">Quote on WhatsApp</a></p>`;
+  html = injectStatic(html, inner);
+  fs.writeFileSync(path.join(enServicesDir, 'index.html'), html, 'utf-8');
+  console.log('✅ /en/services');
 }
 
 // que la eliminación del rewrite catch-all no las convierta en 404.
