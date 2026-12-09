@@ -2481,6 +2481,334 @@ export const IMAGE_DIMENSIONS: Record<string, { width: number; height: number }>
     "width": 1200,
     "height": 794
   },
+  "/images/tourism/elegidas/elj-cdm-1-card.webp": {
+    "width": 900,
+    "height": 596
+  },
+  "/images/tourism/elegidas/elj-cdm-1-full.webp": {
+    "width": 1600,
+    "height": 1060
+  },
+  "/images/tourism/elegidas/elj-cdm-2-card.webp": {
+    "width": 900,
+    "height": 596
+  },
+  "/images/tourism/elegidas/elj-cdm-2-full.webp": {
+    "width": 1600,
+    "height": 1060
+  },
+  "/images/tourism/elegidas/elj-cdm-3-card.webp": {
+    "width": 720,
+    "height": 1088
+  },
+  "/images/tourism/elegidas/elj-cdm-3-full.webp": {
+    "width": 1200,
+    "height": 1812
+  },
+  "/images/tourism/elegidas/elj-cj-1-card.webp": {
+    "width": 900,
+    "height": 1359
+  },
+  "/images/tourism/elegidas/elj-cj-1-full.webp": {
+    "width": 1600,
+    "height": 2416
+  },
+  "/images/tourism/elegidas/elj-coroico-1-card.webp": {
+    "width": 720,
+    "height": 1080
+  },
+  "/images/tourism/elegidas/elj-coroico-1-full.webp": {
+    "width": 853,
+    "height": 1280
+  },
+  "/images/tourism/elegidas/elj-coroico-2-card.webp": {
+    "width": 900,
+    "height": 1350
+  },
+  "/images/tourism/elegidas/elj-coroico-2-full.webp": {
+    "width": 1080,
+    "height": 1620
+  },
+  "/images/tourism/elegidas/elj-granpoder-1-card.webp": {
+    "width": 900,
+    "height": 600
+  },
+  "/images/tourism/elegidas/elj-granpoder-1-full.webp": {
+    "width": 1600,
+    "height": 1067
+  },
+  "/images/tourism/elegidas/elj-granpoder-2-card.webp": {
+    "width": 900,
+    "height": 1350
+  },
+  "/images/tourism/elegidas/elj-granpoder-2-full.webp": {
+    "width": 1080,
+    "height": 1620
+  },
+  "/images/tourism/elegidas/elj-illimani-1-card.webp": {
+    "width": 900,
+    "height": 596
+  },
+  "/images/tourism/elegidas/elj-illimani-1-full.webp": {
+    "width": 1600,
+    "height": 1060
+  },
+  "/images/tourism/elegidas/elj-illimani-2-card.webp": {
+    "width": 900,
+    "height": 596
+  },
+  "/images/tourism/elegidas/elj-illimani-2-full.webp": {
+    "width": 1600,
+    "height": 1060
+  },
+  "/images/tourism/elegidas/elj-lapaz-1-card.webp": {
+    "width": 900,
+    "height": 600
+  },
+  "/images/tourism/elegidas/elj-lapaz-1-full.webp": {
+    "width": 1600,
+    "height": 1067
+  },
+  "/images/tourism/elegidas/elj-lapaz-10-card.webp": {
+    "width": 900,
+    "height": 1359
+  },
+  "/images/tourism/elegidas/elj-lapaz-10-full.webp": {
+    "width": 1600,
+    "height": 2416
+  },
+  "/images/tourism/elegidas/elj-lapaz-11-card.webp": {
+    "width": 900,
+    "height": 1359
+  },
+  "/images/tourism/elegidas/elj-lapaz-11-full.webp": {
+    "width": 1600,
+    "height": 2416
+  },
+  "/images/tourism/elegidas/elj-lapaz-12-card.webp": {
+    "width": 900,
+    "height": 1359
+  },
+  "/images/tourism/elegidas/elj-lapaz-12-full.webp": {
+    "width": 1600,
+    "height": 2416
+  },
+  "/images/tourism/elegidas/elj-lapaz-2-card.webp": {
+    "width": 900,
+    "height": 600
+  },
+  "/images/tourism/elegidas/elj-lapaz-2-full.webp": {
+    "width": 1600,
+    "height": 1067
+  },
+  "/images/tourism/elegidas/elj-lapaz-3-card.webp": {
+    "width": 900,
+    "height": 1350
+  },
+  "/images/tourism/elegidas/elj-lapaz-3-full.webp": {
+    "width": 1080,
+    "height": 1620
+  },
+  "/images/tourism/elegidas/elj-lapaz-4-card.webp": {
+    "width": 900,
+    "height": 1350
+  },
+  "/images/tourism/elegidas/elj-lapaz-4-full.webp": {
+    "width": 1080,
+    "height": 1620
+  },
+  "/images/tourism/elegidas/elj-lapaz-5-card.webp": {
+    "width": 900,
+    "height": 600
+  },
+  "/images/tourism/elegidas/elj-lapaz-5-full.webp": {
+    "width": 1600,
+    "height": 1067
+  },
+  "/images/tourism/elegidas/elj-lapaz-6-card.webp": {
+    "width": 900,
+    "height": 1350
+  },
+  "/images/tourism/elegidas/elj-lapaz-6-full.webp": {
+    "width": 1600,
+    "height": 2400
+  },
+  "/images/tourism/elegidas/elj-lapaz-7-card.webp": {
+    "width": 900,
+    "height": 600
+  },
+  "/images/tourism/elegidas/elj-lapaz-7-full.webp": {
+    "width": 1500,
+    "height": 1000
+  },
+  "/images/tourism/elegidas/elj-lapaz-8-card.webp": {
+    "width": 816,
+    "height": 1232
+  },
+  "/images/tourism/elegidas/elj-lapaz-8-full.webp": {
+    "width": 816,
+    "height": 1232
+  },
+  "/images/tourism/elegidas/elj-lapaz-9-card.webp": {
+    "width": 816,
+    "height": 1232
+  },
+  "/images/tourism/elegidas/elj-lapaz-9-full.webp": {
+    "width": 816,
+    "height": 1232
+  },
+  "/images/tourism/elegidas/elj-santacruz-1-card.webp": {
+    "width": 900,
+    "height": 600
+  },
+  "/images/tourism/elegidas/elj-santacruz-1-full.webp": {
+    "width": 1600,
+    "height": 1067
+  },
+  "/images/tourism/elegidas/elj-santacruz-2-card.webp": {
+    "width": 900,
+    "height": 600
+  },
+  "/images/tourism/elegidas/elj-santacruz-2-full.webp": {
+    "width": 1200,
+    "height": 800
+  },
+  "/images/tourism/elegidas/elj-santacruz-3-card.webp": {
+    "width": 720,
+    "height": 1080
+  },
+  "/images/tourism/elegidas/elj-santacruz-3-full.webp": {
+    "width": 1080,
+    "height": 1620
+  },
+  "/images/tourism/elegidas/elj-sucre-1-card.webp": {
+    "width": 900,
+    "height": 1359
+  },
+  "/images/tourism/elegidas/elj-sucre-1-full.webp": {
+    "width": 1600,
+    "height": 2416
+  },
+  "/images/tourism/elegidas/elj-sucre-10-card.webp": {
+    "width": 900,
+    "height": 1359
+  },
+  "/images/tourism/elegidas/elj-sucre-10-full.webp": {
+    "width": 1600,
+    "height": 2416
+  },
+  "/images/tourism/elegidas/elj-sucre-2-card.webp": {
+    "width": 900,
+    "height": 1359
+  },
+  "/images/tourism/elegidas/elj-sucre-2-full.webp": {
+    "width": 1600,
+    "height": 2416
+  },
+  "/images/tourism/elegidas/elj-sucre-3-card.webp": {
+    "width": 900,
+    "height": 1359
+  },
+  "/images/tourism/elegidas/elj-sucre-3-full.webp": {
+    "width": 1600,
+    "height": 2416
+  },
+  "/images/tourism/elegidas/elj-sucre-4-card.webp": {
+    "width": 900,
+    "height": 596
+  },
+  "/images/tourism/elegidas/elj-sucre-4-full.webp": {
+    "width": 1600,
+    "height": 1060
+  },
+  "/images/tourism/elegidas/elj-sucre-5-card.webp": {
+    "width": 900,
+    "height": 1359
+  },
+  "/images/tourism/elegidas/elj-sucre-5-full.webp": {
+    "width": 1600,
+    "height": 2416
+  },
+  "/images/tourism/elegidas/elj-sucre-6-card.webp": {
+    "width": 720,
+    "height": 1087
+  },
+  "/images/tourism/elegidas/elj-sucre-6-full.webp": {
+    "width": 1200,
+    "height": 1812
+  },
+  "/images/tourism/elegidas/elj-sucre-7-card.webp": {
+    "width": 900,
+    "height": 596
+  },
+  "/images/tourism/elegidas/elj-sucre-7-full.webp": {
+    "width": 1600,
+    "height": 1060
+  },
+  "/images/tourism/elegidas/elj-sucre-8-card.webp": {
+    "width": 900,
+    "height": 1359
+  },
+  "/images/tourism/elegidas/elj-sucre-8-full.webp": {
+    "width": 1200,
+    "height": 1812
+  },
+  "/images/tourism/elegidas/elj-sucre-9-card.webp": {
+    "width": 900,
+    "height": 1359
+  },
+  "/images/tourism/elegidas/elj-sucre-9-full.webp": {
+    "width": 1600,
+    "height": 2416
+  },
+  "/images/tourism/elegidas/elj-tipnis-1-card.webp": {
+    "width": 900,
+    "height": 506
+  },
+  "/images/tourism/elegidas/elj-tipnis-1-full.webp": {
+    "width": 1600,
+    "height": 900
+  },
+  "/images/tourism/elegidas/elj-tipnis-2-card.webp": {
+    "width": 900,
+    "height": 506
+  },
+  "/images/tourism/elegidas/elj-tipnis-2-full.webp": {
+    "width": 1600,
+    "height": 900
+  },
+  "/images/tourism/elegidas/elj-tipnis-3-card.webp": {
+    "width": 900,
+    "height": 506
+  },
+  "/images/tourism/elegidas/elj-tipnis-3-full.webp": {
+    "width": 1600,
+    "height": 900
+  },
+  "/images/tourism/elegidas/elj-tipnis-4-card.webp": {
+    "width": 900,
+    "height": 1354
+  },
+  "/images/tourism/elegidas/elj-tipnis-4-full.webp": {
+    "width": 1600,
+    "height": 2406
+  },
+  "/images/tourism/elegidas/elj-tipnis-5-card.webp": {
+    "width": 900,
+    "height": 598
+  },
+  "/images/tourism/elegidas/elj-tipnis-5-full.webp": {
+    "width": 1600,
+    "height": 1064
+  },
+  "/images/tourism/elegidas/elj-tipnis-6-card.webp": {
+    "width": 900,
+    "height": 598
+  },
+  "/images/tourism/elegidas/elj-tipnis-6-full.webp": {
+    "width": 1600,
+    "height": 1064
+  },
   "/images/tourism/gal-cdm-1-480w.webp": {
     "width": 480,
     "height": 318
@@ -2816,22 +3144,6 @@ export const IMAGE_DIMENSIONS: Record<string, { width: number; height: number }>
   "/images/tourism/hero-illimani-panoramica.webp": {
     "width": 1920,
     "height": 1272
-  },
-  "/images/tourism/paseo-calle-jaen-1200w.webp": {
-    "width": 1200,
-    "height": 1812
-  },
-  "/images/tourism/paseo-calle-jaen-600w.webp": {
-    "width": 600,
-    "height": 906
-  },
-  "/images/tourism/paseo-calle-jaen-900w.webp": {
-    "width": 900,
-    "height": 1359
-  },
-  "/images/tourism/paseo-calle-jaen.webp": {
-    "width": 1200,
-    "height": 1812
   },
   "/images/tourism/reel-gran-poder-1080w.webp": {
     "width": 1080,
