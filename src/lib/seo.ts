@@ -42,42 +42,102 @@ function absoluteImageUrl(image?: string): string {
   return `${SITE_CONFIG.url}${image.startsWith('/') ? image : `/${image}`}`;
 }
 
+/** Quita separadores, conectores y artículos+numeral colgando al final. */
+function tidyTitleEnd(s: string): string {
+  const stop = /^(de|del|la|el|los|las|un|una|unos|unas|y|e|o|u|en|con|para|por|a|al|que|se|su|sus|más|sin|sobre|no|ni|lo|le|les|te|tu|tus|mi|mis|este|esta|estos|estas|ese|esa|vs|aquí|así)$/i;
+  const unit = /^(bs\.?|usd|bob|\$|€)$/i;
+  let out = s.replace(/[\s,;:.–—-]+$/, '').replace(/\s+(el|la|los|las|un|una|de|del|en)\s+\d{1,2}$/i, '');
+  let prev: string;
+  do {
+    prev = out;
+    const parts = out.split(' ');
+    if (parts.length <= 3) break;
+    if (stop.test(parts[parts.length - 1]) || unit.test(parts[parts.length - 1])) {
+      out = parts.slice(0, -1).join(' ').replace(/[\s,;:.–—-]+$/, '');
+    }
+  } while (out !== prev && out.length >= 30);
+  return out.trim();
+}
+
 /**
- * Recorta un título a máximo 60 caracteres sin partir palabras.
+ * Recorta un título a máximo 60 caracteres. Corta en límite de palabra (nunca a
+ * media palabra ni con puntos suspensivos) y, si hay un separador editorial
+ * cerca del límite ("—", "·", ":" o ";"), cierra ahí para que el título se lea
+ * completo.
  */
 export function fitTitle(value: string, max = 60): string {
   const clean = String(value || '').replace(/\s+/g, ' ').trim();
   if (clean.length <= max) return clean;
-  const cut = clean.slice(0, max - 1);
-  const lastSpace = cut.lastIndexOf(' ');
-  return (lastSpace > 12 ? cut.slice(0, lastSpace) : cut)
-    .replace(/[\s,;:.–—-]+$/, '') + '…';
+
+  // 1) Si el exceso es solo la marca final ("… | Freddy Ticona"), se quita
+  //    entera y el título conserva todo su texto.
+  const pipe = clean.lastIndexOf(' | ');
+  if (pipe > 0) {
+    const head = tidyTitleEnd(clean.slice(0, pipe));
+    if (head.length >= 25 && head.length <= max) return head;
+  }
+
+  // 2) Cortes editoriales limpios (título + subtítulo) que quepan enteros y
+  //    conserven al menos tres cuartos del espacio disponible.
+  const minKeep = Math.round(max * 0.75);
+  const best = [...clean.matchAll(/\s+[—–·]\s+|:\s|;\s/g)]
+    .map((m) => tidyTitleEnd(clean.slice(0, m.index)))
+    .filter((t) => t.length >= minKeep && t.length <= max)
+    .sort((a, b) => b.length - a.length)[0];
+  if (best) return best;
+
+  // 3) Límite de palabra, sin dejar palabras funcionales colgando.
+  const cut = clean.slice(0, max);
+  const space = cut.lastIndexOf(' ');
+  return tidyTitleEnd(space > 25 ? cut.slice(0, space) : cut);
+}
+
+/** Quita conectores colgando al final de una descripción recortada. */
+function tidyDescEnd(s: string): string {
+  return s
+    .replace(/[\s,;:.–—-]+$/, '')
+    .replace(/\s+(y|e|o|u|de|del|la|el|los|las|un|una|que|con|para|por|en|a|al|se|su|sus|más|sin|ni|no|lo|le|les|como)$/i, '')
+    .replace(/[\s,;:.–—-]+$/, '');
+}
+
+/**
+ * Recorta una descripción larga cerrando en final de frase, punto y coma,
+ * dos puntos o coma antes de partir una palabra, y sin puntos suspensivos.
+ */
+function shortenDescription(s: string, min: number, max: number): string {
+  const cut = s.slice(0, max);
+  const floor = min - 12;
+
+  const sentence = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('? '), cut.lastIndexOf('! '));
+  if (sentence + 1 >= floor) return cut.slice(0, sentence + 1).trim();
+
+  for (const sep of ['; ', ': ']) {
+    const idx = cut.lastIndexOf(sep);
+    if (idx + 1 >= floor) return tidyDescEnd(cut.slice(0, idx)) + '.';
+  }
+
+  const comma = cut.lastIndexOf(', ');
+  if (comma + 1 >= floor) return tidyDescEnd(cut.slice(0, comma)) + '.';
+
+  const p = cut.lastIndexOf(' ');
+  return tidyDescEnd(p >= floor ? cut.slice(0, p) : cut) + '.';
 }
 
 /**
  * Ajusta una descripción a 140-155 caracteres. Si es corta, añade un gancho
- * comercial; si es larga, recorta en límite de palabra sin bajar de 140.
+ * comercial; si es larga, recorta cerrando en un límite natural de frase.
  */
 export function fitDescription(value: string, hook = ' Cotiza tus servicios audiovisuales en La Paz por WhatsApp.'): string {
   const min = 140;
   const max = 155;
   let s = String(value || '').replace(/\s+/g, ' ').trim();
   if (s.length <= max && s.length >= min) return s;
-  if (s.length > max) {
-    const cut = s.slice(0, max - 1);
-    const p = cut.lastIndexOf(' ');
-    s = (p >= min - 1 ? cut.slice(0, p) : cut).replace(/[\s,;:.]+$/, '') + '…';
-    return s;
-  }
+  if (s.length > max) return shortenDescription(s, min, max);
   for (const extra of [hook, ' Precios claros y entrega rápida.', ' Atención personalizada en Bolivia.']) {
     if (s.length >= min) break;
     s = (s + extra).replace(/\s+/g, ' ').trim();
   }
-  if (s.length > max) {
-    const cut = s.slice(0, max - 1);
-    const p = cut.lastIndexOf(' ');
-    s = (p >= min - 1 ? cut.slice(0, p) : cut).replace(/[\s,;:.]+$/, '') + '…';
-  }
+  if (s.length > max) return shortenDescription(s, min, max);
   return s;
 }
 

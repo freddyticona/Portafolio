@@ -211,13 +211,85 @@ const escapeAttr = (s) => String(s)
   .replace(/</g, '&lt;')
   .replace(/>/g, '&gt;');
 
-/** Título <= 60 caracteres, recortado en límite de palabra. */
+/** Quita separadores, conectores y artículos+numeral colgando al final. */
+function tidyTitleEnd(s) {
+  const stop = /^(de|del|la|el|los|las|un|una|unos|unas|y|e|o|u|en|con|para|por|a|al|que|se|su|sus|más|sin|sobre|no|ni|lo|le|les|te|tu|tus|mi|mis|este|esta|estos|estas|ese|esa|vs|aquí|así)$/i;
+  const unit = /^(bs\.?|usd|bob|\$|€)$/i;
+  let out = s.replace(/[\s,;:.–—-]+$/, '').replace(/\s+(el|la|los|las|un|una|de|del|en)\s+\d{1,2}$/i, '');
+  // Quita palabras funcionales que quedaron colgando ("… y no te").
+  let prev;
+  do {
+    prev = out;
+    const parts = out.split(' ');
+    if (parts.length <= 3) break;
+    if (stop.test(parts[parts.length - 1]) || unit.test(parts[parts.length - 1])) {
+      out = parts.slice(0, -1).join(' ').replace(/[\s,;:.–—-]+$/, '');
+    }
+  } while (out !== prev && out.length >= 30);
+  return out.trim();
+}
+
+/**
+ * Título <= 60 caracteres. Corta en límite de palabra (nunca a media palabra ni
+ * con puntos suspensivos) y, si hay un separador editorial cerca del límite
+ * ("—", "·", ":" o ";"), cierra ahí para que el título se lea completo.
+ */
 function fitTitle(value, max = 60) {
   const clean = String(value || '').replace(/\s+/g, ' ').trim();
   if (clean.length <= max) return clean;
-  const cut = clean.slice(0, max - 1);
+
+  // 1) Si el exceso es solo la marca final ("… | Freddy Ticona"), se quita
+  //    entera y el título conserva todo su texto.
+  const pipe = clean.lastIndexOf(' | ');
+  if (pipe > 0) {
+    const head = tidyTitleEnd(clean.slice(0, pipe));
+    if (head.length >= 25 && head.length <= max) return head;
+  }
+
+  // 2) Cortes editoriales limpios (título + subtítulo) que quepan enteros y
+  //    conserven al menos tres cuartos del espacio disponible.
+  const minKeep = Math.round(max * 0.75);
+  const best = [...clean.matchAll(/\s+[—–·]\s+|:\s|;\s/g)]
+    .map((m) => tidyTitleEnd(clean.slice(0, m.index)))
+    .filter((t) => t.length >= minKeep && t.length <= max)
+    .sort((a, b) => b.length - a.length)[0];
+  if (best) return best;
+
+  // 3) Límite de palabra, sin dejar palabras funcionales colgando.
+  const cut = clean.slice(0, max);
+  const space = cut.lastIndexOf(' ');
+  return tidyTitleEnd(space > 25 ? cut.slice(0, space) : cut);
+}
+
+/** Quita conectores colgando al final de una descripción recortada. */
+function tidyDescEnd(s) {
+  return s
+    .replace(/[\s,;:.–—-]+$/, '')
+    .replace(/\s+(y|e|o|u|de|del|la|el|los|las|un|una|que|con|para|por|en|a|al|se|su|sus|más|sin|ni|no|lo|le|les|como)$/i, '')
+    .replace(/[\s,;:.–—-]+$/, '');
+}
+
+/**
+ * Recorta una descripción larga cerrando en final de frase, punto y coma,
+ * dos puntos o coma antes de partir una palabra, y sin puntos suspensivos.
+ */
+function shortenDescription(s, min, max) {
+  const cut = s.slice(0, max);
+  const floor = min - 12;
+
+  const sentence = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('? '), cut.lastIndexOf('! '));
+  if (sentence + 1 >= floor) return cut.slice(0, sentence + 1).trim();
+
+  for (const sep of ['; ', ': ']) {
+    const idx = cut.lastIndexOf(sep);
+    if (idx + 1 >= floor) return tidyDescEnd(cut.slice(0, idx)) + '.';
+  }
+
+  const comma = cut.lastIndexOf(', ');
+  if (comma + 1 >= floor) return tidyDescEnd(cut.slice(0, comma)) + '.';
+
   const p = cut.lastIndexOf(' ');
-  return (p > 12 ? cut.slice(0, p) : cut).replace(/[\s,;:.–—-]+$/, '') + '…';
+  return tidyDescEnd(p >= floor ? cut.slice(0, p) : cut) + '.';
 }
 
 /** Descripción 140-155 caracteres con gancho comercial. */
@@ -226,20 +298,12 @@ function fitDescription(value, hook = ' Cotiza tus servicios audiovisuales en La
   const max = 155;
   let s = String(value || '').replace(/\s+/g, ' ').trim();
   if (s.length >= min && s.length <= max) return s;
-  if (s.length > max) {
-    const cut = s.slice(0, max - 1);
-    const p = cut.lastIndexOf(' ');
-    return (p >= min - 1 ? cut.slice(0, p) : cut).replace(/[\s,;:.]+$/, '') + '…';
-  }
+  if (s.length > max) return shortenDescription(s, min, max);
   for (const extra of [hook, ' Precios claros y entrega rápida.', ' Atención personalizada en Bolivia.']) {
     if (s.length >= min) break;
     s = (s + extra).replace(/\s+/g, ' ').trim();
   }
-  if (s.length > max) {
-    const cut = s.slice(0, max - 1);
-    const p = cut.lastIndexOf(' ');
-    s = (p >= min - 1 ? cut.slice(0, p) : cut).replace(/[\s,;:.]+$/, '') + '…';
-  }
+  if (s.length > max) return shortenDescription(s, min, max);
   return s;
 }
 
@@ -1173,7 +1237,6 @@ for (const article of articles) {
     : '';
   const byline = [article.categoryEs, article.date].filter(Boolean).map(v => escapeXml(v)).join(' · ');
   const staticArticle = `
-  <div id="static-article">
     ${coverSrc ? `<figure style="margin:0 0 16px"><img src="${escapeAttr(coverSrc)}" alt="${escapeAttr(article.imageCaption || article.title)}" style="width:100%;height:auto;border-radius:8px" />${article.imageCaption ? `<figcaption style="font-size:13px;color:#9ca3af;margin-top:6px">${escapeXml(article.imageCaption)}</figcaption>` : ''}</figure>` : ''}
     <h1 style="font-size:1.9em;line-height:1.25;margin:0 0 8px">${escapeXml(article.title)}</h1>
     <p style="font-size:0.95em;color:#9ca3af;margin:0 0 12px">${byline}</p>
@@ -1190,8 +1253,9 @@ for (const article of articles) {
         .map(x => x.a);
       if (!related.length) return '';
       return `<section><h2>Guías relacionadas</h2><ul>${related.map(a => `<li><a href="/guias/${a.slug}">${escapeXml(a.title)}</a></li>`).join('')}</ul></section>`;
-    })() : ''}
-  </div>`.trim();
+    })() : ''}`.trim();
+  // injectStatic ya envuelve el contenido en <div id="static-article">: aquí no
+  // se repite el id para no duplicarlo en el DOM.
   html = injectStatic(html, staticArticle);
   fs.writeFileSync(path.join(dir, 'index.html'), html, 'utf-8');
   console.log(`✅ /${route}/${article.slug}`);
@@ -1256,13 +1320,12 @@ for (const article of articles) {
     const bodyHtmlEn = bodyEn ? prepareBody(bodyEn) : prepareBody(loadArticleBody(article.id)); // fallback a ES
     const coverSrcEn = article.imageUrl ? (/^https?:\/\//i.test(article.imageUrl) ? article.imageUrl : `${SITE}${article.imageUrl}`) : '';
     const bylineEn = [article.categoryEn || 'Bolivia Travel', article.date].filter(Boolean).map(v => escapeXml(v)).join(' · ');
-    const staticArticleEn = `<div id="static-article">
+    const staticArticleEn = `
     ${coverSrcEn ? `<figure style="margin:0 0 16px"><img src="${escapeAttr(coverSrcEn)}" alt="${escapeAttr(article.imageCaption || article.titleEn || article.title)}" style="width:100%;height:auto;border-radius:8px" />${article.imageCaption ? `<figcaption style="font-size:13px;color:#9ca3af;margin-top:6px">${escapeXml(article.imageCaption)}</figcaption>` : ''}</figure>` : ''}
     <h1 style="font-size:1.9em;line-height:1.25;margin:0 0 8px">${escapeXml(article.titleEn || article.title)}</h1>
     <p style="font-size:0.95em;color:#9ca3af;margin:0 0 12px">${bylineEn}</p>
     <p style="margin:0 0 16px"><em>${escapeXml(enDesc)}</em></p>
-    ${bodyHtmlEn ? `<article>${bodyHtmlEn}</article>` : ''}
-  </div>`.trim();
+    ${bodyHtmlEn ? `<article>${bodyHtmlEn}</article>` : ''}`.trim();
     htmlEn = injectStatic(htmlEn, staticArticleEn);
     fs.writeFileSync(path.join(dirEn, 'index.html'), htmlEn, 'utf-8');
     console.log(`✅ /en/bolivia-travel/${article.slugEn || article.slug}`);
@@ -1554,6 +1617,12 @@ for (const product of STORE_PRODUCTS) {
   fs.mkdirSync(showreelDir, { recursive: true });
   let html = cleanIndexHtml;
   html = html.replace(/<title>.*?<\/title>/, `<title>Showreel | Freddy Ticona, Camarógrafo en Bolivia</title>`);
+  const showreelDesc = fitDescription('Reel de filmación y documental de Freddy Ticona: coberturas para Abya Yala TV, RTP y Bolivia TV, con más de 15 años de experiencia audiovisual en La Paz.');
+  html = html.replace(/<meta name="description" content=".*?"/, `<meta name="description" content="${escapeXml(showreelDesc)}"`);
+  html = html.replace(/<meta property="og:description" content=".*?"/, `<meta property="og:description" content="${escapeXml(showreelDesc)}"`);
+  html = html.replace(/<meta name="twitter:description" content=".*?"/, `<meta name="twitter:description" content="${escapeXml(showreelDesc)}"`);
+  html = html.replace(/<meta property="og:url" content=".*?"/, `<meta property="og:url" content="${SITE}/showreel"`);
+  html = html.replace(/<link rel="canonical" href=".*?"/, `<link rel="canonical" href="${SITE}/showreel"`);
   const showreelInner = `<h1>Showreel — Freddy Ticona</h1>` +
     `<p>Reel profesional de filmación y documental: coberturas para Abya Yala TV, RTP, Bolivia TV y proyectos internacionales. Más de 15 años de experiencia audiovisual en La Paz, Bolivia.</p>` +
     `<p>El reproductor del video se carga con JavaScript; también puedes verlo en <a href="https://www.youtube.com/watch?v=MK4au-qQcsw" target="_blank" rel="noopener noreferrer">YouTube</a>.</p>` +
