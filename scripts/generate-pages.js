@@ -1617,7 +1617,7 @@ for (const product of STORE_PRODUCTS) {
   fs.mkdirSync(showreelDir, { recursive: true });
   let html = cleanIndexHtml;
   html = html.replace(/<title>.*?<\/title>/, `<title>Showreel | Freddy Ticona, Camarógrafo en Bolivia</title>`);
-  const showreelDesc = fitDescription('Reel de filmación y documental de Freddy Ticona: coberturas para Abya Yala TV, RTP y Bolivia TV, con más de 15 años de experiencia audiovisual en La Paz.');
+  const showreelDesc = fitDescription('Showreel profesional de Freddy Ticona Guzmán: documentales, cobertura periodística y producciones televisivas en Bolivia. Más de 15 años de experiencia en filmación Full HD.');
   html = html.replace(/<meta name="description" content=".*?"/, `<meta name="description" content="${escapeXml(showreelDesc)}"`);
   html = html.replace(/<meta property="og:description" content=".*?"/, `<meta property="og:description" content="${escapeXml(showreelDesc)}"`);
   html = html.replace(/<meta name="twitter:description" content=".*?"/, `<meta name="twitter:description" content="${escapeXml(showreelDesc)}"`);
