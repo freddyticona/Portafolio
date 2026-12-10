@@ -2831,7 +2831,6 @@ export const blogPosts: BlogPost[] = [
     titleEn: "Best photo spots in La Paz",
     excerptEs: "Guía visual de lugares icónicos en La Paz para fotos de viaje: Calle Jaén, miradores con vista al Illimani, teleférico, Valle de la Luna y centro histórico, con consejos prácticos.",
     excerptEn: "Visual guide to iconic photo spots in La Paz for travel photos: Calle Jaén, Illimani viewpoints, cable car, Valley of the Moon and historic center, with practical tips.",
-    excerptEn: "Visual guide to iconic photo spots in La Paz for travel photos: Calle Jaén, Illimani viewpoints, cable car, Valley of the Moon and historic center, with practical tips.",
     date: "",
     readTimeEs: "8 min de lectura",
     readTimeEn: "8 min read",
