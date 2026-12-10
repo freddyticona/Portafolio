@@ -86,6 +86,7 @@ export type ContentType = 'news' | 'analysis' | 'opinion' | 'reportage' | 'behin
 export interface BlogPost {
   id: string;
   slug: string;
+  slugEn?: string;
   titleEs: string;
   titleEn: string;
   excerptEs: string;
