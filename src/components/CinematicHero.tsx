@@ -6,7 +6,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import SizedImg from './SizedImg';
 import { Award, Play, ChevronDown, Sparkles, MessageCircle } from 'lucide-react';
-import { SERVICES_PRICING } from '../config';
+import { SERVICES_PRICING, formatServicePrice } from '../config';
 
 interface CinematicHeroProps {
   onPortfolioClick: () => void;
@@ -270,7 +270,7 @@ export default function CinematicHero({ onPortfolioClick, onCvClick, onWhatsAppC
                 {lang === 'es' ? service.nameEs : service.nameEn}
               </span>
               <span className="text-xs font-mono font-bold text-gold">
-                {service.currency === 'BOB' ? `Bs ${service.basePrice}` : `${service.currency} ${service.basePrice}`}
+                {formatServicePrice(service.basePrice, service.currency, lang).primary}
               </span>
             </a>
           ))}

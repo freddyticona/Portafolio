@@ -44,7 +44,7 @@ function absoluteImageUrl(image?: string): string {
 
 /** Quita separadores, conectores y artículos+numeral colgando al final. */
 function tidyTitleEnd(s: string): string {
-  const stop = /^(de|del|la|el|los|las|un|una|unos|unas|y|e|o|u|en|con|para|por|a|al|que|se|su|sus|más|sin|sobre|no|ni|lo|le|les|te|tu|tus|mi|mis|este|esta|estos|estas|ese|esa|vs|aquí|así)$/i;
+  const stop = /^(de|del|la|el|los|las|un|una|unos|unas|y|e|o|u|en|con|para|por|a|al|que|se|si|su|sus|más|sin|sobre|no|ni|lo|le|les|te|tu|tus|mi|mis|este|esta|estos|estas|ese|esa|vs|aquí|así)$/i;
   const unit = /^(bs\.?|usd|bob|\$|€)$/i;
   let out = s.replace(/[\s,;:.–—-]+$/, '').replace(/\s+(el|la|los|las|un|una|de|del|en)\s+\d{1,2}$/i, '');
   let prev: string;
@@ -64,12 +64,22 @@ function tidyTitleEnd(s: string): string {
  * media palabra ni con puntos suspensivos) y, si hay un separador editorial
  * cerca del límite ("—", "·", ":" o ";"), cierra ahí para que el título se lea
  * completo.
+ * 
+ * Si se provee seoTitle, se usa tal cual sin recortar.
+ * Seguro para navegador: nunca lanza errores. Si el recorte automático produce
+ * un título problemático, devuelve el mejor corte editorial o el título completo
+ * sin el sufijo " | Freddy Ticona".
  */
-export function fitTitle(value: string, max = 60): string {
+export function fitTitle(value: string, max = 60, seoTitle?: string): string {
+  // Si hay seoTitle manual, úsalo tal cual
+  if (seoTitle && seoTitle.trim().length > 0) {
+    return seoTitle.trim();
+  }
+
   const clean = String(value || '').replace(/\s+/g, ' ').trim();
   if (clean.length <= max) return clean;
 
-  // 1) Si el exceso es solo la marca final ("… | Freddy Ticona"), se quita
+  // 1) Si el exceso es solo la marca final (" | Freddy Ticona"), se quita
   //    entera y el título conserva todo su texto.
   const pipe = clean.lastIndexOf(' | ');
   if (pipe > 0) {
@@ -89,7 +99,16 @@ export function fitTitle(value: string, max = 60): string {
   // 3) Límite de palabra, sin dejar palabras funcionales colgando.
   const cut = clean.slice(0, max);
   const space = cut.lastIndexOf(' ');
-  return tidyTitleEnd(space > 25 ? cut.slice(0, space) : cut);
+  const result = tidyTitleEnd(space > 25 ? cut.slice(0, space) : cut);
+
+  // Seguro para navegador: si el resultado queda muy corto o problemático,
+  // devuelve el título sin el sufijo como último recurso
+  if (!result || result.length < 25) {
+    const head = tidyTitleEnd(clean.slice(0, pipe > 0 ? pipe : clean.length));
+    return head || clean.slice(0, max);
+  }
+
+  return result;
 }
 
 /** Quita conectores colgando al final de una descripción recortada. */
@@ -340,6 +359,10 @@ export function updateMetaTags(pageId: string, lang: 'es' | 'en', additionalData
     updateOrCreateLinkTag('link', 'alternate', 'hreflang', 'es', `${SITE_CONFIG.url}/turismo-bolivia`);
     updateOrCreateLinkTag('link', 'alternate', 'hreflang', 'en', `${SITE_CONFIG.url}/en/bolivia-travel`);
     updateOrCreateLinkTag('link', 'alternate', 'hreflang', 'x-default', `${SITE_CONFIG.url}/turismo-bolivia`);
+  } else if (pageId === 'servicios') {
+    updateOrCreateLinkTag('link', 'alternate', 'hreflang', 'es', `${SITE_CONFIG.url}/servicios`);
+    updateOrCreateLinkTag('link', 'alternate', 'hreflang', 'en', `${SITE_CONFIG.url}/en/services`);
+    updateOrCreateLinkTag('link', 'alternate', 'hreflang', 'x-default', `${SITE_CONFIG.url}/servicios`);
   } else {
     updateOrCreateLinkTag('link', 'alternate', 'hreflang', 'es', `${SITE_CONFIG.url}${pagePath}`);
     updateOrCreateLinkTag('link', 'alternate', 'hreflang', 'x-default', `${SITE_CONFIG.url}${pagePath}`);
@@ -373,13 +396,14 @@ function primaryRoute(post: { source?: string; categoryEs?: string }): string {
  * Actualiza los meta tags para la vista detalle de un artículo
  */
 export function updateArticleMetaTags(
-  post: { titleEs: string; titleEn: string; excerptEs: string; excerptEn: string; imageUrl?: string; imageCaption?: string; slug: string; source?: string; categoryEs?: string },
+  post: { titleEs: string; titleEn: string; excerptEs: string; excerptEn: string; imageUrl?: string; imageCaption?: string; slug: string; source?: string; categoryEs?: string; seoTitle?: string },
   lang: 'es' | 'en',
   pagePath?: string
 ): void {
   const rawTitle = lang === 'es' ? post.titleEs : post.titleEn;
   const rawDescription = lang === 'es' ? post.excerptEs : post.excerptEn;
-  const title = fitTitle(`${rawTitle} | Freddy Ticona`);
+  const seoTitle = lang === 'es' ? (post as any).seoTitleEs : (post as any).seoTitleEn || post.seoTitle;
+  const title = fitTitle(`${rawTitle} | Freddy Ticona`, 60, seoTitle);
   const description = fitDescription(rawDescription);
   const ogImage = absoluteImageUrl(post.imageUrl);
   const route = primaryRoute(post);

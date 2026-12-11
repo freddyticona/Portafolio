@@ -91,6 +91,7 @@ const WHATSAPP_PAGES: PageId[] = ['inicio', 'servicios', 'portafolio', 'contacto
 function pageFromPath(pathname: string): PageId {
   const parts = pathname.split('/').filter(Boolean);
   if (parts[0] === 'en' && parts[1] === 'tourism') return 'turismo';
+  if (parts[0] === 'en' && parts[1] === 'services') return 'servicios';
   if (parts[0] === 'en' && parts[1] === 'bolivia-travel') return 'turismo-bolivia';
   if (parts[0] === 'servicios' && parts[1] === 'turismo') return 'turismo';
   if (parts[0] === 'turismo-bolivia') return 'turismo-bolivia';
@@ -106,7 +107,7 @@ function pageFromPath(pathname: string): PageId {
  * artículo (y mediría una vista con el título equivocado).
  */
 function isArticlePath(pathname: string = window.location.pathname): boolean {
-  return /^(?:blog|guias|turismo-bolivia)\/[^/]+\/?$/.test(pathname) || /^\/en\/bolivia-travel\/[^/]+\/?$/.test(pathname);
+  return /^\/(?:blog|guias|turismo-bolivia)\/[^/]+\/?$/.test(pathname) || /^\/en\/bolivia-travel\/[^/]+\/?$/.test(pathname);
 }
 
 /** El detalle de servicio pone su propio <title>, canonical y JSON-LD. */
@@ -182,7 +183,7 @@ export default function App() {
   const [lang, setLang] = useState<'es' | 'en'>(() => {
     if (typeof window !== 'undefined') {
       const p = window.location.pathname;
-      if (p.startsWith('/en/tourism') || p.startsWith('/en/bolivia-travel')) return 'en';
+      if (p.startsWith('/en/tourism') || p.startsWith('/en/services') || p.startsWith('/en/bolivia-travel')) return 'en';
       if (p === '/servicios/turismo' || p.startsWith('/servicios/turismo/')) return 'es';
       if (p.startsWith('/turismo-bolivia')) return 'es';
       const saved = localStorage.getItem('lang');
@@ -255,6 +256,15 @@ export default function App() {
       if (parts[0] === 'en' && parts[1] === 'tourism') {
         setLang('en');
         setActivePage('turismo');
+        setActiveCaseStudyId(null);
+        setActiveBlogPostId(null);
+        setActiveServiceId(null);
+        setActiveProductId(null);
+        return;
+      }
+      if (parts[0] === 'en' && parts[1] === 'services') {
+        setLang('en');
+        setActivePage('servicios');
         setActiveCaseStudyId(null);
         setActiveBlogPostId(null);
         setActiveServiceId(null);

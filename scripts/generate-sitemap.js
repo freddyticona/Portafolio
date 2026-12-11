@@ -32,7 +32,7 @@ function maxDate(articles, route, fallback) {
 }
 
 const allArticles = extractArticles();
-const articles = allArticles.filter(a => !a.draft);
+const articles = allArticles.filter(a => !a.draft && !a.noindex);
 const hasTurismoPublished = articles.some(a => a.categoryEs === 'Turismo en Bolivia');
 const sections = [
   { path: '', priority: '1.0', changefreq: 'weekly' },
@@ -44,6 +44,7 @@ const sections = [
   { path: 'galeria', priority: '0.7', changefreq: 'monthly' },
   { path: 'eclipse-2026', priority: '0.9', changefreq: 'weekly' },
   { path: 'servicios', priority: '0.9', changefreq: 'monthly' },
+  { path: 'en/services', priority: '0.9', changefreq: 'monthly' },
   { path: 'servicios/turismo', priority: '0.8', changefreq: 'monthly' },
   { path: 'en/tourism', priority: '0.8', changefreq: 'monthly' },
   ...(hasTurismoPublished ? [

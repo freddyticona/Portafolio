@@ -1,6 +1,10 @@
 // Generado automáticamente por scripts/generate-image-dimensions.mjs
 // NO editar a mano. Dimensiones reales de las imágenes de los artículos.
 export const IMAGE_DIMENSIONS: Record<string, { width: number; height: number }> = {
+  "/images/portadas/AGUINALDO_2026_BOLIVIA_CALCULO_DENUNCIA.WEBP": {
+    "width": 1200,
+    "height": 630
+  },
   "/images/portadas/GUIA_RUAT_TRANSFERENCIA_VEHICULAR_BOLIVIA_2026.WEBP": {
     "width": 1200,
     "height": 630
@@ -372,6 +376,10 @@ export const IMAGE_DIMENSIONS: Record<string, { width: number; height: number }>
   "/images/freddy_profile.webp": {
     "width": 1920,
     "height": 1280
+  },
+  "/images/tourism/hero-illimani-panoramica.webp": {
+    "width": 1920,
+    "height": 1272
   },
   "/images/OG/OG_HOME.webp": {
     "width": 1200,
@@ -3141,9 +3149,21 @@ export const IMAGE_DIMENSIONS: Record<string, { width: number; height: number }>
     "width": 1920,
     "height": 1272
   },
-  "/images/tourism/hero-illimani-panoramica.webp": {
-    "width": 1920,
-    "height": 1272
+  "/images/tourism/paseo-calle-jaen-1200w.webp": {
+    "width": 1200,
+    "height": 1812
+  },
+  "/images/tourism/paseo-calle-jaen-600w.webp": {
+    "width": 600,
+    "height": 906
+  },
+  "/images/tourism/paseo-calle-jaen-900w.webp": {
+    "width": 900,
+    "height": 1359
+  },
+  "/images/tourism/paseo-calle-jaen.webp": {
+    "width": 1200,
+    "height": 1812
   },
   "/images/tourism/reel-gran-poder-1080w.webp": {
     "width": 1080,

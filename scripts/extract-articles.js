@@ -192,6 +192,15 @@ export function extractArticles() {
     const categoryEn = extractField(line, 'categoryEn');
     if (categoryEn !== null) pending.categoryEn = categoryEn;
 
+    const seoTitle = extractField(line, 'seoTitle');
+    if (seoTitle !== null) pending.seoTitle = seoTitle;
+
+    const seoTitleEn = extractField(line, 'seoTitleEn');
+    if (seoTitleEn !== null) pending.seoTitleEn = seoTitleEn;
+
+    const noindexMatch = line.match(/^\s*["']?noindex["']?:\s*(true|false)/i);
+    if (noindexMatch) pending.noindex = noindexMatch[1].toLowerCase() === 'true';
+
     const draftMatch = line.match(/^\s*["']?draft["']?:\s*(true|false)/i);
     if (draftMatch) pending.draft = draftMatch[1].toLowerCase() === 'true';
 
@@ -213,6 +222,9 @@ export function extractArticles() {
         source: pending.source || '',
         sourceUrl: pending.sourceUrl || '',
         imageCaption: pending.imageCaption || '',
+        seoTitle: pending.seoTitle || '',
+        seoTitleEn: pending.seoTitleEn || '',
+        noindex: !!pending.noindex,
         draft: !!pending.draft,
       });
       pending = {};

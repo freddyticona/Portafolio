@@ -604,7 +604,7 @@ export default function BlogDetail({ post, lang, t, onBack, onNavigate, allPosts
             <span className="text-[11px] text-stone-500">
               {lang === 'es'
                 ? 'Desde Bs. 400 (reel) · Bs. 550 (cobertura fotográfica) · Bs. 850 (cápsula)'
-                : 'From Bs. 400 (reel) · Bs. 550 (photo coverage) · Bs. 850 (capsule)'}
+                : 'From US$ 33 (reel) · US$ 46 (photo coverage) · US$ 71 (capsule)'}
             </span>
           </div>
         </div>
@@ -648,6 +648,48 @@ export default function BlogDetail({ post, lang, t, onBack, onNavigate, allPosts
         </div>
       )}
 
+      {/* Ficha visual de respaldo para Guías y Trámites */}
+      {post.categoryEs === 'Guías y Trámites' && (
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div className="flex items-center gap-3 p-3.5 bg-white/[0.02] border border-white/10 rounded-sm">
+            <ShieldCheck className="w-5 h-5 text-gold shrink-0" />
+            <div>
+              <p className="text-[10px] font-mono uppercase tracking-widest text-gold font-bold">
+                {lang === 'es' ? 'Fuentes oficiales' : 'Official sources'}
+              </p>
+              <p className="text-xs text-stone-300">
+                {lang === 'es' ? 'Datos contrastados y vigentes' : 'Verified current requirements'}
+              </p>
+            </div>
+          </div>
+          <div className="flex items-center gap-3 p-3.5 bg-white/[0.02] border border-white/10 rounded-sm">
+            <BookOpen className="w-5 h-5 text-gold shrink-0" />
+            <div>
+              <p className="text-[10px] font-mono uppercase tracking-widest text-gold font-bold">
+                {lang === 'es' ? 'Formato práctico' : 'Practical format'}
+              </p>
+              <p className="text-xs text-stone-300">
+                {lang === 'es' ? 'Requisitos, costos y pasos' : 'Requirements, fees & steps'}
+              </p>
+            </div>
+          </div>
+          <div className="flex items-center gap-3 p-3.5 bg-white/[0.02] border border-white/10 rounded-sm">
+            <Calendar className="w-5 h-5 text-gold shrink-0" />
+            <div>
+              <p className="text-[10px] font-mono uppercase tracking-widest text-gold font-bold">
+                {lang === 'es' ? 'Edición' : 'Edition'}
+              </p>
+              <p className="text-xs text-stone-300">
+                {lang === 'es' ? `Actualizada ${post.date.slice(0, 4)}` : `Updated ${post.date.slice(0, 4)}`}
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Publicidad in-article: solo /blog y /guias con VITE_ENABLE_ADS=true */}
+      {contentReady && <AdSlot slot="in-article" format="fluid" />}
+
       {/* Article Content */}
       {!contentReady ? (
         <div className="space-y-4 animate-pulse" role="status" aria-label={lang === 'es' ? 'Cargando artículo...' : 'Loading article...'}>
@@ -674,7 +716,7 @@ export default function BlogDetail({ post, lang, t, onBack, onNavigate, allPosts
         </div>
       ) : (
         <div
-          className="article-content leading-relaxed prose prose-invert max-w-none"
+          className={`article-content leading-relaxed prose prose-invert max-w-none${post.categoryEs === 'Guías y Trámites' ? ' is-guide' : ''}`}
           dangerouslySetInnerHTML={{ __html: htmlContent }}
         />
       )}

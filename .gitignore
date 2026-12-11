@@ -72,3 +72,6 @@ Cotizacion_Aldeas_Infantiles_SOS_FTProducciones - 2026.docx
 _npmci_test/
 _shots/
 _*
+
+# Auditoría SEO (archivos temporales, no commitear)
+audit/

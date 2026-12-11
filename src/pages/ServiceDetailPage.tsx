@@ -9,7 +9,7 @@
  */
 import React, { useEffect, useState } from 'react';
 import { ArrowLeft, CheckCircle2, MessageCircle, FileText } from 'lucide-react';
-import { SERVICES_PRICING } from '../config';
+import { SERVICES_PRICING, formatServicePrice } from '../config';
 import { injectStructuredData, generateServiceDetailStructuredData } from '../lib/structuredData';
 import { fitTitle, fitDescription } from '../lib/seo';
 import { PortfolioEvents } from '../lib/analytics';
@@ -40,9 +40,8 @@ function setMeta(attr: 'name' | 'property', key: string, value: string) {
 export default function ServiceDetailPage({ service, services, lang, onBack, onContact }: Props) {
   const isEs = lang === 'es';
   const isFree = service.basePrice === 0;
-  const priceLabel = isFree
-    ? (isEs ? 'Gratis' : 'Free')
-    : service.currency === 'BOB' ? `Bs. ${service.basePrice}` : `${service.currency} ${service.basePrice}`;
+  const formattedPrice = formatServicePrice(service.basePrice, service.currency, lang);
+  const priceLabel = formattedPrice.primary;
   const url = `https://freddydev.net/servicios/${service.id}`;
   const [unlocked, setUnlocked] = useState(false);
   const name = isEs ? service.nameEs : service.nameEn;
@@ -111,10 +110,10 @@ export default function ServiceDetailPage({ service, services, lang, onBack, onC
       a: features.join('. ') + '.',
     },
     {
-      q: isEs ? '¿En qué ciudades ofreces este servicio?' : 'Where is this service available?',
+      q: isEs ? '¿En qué ciudades o países ofreces este servicio?' : 'Where is this service available?',
       a: isEs
-        ? 'Trabajo en La Paz y El Alto, y viajo a cualquier departamento de Bolivia para proyectos especiales con viáticos aparte.'
-        : 'I work in La Paz and El Alto, and travel anywhere in Bolivia for special projects with travel expenses apart.',
+        ? 'Trabajo en campo en La Paz, El Alto y toda Bolivia (con viáticos aparte). Para clientes del exterior ofrezco edición y posproducción 100% remota, y producción local/fixer en Bolivia con pagos internacionales (Wise, Payoneer, PayPal o SWIFT).'
+        : 'On-site filming in La Paz, El Alto, and across Bolivia (with travel expenses apart). For international clients, I offer 100% remote video editing worldwide and local crew/fixer production in Bolivia with international payments (Wise, Payoneer, PayPal, or SWIFT).',
     },
   ];
 
@@ -138,6 +137,9 @@ export default function ServiceDetailPage({ service, services, lang, onBack, onC
         <p className="text-stone-300 leading-relaxed">{description}</p>
         <div className="flex flex-wrap items-center gap-4 text-sm">
           <span className="text-2xl font-black text-gold">{priceLabel}</span>
+          {formattedPrice.secondary && (
+            <span className="text-sm font-mono text-stone-400">({formattedPrice.secondary})</span>
+          )}
           <span className="text-stone-500">/ {service.duration}</span>
         </div>
       </header>

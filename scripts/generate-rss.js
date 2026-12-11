@@ -51,7 +51,7 @@ function primaryPage(article) {
 const RETIRED_SECTIONS = new Set(['noticias']);
 const isRetired = (route) => RETIRED_SECTIONS.has(route);
 
-const rssItems = blogPosts.filter(post => !post.draft && !isRetired(primaryPage(post))).map(post => {
+const rssItems = blogPosts.filter(post => !post.draft && !post.noindex && !isRetired(primaryPage(post))).map(post => {
   const link = `${siteConfig.url}/${primaryPage(post)}/${post.slug}`;
   const guid = link;
   const safeTitle = escapeXml(post.titleEs);

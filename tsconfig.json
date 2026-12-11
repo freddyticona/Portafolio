@@ -30,6 +30,7 @@
     "public",
     "build",
     "pages",
-    "scripts"
+    "scripts",
+    "audit"
   ]
 }

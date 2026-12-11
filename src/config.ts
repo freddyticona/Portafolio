@@ -134,6 +134,33 @@ export const APP_CONFIG = {
  */
 export const SERVICES_PRICING = servicesPricingData;
 
+/** Tasa referencial usada para mostrar equivalente en USD a clientes del exterior. */
+export const USD_EXCHANGE_RATE = 12;
+
+export function formatServicePrice(
+  basePrice: number,
+  currency: string,
+  lang: 'es' | 'en'
+): { primary: string; secondary: string } {
+  if (basePrice === 0) {
+    return { primary: lang === 'es' ? 'Gratis' : 'Free', secondary: '' };
+  }
+  if (currency === 'BOB') {
+    const usd = Math.round(basePrice / USD_EXCHANGE_RATE);
+    if (lang === 'en') {
+      return {
+        primary: `US$ ${usd.toLocaleString('en-US')}`,
+        secondary: `Bs. ${basePrice.toLocaleString('es-BO')}`,
+      };
+    }
+    return {
+      primary: `Bs. ${basePrice.toLocaleString('es-BO')}`,
+      secondary: `≈ US$ ${usd.toLocaleString('en-US')}`,
+    };
+  }
+  return { primary: `${currency} ${basePrice.toLocaleString('en-US')}`, secondary: '' };
+}
+
 // ==========================================
 // CONTACTO PARA SERVICIOS
 // ==========================================

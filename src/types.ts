@@ -118,6 +118,8 @@ export interface BlogPost {
   sourceUrl?: string; // URL de la fuente original
   region?: 'Bolivia' | 'International' | 'US';
   draft?: boolean; // Borrador: no publicar en listado/sitemap/rss/páginas hasta aprobar
+  seoTitle?: string; // Título SEO manual (si existe, se usa tal cual sin pasar por fitTitle)
+  noindex?: boolean; // Si true: página se genera con <meta name="robots" content="noindex,follow">, NO entra en sitemap.xml ni RSS, pero SÍ se genera (no 404)
 }
 
 export interface Testimonial {

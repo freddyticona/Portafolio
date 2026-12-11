@@ -32,7 +32,7 @@ import {
   Newspaper,
   FileText
 } from 'lucide-react';
-import { SERVICES_PRICING, CONTACT_INFO } from '../config';
+import { SERVICES_PRICING, CONTACT_INFO, formatServicePrice } from '../config';
 import { QuoteRequestContext } from '../types';
 
 interface ServiceLandingProps {
@@ -77,8 +77,8 @@ export default function ServiceLanding({ lang, t, onContact, onBooking }: Servic
   const st = {
     title: lang === 'es' ? 'Servicios Profesionales' : 'Professional Services',
     subtitle: lang === 'es'
-      ? 'Documentales, coberturas y videos para instituciones en La Paz. Precio cerrado, sin sorpresas.'
-      : 'Documentaries, coverage and videos for institutions in La Paz. Fixed price, no surprises.',
+      ? 'Documentales, coberturas y videos en Bolivia para instituciones locales y productoras del exterior. Edición remota disponible.'
+      : 'Documentaries, field production in Bolivia, and remote video editing for international producers, NGOs, and brands. Fixed rates.',
     whyChooseUs: lang === 'es' ? 'Por qué elegir mis servicios' : 'Why choose my services',
     reasons: [
       {
@@ -131,6 +131,12 @@ export default function ServiceLanding({ lang, t, onContact, onBooking }: Servic
           qEn: 'Do you travel to other cities?',
           aEs: 'Sí, estoy disponible para todo Bolivia con costo adicional de viáticos.',
           aEn: 'Yes, available throughout Bolivia with additional travel expenses.'
+        },
+        {
+          qEs: '¿Trabajas con clientes del exterior o de forma remota?',
+          qEn: 'Do you work with international clients or remotely?',
+          aEs: 'Sí. Realizo edición y posproducción remota para clientes de EE.UU., Europa y Latinoamérica (entrega vía Frame.io / Google Drive, reuniones por Zoom/Meet en GMT-4) y actúo como productor/camarógrafo local (fixer) en toda Bolivia. Acepto pagos internacionales vía Wise, Payoneer, PayPal o transferencia SWIFT, además de QR/transferencia local en Bolivia.',
+          aEn: 'Yes. I handle remote video editing and post-production for clients in the US, Europe, and Latam (delivery via Frame.io / Google Drive, Zoom/Meet calls in GMT-4) and serve as a local cameraman/fixer across Bolivia. International payments accepted via Wise, Payoneer, PayPal, or SWIFT wire.'
         },
         {
           qEs: '¿Qué incluye el precio?',
@@ -407,10 +413,13 @@ export default function ServiceLanding({ lang, t, onContact, onBooking }: Servic
                     </div>
                     <div className="text-right">
                       <div className="text-2xl font-bold text-gold">
-                        {service.basePrice === 0
-                          ? (isEs ? 'Gratis' : 'Free')
-                          : `${service.currency === 'BOB' ? 'Bs.' : '$'}${service.basePrice}`}
+                        {formatServicePrice(service.basePrice, service.currency, lang).primary}
                       </div>
+                      {formatServicePrice(service.basePrice, service.currency, lang).secondary && (
+                        <p className="text-xs font-mono text-stone-400 mt-0.5">
+                          {formatServicePrice(service.basePrice, service.currency, lang).secondary}
+                        </p>
+                      )}
                       <p className="text-xs text-stone-500 mt-1">/ {service.duration}</p>
                     </div>
                   </div>

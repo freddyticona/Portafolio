@@ -87,6 +87,7 @@ export const blogPosts: BlogPost[] = [
     slug: "guia-soat-bolivia-2026",
     titleEs: "SOAT 2026 en Bolivia — Precios, cómo comprarlo, requisitos y multas",
     titleEn: "SOAT 2026 in Bolivia — Prices, how to buy it, requirements and fines",
+    seoTitle: "SOAT 2026 en Bolivia: precios, cómo comprarlo y requisitos",
     excerptEs: "Guía completa del SOAT en Bolivia para la gestión 2026: precios que varían por vehículo (automóvil Bs 90-120, motocicleta Bs 150-200), compra digital sin roseta en UNIVida, multas y verificación de vigencia por placa.",
     excerptEn: "Complete guide to the 2026-cycle SOAT in Bolivia: prices that vary by vehicle (automobile Bs 90-120, motorcycle Bs 150-200), stickerless digital purchase through UNIVida, fines and validity checks by plate.",
     date: "2026-07-24",
@@ -125,6 +126,7 @@ export const blogPosts: BlogPost[] = [
     slug: "guia-pasaporte-boliviano-2026",
     titleEs: "Cómo sacar el Pasaporte Boliviano 2026 — Requisitos, costos y tiempos de entrega",
     titleEn: "How to get the Bolivian Passport 2026 — Requirements, costs and delivery times",
+    seoTitle: "Pasaporte boliviano 2026: requisitos, costo y cómo sacarlo",
     excerptEs: "Guía completa para obtener o renovar tu pasaporte boliviano. Tipos de pasaporte (ordinario, emergencia), requisitos actualizados, costos oficiales, paso a paso del trámite en SEGIP, tiempos de entrega y cómo consultar el estado de tu solicitud.",
     excerptEn: "Complete guide to get or renew your Bolivian passport. Types (ordinary, emergency), updated requirements, official costs, step-by-step SEGIP process, delivery times, and how to check your application status.",
     date: "2026-07-24",
@@ -144,6 +146,7 @@ export const blogPosts: BlogPost[] = [
     slug: "guia-nit-sin-bolivia-2026",
     titleEs: "Cómo sacar el NIT en Bolivia 2026 — Requisitos, costos y pasos en Impuestos Nacionales",
     titleEn: "How to get the NIT in Bolivia 2026 — Requirements, costs and steps at SIN",
+    seoTitle: "Cómo sacar el NIT en Bolivia 2026: requisitos y pasos",
     excerptEs: "Guía completa para obtener tu Número de Identificación Tributaria (NIT) en Bolivia. Requisitos para personas naturales y jurídicas, costo gratuito, paso a paso del trámite en el SIN, cómo obtener tu certificado electrónico y cómo inscribirte en el régimen simplificado.",
     excerptEn: "Complete guide to get your Tax Identification Number (NIT) in Bolivia. Requirements for individuals and legal entities, free cost, step-by-step process at SIN, how to get your electronic certificate, and how to register for the simplified regime.",
     date: "2026-07-24",
@@ -163,6 +166,7 @@ export const blogPosts: BlogPost[] = [
     slug: "guia-ruat-transferencia-vehicular-bolivia-2026",
     titleEs: "Transferencia Vehicular y RUAT en Bolivia: Requisitos, Impuestos y Paso a Paso",
     titleEn: "Vehicle Transfer and RUAT in Bolivia: Requirements, Taxes and Step-by-Step",
+    seoTitle: "Transferencia vehicular y RUAT Bolivia: requisitos y pasos",
     excerptEs: "Guía completa del Registro Único de Automotores (RUAT) en Bolivia. Cómo transferir un vehículo, requisitos para compra-venta, costos actualizados, paso a paso en SEGIP, cambio de nombre en el registro, impuesto municipal IMT y cómo consultar la deuda vehicular.",
     excerptEn: "Complete guide to the Single Vehicle Registry (RUAT) in Bolivia. How to transfer a vehicle, requirements for sale-purchase, updated costs, step-by-step at SEGIP, name change in the registry, municipal transfer tax IMT, and how to check vehicle debt.",
     date: "2026-12-04",
@@ -315,6 +319,7 @@ export const blogPosts: BlogPost[] = [
     slug: "guia-apostilla-documentos-bolivia-2026",
     titleEs: "Apostilla en Bolivia (Cancillería): Requisitos, Costo y Trámite Digital Paso a Paso",
     titleEn: "Apostille in Bolivia (Foreign Ministry): Requirements, Cost and Digital Step-by-Step",
+    seoTitle: "Apostilla en Bolivia 2026: requisitos, costo y trámite",
     excerptEs: "Guía completa de la Apostilla de La Haya en Bolivia: qué es, qué documentos se pueden apostillar, costos oficiales por tipo de documento, trámite digital paso a paso en la Cancillería con e-Apostilla y firma digital, errores frecuentes y FAQ.",
     excerptEn: "Complete guide to the Apostille in Bolivia: what it is, which documents can be apostilled, official costs by document type, digital step-by-step through the Foreign Ministry with e-Apostille and digital signature, common errors and FAQ.",
     date: "2026-12-04",
@@ -467,6 +472,7 @@ export const blogPosts: BlogPost[] = [
     slug: "guia-jubilacion-pension-vejez-bolivia-2026",
     titleEs: "Jubilación en Bolivia 2026 — Pensión de vejez, requisitos y trámite completo",
     titleEn: "Retirement in Bolivia 2026 — Old-age pension, requirements and complete process",
+    seoTitle: "Jubilación en Bolivia 2026: pensión de vejez y requisitos",
     excerptEs: "Guía completa para jubilarte en Bolivia en 2026. Quiénes pueden acceder a la pensión de vejez, requisitos de edad y cotizaciones según la Ley 065 de Pensiones, cómo funciona la Gestora Pública, los pasos para solicitar la pensión, la Renta Dignidad y qué pasa con los aportes si no alcanzas las cotizaciones.",
     excerptEn: "Complete guide to retire in Bolivia in 2026. Who can access the old-age pension, age and contribution requirements under Pension Law 065, how the Public Pension Manager (Gestora) works, the steps to apply for the pension, the Renta Dignidad and what happens with contributions if you do not reach the required payments.",
     date: "2026-08-01",
@@ -599,6 +605,7 @@ export const blogPosts: BlogPost[] = [
     categoryEn: "Tutorials",
     enableComments: true,
     featured: false,
+    noindex: true,
     views: 1
   },
   {
@@ -618,6 +625,7 @@ export const blogPosts: BlogPost[] = [
     categoryEn: "Tutorials",
     enableComments: true,
     featured: false,
+    noindex: true,
     views: 1
   },
   {
@@ -637,6 +645,7 @@ export const blogPosts: BlogPost[] = [
     categoryEn: "Tutorials",
     enableComments: true,
     featured: false,
+    noindex: true,
     views: 1
   },
   {
@@ -656,6 +665,7 @@ export const blogPosts: BlogPost[] = [
     categoryEn: "Tutorials",
     enableComments: true,
     featured: false,
+    noindex: true,
     views: 1
   },
   {
@@ -675,6 +685,7 @@ export const blogPosts: BlogPost[] = [
     categoryEn: "Tutorials",
     enableComments: true,
     featured: false,
+    noindex: true,
     views: 1
   },
   {
@@ -694,6 +705,7 @@ export const blogPosts: BlogPost[] = [
     categoryEn: "Tutorials",
     enableComments: true,
     featured: false,
+    noindex: true,
     views: 1
   },
   {
@@ -713,6 +725,7 @@ export const blogPosts: BlogPost[] = [
     categoryEn: "Tutorials",
     enableComments: true,
     featured: false,
+    noindex: true,
     views: 1
   },
   {
@@ -732,6 +745,7 @@ export const blogPosts: BlogPost[] = [
     categoryEn: "Tutorials",
     enableComments: true,
     featured: false,
+    noindex: true,
     views: 1
   },
   {
@@ -751,6 +765,7 @@ export const blogPosts: BlogPost[] = [
     categoryEn: "Tutorials",
     enableComments: true,
     featured: false,
+    noindex: true,
     views: 1
   },
   {
@@ -770,6 +785,7 @@ export const blogPosts: BlogPost[] = [
     categoryEn: "Tutorials",
     enableComments: true,
     featured: false,
+    noindex: true,
     views: 1
   },
   {
@@ -1250,6 +1266,7 @@ export const blogPosts: BlogPost[] = [
     publishedAt: "2026-09-27T09:00:00-04:00",
     titleEs: "Carnet de discapacidad en Bolivia 2026: requisitos, calificación y renovación",
     titleEn: "Disability card in Bolivia 2026: requirements, assessment and renewal",
+    seoTitle: "Carnet de discapacidad Bolivia 2026: requisitos y renovación",
     excerptEs: "El carnet de discapacidad acredita el tipo y grado de discapacidad y abre el acceso a salud, bonos y atención preferencial. No se tramita en línea: exige una calificación médica ante la comisión correspondiente, el registro en el SIPRUNPCD y la entrega del carnet por la UMADIS o el CODEPEDIS.",
     excerptEn: "The disability card certifies the type and degree of disability and opens access to health care, bonuses and priority attention. It is not an online procedure: it requires a medical assessment before the relevant commission, registration in SIPRUNPCD and delivery of the card by UMADIS or CODEPEDIS.",
     date: "2026-09-27",
@@ -1355,6 +1372,7 @@ export const blogPosts: BlogPost[] = [
     publishedAt: "2026-10-30T08:30:00-04:00",
     titleEs: "Subsidio Universal Prenatal 2026: cuatro paquetes de Bs 300 y requisitos",
     titleEn: "Universal Prenatal Subsidy 2026: four Bs 300 packages and requirements",
+    seoTitle: "Subsidio Prenatal 2026: paquetes de Bs 300 y requisitos",
     excerptEs: "El Subsidio Universal Prenatal por la Vida entrega cuatro paquetes mensuales de alimentos, cada uno valorado en Bs 300, desde el quinto mes de embarazo. No es dinero en efectivo: se recoge en el establecimiento de salud y exige estar inscrita en el Bono Juana Azurduy y llevar el carnet de control prenatal.",
     excerptEn: "The Universal Prenatal Subsidy delivers four monthly food packages, each valued at Bs 300, from the fifth month of pregnancy. It is not cash: it is collected at the health facility and requires enrollment in the Juana Azurduy Bonus and the prenatal checkup card.",
     date: "2026-10-30",
@@ -1959,6 +1977,7 @@ export const blogPosts: BlogPost[] = [
     categoryEn: "Black Friday",
     enableComments: true,
     featured: false,
+    noindex: true,
     breaking: false,
     views: 1,
     location: "La Paz, Bolivia",
@@ -1983,6 +2002,7 @@ export const blogPosts: BlogPost[] = [
     categoryEn: "Black Friday",
     enableComments: true,
     featured: false,
+    noindex: true,
     breaking: false,
     views: 1,
     location: "La Paz, Bolivia",
@@ -2007,6 +2027,7 @@ export const blogPosts: BlogPost[] = [
     categoryEn: "Black Friday",
     enableComments: true,
     featured: false,
+    noindex: true,
     breaking: false,
     views: 1,
     location: "La Paz, Bolivia",
@@ -2031,6 +2052,7 @@ export const blogPosts: BlogPost[] = [
     categoryEn: "Black Friday",
     enableComments: true,
     featured: false,
+    noindex: true,
     breaking: false,
     views: 1,
     location: "La Paz, Bolivia",
@@ -2055,6 +2077,7 @@ export const blogPosts: BlogPost[] = [
     categoryEn: "Black Friday",
     enableComments: true,
     featured: false,
+    noindex: true,
     breaking: false,
     views: 1,
     location: "La Paz, Bolivia",
@@ -2079,6 +2102,7 @@ export const blogPosts: BlogPost[] = [
     categoryEn: "Black Friday",
     enableComments: true,
     featured: false,
+    noindex: true,
     breaking: false,
     views: 1,
     location: "La Paz, Bolivia",
@@ -2103,6 +2127,7 @@ export const blogPosts: BlogPost[] = [
     categoryEn: "Black Friday",
     enableComments: true,
     featured: false,
+    noindex: true,
     breaking: false,
     views: 1,
     location: "La Paz, Bolivia",
@@ -2127,6 +2152,7 @@ export const blogPosts: BlogPost[] = [
     categoryEn: "Black Friday",
     enableComments: true,
     featured: false,
+    noindex: true,
     breaking: false,
     views: 1,
     location: "La Paz, Bolivia",
@@ -2151,6 +2177,7 @@ export const blogPosts: BlogPost[] = [
     categoryEn: "Black Friday",
     enableComments: true,
     featured: false,
+    noindex: true,
     breaking: false,
     views: 1,
     location: "La Paz, Bolivia",
@@ -2175,6 +2202,7 @@ export const blogPosts: BlogPost[] = [
     categoryEn: "Black Friday",
     enableComments: true,
     featured: false,
+    noindex: true,
     breaking: false,
     views: 1,
     location: "La Paz, Bolivia",
@@ -2447,6 +2475,7 @@ export const blogPosts: BlogPost[] = [
     slug: "guia-renovacion-licencia-conducir-bolivia-2026",
     titleEs: "Renovar Licencia de Conducir Bolivia 2026: Costo, Requisitos y Turno SEGIP",
     titleEn: "Renew Your Driver's License in Bolivia 2026: Cost, Requirements and SEGIP Appointment",
+    seoTitle: "Renovar licencia de conducir Bolivia 2026: requisitos, costo",
     excerptEs: "Renueva tu licencia de conducir en Bolivia 2026: costo por categoría (Bs 80 a Bs 225), requisitos, exámenes médicos y psicológicos, cómo sacar turno en SEGIP y plazos de entrega. Todo en menos de 10 min.",
     excerptEn: "Renew your Bolivian driver's license in 2026: requirements, cost by category, medical and psychological tests, SEGIP appointment and deadlines.",
     date: "2026-11-22",
@@ -2594,6 +2623,7 @@ export const blogPosts: BlogPost[] = [
     slug: "guia-pasaporte-menor-edad-bolivia-2026",
     titleEs: "Pasaporte para Menores de Edad Bolivia 2026: Requisitos y Costo SEGIP",
     titleEn: "Passport for Minors in Bolivia 2026: Requirements and SEGIP Cost",
+    seoTitle: "Pasaporte para menores en Bolivia 2026: requisitos y costo",
     excerptEs: "Pasaporte de menor en Bolivia 2026: autorización de ambos padres, documentos, costo oficial, vigencia y paso a paso en SEGIP. Trámite completo paso a paso.",
     excerptEn: "How to get a passport for a minor in Bolivia in 2026: authorization from both parents, documents, cost, validity and the step-by-step at SEGIP.",
     date: "2026-11-22",
@@ -2750,7 +2780,8 @@ export const blogPosts: BlogPost[] = [
     date: "2026-11-28", readTimeEs: "4 min de lectura", readTimeEn: "4 min read",
     imageUrl: "/images/blog/2026-11/gaming/PERIFERICOS_GAMER_2026.WEBP", imageCaption: "Portada original del artículo: freddydev.net",
     categoryEs: "Tecnología y Creación", categoryEn: "Technology & Creation",
-    enableComments: true, featured: false, views: 1,
+    enableComments: true, featured: false,
+    noindex: true, views: 1,
     location: "La Paz, Bolivia", region: "Bolivia"
   },
   {
@@ -2762,7 +2793,8 @@ export const blogPosts: BlogPost[] = [
     date: "2026-11-28", readTimeEs: "4 min de lectura", readTimeEn: "4 min read",
     imageUrl: "/images/blog/2026-11/gaming/CONSOLAS_PC_GAMING_2026.WEBP", imageCaption: "Portada original del artículo: freddydev.net",
     categoryEs: "Tecnología y Creación", categoryEn: "Technology & Creation",
-    enableComments: true, featured: false, views: 1,
+    enableComments: true, featured: false,
+    noindex: true, views: 1,
     location: "La Paz, Bolivia", region: "Bolivia"
   },
   {
@@ -2771,6 +2803,7 @@ export const blogPosts: BlogPost[] = [
     slug: "guia-inspeccion-tecnica-vehicular-itv-bolivia",
     titleEs: "Inspección Técnica Vehicular (ITV) Bolivia: Requisitos, Costo y Reserva de Ficha",
     titleEn: "Bolivia Vehicle Technical Inspection (ITV): Requirements, Cost and Inspection Slot Reservation",
+    seoTitle: "Inspección técnica vehicular ITV Bolivia: requisitos y costo",
     excerptEs: "Guía completa de la Inspección Técnica Vehicular (ITV) en Bolivia: que es, requisitos obligatorios, costos de boleta en entidades autorizadas, equipos de seguridad exigidos, como reservar cita y preguntas frecuentes.",
     excerptEn: "Complete guide to the Bolivia Vehicle Technical Inspection (ITV): what it is, mandatory requirements, fee schedule at authorized entities, required safety equipment, how to reserve a slot and frequently asked questions.",
     date: "2026-12-04",
@@ -2842,5 +2875,27 @@ export const blogPosts: BlogPost[] = [
     featured: false,
     views: 0,
     draft: true,
+  },
+  {
+    id: "1536",
+    contentType: "analysis",
+    slug: "guia-aguinaldo-bolivia-2026",
+    publishedAt: "2026-12-10T07:00:00-04:00",
+    titleEs: "Aguinaldo 2026 en Bolivia: cómo calcularlo y denunciar si no te pagan",
+    titleEn: "Aguinaldo 2026 in Bolivia: how to calculate it and report non-payment",
+    excerptEs: "El aguinaldo 2026 se paga hasta el domingo 20 de diciembre y las planillas se presentan en la OVT hasta el 30. Cálculo, ejemplos y denuncia. Dos ejemplos de cálculo, el paso a paso de la denuncia y las obligaciones del empleador.",
+    excerptEn: "Bolivia's 2026 Christmas bonus is due by Sunday, December 20, and payroll forms are filed through the OVT by December 30. Here is the formula. Two worked examples, the complaint step by step and employer duties.",
+    date: "2026-12-10",
+    readTimeEs: "10 min de lectura",
+    readTimeEn: "10 min read",
+    imageUrl: "/images/portadas/AGUINALDO_2026_BOLIVIA_CALCULO_DENUNCIA.WEBP",
+    imageCaption: "Portada original de la guía: freddydev.net",
+    categoryEs: "Guías y Trámites",
+    categoryEn: "Guides & Procedures",
+    enableComments: true,
+    featured: false,
+    breaking: false,
+    draft: true,
+    views: 1
   },
 ];

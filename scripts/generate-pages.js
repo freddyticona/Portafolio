@@ -213,7 +213,7 @@ const escapeAttr = (s) => String(s)
 
 /** Quita separadores, conectores y artículos+numeral colgando al final. */
 function tidyTitleEnd(s) {
-  const stop = /^(de|del|la|el|los|las|un|una|unos|unas|y|e|o|u|en|con|para|por|a|al|que|se|su|sus|más|sin|sobre|no|ni|lo|le|les|te|tu|tus|mi|mis|este|esta|estos|estas|ese|esa|vs|aquí|así)$/i;
+  const stop = /^(de|del|la|el|los|las|un|una|unos|unas|y|e|o|u|en|con|para|por|a|al|que|se|si|su|sus|más|sin|sobre|no|ni|lo|le|les|te|tu|tus|mi|mis|este|esta|estos|estas|ese|esa|vs|aquí|así)$/i;
   const unit = /^(bs\.?|usd|bob|\$|€)$/i;
   let out = s.replace(/[\s,;:.–—-]+$/, '').replace(/\s+(el|la|los|las|un|una|de|del|en)\s+\d{1,2}$/i, '');
   // Quita palabras funcionales que quedaron colgando ("… y no te").
@@ -499,6 +499,9 @@ const articles = _rawArticles.map(a => ({
   imageCaption: a.imageCaption || '',
   categoryEs: a.categoryEs || '',
   categoryEn: a.categoryEn || '',
+  seoTitle: a.seoTitle || '',
+  seoTitleEn: a.seoTitleEn || '',
+  noindex: a.noindex || false,
 }));
 
 // Validación dura: el build FALLA si algún artículo queda sin cuerpo.
@@ -1128,7 +1131,8 @@ for (const article of articles) {
   const articleUrl = `${SITE}/${route}/${article.slug}`;
   const imgUrl = article.imageUrl ? (article.imageUrl.startsWith('http') ? article.imageUrl : `${SITE}${article.imageUrl}`) : 'https://freddydev.net/og-image.jpg';
   const articleType = route === 'guias' ? 'TechArticle' : 'BlogPosting';
-  const articleTitle = fitTitle(`${article.title} | Freddy Ticona`);
+  // Si existe seoTitle manual, úsalo tal cual (sin pasar por fitTitle)
+  const articleTitle = article.seoTitle ? article.seoTitle.trim() : fitTitle(`${article.title} | Freddy Ticona`);
   const articleDesc = fitDescription(article.desc);
   html = html.replace(/<title>.*?<\/title>/, `<title>${articleTitle}</title>`);
   html = html.replace(/<meta name="description" content=".*?"/, `<meta name="description" content="${articleDesc}"`);
@@ -1190,14 +1194,14 @@ for (const article of articles) {
     ...(article.categoryEs ? { articleSection: article.categoryEs } : {}),
   };
 
-  // Un único bloque JSON-LD por página: las guías añaden el FAQPage al array
-  // para cumplir la convención de un solo script también en el HTML estático.
+  // Un único bloque JSON-LD por página: las guías añaden el FAQPage como segundo script.
+  // Schema.org permite múltiples scripts cuando son tipos diferentes (TechArticle + FAQPage).
   const schemas = [schemaObj];
   if (route === 'guias') {
     const body = loadArticleBody(article.id);
     if (body) schemas.push(buildGuideFaq(article.title, body));
   }
-  const articleSchema = JSON.stringify(schemas.length === 1 ? schemas[0] : schemas);
+  const articleSchema = schemas.map(s => JSON.stringify(s)).join('</script>\n    <script type="application/ld+json">');
   html = html.replace('</head>', `    <script type="application/ld+json">${articleSchema}</script>\n  </head>`);
   // Meta tags de artículo (Google News, Facebook, X leen HTML estático)
   const articleMeta = `
@@ -1256,6 +1260,21 @@ for (const article of articles) {
     })() : ''}`.trim();
   // injectStatic ya envuelve el contenido en <div id="static-article">: aquí no
   // se repite el id para no duplicarlo en el DOM.
+  // Añadir noindex,nofollow para posts en borrador (draft: true)
+  // noindex=true: página se genera con noindex,follow (no en sitemap/RSS, pero SÍ se genera)
+  // draft=true: página NO se genera en listados/sitemap/RSS, pero SÍ se genera su HTML con noindex,nofollow
+  const robotsMetaRegex = /<meta name="robots" content="[^"]*"/;
+  if (article.draft) {
+    html = html.replace(robotsMetaRegex, `<meta name="robots" content="noindex, nofollow"`);
+    if (!/<meta name="robots"/.test(html)) {
+      html = html.replace('</head>', `    <meta name="robots" content="noindex, nofollow"\n  </head>`);
+    }
+  } else if (article.noindex) {
+    html = html.replace(robotsMetaRegex, `<meta name="robots" content="noindex, follow"`);
+    if (!/<meta name="robots"/.test(html)) {
+      html = html.replace('</head>', `    <meta name="robots" content="noindex, follow"\n  </head>`);
+    }
+  }
   html = injectStatic(html, staticArticle);
   fs.writeFileSync(path.join(dir, 'index.html'), html, 'utf-8');
   console.log(`✅ /${route}/${article.slug}`);
@@ -1267,7 +1286,8 @@ for (const article of articles) {
     let htmlEn = cleanIndexHtml;
     const articleUrlEn = `${SITE}/en/bolivia-travel/${article.slugEn}`;
     const imgUrlEn = article.imageUrl ? (article.imageUrl.startsWith('http') ? article.imageUrl : `${SITE}${article.imageUrl}`) : 'https://freddydev.net/og-image.jpg';
-    const enTitle = fitTitle(`${article.titleEn || article.title} | Freddy Ticona`);
+    // Si existe seoTitleEn manual, úsalo tal cual
+    const enTitle = article.seoTitleEn ? article.seoTitleEn.trim() : fitTitle(`${article.titleEn || article.title} | Freddy Ticona`);
     const enDesc = fitDescription(article.excerptEn || article.desc || '');
     htmlEn = htmlEn.replace(/<title>.*?<\/title>/, `<title>${enTitle}</title>`);
     htmlEn = htmlEn.replace(/<meta name="description" content=".*?"/, `<meta name="description" content="${escapeAttr(enDesc)}"`);

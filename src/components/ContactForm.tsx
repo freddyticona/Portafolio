@@ -5,7 +5,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { Mail, Phone, MapPin, Send, CheckCircle2, AlertCircle, Youtube, Linkedin, MessageSquare, Compass, ShieldCheck } from 'lucide-react';
-import { CONTACT_INFO, CONTACT_FORM } from '../config';
+import { CONTACT_INFO, CONTACT_FORM, formatServicePrice } from '../config';
 import { PortfolioEvents } from '../lib/analytics';
 import { QuoteRequestContext } from '../types';
 
@@ -38,7 +38,8 @@ export default function ContactForm({ lang, t, quoteRequest, onQuoteConsumed }: 
   useEffect(() => {
     if (!quoteRequest) return;
 
-    const priceText = `Bs ${quoteRequest.price.toLocaleString(lang === 'es' ? 'es-BO' : 'en-US')}`;
+    const formatted = formatServicePrice(quoteRequest.price, 'BOB', lang);
+    const priceText = formatted.secondary ? `${formatted.primary} (${formatted.secondary})` : formatted.primary;
     setFormData((prev) => ({
       ...prev,
       subject: lang === 'es'
@@ -217,8 +218,8 @@ export default function ContactForm({ lang, t, quoteRequest, onQuoteConsumed }: 
                 <p className="mt-2.5 flex items-center justify-center gap-1.5 text-[10px] text-stone-500 font-mono">
                   <ShieldCheck className="w-3 h-3 text-emerald-500/70" />
                   {lang === 'es'
-                    ? 'Tus datos están seguros con cifrado SSL. No compartimos información personal.'
-                    : 'Your data is secure with SSL encryption. We do not share personal information.'}
+                    ? 'Tus datos están seguros con cifrado SSL. Clientes internacionales: videollamadas (GMT-4) y pagos vía Wise, Payoneer, PayPal o SWIFT.'
+                    : 'SSL encrypted. International clients welcome: Zoom/Meet calls (GMT-4) & payments via Wise, Payoneer, PayPal, or SWIFT.'}
                 </p>
               </div>
             </form>

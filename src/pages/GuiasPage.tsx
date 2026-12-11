@@ -67,6 +67,7 @@ export default function GuiasPage({
       if (has('discapacidad', 'salud', 'disability', 'health')) return lang === 'es' ? 'Salud y Discapacidad' : 'Health & Disability';
       if (has('empresa', 'marca', 'senapi', 'funcionamiento', 'sep-re', 're-iva', 'impuesto', 'company', 'trademark', 'business license', 'tax') || hasWord('nit')) return lang === 'es' ? 'Negocios y Tributación' : 'Business & Taxation';
       if (has('firma digital', 'facturación electrónica', 'facturacion electronica', 'adsib', 'digital signature', 'electronic invoic')) return lang === 'es' ? 'Trámites Digitales' : 'Digital Procedures';
+      if (has('aguinaldo', 'salario', 'sueldo', 'laboral', 'empleador', 'trabajador', 'wage', 'salary', 'labour', 'labor law', 'employer', 'payroll')) return lang === 'es' ? 'Trabajo y Salarios' : 'Work & Wages';
       return lang === 'es' ? 'Otros trámites' : 'Other procedures';
     };
     for (const post of guiasPosts) {
