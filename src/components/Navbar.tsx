@@ -15,13 +15,17 @@ interface NavbarProps {
   t: Record<string, string>;
   dimmed?: boolean;
   setDimmed?: (v: boolean) => void;
+  isDark?: boolean;
+  onToggleTheme?: () => void;
 }
 
-export default function Navbar({ activePage, handleNavToTab, lang, setLang, t, dimmed, setDimmed }: NavbarProps) {
+export default function Navbar({ activePage, handleNavToTab, lang, setLang, t, isDark = true, onToggleTheme }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [contentOpen, setContentOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
   const contentRef = useRef<HTMLDivElement>(null);
+  const moreRef = useRef<HTMLDivElement>(null);
   const mobileMenuRef = useRef<HTMLDivElement>(null);
   const mobileToggleRef = useRef<HTMLButtonElement>(null);
   const mobileFocusRef = useRef<HTMLElement | null>(null);
@@ -35,18 +39,26 @@ export default function Navbar({ activePage, handleNavToTab, lang, setLang, t, d
   // Cerrar los menús al navegar.
   useEffect(() => {
     setContentOpen(false);
+    setMoreOpen(false);
     setMobileMenuOpen(false);
   }, [activePage]);
 
   useEffect(() => {
-    if (!contentOpen) return;
+    if (!contentOpen && !moreOpen) return;
     const onPointerDown = (e: MouseEvent) => {
-      if (contentRef.current && !contentRef.current.contains(e.target as Node)) {
+      const target = e.target as Node;
+      if (contentOpen && contentRef.current && !contentRef.current.contains(target)) {
         setContentOpen(false);
+      }
+      if (moreOpen && moreRef.current && !moreRef.current.contains(target)) {
+        setMoreOpen(false);
       }
     };
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setContentOpen(false);
+      if (e.key === 'Escape') {
+        setContentOpen(false);
+        setMoreOpen(false);
+      }
     };
     document.addEventListener('mousedown', onPointerDown);
     document.addEventListener('keydown', onKeyDown);
@@ -54,7 +66,7 @@ export default function Navbar({ activePage, handleNavToTab, lang, setLang, t, d
       document.removeEventListener('mousedown', onPointerDown);
       document.removeEventListener('keydown', onKeyDown);
     };
-  }, [contentOpen]);
+  }, [contentOpen, moreOpen]);
 
   // El panel móvil se cierra con Escape o clic fuera, bloquea el scroll y restaura el foco.
   useEffect(() => {
@@ -95,9 +107,8 @@ export default function Navbar({ activePage, handleNavToTab, lang, setLang, t, d
 
   const primaryItems: { id: PageId; label: string }[] = [
     { id: 'inicio', label: t.navHome },
-    { id: 'sobre-mi', label: t.navAbout },
     { id: 'portafolio', label: t.navPortfolio },
-    { id: 'cv', label: t.navCv },
+    { id: 'servicios', label: lang === 'es' ? 'Servicios' : 'Services' },
   ];
 
   const contentItems: { id: PageId; label: string }[] = [
@@ -106,20 +117,34 @@ export default function Navbar({ activePage, handleNavToTab, lang, setLang, t, d
     { id: 'galeria', label: lang === 'es' ? 'Galería' : 'Gallery' },
   ];
 
-  const secondaryItems: { id: PageId; label: string }[] = [
-    { id: 'servicios', label: lang === 'es' ? 'Servicios' : 'Services' },
+  const moreItems: { id: PageId; label: string }[] = [
+    { id: 'sobre-mi', label: t.navAbout },
+    { id: 'cv', label: t.navCv },
     { id: 'tienda', label: lang === 'es' ? 'Tienda' : 'Store' },
     { id: 'reservas', label: lang === 'es' ? 'Reservas' : 'Booking' },
+  ];
+
+  const secondaryItems: { id: PageId; label: string }[] = [
     { id: 'contacto', label: t.navContact },
   ];
 
-  const navItems = [...primaryItems, ...contentItems, ...secondaryItems];
+  const navItems = [...primaryItems, ...contentItems, ...moreItems, ...secondaryItems];
   const contentActive = contentItems.some((item) => item.id === activePage);
+  const moreActive = moreItems.some((item) => item.id === activePage);
+
+  const getPageHref = (pageId: PageId) => (pageId === 'inicio' ? '/' : `/${pageId}`);
+
+  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, pageId: PageId) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    handleNavClick(pageId);
+  };
 
   const handleNavClick = (pageId: PageId) => {
     handleNavToTab(pageId);
     setMobileMenuOpen(false);
     setContentOpen(false);
+    setMoreOpen(false);
   };
 
   const toggleLanguage = () => {
@@ -137,16 +162,11 @@ export default function Navbar({ activePage, handleNavToTab, lang, setLang, t, d
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className={`flex items-center justify-between transition-all duration-300 ${scrolled ? 'h-14' : 'h-20'}`}>
           {/* Logo & Brand Name */}
-          <div
+          <a
+            href="/"
             className="flex-shrink-0 flex items-center gap-3 cursor-pointer"
-            onClick={() => handleNavClick('inicio')}
-            role="button"
-            tabIndex={0}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' || e.key === ' ') {
-                handleNavClick('inicio');
-              }
-            }}
+            onClick={(e) => handleLinkClick(e, 'inicio')}
+            aria-label={lang === 'es' ? 'Freddy Ticona — Inicio' : 'Freddy Ticona — Home'}
           >
             <div className={`bg-gold rounded-sm flex items-center justify-center font-black text-[#050505] tracking-tighter transition-all duration-300 ${scrolled ? 'w-7 h-7 text-sm' : 'w-10 h-10 text-lg'}`}>
               FT
@@ -159,18 +179,18 @@ export default function Navbar({ activePage, handleNavToTab, lang, setLang, t, d
                 {lang === 'es' ? 'Realizador Audiovisual' : 'Filmmaker & Cinematographer'}
               </span>
             </div>
-          </div>
+          </a>
 
           {/* Desktop Navigation */}
           <div className="hidden xl:flex items-center space-x-1">
             {primaryItems.map((item) => {
               const isActive = activePage === item.id;
               return (
-                <button
-                  type="button"
+                <a
+                  href={getPageHref(item.id)}
                   key={item.id}
                   id={`nav-item-${item.id}`}
-                  onClick={() => handleNavClick(item.id)}
+                  onClick={(e) => handleLinkClick(e, item.id)}
                   aria-current={isActive ? 'page' : undefined}
                   aria-label={item.label}
                   className={desktopItemClass(isActive)}
@@ -179,7 +199,7 @@ export default function Navbar({ activePage, handleNavToTab, lang, setLang, t, d
                   {isActive && (
                     <span className="absolute bottom-[-10px] left-0 right-0 h-[1px] bg-gold" aria-hidden="true" />
                   )}
-                </button>
+                </a>
               );
             })}
 
@@ -212,11 +232,11 @@ export default function Navbar({ activePage, handleNavToTab, lang, setLang, t, d
                   {contentItems.map((item) => {
                     const isActive = activePage === item.id;
                     return (
-                      <button
-                        type="button"
+                      <a
+                        href={getPageHref(item.id)}
                         key={item.id}
                         id={`nav-item-${item.id}`}
-                        onClick={() => handleNavClick(item.id)}
+                        onClick={(e) => handleLinkClick(e, item.id)}
                         role="menuitem"
                         aria-current={isActive ? 'page' : undefined}
                         className={`w-full flex items-center justify-between px-3 py-2 rounded-sm text-[11px] font-semibold uppercase tracking-wider text-left transition-colors ${
@@ -225,7 +245,58 @@ export default function Navbar({ activePage, handleNavToTab, lang, setLang, t, d
                       >
                         <span>{item.label}</span>
                         {isActive && <span className="w-1.5 h-1.5 rounded-full bg-gold" aria-hidden="true" />}
-                      </button>
+                      </a>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+
+            {/* Desplegable: Trayectoria y Más */}
+            <div className="relative" ref={moreRef}>
+              <button
+                type="button"
+                id="nav-more-toggle"
+                onClick={() => {
+                  setMoreOpen((v) => !v);
+                  setContentOpen(false);
+                }}
+                aria-haspopup="menu"
+                aria-expanded={moreOpen}
+                aria-controls="nav-more-menu"
+                className={`${desktopItemClass(moreActive || moreOpen)} inline-flex items-center gap-1 cursor-pointer`}
+              >
+                {lang === 'es' ? 'Trayectoria' : 'About'}
+                <ChevronDown className={`w-3 h-3 transition-transform duration-200 ${moreOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
+                {moreActive && (
+                  <span className="absolute bottom-[-10px] left-0 right-0 h-[1px] bg-gold" aria-hidden="true" />
+                )}
+              </button>
+
+              {moreOpen && (
+                <div
+                  id="nav-more-menu"
+                  role="menu"
+                  aria-label={lang === 'es' ? 'Trayectoria y recursos' : 'About and resources'}
+                  className="absolute left-0 top-full mt-3 w-48 rounded-sm border border-white/10 bg-[#0a0a0a] shadow-2xl shadow-black/60 p-1.5 animate-fadeIn"
+                >
+                  {moreItems.map((item) => {
+                    const isActive = activePage === item.id;
+                    return (
+                      <a
+                        href={getPageHref(item.id)}
+                        key={item.id}
+                        id={`nav-item-${item.id}`}
+                        onClick={(e) => handleLinkClick(e, item.id)}
+                        role="menuitem"
+                        aria-current={isActive ? 'page' : undefined}
+                        className={`w-full flex items-center justify-between px-3 py-2 rounded-sm text-[11px] font-semibold uppercase tracking-wider text-left transition-colors ${
+                          isActive ? 'text-gold bg-gold/10' : 'text-stone-300 hover:text-gold hover:bg-white/5'
+                        }`}
+                      >
+                        <span>{item.label}</span>
+                        {isActive && <span className="w-1.5 h-1.5 rounded-full bg-gold" aria-hidden="true" />}
+                      </a>
                     );
                   })}
                 </div>
@@ -235,20 +306,21 @@ export default function Navbar({ activePage, handleNavToTab, lang, setLang, t, d
             {secondaryItems.map((item) => {
               const isActive = activePage === item.id;
               return (
-                <button
-                  type="button"
+                <a
+                  href={getPageHref(item.id)}
                   key={item.id}
                   id={`nav-item-${item.id}`}
-                  onClick={() => handleNavClick(item.id)}
+                  onClick={(e) => handleLinkClick(e, item.id)}
                   aria-current={isActive ? 'page' : undefined}
                   aria-label={item.label}
-                  className={desktopItemClass(isActive)}
+                  className={`ml-1 px-3.5 py-1.5 rounded-sm text-[11px] font-mono font-bold uppercase tracking-wider border transition-all duration-200 ${
+                    isActive
+                      ? 'bg-gold text-black border-gold'
+                      : 'border-gold/40 text-gold hover:bg-gold hover:text-black'
+                  }`}
                 >
                   {item.label}
-                  {isActive && (
-                    <span className="absolute bottom-[-10px] left-0 right-0 h-[1px] bg-gold" aria-hidden="true" />
-                  )}
-                </button>
+                </a>
               );
             })}
           </div>
@@ -257,15 +329,16 @@ export default function Navbar({ activePage, handleNavToTab, lang, setLang, t, d
           <div className="hidden xl:flex items-center gap-2">
             <button
               type="button"
-              onClick={() => setDimmed?.(!dimmed)}
-              id="dimming-toggle-desktop"
-              aria-label={dimmed ? (lang === 'es' ? 'Desactivar modo cine' : 'Disable cinema mode') : (lang === 'es' ? 'Activar modo cine' : 'Enable cinema mode')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-sm border transition-all duration-200 text-xs font-mono font-semibold ${
-                dimmed ? 'bg-gold/10 border-gold/30 text-gold' : 'border-white/10 text-stone-300 hover:text-gold hover:bg-white/5'
+              onClick={onToggleTheme}
+              id="theme-toggle-desktop"
+              aria-label={isDark ? (lang === 'es' ? 'Cambiar a modo claro editorial' : 'Switch to light editorial mode') : (lang === 'es' ? 'Cambiar a modo oscuro cinematográfico' : 'Switch to dark cinematic mode')}
+              title={isDark ? (lang === 'es' ? 'Modo claro editorial' : 'Light editorial mode') : (lang === 'es' ? 'Modo oscuro' : 'Dark mode')}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-sm border transition-all duration-200 text-xs font-mono font-semibold cursor-pointer ${
+                !isDark ? 'bg-gold/15 border-gold/40 text-gold' : 'border-white/10 text-stone-300 hover:text-gold hover:bg-white/5'
               }`}
             >
-              <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-                <path strokeLinecap="round" strokeLinejoin="round" d={dimmed ? 'M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z' : 'M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z'} />
+              <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" d={isDark ? 'M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z' : 'M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z'} />
               </svg>
             </button>
             <button
@@ -284,15 +357,15 @@ export default function Navbar({ activePage, handleNavToTab, lang, setLang, t, d
           <div className="flex xl:hidden items-center gap-2">
             <button
               type="button"
-              onClick={() => setDimmed?.(!dimmed)}
-              id="dimming-toggle-mobile"
-              aria-label={dimmed ? (lang === 'es' ? 'Desactivar modo cine' : 'Disable cinema mode') : (lang === 'es' ? 'Activar modo cine' : 'Enable cinema mode')}
-              className={`p-2 rounded-sm border transition-colors text-xs ${
-                dimmed ? 'bg-gold/10 border-gold/30 text-gold' : 'border-white/10 text-stone-400 hover:text-gold'
+              onClick={onToggleTheme}
+              id="theme-toggle-mobile"
+              aria-label={isDark ? (lang === 'es' ? 'Cambiar a modo claro editorial' : 'Switch to light editorial mode') : (lang === 'es' ? 'Cambiar a modo oscuro cinematográfico' : 'Switch to dark cinematic mode')}
+              className={`p-2 rounded-sm border transition-colors text-xs cursor-pointer ${
+                !isDark ? 'bg-gold/15 border-gold/40 text-gold' : 'border-white/10 text-stone-400 hover:text-gold'
               }`}
             >
-              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-                <path strokeLinecap="round" strokeLinejoin="round" d={dimmed ? 'M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z' : 'M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z'} />
+              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" d={isDark ? 'M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z' : 'M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z'} />
               </svg>
             </button>
             <button
@@ -341,10 +414,10 @@ export default function Navbar({ activePage, handleNavToTab, lang, setLang, t, d
                       {lang === 'es' ? 'Contenido' : 'Content'}
                     </p>
                   )}
-                  <button
-                    type="button"
+                  <a
+                    href={getPageHref(item.id)}
                     id={`nav-item-mobile-${item.id}`}
-                    onClick={() => handleNavClick(item.id)}
+                    onClick={(e) => handleLinkClick(e, item.id)}
                     role="menuitem"
                     aria-current={isActive ? 'page' : undefined}
                     className={`w-full text-left px-4 py-3 rounded-sm text-sm uppercase tracking-widest font-semibold transition-colors flex items-center justify-between ${
@@ -355,7 +428,7 @@ export default function Navbar({ activePage, handleNavToTab, lang, setLang, t, d
                   >
                     <span>{item.label}</span>
                     {isActive && <div className="w-1.5 h-1.5 bg-gold rounded-full" aria-hidden="true" />}
-                  </button>
+                  </a>
                 </React.Fragment>
               );
             })}

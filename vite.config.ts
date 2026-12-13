@@ -1,7 +1,7 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
-import {defineConfig, type Plugin, type PluginOption} from 'vite';
+import {defineConfig, loadEnv, type Plugin, type PluginOption} from 'vite';
 import {sentryVitePlugin} from '@sentry/vite-plugin';
 
 /** Hace que la CSS no sea render-blocking: preload + onload upgrade */
@@ -18,8 +18,32 @@ function makeCssNonBlocking(): Plugin {
   };
 }
 
-export default defineConfig(() => {
-  const plugins: PluginOption[] = [react(), tailwindcss(), makeCssNonBlocking()];
+/** Inyecta verificación y script asíncrono de Google AdSense en <head> si VITE_ADSENSE_CLIENT_ID está definido. */
+function injectAdSenseHead(clientId: string): Plugin {
+  return {
+    name: 'inject-adsense-head',
+    transformIndexHtml(html) {
+      if (!clientId) return html;
+      const safeId = clientId.replace(/[^a-zA-Z0-9-]/g, '');
+      if (!safeId) return html;
+      const snippet = [
+        `    <meta name="google-adsense-account" content="${safeId}" />`,
+        `    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${safeId}" crossorigin="anonymous" data-adsense-loader="true"></script>`,
+      ].join('\n');
+      return html.replace('</head>', `${snippet}\n  </head>`);
+    },
+  };
+}
+
+export default defineConfig(({mode}) => {
+  const env = loadEnv(mode, process.cwd(), '');
+  const adsenseClientId = (env.VITE_ADSENSE_CLIENT_ID || env.VITE_ADSENSE_ID || process.env.VITE_ADSENSE_CLIENT_ID || process.env.VITE_ADSENSE_ID || '').trim();
+  const plugins: PluginOption[] = [
+    react(),
+    tailwindcss(),
+    injectAdSenseHead(adsenseClientId),
+    makeCssNonBlocking(),
+  ];
 
   // Sentry plugin solo se activa si hay auth token (evita warnings en builds locales)
   if (process.env.SENTRY_AUTH_TOKEN && process.env.SENTRY_ORG && process.env.SENTRY_PROJECT) {

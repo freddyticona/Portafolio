@@ -361,6 +361,8 @@ export const portfolioItems: PortfolioItem[] = [
       '/images/portfolio/world-atomic-week-2025/PORTADA_WORLD_ATOMIC_WEEK_2025.WEBP'
     ],
     videoUrl: 'https://www.youtube-nocookie.com/embed/6CL4rVpVOYU?rel=0&modestbranding=1',
+    isCaseStudy: true,
+    caseStudyId: 'world-atomic-week-2025',
     techDetailsEs: ['Cámara Sony FX9', 'Lentes Prime', 'Micrófonos de Ambiente y Lavalier', 'Producción de Campo Internacional'],
     techDetailsEn: ['Sony FX9 Camera', 'Prime Lenses', 'Ambient and Lavalier Microphones', 'International Field Production']
   },
@@ -410,7 +412,8 @@ export const portfolioItems: PortfolioItem[] = [
     imageUrl: '/images/portfolio/documental-tipnis/GUIA_TIPNIS_EL_PLACER_DE_SERVIR.WEBP',
     images: ['/images/portfolio/documental-tipnis/GUIA_TIPNIS_EL_PLACER_DE_SERVIR.WEBP'],
     videoUrl: 'https://www.youtube-nocookie.com/embed/cXAhMb1f1W8?rel=0&modestbranding=1',
-    isCaseStudy: false,
+    isCaseStudy: true,
+    caseStudyId: 'documental-tipnis-el-placer-de-servir',
     techDetailsEs: ['Cámara Sony FS7', 'Lentes Sigma Cine Prime', 'Grabadora de audio y micrófonos de ambiente', 'Producción de campo en territorio indígena'],
     techDetailsEn: ['Sony FS7 Camera', 'Sigma Cine Prime Lenses', 'Audio Recorder and Ambient Microphones', 'Field production in indigenous territory']
   },
@@ -431,7 +434,8 @@ export const portfolioItems: PortfolioItem[] = [
     imageUrl: '/images/portfolio/documental-tipnis/GUIA_TIPNIS_ARTE_SALVAR_VIDAS.WEBP',
     images: ['/images/portfolio/documental-tipnis/GUIA_TIPNIS_ARTE_SALVAR_VIDAS.WEBP'],
     videoUrl: 'https://www.youtube-nocookie.com/embed/xXP-gGndbmo?rel=0&modestbranding=1',
-    isCaseStudy: false,
+    isCaseStudy: true,
+    caseStudyId: 'documental-tipnis-arte-salvar-vidas',
     techDetailsEs: ['Cámara Sony FS7', 'Lentes Sigma Cine Prime', 'Grabadora de audio y micrófonos de ambiente', 'Producción de campo en territorio indígena'],
     techDetailsEn: ['Sony FS7 Camera', 'Sigma Cine Prime Lenses', 'Audio Recorder and Ambient Microphones', 'Field production in indigenous territory']
   },
@@ -452,7 +456,8 @@ export const portfolioItems: PortfolioItem[] = [
     imageUrl: '/images/portfolio/documental-tipnis/GUIA_TIPNIS_RECONOCIMIENTO_SACRIFICIO.WEBP',
     images: ['/images/portfolio/documental-tipnis/GUIA_TIPNIS_RECONOCIMIENTO_SACRIFICIO.WEBP'],
     videoUrl: 'https://www.youtube-nocookie.com/embed/cSn7tSMop9o?rel=0&modestbranding=1',
-    isCaseStudy: false,
+    isCaseStudy: true,
+    caseStudyId: 'documental-tipnis-reconocimiento',
     techDetailsEs: ['Cámara Sony FS7', 'Lentes Sigma Cine Prime', 'Grabadora de audio y micrófonos de ambiente', 'Producción de campo en territorio indígena'],
     techDetailsEn: ['Sony FS7 Camera', 'Sigma Cine Prime Lenses', 'Audio Recorder and Ambient Microphones', 'Field production in indigenous territory']
   },
@@ -711,7 +716,7 @@ export const portfolioItems: PortfolioItem[] = [
   }
 ];
 
-export const caseStudies: Record<string, CaseStudy> = {};
+export { caseStudies } from './data/caseStudies';
 
 
 export const translations = {

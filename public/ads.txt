@@ -1,0 +1,4 @@
+# Archivo ads.txt para Google AdSense (freddydev.net)
+# Reemplaza pub-0000000000000000 por tu ID de editor real de Google AdSense
+# (el mismo que VITE_ADSENSE_CLIENT_ID sin el prefijo "ca-") y descomenta la línea:
+# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0

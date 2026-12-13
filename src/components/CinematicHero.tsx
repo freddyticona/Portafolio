@@ -17,8 +17,6 @@ interface CinematicHeroProps {
 }
 
 export default function CinematicHero({ onPortfolioClick, onCvClick, onWhatsAppClick, lang = 'es', t }: CinematicHeroProps) {
-  const [scrollY, setScrollY] = useState(0);
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [activePhoto, setActivePhoto] = useState(0);
   const heroRef = useRef<HTMLDivElement>(null);
 
@@ -45,27 +43,6 @@ export default function CinematicHero({ onPortfolioClick, onCvClick, onWhatsAppC
     }
   ];
 
-  useEffect(() => {
-    const handleScroll = () => setScrollY(window.scrollY);
-    const handleMouseMove = (e: MouseEvent) => {
-      if (heroRef.current) {
-        const rect = heroRef.current.getBoundingClientRect();
-        setMousePosition({
-          x: (e.clientX - rect.left) / rect.width,
-          y: (e.clientY - rect.top) / rect.height
-        });
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    window.addEventListener('mousemove', handleMouseMove);
-
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('mousemove', handleMouseMove);
-    };
-  }, []);
-
   // Carrusel de fondo. Se detiene con prefers-reduced-motion y al salir de pantalla.
   useEffect(() => {
     if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return undefined;
@@ -82,10 +59,6 @@ export default function CinematicHero({ onPortfolioClick, onCvClick, onWhatsAppC
     const el = document.getElementById('hero-placeholder');
     if (el) el.style.display = 'none';
   }, []);
-
-  // El fade se agota antes de que el hero deje de ocupar pantalla; sin tope,
-  // el parallax alcanzaba opacidad 0 y brightness negativos a mitad del bloque.
-  const parallaxScroll = Math.min(scrollY, 500);
 
   const heroContent = {
     es: {
@@ -127,14 +100,8 @@ export default function CinematicHero({ onPortfolioClick, onCvClick, onWhatsAppC
         perspective: '1000px'
       }}
     >
-      {/* Background con efecto parallax */}
-      <div
-        className="absolute inset-0 z-0"
-        style={{
-          transform: `translateY(${parallaxScroll * 0.5}px) scale3d(${1 + parallaxScroll * 0.0001}, ${1 + parallaxScroll * 0.0001}, 1) translate(${mousePosition.x * -10}px, ${mousePosition.y * -10}px)`,
-          filter: `brightness(${Math.max(0.55, 0.3 - parallaxScroll * 0.0006)}) saturate(${Math.max(0.7, 1 - parallaxScroll * 0.0006)})`
-        }}
-      >
+      {/* Background cinematográfico sin re-renders en scroll/mousemove */}
+      <div className="absolute inset-0 z-0 brightness-[0.38] saturate-[0.95]">
         {heroPhotos.map((photo, index) => (
           <SizedImg
             key={photo.src}
@@ -158,72 +125,50 @@ export default function CinematicHero({ onPortfolioClick, onCvClick, onWhatsAppC
       </div>
 
       {/* Hero Content */}
-      <div
-        className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-8"
-        style={{
-          transform: `translateY(${parallaxScroll * 0.3}px)`,
-          opacity: Math.max(0, 1 - parallaxScroll * 0.0015)
-        }}
-      >
-        {/* Award Badge con efecto pulsante */}
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-sm bg-gold/10 border border-gold/20 text-gold text-xs font-mono font-bold tracking-widest uppercase shadow-xl animate-pulse backdrop-blur-sm">
-          <Sparkles className="w-4.5 h-4.5" />
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-8">
+        {/* Award Badge sobrio */}
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-sm bg-gold/10 border border-gold/25 text-gold text-xs font-mono font-bold tracking-widest uppercase shadow-xl backdrop-blur-sm">
+          <Sparkles className="w-4 h-4" aria-hidden="true" />
           <span>{content.badge}</span>
         </div>
 
-        {/* Título principal con efecto de entrada escalonado */}
+        {/* Título principal visible inmediatamente (óptimo para LCP) */}
         <div className="space-y-4">
           <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-white font-display">
-            <span className="inline-block" style={{
-              animation: 'slideInLeft 0.8s ease-out forwards',
-              opacity: 0,
-              animationDelay: '0.2s'
-            }}>
-              {content.title}
-            </span>
+            {content.title}
           </h1>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 font-mono text-sm md:text-lg text-gold font-bold tracking-widest uppercase">
-            <span style={{
-              animation: 'fadeIn 0.8s ease-out forwards',
-              opacity: 0,
-              animationDelay: '0.4s'
-            }}>
-              {content.subtitle}
-            </span>
-            <span className="hidden sm:inline text-stone-700">•</span>
-            <span className="text-stone-400 font-normal text-xs md:text-sm normal-case tracking-normal" style={{
-              animation: 'fadeIn 0.8s ease-out forwards',
-              opacity: 0,
-              animationDelay: '0.6s'
-            }}>
+            <span>{content.subtitle}</span>
+            <span className="hidden sm:inline text-stone-600" aria-hidden="true">•</span>
+            <span className="text-stone-300 font-normal text-xs md:text-sm normal-case tracking-normal">
               {content.experience}
             </span>
-        </div>
+          </div>
 
-        {/* CTA principal visible desde el primer render, delante de logos y servicios */}
+        {/* CTA principal con jerarquía de agencia */}
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4">
           {onWhatsAppClick && (
             <button
               onClick={onWhatsAppClick}
-              className="inline-flex items-center justify-center gap-2 px-3 py-2 bg-[#25D366] hover:bg-[#1FB855] text-black font-bold rounded-sm text-sm transition-colors duration-300"
+              className="inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#25D366] hover:bg-[#1FB855] text-black font-bold rounded-sm text-sm transition-colors duration-200 cursor-pointer shadow-lg shadow-emerald-950/30"
             >
-              <MessageCircle className="w-4 h-4" />
+              <MessageCircle className="w-4 h-4" aria-hidden="true" />
               {content.ctaWhatsApp}
             </button>
           )}
 
           <button
             onClick={onPortfolioClick}
-            className="inline-flex items-center justify-center gap-2 px-3 py-2 bg-white/[0.04] hover:bg-white/[0.08] text-white font-semibold rounded-sm text-sm border border-white/10 hover:border-gold/40 transition-colors duration-300"
+            className="inline-flex items-center justify-center gap-2 px-5 py-3 bg-white/[0.06] hover:bg-white/[0.12] text-white font-semibold rounded-sm text-sm border border-white/15 hover:border-gold/50 transition-colors duration-200 cursor-pointer backdrop-blur-sm"
           >
-            <Play className="w-4 h-4 fill-current" />
+            <Play className="w-4 h-4 fill-current" aria-hidden="true" />
             {content.ctaPortfolio}
           </button>
 
           <button
             onClick={onCvClick}
-            className="inline-flex items-center justify-center px-3 py-2 text-stone-300 hover:text-gold font-semibold rounded-sm text-sm underline underline-offset-4 decoration-white/20 hover:decoration-gold/60 transition-colors duration-300"
+            className="inline-flex items-center justify-center px-4 py-3 text-stone-300 hover:text-gold font-semibold rounded-sm text-sm underline underline-offset-4 decoration-white/20 hover:decoration-gold/60 transition-colors duration-200 cursor-pointer"
           >
             {content.ctaCv}
           </button>

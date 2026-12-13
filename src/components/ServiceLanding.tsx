@@ -13,6 +13,7 @@ import {
   Video,
   Clapperboard,
   CheckCircle,
+  CheckCircle2,
   Award,
   Clock,
   MapPin,
@@ -315,6 +316,110 @@ export default function ServiceLanding({ lang, t, onContact, onBooking }: Servic
               </div>
             </a>
           ))}
+        </div>
+      </section>
+
+      {/* División Clara de Servicios: Audiovisual & Fixer vs Desarrollo Web & IA */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6" aria-labelledby="service-divisions-heading">
+        <div className="text-center space-y-2">
+          <p className="text-xs font-mono font-bold uppercase tracking-[0.2em] text-gold">
+            {lang === 'es' ? 'Dos líneas especializadas' : 'Two specialized divisions'}
+          </p>
+          <h2 id="service-divisions-heading" className="text-2xl md:text-3xl font-bold text-white font-display">
+            {lang === 'es' ? 'Producción Audiovisual y Soluciones Digitales con IA' : 'Audiovisual Production & Digital AI Solutions'}
+          </h2>
+          <p className="text-sm text-stone-400 max-w-2xl mx-auto">
+            {lang === 'es'
+              ? 'Servicios independientes del área editorial del blog y guías, estructurados según el tipo de proyecto que necesitas.'
+              : 'Commercial services clearly separated from our editorial blog and guides, structured by project type.'}
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          {/* División 1: Audiovisual & Local Fixer Bolivia */}
+          <div className="bg-white/[0.02] border border-gold/25 rounded-lg p-6 md:p-8 flex flex-col justify-between space-y-5">
+            <div className="space-y-3">
+              <span className="inline-block px-2.5 py-1 bg-gold/10 border border-gold/30 rounded-sm text-[11px] font-mono font-bold uppercase tracking-widest text-gold">
+                {lang === 'es' ? 'División 01 · En terreno y remoto' : 'Division 01 · Field & Remote'}
+              </span>
+              <h3 className="text-xl md:text-2xl font-bold text-white font-display">
+                {lang === 'es' ? 'Producción Audiovisual & Local Fixer en Bolivia' : 'Audiovisual Production & Local Fixer in Bolivia'}
+              </h3>
+              <p className="text-sm text-stone-300 leading-relaxed">
+                {lang === 'es'
+                  ? 'Documentales, reportajes periodísticos, coberturas corporativas y soporte local (local fixer) en La Paz y toda Bolivia. Rodaje con doble cámara Nikon D5100 Full HD, audio inalámbrico Rode Wireless GO 3 y postproducción profesional.'
+                  : 'Documentaries, broadcast journalism, corporate coverage, and local fixer support in La Paz and across Bolivia. Dual Nikon D5100 Full HD camera rig, Rode Wireless GO 3 wireless audio, and full post-production.'}
+              </p>
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 text-xs text-stone-400">
+                <li className="flex items-center gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-gold shrink-0" />{lang === 'es' ? 'Documentales y periodismo TV' : 'Documentaries & TV journalism'}</li>
+                <li className="flex items-center gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-gold shrink-0" />{lang === 'es' ? 'Doble cámara Nikon D5100 Full HD' : 'Dual Nikon D5100 Full HD cameras'}</li>
+                <li className="flex items-center gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-gold shrink-0" />{lang === 'es' ? 'Audio inalámbrico Rode Wireless GO 3' : 'Rode Wireless GO 3 wireless audio'}</li>
+                <li className="flex items-center gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-gold shrink-0" />{lang === 'es' ? 'Local Fixer para productoras extranjeras' : 'Local Fixer for foreign crews'}</li>
+              </ul>
+            </div>
+            <div className="flex flex-wrap gap-3 pt-2">
+              <a
+                href="#servicios-video"
+                className="px-4 py-2.5 bg-gold hover:bg-gold-hover text-black font-bold rounded-sm text-xs font-mono uppercase tracking-widest transition-colors"
+              >
+                {lang === 'es' ? 'Ver tarifas audiovisuales' : 'View audiovisual rates'}
+              </a>
+              <a
+                href="/servicios/turismo"
+                onClick={(e) => {
+                  e.preventDefault();
+                  window.history.pushState({}, '', '/servicios/turismo');
+                  window.dispatchEvent(new PopStateEvent('popstate'));
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                className="px-4 py-2.5 border border-white/15 hover:border-gold/50 text-stone-200 hover:text-gold rounded-sm text-xs font-mono uppercase tracking-widest transition-colors"
+              >
+                {lang === 'es' ? 'Fixer / Turismo Bolivia' : 'Fixer / Bolivia Travel'}
+              </a>
+            </div>
+          </div>
+
+          {/* División 2: Desarrollo Web & IA */}
+          <div className="bg-white/[0.02] border border-white/15 rounded-lg p-6 md:p-8 flex flex-col justify-between space-y-5">
+            <div className="space-y-3">
+              <span className="inline-block px-2.5 py-1 bg-white/5 border border-white/15 rounded-sm text-[11px] font-mono font-bold uppercase tracking-widest text-stone-300">
+                {lang === 'es' ? 'División 02 · Tecnología y automatización' : 'Division 02 · Tech & Automation'}
+              </span>
+              <h3 className="text-xl md:text-2xl font-bold text-white font-display">
+                {lang === 'es' ? 'Desarrollo Web Moderno & Flujos con IA' : 'Modern Web Development & AI Workflows'}
+              </h3>
+              <p className="text-sm text-stone-300 leading-relaxed">
+                {lang === 'es'
+                  ? 'Aplicaciones web rápidas en React, TypeScript y Tailwind con SEO técnico, prerendering estático y optimización Core Web Vitals, además de herramientas creativas con IA para video, subtitulado y automatización editorial.'
+                  : 'Fast web applications in React, TypeScript, and Tailwind with technical SEO, static prerendering, and Core Web Vitals optimization, plus AI creative pipelines for video, subtitling, and editorial automation.'}
+              </p>
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 text-xs text-stone-400">
+                <li className="flex items-center gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-gold shrink-0" />{lang === 'es' ? 'Sitios React / TypeScript + SEO' : 'React / TypeScript + Technical SEO'}</li>
+                <li className="flex items-center gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-gold shrink-0" />{lang === 'es' ? 'Optimización Core Web Vitals' : 'Core Web Vitals optimization'}</li>
+                <li className="flex items-center gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-gold shrink-0" />{lang === 'es' ? 'Animaciones y assets con IA' : 'AI animations & visual assets'}</li>
+                <li className="flex items-center gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-gold shrink-0" />{lang === 'es' ? 'Transcripción y pipelines IA locales' : 'Local AI transcription & pipelines'}</li>
+              </ul>
+            </div>
+            <div className="flex flex-wrap gap-3 pt-2">
+              <a
+                href="#servicios-ia"
+                className="px-4 py-2.5 bg-white/10 hover:bg-gold hover:text-black text-white font-bold rounded-sm text-xs font-mono uppercase tracking-widest transition-colors"
+              >
+                {lang === 'es' ? 'Ver servicios con IA' : 'View AI services'}
+              </a>
+              <button
+                type="button"
+                onClick={() => onContact({
+                  serviceId: 'desarrollo-web-ia',
+                  serviceName: lang === 'es' ? 'Desarrollo Web Moderno & Soluciones con IA' : 'Modern Web Development & AI Solutions',
+                  price: 0,
+                })}
+                className="px-4 py-2.5 border border-white/15 hover:border-gold/50 text-stone-200 hover:text-gold rounded-sm text-xs font-mono uppercase tracking-widest transition-colors cursor-pointer"
+              >
+                {lang === 'es' ? 'Cotizar proyecto web / IA' : 'Quote web / AI project'}
+              </button>
+            </div>
+          </div>
         </div>
       </section>
 

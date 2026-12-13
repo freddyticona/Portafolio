@@ -57,6 +57,7 @@ import { formatPostDate } from '../lib/date';
 import { extractKeyPoints } from '../lib/summary';
 import NativeConversionCard from './NativeConversionCard';
 import AdSlot from './AdSlot';
+import LiteYouTubeEmbed from './LiteYouTubeEmbed';
 import { CONTACT_INFO } from '../config';
 import { PortfolioEvents } from '../lib/analytics';
 import { loadBlogContent } from '../data/loader';
@@ -372,7 +373,7 @@ export default function BlogDetail({ post, lang, t, onBack, onNavigate, allPosts
     if (!allPosts) return [];
     const cat = post.categoryEs || post.categoryEn || '';
     return allPosts
-      .filter(p => p.id !== post.id && (p.categoryEs === cat || p.categoryEn === cat))
+      .filter(p => !p.draft && p.id !== post.id && (p.categoryEs === cat || p.categoryEn === cat))
       .slice(0, 3);
   }, [allPosts, post]);
 
@@ -382,7 +383,7 @@ export default function BlogDetail({ post, lang, t, onBack, onNavigate, allPosts
     const stop = new Set(['como','sacar','bolivia','guia','guias','2026','certificado','requisitos','costos','paso','para','del','la','el','los','las','en','de','un','una','todo','sobre']);
     const words = new Set(((post.titleEs + ' ' + post.titleEn).toLowerCase().match(/[a-záéíóúñ]{4,}/g) || []).filter(w => !stop.has(w)));
     return allPosts
-      .filter(p => p.id !== post.id && p.categoryEs === 'Guías y Trámites')
+      .filter(p => !p.draft && p.id !== post.id && p.categoryEs === 'Guías y Trámites')
       .map(p => ({
         post: p,
         score: ((p.titleEs + ' ' + p.titleEn).toLowerCase().match(/[a-záéíóúñ]{4,}/g) || [])
@@ -396,7 +397,7 @@ export default function BlogDetail({ post, lang, t, onBack, onNavigate, allPosts
   // ─── Trending Posts ─────────────────────────────────────────────────
   const trendingPosts = useMemo(() => {
     if (!allPosts) return [];
-    return [...allPosts].sort((a, b) => (b.views || 0) - (a.views || 0)).slice(0, 5);
+    return allPosts.filter(p => !p.draft).sort((a, b) => (b.views || 0) - (a.views || 0)).slice(0, 5);
   }, [allPosts]);
 
   return (
@@ -790,13 +791,12 @@ export default function BlogDetail({ post, lang, t, onBack, onNavigate, allPosts
 
       {/* Video Embed (if available) */}
       {post.videoUrl && (
-        <div className="aspect-video rounded-sm overflow-hidden border border-white/5">
-          <iframe
-            src={`https://www.youtube.com/embed/${post.videoUrl}`}
+        <div className="rounded-sm overflow-hidden border border-white/5">
+          <LiteYouTubeEmbed
+            videoUrlOrId={post.videoUrl}
             title={lang === 'es' ? post.titleEs : post.titleEn}
-            className="w-full h-full"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowFullScreen
+            posterUrl={post.imageUrl}
+            lang={lang}
           />
         </div>
       )}

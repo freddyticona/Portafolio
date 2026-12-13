@@ -4,21 +4,17 @@
  * TermsPage — Términos de Uso y descargo de responsabilidad pública.
  * Requisito editorial y técnico para Google AdSense.
  */
-import React from 'react';
-import { useState } from 'react';
+import React, { useEffect } from 'react';
 import { FileText, Shield, ExternalLink, Mail, Phone } from 'lucide-react';
-import { updateMetaTags } from '../lib/seo';
-import { injectStructuredData, generateContactStructuredData } from '../lib/structuredData';
+import { injectStructuredData } from '../lib/structuredData';
 
 export default function TermsPage() {
-  // SEO y JSON-LD de ContactPage (página pública con autoría y contacto real).
   const t = {
     title: 'Términos de Uso y Descargo | FreddyDev.net',
     desc: 'Términos de uso de freddydev.net: las guías de trámites de Bolivia son informativas. freddydev.net no tiene afiliación ni representa a SEGIP, SERECÍ, Migración, Policía Boliviana ni SEPREC.',
   };
 
-  // eslint-disable-next-line react-hooks/rules-of-hooks
-  React.useEffect(() => {
+  useEffect(() => {
     document.title = t.title;
     const setMeta = (attr: 'name' | 'property', key: string, value: string) => {
       let el = document.querySelector(`meta[${attr}="${key}"]`) as HTMLMetaElement | null;
@@ -43,7 +39,18 @@ export default function TermsPage() {
       document.head.appendChild(canonical);
     }
     canonical.href = 'https://freddydev.net/terminos';
-    injectStructuredData(generateContactStructuredData());
+    injectStructuredData({
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      '@id': 'https://freddydev.net/terminos#webpage',
+      name: t.title,
+      description: t.desc,
+      url: 'https://freddydev.net/terminos',
+      inLanguage: 'es-BO',
+      isPartOf: { '@id': 'https://freddydev.net/#website' },
+      about: { '@id': 'https://freddydev.net/#person' },
+      dateModified: '2026-12-13',
+    });
     return () => {
       document.getElementById('dynamic-structured-data')?.remove();
     };

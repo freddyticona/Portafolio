@@ -16,6 +16,7 @@ interface ImportMetaEnv {
   readonly VITE_WEB3FORMS_ACCESS_KEY: string
   readonly VITE_WHATSAPP_NUMBER?: string
   readonly VITE_ENABLE_ADS?: string
+  readonly VITE_ADSENSE_CLIENT_ID?: string
   readonly VITE_ADSENSE_ID?: string
   readonly DEV: boolean
   readonly MODE: string

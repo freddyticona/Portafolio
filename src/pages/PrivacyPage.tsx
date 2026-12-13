@@ -4,28 +4,17 @@
  * PrivacyPage — Política de Privacidad y Cookies pública (ruta indexable).
  * Requisito editorial y técnico para Google AdSense y plataformas similares.
  */
-import React from 'react';
-import { useState } from 'react';
+import React, { useEffect } from 'react';
 import { Shield, Mail, Phone, Clock, FileText, AlertTriangle } from 'lucide-react';
-import { updateMetaTags } from '../lib/seo';
-import { injectStructuredData, generateContactStructuredData } from '../lib/structuredData';
+import { injectStructuredData } from '../lib/structuredData';
 
 export default function PrivacyPage() {
-  useState('es');
-
-  // SEO y JSON-LD de ContactPage (página pública con autoría y contacto real).
-  // El componente se monta sin lang porque la URL no tiene toggle de idioma;
-  // usamos español por defecto.
   const t = {
     title: 'Política de Privacidad y Cookies | FreddyDev.net',
     desc: 'Política de privacidad de freddydev.net: cómo recopilamos, usamos y protegemos tus datos personales. Cumple GDPR y Ley N° 164 de Bolivia. Incluye cookies de terceros (Google Analytics y Google AdSense).',
   };
 
-  // Inyectar meta tags y structured data una sola vez al montar.
-  // No depende de useEffect con dependencias para evitar re-renders innecesarios;
-  // se ejecuta en mount del componente de página.
-  // eslint-disable-next-line react-hooks/rules-of-hooks
-  React.useEffect(() => {
+  useEffect(() => {
     document.title = t.title;
     const setMeta = (attr: 'name' | 'property', key: string, value: string) => {
       let el = document.querySelector(`meta[${attr}="${key}"]`) as HTMLMetaElement | null;
@@ -50,7 +39,18 @@ export default function PrivacyPage() {
       document.head.appendChild(canonical);
     }
     canonical.href = 'https://freddydev.net/privacidad';
-    injectStructuredData(generateContactStructuredData());
+    injectStructuredData({
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      '@id': 'https://freddydev.net/privacidad#webpage',
+      name: t.title,
+      description: t.desc,
+      url: 'https://freddydev.net/privacidad',
+      inLanguage: 'es-BO',
+      isPartOf: { '@id': 'https://freddydev.net/#website' },
+      about: { '@id': 'https://freddydev.net/#person' },
+      dateModified: '2026-12-13',
+    });
     return () => {
       document.getElementById('dynamic-structured-data')?.remove();
     };

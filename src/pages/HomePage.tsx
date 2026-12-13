@@ -79,8 +79,8 @@ export default function HomePage({
     return () => observer.disconnect();
   }, []);
 
-  // Ordenar por fecha descendente (más reciente primero) y filtrar
-  const sorted = [...blogPosts].sort((a, b) => b.date.localeCompare(a.date));
+  // Ordenar por fecha descendente (más reciente primero) y filtrar borradores
+  const sorted = blogPosts.filter(p => !p.draft).sort((a, b) => b.date.localeCompare(a.date));
   const personalPosts = sorted.filter(p => !p.source);
   const blogPreview = personalPosts.filter(p => p.categoryEs !== 'Guías y Trámites');
 

@@ -8,6 +8,7 @@ import SizedImg from './SizedImg';
 import { PortfolioItem } from '../types';
 import { Search, Eye, X, Award, ExternalLink, Cpu, Tag, Calendar, User, Briefcase, Play } from 'lucide-react';
 import LazyImage from './LazyImage';
+import LiteYouTubeEmbed from './LiteYouTubeEmbed';
 import SpotlightCard from './SpotlightCard';
 import { EMPTY_FILTERS, FilterState } from './PortfolioFilters';
 
@@ -297,17 +298,12 @@ export default function PortfolioGrid({ items, lang, t, filters, onFilterChange,
                 <div className="lg:w-[60%] shrink-0">
                   <div className="rounded-sm overflow-hidden border border-white/5 bg-[#020202]">
                     {activeItem.videoUrl ? (
-                      <div className="aspect-video relative">
-                        <iframe
-                          src={activeItem.videoUrl}
-                          title={lang === 'es' ? activeItem.title : activeItem.titleEn}
-                          className="absolute inset-0 w-full h-full"
-                          loading="lazy"
-                          referrerPolicy="no-referrer-when-downgrade"
-                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                          allowFullScreen
-                        />
-                      </div>
+                      <LiteYouTubeEmbed
+                        videoUrlOrId={activeItem.videoUrl}
+                        title={lang === 'es' ? activeItem.title : activeItem.titleEn}
+                        posterUrl={activeItem.imageUrl}
+                        lang={lang}
+                      />
                     ) : (
                       <LazyImage
                         src={activeItem.images?.[0] || activeItem.imageUrl}

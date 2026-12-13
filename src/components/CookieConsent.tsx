@@ -105,6 +105,17 @@ export default function CookieConsent({ lang }: CookieConsentProps) {
     applyConsent(defaultConsent);
   }, []);
 
+  // Permite reabrir el modal de preferencias desde el Footer (requisito GDPR/CMP).
+  useEffect(() => {
+    const onOpenPreferences = () => {
+      const stored = readPreferences();
+      setCustomConsent(stored || { ...defaultConsent });
+      setShowCustomize(true);
+    };
+    window.addEventListener('freddydev:open-cookie-preferences', onOpenPreferences);
+    return () => window.removeEventListener('freddydev:open-cookie-preferences', onOpenPreferences);
+  }, []);
+
   const saveConsent = (preferences: ConsentPreferences) => {
     const final: ConsentPreferences = {
       ...preferences,
@@ -114,6 +125,7 @@ export default function CookieConsent({ lang }: CookieConsentProps) {
     persistConsent(final);
     applyConsent(final);
     setVisible(false);
+    setShowCustomize(false);
 
     // La vista actual se cargó antes de decidir: se registra solo si aceptó.
     if (final.analytics || final.marketing) {
@@ -138,7 +150,7 @@ export default function CookieConsent({ lang }: CookieConsentProps) {
     setShowCustomize(true);
   };
 
-  if (!visible) return null;
+  if (!visible && !showCustomize) return null;
 
   const actionButtonClass =
     'flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-[10px] font-mono font-bold uppercase tracking-widest rounded-sm border transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-black';
@@ -146,6 +158,7 @@ export default function CookieConsent({ lang }: CookieConsentProps) {
   return (
     <>
       {/* Main banner */}
+      {visible && (
       <div
         role="region"
         aria-label={lang === 'es' ? 'Consentimiento de cookies' : 'Cookie consent'}
@@ -200,6 +213,7 @@ export default function CookieConsent({ lang }: CookieConsentProps) {
           </div>
         </div>
       </div>
+      )}
 
       {/* Customize modal */}
       {showCustomize && (

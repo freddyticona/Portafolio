@@ -36,8 +36,8 @@ export function BlogPage({
   setActiveBlogPostId,
   handleArticleClick,
 }: BlogPageProps) {
-  // Solo posts personales (sin fuente externa, sin guías de trámites)
-  const personalPosts = blogPosts.filter(p => !p.source && p.categoryEs !== 'Guías y Trámites');
+  // Solo posts personales publicados (sin fuente externa, sin borradores ni guías de trámites)
+  const personalPosts = blogPosts.filter(p => !p.draft && !p.source && p.categoryEs !== 'Guías y Trámites');
 
   const activePost = activeBlogPostId
     ? blogPosts.find(p => p.id === activeBlogPostId) ?? null

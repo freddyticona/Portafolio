@@ -5,7 +5,7 @@
 
 import React from 'react';
 import { PageId } from '../types';
-import { Linkedin, Mail, Phone, MapPin, Film, ArrowUp, X, ShieldCheck, FileText } from 'lucide-react';
+import { Linkedin, Mail, Phone, MapPin, ArrowUp, X, ShieldCheck, FileText, Cookie } from 'lucide-react';
 import { CONTACT_INFO, SOCIAL_LINKS } from '../config';
 import { PortfolioEvents } from '../lib/analytics';
 
@@ -17,8 +17,16 @@ interface FooterProps {
 }
 
 export default function Footer({ handleNavToTab, lang, t, onOpenPrivacy }: FooterProps) {
-  const handleNavClick = (pageId: PageId) => {
+  const getPageHref = (pageId: PageId) => (pageId === 'inicio' ? '/' : `/${pageId}`);
+
+  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, pageId: PageId) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
     handleNavToTab(pageId);
+  };
+
+  const openCookiePreferences = () => {
+    window.dispatchEvent(new CustomEvent('freddydev:open-cookie-preferences'));
   };
 
   const scrollToTop = () => {
@@ -32,14 +40,18 @@ export default function Footer({ handleNavToTab, lang, t, onOpenPrivacy }: Foote
           
           {/* Column 1: Brand & Description */}
           <div className="md:col-span-2 space-y-4">
-            <div className="flex items-center gap-3 cursor-pointer" onClick={() => handleNavClick('inicio')} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handleNavClick('inicio'); } }} role="button" tabIndex={0}>
+            <a
+              href="/"
+              className="inline-flex items-center gap-3 cursor-pointer"
+              onClick={(e) => handleLinkClick(e, 'inicio')}
+            >
               <div className="w-8 h-8 bg-gold rounded-sm flex items-center justify-center font-bold text-black text-sm">
                 FT
               </div>
               <span className="font-display text-lg font-bold text-white tracking-widest uppercase">
                 Guzmán
               </span>
-            </div>
+            </a>
             <p className="text-sm text-stone-400 max-w-sm leading-relaxed font-light">
               {lang === 'es' 
                 ? 'Realizador audiovisual y camarógrafo boliviano con más de 15 años capturando momentos históricos, documentales culturales y coberturas periodísticas en alta fidelidad.'
@@ -84,34 +96,44 @@ export default function Footer({ handleNavToTab, lang, t, onOpenPrivacy }: Foote
             </h3>
             <ul className="space-y-2.5 text-sm font-medium">
               <li>
-                <button onClick={() => handleNavClick('inicio')} className="hover:text-gold transition-colors duration-200 text-left cursor-pointer">
+                <a href={getPageHref('inicio')} onClick={(e) => handleLinkClick(e, 'inicio')} className="hover:text-gold transition-colors duration-200 inline-block">
                   {t.navHome}
-                </button>
+                </a>
               </li>
               <li>
-                <button onClick={() => handleNavClick('sobre-mi')} className="hover:text-gold transition-colors duration-200 text-left cursor-pointer">
+                <a href={getPageHref('sobre-mi')} onClick={(e) => handleLinkClick(e, 'sobre-mi')} className="hover:text-gold transition-colors duration-200 inline-block">
                   {t.navAbout}
-                </button>
+                </a>
               </li>
               <li>
-                <button onClick={() => handleNavClick('portafolio')} className="hover:text-gold transition-colors duration-200 text-left cursor-pointer">
+                <a href={getPageHref('portafolio')} onClick={(e) => handleLinkClick(e, 'portafolio')} className="hover:text-gold transition-colors duration-200 inline-block">
                   {t.navPortfolio}
-                </button>
+                </a>
               </li>
               <li>
-                <button onClick={() => handleNavClick('cv')} className="hover:text-gold transition-colors duration-200 text-left cursor-pointer">
-                  {t.navCv}
-                </button>
+                <a href={getPageHref('servicios')} onClick={(e) => handleLinkClick(e, 'servicios')} className="hover:text-gold transition-colors duration-200 inline-block">
+                  {lang === 'es' ? 'Servicios' : 'Services'}
+                </a>
               </li>
               <li>
-                <button onClick={() => handleNavClick('blog')} className="hover:text-gold transition-colors duration-200 text-left cursor-pointer">
+                <a href={getPageHref('blog')} onClick={(e) => handleLinkClick(e, 'blog')} className="hover:text-gold transition-colors duration-200 inline-block">
                   {t.navBlog}
-                </button>
+                </a>
               </li>
               <li>
-                <button onClick={() => handleNavClick('contacto')} className="hover:text-gold transition-colors duration-200 text-left cursor-pointer">
+                <a href={getPageHref('guias')} onClick={(e) => handleLinkClick(e, 'guias')} className="hover:text-gold transition-colors duration-200 inline-block">
+                  {t.navGuides || (lang === 'es' ? 'Guías Bolivia' : 'Bolivia Guides')}
+                </a>
+              </li>
+              <li>
+                <a href={getPageHref('cv')} onClick={(e) => handleLinkClick(e, 'cv')} className="hover:text-gold transition-colors duration-200 inline-block">
+                  {t.navCv}
+                </a>
+              </li>
+              <li>
+                <a href={getPageHref('contacto')} onClick={(e) => handleLinkClick(e, 'contacto')} className="hover:text-gold transition-colors duration-200 inline-block">
                   {t.navContact}
-                </button>
+                </a>
               </li>
             </ul>
           </div>
@@ -148,21 +170,33 @@ export default function Footer({ handleNavToTab, lang, t, onOpenPrivacy }: Foote
             <h3 className="text-xs font-bold uppercase tracking-widest text-gold">
               Legal
             </h3>
-            <ul className="space-y-2 text-sm font-medium">
+            <ul className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-medium">
               <li>
-                <button
-                  onClick={() => handleNavClick('privacidad')}
-                  className="hover:text-gold transition-colors duration-200 text-left cursor-pointer"
+                <a
+                  href="/privacidad"
+                  onClick={(e) => handleLinkClick(e, 'privacidad')}
+                  className="hover:text-gold transition-colors duration-200 inline-block"
                 >
-                  Política de Privacidad y Cookies
-                </button>
+                  {lang === 'es' ? 'Política de Privacidad y Cookies' : 'Privacy & Cookies Policy'}
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/terminos"
+                  onClick={(e) => handleLinkClick(e, 'terminos')}
+                  className="hover:text-gold transition-colors duration-200 inline-block"
+                >
+                  {lang === 'es' ? 'Términos de Uso y Aviso Legal' : 'Terms of Use & Legal Notice'}
+                </a>
               </li>
               <li>
                 <button
-                  onClick={() => handleNavClick('terminos')}
-                  className="hover:text-gold transition-colors duration-200 text-left cursor-pointer"
+                  type="button"
+                  onClick={openCookiePreferences}
+                  className="inline-flex items-center gap-1.5 text-stone-300 hover:text-gold transition-colors duration-200 cursor-pointer"
                 >
-                  Términos de Uso y Descargo
+                  <Cookie className="w-3.5 h-3.5 text-gold" aria-hidden="true" />
+                  <span>{lang === 'es' ? 'Configurar cookies' : 'Cookie preferences'}</span>
                 </button>
               </li>
             </ul>
@@ -183,66 +217,33 @@ export default function Footer({ handleNavToTab, lang, t, onOpenPrivacy }: Foote
             <button
               onClick={scrollToTop}
               id="back-to-top-button"
-              className="flex items-center gap-1.5 px-3 py-2 bg-white/5 border border-white/10 rounded-sm text-stone-300 hover:text-white hover:bg-white/10 transition-all duration-200 cursor-pointer"
+              className="flex items-center gap-1.5 px-3 py-2 bg-white/5 border border-white/10 rounded-sm text-stone-300 hover:text-white hover:border-gold/40 hover:bg-white/10 transition-all duration-200 cursor-pointer"
             >
               <span>{lang === 'es' ? 'Volver arriba' : 'Back to top'}</span>
-              <ArrowUp className="w-3.5 h-3.5 text-gold animate-pulse" />
+              <ArrowUp className="w-3.5 h-3.5 text-gold" aria-hidden="true" />
             </button>
           </div>
         </div>
 
-        {/* SSL Trust Seal */}
-        <div className="pt-8 flex justify-center">
-          <a
-            href="https://letsencrypt.org/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group inline-flex items-center gap-3 px-4 py-2.5 bg-emerald-500/5 border border-emerald-500/20 rounded-sm hover:bg-emerald-500/10 hover:border-emerald-500/40 transition-all duration-300"
-          >
-            <div className="w-9 h-9 rounded-full bg-emerald-500/20 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform duration-300">
-              <svg className="w-5 h-5 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
-                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-                <circle cx="12" cy="16" r="1"/>
-              </svg>
-            </div>
-            <div className="text-left">
-              <p className="text-[11px] font-bold text-emerald-300 font-display tracking-wide leading-tight">
-                {lang === 'es' ? 'Conexión Segura' : 'Secure Connection'}
-              </p>
-              <p className="text-[9px] font-mono text-emerald-400/90 leading-tight">
-                SSL/TLS · Let's Encrypt · 256-bit
-              </p>
-            </div>
-          </a>
-        </div>
-
-        {/* Compliance badges */}
-        <div className="pt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[10px] text-stone-400 font-mono">
+        {/* Compliance badges (sobrios, sin sellos genéricos) */}
+        <div className="pt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[10px] text-stone-400 font-mono">
           <span className="flex items-center gap-1.5">
-            <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
-            {lang === 'es' ? 'GDPR Compliant' : 'GDPR Compliant'}
+            <ShieldCheck className="w-3.5 h-3.5 text-gold/80" aria-hidden="true" />
+            {lang === 'es' ? 'Cumplimiento GDPR' : 'GDPR Compliant'}
           </span>
-          <span className="text-stone-500" aria-hidden="true">|</span>
+          <span className="text-stone-600" aria-hidden="true">·</span>
           <span className="flex items-center gap-1.5">
-            <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
+            <ShieldCheck className="w-3.5 h-3.5 text-gold/80" aria-hidden="true" />
             {lang === 'es' ? 'Ley N° 164 Bolivia' : 'Law N° 164 Bolivia'}
           </span>
-          <span className="text-stone-500" aria-hidden="true">|</span>
-          <span className="flex items-center gap-1.5">
-            <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
-            {lang === 'es' ? 'Datos protegidos' : 'Data protected'}
-          </span>
-        </div>
-
-        {/* Privacy policy link */}
-        <div className="pt-4 text-center">
+          <span className="text-stone-600" aria-hidden="true">·</span>
           <button
+            type="button"
             onClick={() => onOpenPrivacy?.()}
-            className="inline-flex items-center gap-1.5 text-[10px] font-mono text-stone-400 hover:text-gold transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 text-stone-400 hover:text-gold transition-colors cursor-pointer"
           >
-            <FileText className="w-3 h-3" />
-            {lang === 'es' ? 'Política de Privacidad y Cookies' : 'Privacy & Cookies Policy'}
+            <FileText className="w-3 h-3" aria-hidden="true" />
+            {lang === 'es' ? 'Resumen de Privacidad' : 'Privacy Summary'}
           </button>
         </div>
 

@@ -1641,3 +1641,186 @@ footer .max-w-7xl:not(.max-w-7xl .max-w-7xl) {
     transition: none !important;
   }
 }
+
+
+/* ==========================================================================
+   MODO CLARO EDITORIAL (Revista Digital / Lectura Larga de Alta Legibilidad)
+   Activado cuando html tiene la clase .light (toggle en Navbar)
+   ========================================================================== */
+html.light {
+  background-color: #faf9f5;
+  color: #1c1917;
+  color-scheme: light;
+}
+
+html.light body {
+  background-color: #faf9f5 !important;
+  color: #1c1917 !important;
+}
+
+html.light #root > div {
+  background-color: #faf9f5 !important;
+  color: #292524 !important;
+}
+
+html.light nav[role="navigation"] {
+  background-color: rgba(250, 249, 245, 0.94) !important;
+  border-color: rgba(28, 25, 23, 0.1) !important;
+}
+
+html.light #mobile-menu,
+html.light #nav-content-menu {
+  background-color: #ffffff !important;
+  border-color: rgba(28, 25, 23, 0.12) !important;
+}
+
+html.light footer {
+  background-color: #f3f1ea !important;
+  border-color: rgba(28, 25, 23, 0.1) !important;
+  color: #44403c !important;
+}
+
+html.light main h1,
+html.light main h2,
+html.light main h3,
+html.light main h4,
+html.light main strong,
+html.light nav .text-white,
+html.light footer .text-white {
+  color: #141210 !important;
+}
+
+html.light main .text-stone-300,
+html.light main .text-stone-400,
+html.light nav .text-stone-300,
+html.light nav .text-stone-400,
+html.light footer .text-stone-300,
+html.light footer .text-stone-400 {
+  color: #44403c !important;
+}
+
+html.light main .text-stone-500 {
+  color: #57534e !important;
+}
+
+html.light .text-gold {
+  color: #8f6f0c !important;
+}
+
+html.light main [class*="bg-white/[0.02]"],
+html.light main [class*="bg-white/[0.03]"],
+html.light main [class*="bg-[#0a0a0a]"],
+html.light main [class*="bg-[#020202]"] {
+  background-color: #ffffff !important;
+  border-color: rgba(28, 25, 23, 0.1) !important;
+  box-shadow: 0 1px 3px rgba(28, 25, 23, 0.04);
+}
+
+html.light main [class*="border-white/"] {
+  border-color: rgba(28, 25, 23, 0.1) !important;
+}
+
+/* Mantener contraste en botones dorados */
+html.light .bg-gold,
+html.light .bg-gold * {
+  color: #0a0a0a !important;
+}
+
+/* Tipografía editorial mejorada para lectura larga en ambos modos */
+.article-content p {
+  max-width: 68ch;
+  line-height: 1.82;
+}
+
+/* ==========================================================================
+   PULIDO EDITORIAL DE LECTURA LARGA (/blog y /guias — móvil y escritorio)
+   ========================================================================== */
+.article-content {
+  font-size: 1.0625rem;
+  line-height: 1.82;
+  color: #e4e2dd;
+}
+
+.article-content h2.report-chapter,
+.article-content h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.article-content h3 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-top: 1.75rem;
+  margin-bottom: 0.6rem;
+}
+
+.article-content p.lead {
+  font-size: 1.125rem;
+  line-height: 1.75;
+  color: #d6d3cd;
+  border-left: 2px solid var(--color-gold);
+  padding-left: 1rem;
+}
+
+.article-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  font-size: 0.9375rem;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.article-content th {
+  background: rgba(212, 175, 55, 0.08);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.75rem 0.9rem;
+  text-align: left;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+}
+
+.article-content td {
+  padding: 0.75rem 0.9rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  vertical-align: top;
+}
+
+html.light .article-content {
+  color: #292524 !important;
+}
+
+html.light .article-content p.lead {
+  color: #44403c !important;
+  border-left-color: #8f6f0c;
+}
+
+html.light .article-content h2.report-chapter,
+html.light .article-content h2 {
+  border-bottom-color: rgba(28, 25, 23, 0.12);
+}
+
+html.light .article-content table {
+  background: #ffffff;
+  border-color: rgba(28, 25, 23, 0.12);
+}
+
+html.light .article-content th {
+  background: #f3f0e6;
+  color: #1c1917 !important;
+  border-bottom-color: rgba(143, 111, 12, 0.3);
+}
+
+html.light .article-content td {
+  border-bottom-color: rgba(28, 25, 23, 0.08);
+}

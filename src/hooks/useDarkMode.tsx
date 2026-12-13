@@ -12,37 +12,39 @@ type Theme = 'dark' | 'light' | 'system';
  */
 export function useDarkMode() {
   const [theme, setTheme] = useState<Theme>(() => {
-    // Get from localStorage
-    const savedTheme = localStorage.getItem('theme') as Theme;
-    if (savedTheme) return savedTheme;
-
-    // Default to system preference
-    return 'system';
+    if (typeof window === 'undefined') return 'dark';
+    try {
+      const savedTheme = localStorage.getItem('theme') as Theme | null;
+      if (savedTheme === 'dark' || savedTheme === 'light' || savedTheme === 'system') {
+        return savedTheme;
+      }
+    } catch {
+      // Modo privado sin localStorage
+    }
+    return 'dark';
   });
 
   const [isDark, setIsDark] = useState(true);
 
   useEffect(() => {
     const root = window.document.documentElement;
-
-    // Remove existing classes
     root.classList.remove('light', 'dark');
 
-    // Determine actual theme
     let actualTheme: 'dark' | 'light';
-
     if (theme === 'system') {
       actualTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     } else {
       actualTheme = theme;
     }
 
-    // Apply theme
     root.classList.add(actualTheme);
     setIsDark(actualTheme === 'dark');
 
-    // Save to localStorage
-    localStorage.setItem('theme', theme);
+    try {
+      localStorage.setItem('theme', theme);
+    } catch {
+      // Modo privado sin localStorage
+    }
   }, [theme]);
 
   // Listen for system theme changes

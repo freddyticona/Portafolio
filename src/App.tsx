@@ -32,7 +32,7 @@ import { scrollToTop } from './lib/scroll';
 import { PortfolioEvents } from './lib/analytics';
 import { useGsapAnimations } from './hooks/useGsapAnimations';
 import { useScrollTracking } from './hooks/useScrollTracking';
-import CustomCursor from './components/CustomCursor';
+import { useDarkMode } from './hooks/useDarkMode';
 import ScrollProgressBtn from './components/ScrollProgressBtn';
 
 // Layout components — siempre cargados (críticos para el LCP)
@@ -192,6 +192,8 @@ export default function App() {
     return 'es';
   });
   const [dimmed, setDimmed] = useState(false);
+  const { isDark, setTheme } = useDarkMode();
+  const handleToggleTheme = () => setTheme(isDark ? 'light' : 'dark');
   const [showPrivacy, setShowPrivacy] = useState(false);
 
   // Sub-navegación dentro de páginas
@@ -620,6 +622,8 @@ export default function App() {
           t={t}
           dimmed={dimmed}
           setDimmed={setDimmed}
+          isDark={isDark}
+          onToggleTheme={handleToggleTheme}
         />
 
       {/* Main Page Area */}
@@ -656,18 +660,19 @@ export default function App() {
       {/* Persistent Footer */}
       <Footer handleNavToTab={handleNavToTab} lang={lang} t={t} onOpenPrivacy={() => setShowPrivacy(true)} />
 
-      {/* Componentes flotantes globales */}
+      {/* Componentes flotantes globales (sin obstruir lectura editorial en blog/guías) */}
       {WHATSAPP_PAGES.includes(activePage) && (
         <Suspense fallback={null}>
           <WhatsAppButton lang={lang} />
         </Suspense>
       )}
-      <Suspense fallback={null}>
-        <Chatbot lang={lang} t={t} onNavigate={handleNavToTab} />
-      </Suspense>
+      {activePage !== 'blog' && activePage !== 'guias' && (
+        <Suspense fallback={null}>
+          <Chatbot lang={lang} t={t} onNavigate={handleNavToTab} />
+        </Suspense>
+      )}
 
-      {/* Efectos visuales globales */}
-      <CustomCursor />
+      {/* Botón discreto de progreso / volver arriba */}
       <ScrollProgressBtn lang={lang} />
 
       {/* PWA */}

@@ -5,6 +5,7 @@
 
 import React from 'react';
 import SizedImg from './SizedImg';
+import LiteYouTubeEmbed from './LiteYouTubeEmbed';
 import { CaseStudy } from '../types';
 import { ArrowLeft, Award, Cpu, Heart, CheckCircle2, ShieldAlert, Compass, Image, MonitorPlay } from 'lucide-react';
 
@@ -71,13 +72,12 @@ export default function CaseStudyDetail({ caseStudy, lang, t, onBack }: CaseStud
             <MonitorPlay className="w-4 h-4 text-gold" />
             <span>{lang === 'es' ? 'Video Reportaje Completo' : 'Complete Video Report'}</span>
           </h2>
-          <div className="aspect-video w-full rounded-sm overflow-hidden bg-[#050505] border border-white/5 shadow-2xl">
-            <iframe
-              src={caseStudy.videoUrl}
+          <div className="rounded-sm overflow-hidden bg-[#050505] border border-white/5 shadow-2xl">
+            <LiteYouTubeEmbed
+              videoUrlOrId={caseStudy.videoUrl}
               title={lang === 'es' ? caseStudy.title : caseStudy.titleEn}
-              className="w-full h-full"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowFullScreen
+              posterUrl={caseStudy.imageUrl}
+              lang={lang}
             />
           </div>
         </div>

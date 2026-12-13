@@ -1,21 +1,16 @@
-# robots.txt para freddydev.net
-# Configuración optimizada para SEO
+# robots.txt para https://freddydev.net
+# Optimizado para Google Search, Google AdSense y crawlers modernos
 
 User-agent: *
 Allow: /
-
-# Bloquear acceso a archivos sensibles y del sistema
 Disallow: /admin
 Disallow: /api/
 Disallow: /node_modules/
 Disallow: /.git/
 Disallow: /scripts/
 
-# Permitir recursos estáticos
+# Recursos estáticos permitidos para renderizado completo
 Allow: /images/
-Allow: /public
-
-Sitemap: https://freddydev.net/sitemap.xml
 Allow: /assets/
 Allow: /*.css
 Allow: /*.js
@@ -24,9 +19,11 @@ Allow: /*.jpg
 Allow: /*.png
 Allow: /*.svg
 
-# Sitemap
+# Google AdSense Mediapartners
+User-agent: Mediapartners-Google
+Allow: /
 
-# Configuración específica para crawlers importantes
+# Googlebot principal
 User-agent: Googlebot
 Allow: /
 
@@ -43,5 +40,4 @@ Allow: /
 User-agent: Twitterbot
 Allow: /
 
-# Crawl-delay optimizado
-Crawl-delay: 0
+Sitemap: https://freddydev.net/sitemap.xml
