@@ -3,10 +3,11 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { Suspense, lazy } from 'react';
-import { ArrowUpRight, Clapperboard, Film, Sparkles } from 'lucide-react';
+import React, { Suspense, lazy, useState, useEffect } from 'react';
+import { ArrowUpRight, Clapperboard, Code2, Cpu, ExternalLink, Film, Sparkles } from 'lucide-react';
 import { TranslationT } from '../types.translation';
 import { portfolioItems, caseStudies } from '../translations';
+import { WEB_AI_PROJECTS } from '../data/webAiProjects';
 import PortfolioFilters, { FilterState } from '../components/PortfolioFilters';
 import SizedImg from '../components/SizedImg';
 import { scrollToTop } from '../lib/scroll';
@@ -42,6 +43,23 @@ export default function PortfolioPage({
   setPortfolioFilters,
 }: PortfolioPageProps) {
   const activeCaseStudy = activeCaseStudyId ? caseStudies[activeCaseStudyId] : null;
+  const [division, setDivision] = useState<'audiovisual' | 'web-ia'>(() =>
+    typeof window !== 'undefined' && window.location.hash === '#web-ia' ? 'web-ia' : 'audiovisual'
+  );
+
+  useEffect(() => {
+    const syncHash = () => {
+      if (window.location.hash === '#web-ia') setDivision('web-ia');
+    };
+    window.addEventListener('hashchange', syncHash);
+    return () => window.removeEventListener('hashchange', syncHash);
+  }, []);
+
+  const navigateSpa = (path: string) => {
+    window.history.pushState({}, '', path);
+    window.dispatchEvent(new PopStateEvent('popstate'));
+    scrollToTop();
+  };
 
 
   return (
@@ -88,14 +106,170 @@ export default function PortfolioPage({
                 </div>
               </div>
               <div className="bg-white/[0.02] border border-white/10 rounded-sm p-4">
-                <div className="text-2xl font-extrabold text-white font-display">BO · RU</div>
+                <div className="text-2xl font-extrabold text-white font-display">{WEB_AI_PROJECTS.length}</div>
                 <div className="text-[11px] font-mono uppercase tracking-wider text-stone-400 mt-1">
-                  {lang === 'es' ? 'Coberturas' : 'Coverage'}
+                  {lang === 'es' ? 'Sistemas Web/IA' : 'Web/AI builds'}
                 </div>
               </div>
             </div>
           </header>
 
+          {/* Selector de División: Audiovisual vs Desarrollo Web & IA */}
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-5" role="tablist" aria-label={lang === 'es' ? 'Divisiones del portafolio' : 'Portfolio divisions'}>
+            <div className="inline-flex flex-wrap gap-2">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={division === 'audiovisual'}
+                onClick={() => {
+                  setDivision('audiovisual');
+                  if (window.location.hash === '#web-ia') {
+                    window.history.replaceState(null, '', '/portafolio');
+                  }
+                }}
+                className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-sm text-xs font-mono font-bold uppercase tracking-widest border transition-all cursor-pointer ${
+                  division === 'audiovisual'
+                    ? 'bg-gold text-black border-gold'
+                    : 'bg-white/[0.02] text-stone-300 border-white/10 hover:border-gold/40 hover:text-gold'
+                }`}
+              >
+                <Film className="w-4 h-4" aria-hidden="true" />
+                <span>{lang === 'es' ? 'Producción Audiovisual' : 'Audiovisual Production'}</span>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={division === 'web-ia'}
+                onClick={() => {
+                  setDivision('web-ia');
+                  window.history.replaceState(null, '', '/portafolio#web-ia');
+                }}
+                className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-sm text-xs font-mono font-bold uppercase tracking-widest border transition-all cursor-pointer ${
+                  division === 'web-ia'
+                    ? 'bg-gold text-black border-gold'
+                    : 'bg-white/[0.02] text-stone-300 border-white/10 hover:border-gold/40 hover:text-gold'
+                }`}
+              >
+                <Code2 className="w-4 h-4" aria-hidden="true" />
+                <span>{lang === 'es' ? 'Desarrollo Web & Flujos IA' : 'Web Dev & AI Workflows'}</span>
+              </button>
+            </div>
+            <p className="text-xs font-mono text-stone-400">
+              {division === 'audiovisual'
+                ? (lang === 'es' ? 'Documentales, coberturas TV y casos de estudio' : 'Documentaries, TV coverage & case studies')
+                : (lang === 'es' ? 'Aplicaciones React/SEO y herramientas IA aplicadas a medios' : 'React/SEO apps & AI tools built for media workflows')}
+            </p>
+          </div>
+
+          {division === 'web-ia' ? (
+            <section id="web-ia" className="space-y-10 animate-fadeIn text-left" aria-labelledby="web-ia-portfolio-heading">
+              <div className="space-y-2 max-w-3xl">
+                <span className="text-gold font-mono text-xs font-bold uppercase tracking-[0.2em]">
+                  {lang === 'es' ? 'Casos Reales · Ingeniería aplicada a medios' : 'Real Builds · Media-Focused Engineering'}
+                </span>
+                <h2 id="web-ia-portfolio-heading" className="text-2xl md:text-3xl font-bold text-white font-display">
+                  {lang === 'es' ? 'Desarrollo Web Moderno y Herramientas con IA' : 'Modern Web Development & AI Tools'}
+                </h2>
+                <p className="text-sm text-stone-400 leading-relaxed font-light">
+                  {lang === 'es'
+                    ? 'Proyectos propios construidos para resolver cuellos de botella reales en periodismo, producción de video y presencia digital: velocidad extrema, SEO técnico, privacidad local y ahorro real de horas de edición.'
+                    : 'Real-world systems built to solve bottlenecks in journalism, video production, and digital publishing: fast Core Web Vitals, technical SEO, local privacy, and hours saved in post-production.'}
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {WEB_AI_PROJECTS.map((project) => (
+                  <article
+                    key={project.id}
+                    className="bg-white/[0.02] border border-white/10 hover:border-gold/40 rounded-sm p-6 md:p-7 flex flex-col justify-between space-y-6 transition-all duration-300"
+                  >
+                    <div className="space-y-4">
+                      <div className="flex items-center justify-between gap-3">
+                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-gold/10 border border-gold/25 rounded-sm text-[10px] font-mono font-bold uppercase tracking-widest text-gold">
+                          <Cpu className="w-3.5 h-3.5" aria-hidden="true" />
+                          {lang === 'es' ? project.badgeEs : project.badgeEn}
+                        </span>
+                        <span className="text-xs font-mono font-bold text-stone-500">{project.num}</span>
+                      </div>
+
+                      <h3 className="text-xl font-bold text-white font-display leading-snug">
+                        {lang === 'es' ? project.titleEs : project.titleEn}
+                      </h3>
+
+                      <div className="space-y-3 text-xs md:text-sm leading-relaxed">
+                        <p className="text-stone-400">
+                          <strong className="text-stone-200 font-semibold">{lang === 'es' ? 'Problema: ' : 'Problem: '}</strong>
+                          {lang === 'es' ? project.problemEs : project.problemEn}
+                        </p>
+                        <p className="text-stone-300">
+                          <strong className="text-white font-semibold">{lang === 'es' ? 'Solución: ' : 'Solution: '}</strong>
+                          {lang === 'es' ? project.solutionEs : project.solutionEn}
+                        </p>
+                        <p className="bg-gold/5 border-l-2 border-gold px-3.5 py-2.5 text-stone-200 rounded-r-sm">
+                          <strong className="text-gold font-mono text-[11px] uppercase tracking-wider block mb-0.5">
+                            {lang === 'es' ? 'Impacto práctico' : 'Practical impact'}
+                          </strong>
+                          {lang === 'es' ? project.impactEs : project.impactEn}
+                        </p>
+                      </div>
+
+                      <div className="flex flex-wrap gap-1.5 pt-1">
+                        {project.stack.map((tech) => (
+                          <span
+                            key={tech}
+                            className="px-2.5 py-1 bg-white/[0.03] border border-white/10 rounded-sm text-[10px] font-mono text-stone-300"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+                      <a
+                        href={project.articlePath}
+                        onClick={(e) => {
+                          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                          e.preventDefault();
+                          navigateSpa(project.articlePath);
+                        }}
+                        className="inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-gold hover:text-gold-hover transition-colors"
+                      >
+                        <span>{lang === 'es' ? project.articleLabelEs : project.articleLabelEn}</span>
+                        <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                      </a>
+
+                      <div className="flex items-center gap-3">
+                        {project.liveUrl && (
+                          <a
+                            href={project.liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 text-[11px] font-mono text-stone-400 hover:text-white transition-colors"
+                          >
+                            <span>{lang === 'es' ? 'En vivo' : 'Live'}</span>
+                            <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                          </a>
+                        )}
+                        <a
+                          href="/contacto"
+                          onClick={(e) => {
+                            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                            e.preventDefault();
+                            navigateSpa('/contacto');
+                          }}
+                          className="px-3 py-1.5 bg-white/5 hover:bg-gold hover:text-black border border-white/10 hover:border-gold text-stone-200 rounded-sm text-[11px] font-mono font-bold uppercase tracking-wider transition-colors"
+                        >
+                          {lang === 'es' ? 'Cotizar similar' : 'Quote similar'}
+                        </a>
+                      </div>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </section>
+          ) : (
+            <>
           {/* Casos de Estudio Destacados (análisis periodístico + ficha técnica) */}
           {Object.values(caseStudies).length > 0 && (
             <section className="space-y-6" aria-labelledby="featured-cases-heading">
@@ -239,6 +413,8 @@ export default function PortfolioPage({
               })}
             </div>
           </section>
+            </>
+          )}
         </>
       )}
 

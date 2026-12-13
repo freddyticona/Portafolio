@@ -402,10 +402,23 @@ export default function ServiceLanding({ lang, t, onContact, onBooking }: Servic
             </div>
             <div className="flex flex-wrap gap-3 pt-2">
               <a
-                href="#servicios-ia"
-                className="px-4 py-2.5 bg-white/10 hover:bg-gold hover:text-black text-white font-bold rounded-sm text-xs font-mono uppercase tracking-widest transition-colors"
+                href="/portafolio#web-ia"
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                  e.preventDefault();
+                  window.history.pushState({}, '', '/portafolio#web-ia');
+                  window.dispatchEvent(new PopStateEvent('popstate'));
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                className="px-4 py-2.5 bg-gold hover:bg-gold-hover text-black font-bold rounded-sm text-xs font-mono uppercase tracking-widest transition-colors"
               >
-                {lang === 'es' ? 'Ver servicios con IA' : 'View AI services'}
+                {lang === 'es' ? 'Ver portafolio Web & IA' : 'View Web & AI portfolio'}
+              </a>
+              <a
+                href="#servicios-ia"
+                className="px-4 py-2.5 bg-white/10 hover:bg-white/20 text-white font-bold rounded-sm text-xs font-mono uppercase tracking-widest transition-colors"
+              >
+                {lang === 'es' ? 'Ver tarifas IA' : 'View AI rates'}
               </a>
               <button
                 type="button"
