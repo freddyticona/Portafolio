@@ -710,42 +710,58 @@ export default function ServiceLanding({ lang, t, onContact, onBooking }: Servic
 
       </section>
 
-      {/* Process */}
-      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="text-2xl md:text-3xl font-bold text-white text-center mb-12 font-display">
-          {st.processTitle}
-        </h2>
+      {/* Process (estilo Azzle Tailwind) */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div className="text-center space-y-2">
+          <span className="text-xs font-mono font-bold uppercase tracking-[0.2em] text-gold">
+            {lang === 'es' ? 'Flujo Transparente' : 'Clear Workflow'}
+          </span>
+          <h2 className="text-2xl md:text-3xl font-bold text-white font-display">
+            {st.processTitle}
+          </h2>
+        </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {st.processSteps.map((step, idx) => (
-            <div key={idx} className="text-center space-y-4">
-              <div className="w-12 h-12 bg-gold text-black rounded-full flex items-center justify-center font-bold text-xl mx-auto">
-                {step.step}
+            <div key={idx} className="bg-white/[0.02] border border-white/10 hover:border-gold/30 rounded-sm p-6 text-left space-y-3 transition-colors">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-mono font-bold uppercase tracking-widest text-gold">
+                  0{step.step}
+                </span>
+                <span className="w-8 h-[1px] bg-gold/40" aria-hidden="true" />
               </div>
-              <h3 className="font-bold text-white">{lang === 'es' ? step.titleEs : step.titleEn}</h3>
-              <p className="text-sm text-stone-400">{lang === 'es' ? step.descEs : step.descEn}</p>
+              <h3 className="font-bold text-white font-display text-base">{lang === 'es' ? step.titleEs : step.titleEn}</h3>
+              <p className="text-xs md:text-sm text-stone-400 leading-relaxed">{lang === 'es' ? step.descEs : step.descEn}</p>
             </div>
           ))}
         </div>
       </section>
 
-      {/* FAQ */}
-      <section className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="text-2xl md:text-3xl font-bold text-white text-center mb-12 font-display">
-          {st.faq.title}
-        </h2>
+      {/* FAQ (acordeón limpio estilo Azzle Tailwind) */}
+      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div className="text-center space-y-2">
+          <span className="text-xs font-mono font-bold uppercase tracking-[0.2em] text-gold">
+            {lang === 'es' ? 'Dudas Resueltas' : 'Quick Answers'}
+          </span>
+          <h2 className="text-2xl md:text-3xl font-bold text-white font-display">
+            {st.faq.title}
+          </h2>
+        </div>
 
-        <div className="space-y-4">
+        <div className="space-y-3">
           {st.faq.items.map((item, idx) => (
             <details
               key={idx}
-              className="bg-white/[0.02] border border-white/10 rounded-lg group"
+              className="bg-white/[0.02] border border-white/10 open:border-gold/40 rounded-sm group transition-colors"
             >
-              <summary className="px-6 py-4 cursor-pointer flex items-center justify-between font-bold text-white hover:text-gold active:text-gold transition-colors">
-                {lang === 'es' ? item.qEs : item.qEn}
-                <ChevronRight className="w-5 h-5 transition-transform group-open:rotate-90" />
+              <summary className="px-6 py-4 cursor-pointer list-none flex items-center justify-between gap-4 font-semibold text-white hover:text-gold transition-colors">
+                <span className="flex items-center gap-3 text-left text-sm md:text-base">
+                  <span className="text-xs font-mono text-gold/80 shrink-0">0{idx + 1}</span>
+                  <span>{lang === 'es' ? item.qEs : item.qEn}</span>
+                </span>
+                <ChevronRight className="w-4 h-4 text-gold shrink-0 transition-transform duration-200 group-open:rotate-90" aria-hidden="true" />
               </summary>
-              <div className="px-6 py-4 text-stone-400 text-sm">
+              <div className="px-6 pb-5 pt-1 pl-12 text-stone-300 text-sm leading-relaxed border-t border-white/5">
                 {lang === 'es' ? item.aEs : item.aEn}
               </div>
             </details>

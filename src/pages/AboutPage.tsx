@@ -81,6 +81,34 @@ export default function AboutPage({ lang, t }: AboutPageProps) {
               {t.aboutBioExtra}
             </p>
           </div>
+
+          {/* Panel de Credenciales Verificadas (estilo Noxfolio) */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+            <div className="bg-white/[0.02] border border-white/10 rounded-sm p-3.5 space-y-1">
+              <div className="text-lg font-extrabold text-gold font-display">15+</div>
+              <div className="text-[11px] font-mono text-stone-400 leading-tight">
+                {lang === 'es' ? 'Años en TV y cine' : 'Years in TV & film'}
+              </div>
+            </div>
+            <div className="bg-white/[0.02] border border-white/10 rounded-sm p-3.5 space-y-1">
+              <div className="text-lg font-extrabold text-white font-display">2017</div>
+              <div className="text-[11px] font-mono text-stone-400 leading-tight">
+                {lang === 'es' ? 'Premio E. Abaroa' : 'E. Abaroa Award'}
+              </div>
+            </div>
+            <div className="bg-white/[0.02] border border-white/10 rounded-sm p-3.5 space-y-1">
+              <div className="text-lg font-extrabold text-white font-display">AIAM™</div>
+              <div className="text-[11px] font-mono text-stone-400 leading-tight">
+                {lang === 'es' ? 'Web FullStack & IA' : 'FullStack & AI'}
+              </div>
+            </div>
+            <div className="bg-white/[0.02] border border-white/10 rounded-sm p-3.5 space-y-1">
+              <div className="text-lg font-extrabold text-white font-display">La Paz</div>
+              <div className="text-[11px] font-mono text-stone-400 leading-tight">
+                {lang === 'es' ? 'Bolivia · Local Fixer' : 'Bolivia · Local Fixer'}
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -95,29 +123,38 @@ export default function AboutPage({ lang, t }: AboutPageProps) {
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-left">
-          <div className="bg-white/[0.02] border border-white/5 p-6 rounded-sm space-y-4 hover:border-gold/20 transition-all duration-300">
-            <div className="w-12 h-12 bg-gold/10 rounded-sm flex items-center justify-center border border-gold/20 text-gold">
-              <Film className="w-6 h-6" />
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
+          <div className="bg-white/[0.02] border border-white/10 border-t-2 border-t-gold/60 p-6 rounded-sm space-y-4 hover:border-gold/40 transition-all duration-300">
+            <div className="flex items-center justify-between">
+              <div className="w-11 h-11 bg-gold/10 rounded-sm flex items-center justify-center border border-gold/20 text-gold">
+                <Film className="w-5 h-5" aria-hidden="true" />
+              </div>
+              <span className="text-xs font-mono font-bold text-stone-500">01</span>
             </div>
             <h3 className="text-base font-bold text-white tracking-tight font-display">{t.specCamTitle}</h3>
-            <p className="text-stone-400 text-xs leading-relaxed font-light">{t.specCamDesc}</p>
+            <p className="text-stone-400 text-xs md:text-sm leading-relaxed font-light">{t.specCamDesc}</p>
           </div>
 
-          <div className="bg-white/[0.02] border border-white/5 p-6 rounded-sm space-y-4 hover:border-gold/20 transition-all duration-300">
-            <div className="w-12 h-12 bg-gold/10 rounded-sm flex items-center justify-center border border-gold/20 text-gold">
-              <Monitor className="w-6 h-6" />
+          <div className="bg-white/[0.02] border border-white/10 border-t-2 border-t-gold/60 p-6 rounded-sm space-y-4 hover:border-gold/40 transition-all duration-300">
+            <div className="flex items-center justify-between">
+              <div className="w-11 h-11 bg-gold/10 rounded-sm flex items-center justify-center border border-gold/20 text-gold">
+                <Monitor className="w-5 h-5" aria-hidden="true" />
+              </div>
+              <span className="text-xs font-mono font-bold text-stone-500">02</span>
             </div>
             <h3 className="text-base font-bold text-white tracking-tight font-display">{t.specEditTitle}</h3>
-            <p className="text-stone-400 text-xs leading-relaxed font-light">{t.specEditDesc}</p>
+            <p className="text-stone-400 text-xs md:text-sm leading-relaxed font-light">{t.specEditDesc}</p>
           </div>
 
-          <div className="bg-white/[0.02] border border-white/5 p-6 rounded-sm space-y-4 hover:border-gold/20 transition-all duration-300">
-            <div className="w-12 h-12 bg-gold/10 rounded-sm flex items-center justify-center border border-gold/20 text-gold">
-              <ShieldCheck className="w-6 h-6" />
+          <div className="bg-white/[0.02] border border-white/10 border-t-2 border-t-gold/60 p-6 rounded-sm space-y-4 hover:border-gold/40 transition-all duration-300">
+            <div className="flex items-center justify-between">
+              <div className="w-11 h-11 bg-gold/10 rounded-sm flex items-center justify-center border border-gold/20 text-gold">
+                <ShieldCheck className="w-5 h-5" aria-hidden="true" />
+              </div>
+              <span className="text-xs font-mono font-bold text-stone-500">03</span>
             </div>
             <h3 className="text-base font-bold text-white tracking-tight font-display">{t.specTechTitle}</h3>
-            <p className="text-stone-400 text-xs leading-relaxed font-light">{t.specTechDesc}</p>
+            <p className="text-stone-400 text-xs md:text-sm leading-relaxed font-light">{t.specTechDesc}</p>
           </div>
         </div>
       </section>
