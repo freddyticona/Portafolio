@@ -49,7 +49,7 @@ export const TOURISM_PACKAGES: TourismPackage[] = [
   },
   {
     id: 'creator-day-sin-dron',
-    titleEs: 'Influencer sin dron',
+    titleEs: 'Jornada Creador',
     titleEn: 'Creator Day',
     priceFromBob: 1500,
     priceFromUsd: 125,
@@ -68,7 +68,7 @@ export const TOURISM_PACKAGES: TourismPackage[] = [
   },
   {
     id: 'creator-day-con-dron',
-    titleEs: 'Influencer con dron',
+    titleEs: 'Jornada Creador + Dron',
     titleEn: 'Creator Day + Drone',
     priceFromBob: 2100,
     priceFromUsd: 175,

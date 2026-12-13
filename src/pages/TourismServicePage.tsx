@@ -24,7 +24,7 @@ function setMeta(attr: 'name' | 'property', key: string, value: string) {
 
 export default function TourismServicePage({ lang, onChangeLang }: Props) {
   const isEs = lang === 'es';
-  const waNumber = CONTACT_INFO.phoneNumber.replace(/\\D/g, '');
+  const waNumber = CONTACT_INFO.phoneNumber.replace(/\D/g, '');
   type GalleryItem = {
     groupId: 'lapaz' | 'valluna' | 'granpoder' | 'coroico' | 'sucre' | 'santacruz' | 'cdm' | 'tipnis';
     thumb480: string;
@@ -307,10 +307,45 @@ export default function TourismServicePage({ lang, onChangeLang }: Props) {
         </div>
       </div></section>
 
+      <section className="t-wrap" style={{paddingBottom:'28px'}}>
+        <h2 style={{marginBottom:'20px'}}>{isEs ? 'Preguntas frecuentes de viajeros' : 'Traveler FAQ'}</h2>
+        <div style={{display:'grid',gap:'12px',maxWidth:'780px'}}>
+          {[
+            {
+              qEs: '¿Cómo puedo pagar si vengo del exterior?',
+              qEn: 'How can I pay if I am visiting from abroad?',
+              aEs: 'Acepto efectivo en bolivianos o dólares, QR bancario local, PayPal y Wise. Coordinamos el método más cómodo para ti al reservar tu fecha.',
+              aEn: 'I accept cash (BOB or USD), local bank QR, PayPal, and Wise. We confirm the easiest payment method when booking your date.',
+            },
+            {
+              qEs: '¿En cuánto tiempo recibo mis fotos y reels editados?',
+              qEn: 'How fast will I receive my edited photos and reels?',
+              aEs: 'Entre 24 y 48 horas por enlace privado de Google Drive en alta resolución, para que puedas publicar antes de seguir tu viaje.',
+              aEn: 'Within 24 to 48 hours via a private high-resolution Google Drive link, ready to post before your next flight.',
+            },
+            {
+              qEs: '¿Qué pasa si llueve o necesito aclimatarme a la altura?',
+              qEn: 'What if it rains or I need time to adjust to the altitude?',
+              aEs: 'En La Paz (3,600 m) el clima cambia rápido y la altura se siente los primeros días. Reprogramamos el horario sin costo adicional según pronóstico y tu ritmo.',
+              aEn: 'In La Paz (3,600 m) weather shifts quickly and altitude takes a day or two. We reschedule flexibly at no extra fee based on forecast and your pace.',
+            },
+          ].map((faq, idx) => (
+            <details key={idx} style={{border:'1px solid rgba(244,239,230,.18)',borderRadius:'4px',padding:'14px 18px',background:'rgba(255,255,255,.03)'}}>
+              <summary style={{cursor:'pointer',fontWeight:700,color:'var(--tc)',fontSize:'15px'}}>
+                {isEs ? faq.qEs : faq.qEn}
+              </summary>
+              <p style={{marginTop:'10px',marginBottom:0,fontSize:'14px',lineHeight:1.65,opacity:0.9,color:'var(--tc)'}}>
+                {isEs ? faq.aEs : faq.aEn}
+              </p>
+            </details>
+          ))}
+        </div>
+      </section>
+
       <section className="t-wrap" style={{paddingBottom:'40px'}}>
         <p style={{textAlign:'center',color:'var(--tc)'}}>
-          <a href={isEs?'/turismo-bolivia':'/en/bolivia-travel'} style={{color:'var(--to)',textDecoration:'underline'}}>
-            {isEs?'Ver guías de turismo en Bolivia':'Read Bolivia travel guides'}
+          <a href={isEs?'/turismo-bolivia':'/en/bolivia-travel'} style={{color:'var(--to)',textDecoration:'underline',fontWeight:700}}>
+            {isEs?'Explorar guías de fotografía y turismo en Bolivia →':'Explore Bolivia travel & photo guides →'}
           </a>
         </p>
       </section>
