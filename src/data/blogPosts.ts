@@ -3017,4 +3017,27 @@ export const blogPosts: BlogPost[] = [
     draft: true,
     views: 1
   },
+  {
+    id: "1541",
+    contentType: "blog",
+    slug: "filming-in-bolivia-permits-altitude-fixer-guide",
+    publishedAt: "2026-12-15T09:00:00-04:00",
+    titleEs: "Filmar en Bolivia: Guía práctica de permisos, altura, equipo y Local Fixer (2026)",
+    titleEn: "Filming in Bolivia: Permits, High Altitude, Gear & Local Fixer Guide (2026)",
+    excerptEs: "Todo lo que una productora o documentalista necesita para rodar en La Paz, el Altiplano, Salar de Uyuni y la Amazonía boliviana: permisos, drones DGAC, altura, aduana de equipos y cómo trabajar con un Local Fixer.",
+    excerptEn: "Everything foreign producers and documentarians need to shoot in La Paz, the Altiplano, Uyuni Salt Flats, and the Bolivian Amazon: permits, DGAC drones, altitude, gear customs, and hiring a Local Fixer.",
+    date: "2026-12-15",
+    readTimeEs: "9 min de lectura",
+    readTimeEn: "8 min read",
+    imageUrl: "/images/tourism/hero-illimani-panoramica.webp",
+    imageCaption: "La Paz y el nevado Illimani — locación clave para documentales y prensa internacional en Bolivia.",
+    categoryEs: "Producción Internacional",
+    categoryEn: "International Production",
+    enableComments: true,
+    featured: true,
+    breaking: false,
+    draft: false,
+    views: 1,
+    location: "La Paz, Bolivia"
+  },
 ];
