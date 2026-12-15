@@ -3040,4 +3040,27 @@ export const blogPosts: BlogPost[] = [
     views: 1,
     location: "La Paz, Bolivia"
   },
+  {
+    id: "1542",
+    contentType: "blog",
+    slug: "filming-uyuni-salt-flats-permits-mirror-season-fixer-guide",
+    publishedAt: "2026-12-15T10:15:00-04:00",
+    titleEs: "Filmar en el Salar de Uyuni: Temporada espejo, permisos, drones y logística 4x4 (2026)",
+    titleEn: "Filming at Uyuni Salt Flats: Mirror Season, Permits, 4x4 Logistics & Local Fixer (2026)",
+    excerptEs: "Guía técnica para productoras y documentalistas que filman en el Salar de Uyuni, Bolivia: meses del efecto espejo, protección contra corrosión salina, frío nocturno, drones DGAC y cómo contratar un Local Fixer.",
+    excerptEn: "Field production guide for shooting at Bolivia's Uyuni Salt Flats: mirror-season windows, salt-crust camera protection, sub-zero night shoots, DGAC drone rules, 4x4 logistics, and hiring a Local Fixer.",
+    date: "2026-12-15",
+    readTimeEs: "8 min de lectura",
+    readTimeEn: "8 min read",
+    imageUrl: "/images/tourism/gal-lapaz-1.webp",
+    imageCaption: "Altiplano boliviano y rutas de producción hacia el Salar de Uyuni — freddydev.net",
+    categoryEs: "Producción Internacional",
+    categoryEn: "International Production",
+    enableComments: true,
+    featured: true,
+    breaking: false,
+    draft: false,
+    views: 1,
+    location: "Uyuni, Potosí, Bolivia"
+  },
 ];

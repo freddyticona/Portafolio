@@ -23,22 +23,27 @@ export default function CinematicHero({ onPortfolioClick, onCvClick, onWhatsAppC
   const heroPhotos = [
     {
       src: '/images/behind-scenes/HERO_AUDIO.WEBP',
+      mobileSrc: '/images/behind-scenes/HERO_AUDIO-mobile.webp',
       alt: lang === 'es' ? 'Freddy Ticona en la consola de audio durante una transmisión' : 'Freddy Ticona at the audio console during a broadcast'
     },
     {
       src: '/images/behind-scenes/HERO_BANDERAS.WEBP',
+      mobileSrc: '/images/behind-scenes/HERO_BANDERAS-mobile.webp',
       alt: lang === 'es' ? 'Freddy Ticona junto a un colega frente a banderas de Bolivia' : 'Freddy Ticona with a colleague in front of Bolivian flags'
     },
     {
       src: '/images/behind-scenes/HERO_TANQUES.WEBP',
+      mobileSrc: '/images/behind-scenes/HERO_TANQUES-mobile.webp',
       alt: lang === 'es' ? 'Cámara en campo frente a tanques de gas' : 'Field camera in front of gas tanks'
     },
     {
       src: '/images/behind-scenes/HERO_CAMPO_INDUSTRIAL.WEBP',
+      mobileSrc: '/images/behind-scenes/HERO_CAMPO_INDUSTRIAL-mobile.webp',
       alt: lang === 'es' ? 'Freddy Ticona en una cobertura en campo' : 'Freddy Ticona on a field coverage'
     },
     {
       src: '/images/behind-scenes/HERO_EMBARCACION.WEBP',
+      mobileSrc: '/images/behind-scenes/HERO_EMBARCACION-mobile.webp',
       alt: lang === 'es' ? 'Freddy Ticona con su cámara a bordo de una embarcación' : 'Freddy Ticona with his camera on board a boat'
     }
   ];
@@ -116,6 +121,8 @@ export default function CinematicHero({ onPortfolioClick, onCvClick, onWhatsAppC
           <SizedImg
             key={photo.src}
             src={photo.src}
+            srcSet={`${photo.mobileSrc} 768w, ${photo.src} 1920w`}
+            sizes="100vw"
             alt={photo.alt}
             className="absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-1000 ease-in-out"
             style={{ opacity: index === activePhoto ? 1 : 0 }}

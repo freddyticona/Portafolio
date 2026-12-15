@@ -271,7 +271,7 @@
     <!-- ==========================================
          PRELOAD DE IMAGEN HERO (alineado con CinematicHero.tsx)
          ========================================== -->
-    <link rel="preload" fetchpriority="high" as="image" href="/images/behind-scenes/HERO_AUDIO.WEBP" type="image/webp" />
+    <link rel="preload" fetchpriority="high" as="image" href="/images/behind-scenes/HERO_AUDIO-mobile.webp" imagesrcset="/images/behind-scenes/HERO_AUDIO-mobile.webp 768w, /images/behind-scenes/HERO_AUDIO.WEBP 1920w" imagesizes="100vw" type="image/webp" />
 
 
     <!-- ==========================================
@@ -282,7 +282,10 @@
   <body>
     <!-- Hero placeholder: alineado con la primera foto de CinematicHero para evitar doble descarga LCP -->
     <div id="hero-placeholder" style="position:fixed;inset:0;z-index:-1;overflow:hidden;background:#000">
-      <img src="/images/behind-scenes/HERO_AUDIO.WEBP" alt="" width="1920" height="1080" style="width:100%;height:100%;object-fit:cover;object-position:center;filter:brightness(0.38) saturate(0.95)" fetchpriority="high" decoding="sync" />
+      <picture>
+        <source srcset="/images/behind-scenes/HERO_AUDIO-mobile.webp" media="(max-width: 768px)" />
+        <img src="/images/behind-scenes/HERO_AUDIO.WEBP" alt="" width="1920" height="1080" style="width:100%;height:100%;object-fit:cover;object-position:center;filter:brightness(0.38) saturate(0.95)" fetchpriority="high" decoding="sync" />
+      </picture>
     </div>
 
     <div id="root"></div>
