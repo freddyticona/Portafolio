@@ -156,7 +156,7 @@ export default function FixerBoliviaPage({
           description: desc,
           url: canonicalUrl,
           telephone: '+59162408420',
-          email: 'mailto:contacto@freddydev.net',
+          email: isEs ? 'mailto:contacto@freddydev.net' : 'mailto:production@freddydev.net',
           priceRange: '$$',
           currenciesAccepted: 'USD, BOB',
           paymentAccepted: 'Wise, Payoneer, PayPal, SWIFT, Bank Transfer',
