@@ -6,7 +6,7 @@
  * El póster WebP y las dimensiones explícitas evitan CLS.
  */
 import React, { useEffect, useRef, useState } from 'react';
-import { ExternalLink, Play } from 'lucide-react';
+import { ExternalLink, Loader2, Play } from 'lucide-react';
 import { YOUTUBE_VIDEOS } from '../../config';
 
 const POSTER = '/images/showreel/SHOWREEL_POSTER_1280.WEBP';
@@ -20,6 +20,7 @@ const COPY = {
     title: 'Cámara, campo y montaje en una sola pieza',
     text: 'Documentales, coberturas y producción televisiva filmada en Bolivia por Freddy Ticona.',
     play: 'Reproducir showreel',
+    loading: 'Cargando video…',
     fallback: 'Si no se reproduce aquí, ábrelo en YouTube',
     error: 'No se pudo cargar el video local.',
   },
@@ -28,6 +29,7 @@ const COPY = {
     title: 'Camera, field work and editing in one cut',
     text: 'Documentaries, field coverage and TV production filmed in Bolivia by Freddy Ticona.',
     play: 'Play showreel',
+    loading: 'Loading video…',
     fallback: 'If it does not play here, watch it on YouTube',
     error: 'The local video could not be loaded.',
   },
@@ -39,6 +41,7 @@ interface ShowreelBlockProps {
 
 export default function ShowreelBlock({ lang = 'es' }: ShowreelBlockProps) {
   const [playing, setPlaying] = useState(false);
+  const [buffering, setBuffering] = useState(false);
   const [failed, setFailed] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
   const copy = COPY[lang];
@@ -52,17 +55,21 @@ export default function ShowreelBlock({ lang = 'es' }: ShowreelBlockProps) {
     const video = videoRef.current;
     if (!video) return;
 
+    setBuffering(true);
+    setPlaying(true);
+    setFailed(false);
     video.src = source;
     video.load();
     const attempt = video.play();
     if (attempt) {
       attempt.catch(() => {
         if (source === WEBM) start(MP4);
-        else setFailed(true);
+        else {
+          setBuffering(false);
+          setFailed(true);
+        }
       });
     }
-    setPlaying(true);
-    setFailed(false);
   };
 
   const handlePlay = () => {
@@ -84,10 +91,30 @@ export default function ShowreelBlock({ lang = 'es' }: ShowreelBlockProps) {
           playsInline
           controls={playing}
           aria-label={copy.title}
-          onEnded={() => setPlaying(false)}
-          onError={() => setFailed(true)}
+          onCanPlay={() => setBuffering(false)}
+          onPlaying={() => setBuffering(false)}
+          onWaiting={() => setBuffering(true)}
+          onEnded={() => {
+            setPlaying(false);
+            setBuffering(false);
+          }}
+          onError={() => {
+            setBuffering(false);
+            setFailed(true);
+          }}
           className="absolute inset-0 h-full w-full object-cover"
         />
+
+        {buffering && !failed && (
+          <div
+            role="status"
+            aria-live="polite"
+            className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center gap-2 bg-black/55 backdrop-blur-[2px]"
+          >
+            <Loader2 className="h-7 w-7 animate-spin text-gold" aria-hidden="true" />
+            <span className="caption-1 text-stone-200">{copy.loading}</span>
+          </div>
+        )}
 
         {!playing && (
           <button

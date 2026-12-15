@@ -153,7 +153,10 @@ export default function HomePage({
         </div>
       </section>
 
-      {/* PRECIOS DESTACADOS */}
+      {/* 4. SHOWREEL Y PROYECTOS DESTACADOS (prueba visual antes de precios) */}
+      <BentoShowcase lang={lang} onNavigate={handleNavToTab} />
+
+      {/* 5. PRECIOS DESTACADOS */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20 space-y-10 gsap-fade">
         <div className="text-center space-y-3">
           <span className="text-gold font-mono text-xs font-bold uppercase tracking-widest">
@@ -323,9 +326,6 @@ export default function HomePage({
           </div>
         </div>
       </section>
-
-      {/* 5. PROYECTOS DESTACADOS */}
-      <BentoShowcase lang={lang} onNavigate={handleNavToTab} />
 
       {/* 6. PRESS AGENCY / CORRESPONSAL */}
       <section className="relative overflow-hidden gsap-fade">

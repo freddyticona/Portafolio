@@ -274,10 +274,29 @@ export default function App() {
     return () => { alive = false; };
   }, [needsBlogPosts, postsReady, activePage]);
 
-  // ─── Persistir idioma en localStorage ─────────────────────────────────────
+  // ─── Persistir idioma en localStorage y sincronizar URLs bilingües ────────
   const handleSetLang = (next: 'es' | 'en') => {
     setLang(next);
     localStorage.setItem('lang', next);
+    if (typeof window === 'undefined') return;
+    const p = window.location.pathname;
+    const bilingualMap: Array<[string, string]> = [
+      ['/', '/en'],
+      ['/fixer-bolivia', '/en/fixer-bolivia'],
+      ['/servicios', '/en/services'],
+      ['/servicios/turismo', '/en/tourism'],
+      ['/turismo-bolivia', '/en/bolivia-travel'],
+    ];
+    for (const [esPath, enPath] of bilingualMap) {
+      if (next === 'en' && p === esPath) {
+        window.history.pushState(null, '', enPath);
+        return;
+      }
+      if (next === 'es' && (p === enPath || p === `${enPath}/`)) {
+        window.history.pushState(null, '', esPath);
+        return;
+      }
+    }
   };
 
   // ─── Sincronizar URL con estado en mount y popstate ───────────────────────
@@ -765,16 +784,17 @@ export default function App() {
       {/* Persistent Footer */}
       <Footer handleNavToTab={handleNavToTab} lang={lang} t={t} onOpenPrivacy={() => setShowPrivacy(true)} />
 
-      {/* Componentes flotantes globales (sin obstruir lectura editorial en blog/guías) */}
-      {WHATSAPP_PAGES.includes(activePage) && (
+      {/* Componentes flotantes globales: máximo una burbuja de contacto a la vez para evitar saturación en móvil */}
+      {WHATSAPP_PAGES.includes(activePage) ? (
         <Suspense fallback={null}>
           <WhatsAppButton lang={lang} />
         </Suspense>
-      )}
-      {activePage !== 'blog' && activePage !== 'guias' && (
-        <Suspense fallback={null}>
-          <Chatbot lang={lang} t={t} onNavigate={handleNavToTab} />
-        </Suspense>
+      ) : (
+        activePage !== 'blog' && activePage !== 'guias' && (
+          <Suspense fallback={null}>
+            <Chatbot lang={lang} t={t} onNavigate={handleNavToTab} />
+          </Suspense>
+        )
       )}
 
       {/* Botón discreto de progreso / volver arriba */}
