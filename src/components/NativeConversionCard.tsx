@@ -7,10 +7,10 @@
  * consuma más páginas por sesión en lugar de partir tras leer una. Para
  * artículos de blog mantiene sugerencias editoriales de servicios (packs/LUTs).
  */
-import React, { useMemo } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ArrowRight, Sparkles, AlertCircle, BookOpen } from 'lucide-react';
 import { PortfolioEvents } from '../lib/analytics';
-import { blogPosts } from '../data/blogPosts';
+import { loadBlogPosts } from '../data/loader';
 import type { BlogPost } from '../types';
 
 interface Props {
@@ -53,14 +53,15 @@ function tokenize(text: string): Set<string> {
  * candidatos (mismo idioma + categoría "Guías y Trámites"), excluyendo la propia.
  */
 export function getRelatedGuides(
+  posts: BlogPost[],
   title: string,
   category: string | undefined,
   isGuide: boolean,
   currentSlug?: string,
   count = 3
 ): BlogPost[] {
-  if (!isGuide) return [];
-  const pool = blogPosts.filter((p) => (p.categoryEs || '').trim().toLowerCase() === GUIDE_CATEGORY.toLowerCase());
+  if (!isGuide || posts.length === 0) return [];
+  const pool = posts.filter((p) => (p.categoryEs || '').trim().toLowerCase() === GUIDE_CATEGORY.toLowerCase());
   const currentTokens = tokenize(`${title} ${category || ''}`);
   const scored = pool
     .filter((p) => p.slug !== currentSlug)
@@ -114,11 +115,22 @@ export function serviceForPost(title: string): ServiceCta {
 export default function NativeConversionCard({ lang, title, category, isGuide, slug, onNavigate }: Props) {
   const es = lang === 'es';
 
-  // ─── Guías: módulo de Guías Relacionadas y Siguiente Paso ────────────────
-  const relatedGuides = useMemo(
-    () => getRelatedGuides(title, category, Boolean(isGuide), slug, 3),
-    [title, category, isGuide, slug]
-  );
+  // ─── Guías: módulo de Guías Relacionadas y Siguiente Paso (carga diferida) ─
+  const [relatedGuides, setRelatedGuides] = useState<BlogPost[]>([]);
+
+  useEffect(() => {
+    if (!isGuide) return;
+    let alive = true;
+    loadBlogPosts()
+      .then((posts) => {
+        if (!alive) return;
+        setRelatedGuides(getRelatedGuides(posts, title, category, true, slug, 3));
+      })
+      .catch(() => {
+        if (alive) setRelatedGuides([]);
+      });
+    return () => { alive = false; };
+  }, [title, category, isGuide, slug]);
 
   if (isGuide) {
     const heading = es ? 'Sigue con estas guías' : 'Keep going with these guides';

@@ -105,17 +105,17 @@ export default function ServiceLanding({ lang, t, onContact, onBooking }: Servic
       },
       {
         icon: TrendingUp,
-        titleEs: 'Calidad Full HD',
-        titleEn: 'Full HD Quality',
-        descEs: 'Equipo profesional Nikon D5100 doble cámara',
-        descEn: 'Professional dual Nikon D5100 equipment'
+        titleEs: 'Cobertura 4K y Full HD',
+        titleEn: '4K & Full HD Production',
+        descEs: 'Flujo 4K y multicámara Full HD propio + audio inalámbrico Rode Wireless GO 3',
+        descEn: 'In-house 4K & multi-cam Full HD setup + Rode Wireless GO 3 wireless audio'
       }
     ],
     processTitle: lang === 'es' ? 'Cómo trabajo' : 'How I work',
     processSteps: [
       { step: '1', titleEs: 'Consulta', titleEn: 'Consultation', descEs: 'Discutimos tu proyecto y objetivos', descEn: 'We discuss your project and goals' },
       { step: '2', titleEs: 'Planificación', titleEn: 'Planning', descEs: 'Definimos fechas, locaciones y estrategia', descEn: 'We define dates, locations and strategy' },
-      { step: '3', titleEs: 'Producción', titleEn: 'Production', descEs: 'Rodaje con doble cámara Nikon D5100 Full HD', descEn: 'Shooting with dual Nikon D5100 Full HD cameras' },
+      { step: '3', titleEs: 'Producción', titleEn: 'Production', descEs: 'Rodaje en 4K o multicámara Full HD con audio limpio', descEn: '4K or multi-camera Full HD shooting with clean wireless audio' },
       { step: '4', titleEs: 'Entrega', titleEn: 'Delivery', descEs: 'Recibe tu video en los formatos que necesitas', descEn: 'Receive your video in the formats you need' }
     ],
     faq: {
@@ -142,8 +142,8 @@ export default function ServiceLanding({ lang, t, onContact, onBooking }: Servic
         {
           qEs: '¿Qué incluye el precio?',
           qEn: 'What does the price include?',
-          aEs: 'Cada tarifa incluye preproducción, grabación multicámara Full HD (2 cámaras Nikon D5100), audio profesional inalámbrico con micrófono Rode Wireless GO 3, edición, corrección de color y entrega final en MP4 (H.264).',
-          aEn: 'Each rate includes pre-production, multi-camera Full HD shooting (2 Nikon D5100 cameras), professional wireless audio with Rode Wireless GO 3 microphone, editing, color correction and final delivery in MP4 (H.264).'
+          aEs: 'Cada tarifa incluye preproducción, grabación en 4K o Full HD multicámara según el alcance, audio profesional inalámbrico con micrófono Rode Wireless GO 3, edición, corrección de color y entrega final en MP4 (H.264). Para producciones que exijan cámaras de cine específicas, gestiono renta local en La Paz.',
+          aEn: 'Each rate includes pre-production, 4K or multi-camera Full HD shooting depending on scope, professional wireless audio with Rode Wireless GO 3, editing, color grading and final delivery in MP4 (H.264). For shoots requiring specific cinema cameras, I coordinate local rental in La Paz.'
         }
       ]
     }
@@ -347,12 +347,12 @@ export default function ServiceLanding({ lang, t, onContact, onBooking }: Servic
               </h3>
               <p className="text-sm text-stone-300 leading-relaxed">
                 {lang === 'es'
-                  ? 'Documentales, reportajes periodísticos, coberturas corporativas y soporte local (local fixer) en La Paz y toda Bolivia. Rodaje con doble cámara Nikon D5100 Full HD, audio inalámbrico Rode Wireless GO 3 y postproducción profesional.'
-                  : 'Documentaries, broadcast journalism, corporate coverage, and local fixer support in La Paz and across Bolivia. Dual Nikon D5100 Full HD camera rig, Rode Wireless GO 3 wireless audio, and full post-production.'}
+                  ? 'Documentales, reportajes periodísticos, coberturas corporativas y soporte local (local fixer) en La Paz y toda Bolivia. Rodaje propio en 4K y Full HD multicámara, audio inalámbrico Rode Wireless GO 3 y postproducción broadcast (con renta local de cámaras cine bajo requerimiento).'
+                  : 'Documentaries, broadcast journalism, corporate coverage, and local fixer support in La Paz and across Bolivia. In-house 4K and multi-camera Full HD capture, Rode Wireless GO 3 wireless audio, and full post-production (with local cinema gear rental on request).'}
               </p>
               <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 text-xs text-stone-400">
                 <li className="flex items-center gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-gold shrink-0" />{lang === 'es' ? 'Documentales y periodismo TV' : 'Documentaries & TV journalism'}</li>
-                <li className="flex items-center gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-gold shrink-0" />{lang === 'es' ? 'Doble cámara Nikon D5100 Full HD' : 'Dual Nikon D5100 Full HD cameras'}</li>
+                <li className="flex items-center gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-gold shrink-0" />{lang === 'es' ? 'Grabación 4K y Full HD multicámara' : '4K & multi-camera Full HD capture'}</li>
                 <li className="flex items-center gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-gold shrink-0" />{lang === 'es' ? 'Audio inalámbrico Rode Wireless GO 3' : 'Rode Wireless GO 3 wireless audio'}</li>
                 <li className="flex items-center gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-gold shrink-0" />{lang === 'es' ? 'Local Fixer para productoras extranjeras' : 'Local Fixer for foreign crews'}</li>
               </ul>
@@ -365,16 +365,17 @@ export default function ServiceLanding({ lang, t, onContact, onBooking }: Servic
                 {lang === 'es' ? 'Ver tarifas audiovisuales' : 'View audiovisual rates'}
               </a>
               <a
-                href="/servicios/turismo"
+                href={lang === 'en' ? '/en/fixer-bolivia' : '/fixer-bolivia'}
                 onClick={(e) => {
                   e.preventDefault();
-                  window.history.pushState({}, '', '/servicios/turismo');
+                  const target = lang === 'en' ? '/en/fixer-bolivia' : '/fixer-bolivia';
+                  window.history.pushState({}, '', target);
                   window.dispatchEvent(new PopStateEvent('popstate'));
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
                 className="px-4 py-2.5 border border-white/15 hover:border-gold/50 text-stone-200 hover:text-gold rounded-sm text-xs font-mono uppercase tracking-widest transition-colors"
               >
-                {lang === 'es' ? 'Fixer / Turismo Bolivia' : 'Fixer / Bolivia Travel'}
+                {lang === 'es' ? 'Local Fixer en Bolivia (USD)' : 'Local Fixer in Bolivia (USD)'}
               </a>
             </div>
           </div>

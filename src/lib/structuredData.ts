@@ -26,7 +26,7 @@ const PERSON_DATA = {
   '@type': 'Person',
   '@id': `${BASE_URL}/#person`,
   name: 'Freddy Ticona Guzmán',
-  jobTitle: 'Camarógrafo y Realizador Audiovisual',
+  jobTitle: 'Periodista Audiovisual, Realizador Documental y Fixer en Bolivia',
   url: BASE_URL,
   image: `${BASE_URL}/images/freddy_profile.webp`,
   sameAs: [
@@ -42,7 +42,8 @@ const PERSON_DATA = {
     addressCountry: 'BO'
   },
   telephone: '+59162408420',
-  email: 'freddyticona62@gmail.com',
+  email: 'mailto:freddyticona62@gmail.com',
+  knowsLanguage: ['Spanish', 'English'],
   hasCredential: [
     { '@type': 'EducationalOccupationalCredential', name: "Licenciatura en Comunicación (Título en Provisión Nacional)", credentialCategory: 'certificate', dateCreated: '2018 - 2022', recognizedBy: { '@type': 'Organization', name: "Universidad de Aquino Bolivia (UDABOL)" } },
     { '@type': 'EducationalOccupationalCredential', name: "Certificado de Competencias como Camarógrafo – Realizador", credentialCategory: 'certificate', dateCreated: '2019', recognizedBy: { '@type': 'Organization', name: "Ministerio de Educación del Estado Plurinacional de Bolivia" } },
@@ -56,21 +57,18 @@ const PERSON_DATA = {
     { '@type': 'EducationalOccupationalCredential', name: "AI Agent Manager (AIAMT) - Certificación Profesional", credentialCategory: 'certificate', dateCreated: '2026', recognizedBy: { '@type': 'Organization', name: "Certiprof (ID CP934708090)" }, url: "https://freddydev.net/certificados/aiam-certiprof-2026.pdf" }
   ],
   award: [
-    'Premio Nacional Eduardo Abaroa 2017 - Periodismo Cultural',
-    'Memorándum de Felicitación - Bolivia TV 2024',
-    'Memorándum de Felicitación - Bolivia TV 2022',
-    'Memorándum de Felicitación - Bolivia TV 2021'
+    'Premio Nacional Eduardo Abaroa 2017 - Mejor Reportaje Televisivo (La Estrella)',
+    'XI Concurso de Reportajes Periodísticos 2019 - Fundación Viva (La Ley del Cuerpo)'
   ],
   knowsAbout: [
-    'Cinematografía',
-    'Edición de Video',
-    'Documentales',
-    'Periodismo Televisivo',
-    'Producción Audiovisual',
-    'Filmación profesional',
-    'Post-producción',
-    'Cobertura de eventos',
-    'Rodaje documental'
+    'Documentary Production',
+    'Filmmaking in Bolivia',
+    'Local Fixer in Bolivia',
+    'Periodismo Audiovisual',
+    'Cobertura 4K y Full HD',
+    'Edición de Video y Color Grading',
+    'AI Media Workflows (Whisper, OCR Local, SmartSub)',
+    'React & TypeScript Web Engineering'
   ],
   worksFor: [{
     '@type': 'Organization',
@@ -83,26 +81,25 @@ const PERSON_DATA = {
  * Datos base del negocio
  */
 const BUSINESS_DATA = {
-  '@type': 'LocalBusiness',
+  '@type': 'ProfessionalService',
   '@id': `${BASE_URL}/#business`,
-  name: 'Freddy Ticona - Servicios Audiovisuales',
-  alternateName: 'FT Producciones',
-  description: 'Servicios profesionales de filmación, edición de video y producción documental en La Paz, Bolivia. Más de 15 años de experiencia en televisión y cine.',
+  name: 'Freddy Ticona | Filmmaker, Documentary Producer & Fixer in Bolivia',
+  alternateName: 'Freddy Ticona - Servicios Audiovisuales',
+  description: 'Producción documental, periodismo audiovisual, cobertura 4K/Full HD, servicios de local fixer en La Paz y toda Bolivia para productoras extranjeras, edición remota y automatización con IA.',
   url: BASE_URL,
+  founder: { '@id': `${BASE_URL}/#person` },
   telephone: '+59162408420',
-  email: 'freddyticona62@gmail.com',
+  email: 'mailto:freddyticona62@gmail.com',
   address: {
     '@type': 'PostalAddress',
-    streetAddress: 'La Paz',
     addressLocality: 'La Paz',
     addressRegion: 'La Paz',
-    postalCode: '0000',
     addressCountry: 'BO'
   },
   geo: {
     '@type': 'GeoCoordinates',
-    latitude: '-16.5',
-    longitude: '-68.15'
+    latitude: -16.5,
+    longitude: -68.15
   },
   openingHoursSpecification: [
     {
@@ -119,11 +116,14 @@ const BUSINESS_DATA = {
     }
   ],
   priceRange: '$$',
+  currenciesAccepted: 'BOB, USD',
+  paymentAccepted: 'Bank Transfer, QR, Wise, Payoneer, PayPal, SWIFT',
+  availableLanguage: ['Spanish', 'English'],
   areaServed: [
     { '@type': 'City', name: 'La Paz' },
     { '@type': 'City', name: 'El Alto' },
-    { '@type': 'AdministrativeArea', name: 'Departamento de La Paz' },
-    { '@type': 'Country', name: 'Bolivia' }
+    { '@type': 'Country', name: 'Bolivia' },
+    { '@type': 'Place', name: 'Worldwide (Remote Video Editing & Local Fixer in Bolivia)' }
   ],
 };
 
@@ -134,10 +134,10 @@ const BUSINESS_DATA = {
 const WEBSITE_DATA = {
   '@type': 'WebSite',
   '@id': `${BASE_URL}/#website`,
-  name: 'Freddy Ticona | Camarógrafo en La Paz, Bolivia',
+  name: 'Freddy Ticona | Realizador Audiovisual y Fixer en Bolivia',
   url: BASE_URL,
-  inLanguage: 'es',
-  publisher: { '@id': `${BASE_URL}/#business` }
+  inLanguage: ['es-BO', 'en'],
+  publisher: { '@id': `${BASE_URL}/#person` }
 };
 
 /**
@@ -175,7 +175,7 @@ export function generateAboutStructuredData(): object {
             '@type': 'ListItem',
             position: 2,
             name: 'Sobre Mí',
-            item: `${BASE_URL}/#sobre-mi`
+            item: `${BASE_URL}/sobre-mi`
           }
         ]
       }
@@ -210,14 +210,14 @@ export function generatePortfolioStructuredData(projects: Array<{name: string, d
         '@type': 'CollectionPage',
         name: 'Portafolio de Proyectos Audiovisuales',
         description: 'Galería completa de proyectos: documentales, cobertura periodística, eventos corporativos y producciones televisivas',
-        url: `${BASE_URL}/#portafolio`,
+        url: `${BASE_URL}/portafolio`,
         about: portfolioItems
       },
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Inicio', item: BASE_URL },
-          { '@type': 'ListItem', position: 2, name: 'Portafolio', item: `${BASE_URL}/#portafolio` }
+          { '@type': 'ListItem', position: 2, name: 'Portafolio', item: `${BASE_URL}/portafolio` }
         ]
       }
     ]
@@ -263,7 +263,7 @@ export function generateArticleStructuredData(article: {
     keywords: article.keywords?.join(', ') || article.category,
     mainEntityOfPage: {
       '@type': 'WebPage',
-      '@id': article.url || `${BASE_URL}/#blog`
+      '@id': article.url || `${BASE_URL}/blog`
     }
   };
   return base;
@@ -339,7 +339,7 @@ export function generateContactStructuredData(): object {
       {
         '@type': 'ContactPage',
         name: 'Contacto - Freddy Ticona',
-        url: `${BASE_URL}/#contacto`,
+        url: `${BASE_URL}/contacto`,
         description: 'Formulario de contacto para servicios audiovisuales',
         mainEntity: {
           '@type': 'ContactPoint',
@@ -399,7 +399,7 @@ export function generateFAQStructuredData(): object {
         name: '¿Qué incluye el precio?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Cada tarifa incluye preproducción, grabación multicámara Full HD (2 cámaras Nikon D5100), audio profesional inalámbrico con micrófono Rode Wireless GO 3, edición, corrección de color y entrega final en MP4 (H.264).'
+          text: 'Cada tarifa incluye preproducción, grabación en 4K o Full HD multicámara según el formato, audio profesional inalámbrico con micrófono Rode Wireless GO 3, edición, corrección de color y entrega final en MP4 (H.264).'
         }
       },
       {
@@ -663,7 +663,7 @@ export function updatePageStructuredData(pageId: string, additionalData?: any): 
           '@type': 'Blog',
           name: 'Blog - Freddy Ticona',
           description: 'Artículos sobre producción audiovisual y cinematografía',
-          url: `${BASE_URL}/#blog`,
+          url: `${BASE_URL}/blog`,
           publisher: PERSON_DATA
         };
       }

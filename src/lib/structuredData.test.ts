@@ -10,8 +10,8 @@ describe('generateHomeStructuredData', () => {
     expect(data['@graph'].length).toBeGreaterThan(0);
   });
 
-  it('includes LocalBusiness schema with La Paz location', () => {
-    const business = data['@graph'].find((item: any) => item['@type'] === 'LocalBusiness');
+  it('includes ProfessionalService schema with La Paz location', () => {
+    const business = data['@graph'].find((item: any) => item['@type'] === 'ProfessionalService');
     expect(business).toBeDefined();
     expect(business.address.addressLocality).toBe('La Paz');
     expect(business.address.addressCountry).toBe('BO');

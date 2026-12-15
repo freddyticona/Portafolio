@@ -24,6 +24,9 @@ export default function ContactForm({ lang, t, quoteRequest, onQuoteConsumed }: 
   const [formData, setFormData] = useState({
     name: '',
     email: '',
+    projectType: '',
+    budget: '',
+    locationDates: '',
     message: '',
     subject: CONTACT_FORM.subject,
     botcheck: ''
@@ -42,12 +45,17 @@ export default function ContactForm({ lang, t, quoteRequest, onQuoteConsumed }: 
     const priceText = formatted.secondary ? `${formatted.primary} (${formatted.secondary})` : formatted.primary;
     setFormData((prev) => ({
       ...prev,
+      projectType: quoteRequest.serviceId === 'fixer-bolivia'
+        ? (lang === 'es' ? 'Local Fixer en Bolivia' : 'Local Fixer in Bolivia')
+        : quoteRequest.serviceId === 'desarrollo-web-ia'
+          ? (lang === 'es' ? 'Workflow Lab IA / Desarrollo Web' : 'AI Workflow Lab / Web Dev')
+          : prev.projectType,
       subject: lang === 'es'
         ? `Cotización: ${quoteRequest.serviceName}`
         : `Quote request: ${quoteRequest.serviceName}`,
       message: lang === 'es'
-        ? `Hola Freddy, me interesa el servicio "${quoteRequest.serviceName}" (${priceText}). Cuéntame los detalles del proyecto:`
-        : `Hi Freddy, I'm interested in the "${quoteRequest.serviceName}" service (${priceText}). Here are the project details:`
+        ? `Hola Freddy, me interesa el servicio "${quoteRequest.serviceName}" (${priceText}). Detalles del proyecto:`
+        : `Hi Freddy, I'm interested in the "${quoteRequest.serviceName}" service (${priceText}). Project details:`
     }));
 
     // El contexto se consume una sola vez: si el cliente vuelve a /contacto
@@ -55,7 +63,7 @@ export default function ContactForm({ lang, t, quoteRequest, onQuoteConsumed }: 
     if (onQuoteConsumed) onQuoteConsumed();
   }, [quoteRequest, lang, onQuoteConsumed]);
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     setFormData({
       ...formData,
       [e.target.name]: e.target.value
@@ -86,6 +94,9 @@ export default function ContactForm({ lang, t, quoteRequest, onQuoteConsumed }: 
           name: formData.name,
           email: formData.email,
           subject: formData.subject,
+          project_type: formData.projectType || (lang === 'es' ? 'No especificado' : 'Not specified'),
+          budget: formData.budget || (lang === 'es' ? 'Por definir' : 'To be defined'),
+          location_dates: formData.locationDates || (lang === 'es' ? 'Por definir' : 'To be defined'),
           message: formData.message,
           from_name: CONTACT_FORM.fromName,
           botcheck: formData.botcheck
@@ -97,7 +108,16 @@ export default function ContactForm({ lang, t, quoteRequest, onQuoteConsumed }: 
         setFormState('success');
         // Conversión GA4: lead real desde el formulario de contacto
         PortfolioEvents.contactFormSubmit();
-        setFormData({ name: '', email: '', message: '', subject: 'Contacto Portafolio Profesional', botcheck: '' });
+        setFormData({
+          name: '',
+          email: '',
+          projectType: '',
+          budget: '',
+          locationDates: '',
+          message: '',
+          subject: 'Contacto Portafolio Profesional',
+          botcheck: ''
+        });
       } else {
         setErrorMsg(result.message || (lang === 'es' ? 'Error al enviar. Intenta de nuevo.' : 'Failed to send. Please try again.'));
         setFormState('error');
@@ -183,6 +203,74 @@ export default function ContactForm({ lang, t, quoteRequest, onQuoteConsumed }: 
                   value={formData.email}
                   onChange={handleChange}
                   placeholder="ejemplo@correo.com"
+                  className="w-full px-4 py-3 bg-[#020202] border border-white/10 rounded-sm text-sm text-stone-300 placeholder-stone-600 focus:outline-none focus:border-gold transition-colors"
+                />
+              </div>
+
+              {/* Project Type & Budget Row */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="space-y-1.5">
+                  <label htmlFor="contact-project-type" className="block text-[10px] font-mono text-stone-400 uppercase tracking-widest font-bold">
+                    {lang === 'es' ? 'Tipo de proyecto' : 'Project type'}
+                  </label>
+                  <select
+                    id="contact-project-type"
+                    name="projectType"
+                    value={formData.projectType}
+                    onChange={handleChange}
+                    className="w-full px-4 py-3 bg-[#020202] border border-white/10 rounded-sm text-sm text-stone-300 focus:outline-none focus:border-gold transition-colors"
+                  >
+                    <option value="">{lang === 'es' ? 'Selecciona una opción...' : 'Select an option...'}</option>
+                    <option value={lang === 'es' ? 'Documental / Producción 4K' : 'Documentary / 4K Production'}>
+                      {lang === 'es' ? 'Documental / Producción 4K' : 'Documentary / 4K Production'}
+                    </option>
+                    <option value={lang === 'es' ? 'Local Fixer en Bolivia' : 'Local Fixer in Bolivia'}>
+                      {lang === 'es' ? 'Local Fixer en Bolivia' : 'Local Fixer in Bolivia'}
+                    </option>
+                    <option value={lang === 'es' ? 'Cobertura de Prensa / Eventos' : 'Press / Event Coverage'}>
+                      {lang === 'es' ? 'Cobertura de Prensa / Eventos' : 'Press / Event Coverage'}
+                    </option>
+                    <option value={lang === 'es' ? 'Edición Remota / Postproducción' : 'Remote Video Editing / Post'}>
+                      {lang === 'es' ? 'Edición Remota / Postproducción' : 'Remote Video Editing / Post'}
+                    </option>
+                    <option value={lang === 'es' ? 'Workflow Lab IA / Desarrollo Web' : 'AI Workflow Lab / Web Dev'}>
+                      {lang === 'es' ? 'Workflow Lab IA / Desarrollo Web' : 'AI Workflow Lab / Web Dev'}
+                    </option>
+                  </select>
+                </div>
+
+                <div className="space-y-1.5">
+                  <label htmlFor="contact-budget" className="block text-[10px] font-mono text-stone-400 uppercase tracking-widest font-bold">
+                    {lang === 'es' ? 'Presupuesto estimado' : 'Estimated budget'}
+                  </label>
+                  <select
+                    id="contact-budget"
+                    name="budget"
+                    value={formData.budget}
+                    onChange={handleChange}
+                    className="w-full px-4 py-3 bg-[#020202] border border-white/10 rounded-sm text-sm text-stone-300 focus:outline-none focus:border-gold transition-colors"
+                  >
+                    <option value="">{lang === 'es' ? 'Por definir' : 'To be defined'}</option>
+                    <option value="< USD 250 / Bs. 3.000">{lang === 'es' ? 'Menos de Bs. 3.000 (< US$ 250)' : 'Under US$ 250'}</option>
+                    <option value="USD 250 - 600">{lang === 'es' ? 'Bs. 3.000 – 7.200 (US$ 250 – 600)' : 'US$ 250 – 600'}</option>
+                    <option value="USD 600 - 1,500">{lang === 'es' ? 'US$ 600 – 1.500' : 'US$ 600 – 1,500'}</option>
+                    <option value="> USD 1,500">{lang === 'es' ? 'Más de US$ 1.500 (producción / expedición)' : 'US$ 1,500+ (multi-day / expedition)'}</option>
+                  </select>
+                </div>
+              </div>
+
+              {/* Location & Dates Field */}
+              <div className="space-y-1.5">
+                <label htmlFor="contact-location-dates" className="block text-[10px] font-mono text-stone-400 uppercase tracking-widest font-bold">
+                  {lang === 'es' ? 'Locación y fechas estimadas (opcional)' : 'Location & target dates (optional)'}
+                </label>
+                <input
+                  type="text"
+                  id="contact-location-dates"
+                  name="locationDates"
+                  value={formData.locationDates}
+                  onChange={handleChange}
+                  placeholder={lang === 'es' ? 'Ej. La Paz / Uyuni — Mayo 2026' : 'e.g. La Paz / Uyuni — May 2026'}
                   className="w-full px-4 py-3 bg-[#020202] border border-white/10 rounded-sm text-sm text-stone-300 placeholder-stone-600 focus:outline-none focus:border-gold transition-colors"
                 />
               </div>

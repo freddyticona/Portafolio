@@ -11,9 +11,41 @@
  * que ya sirve el sitio, así la home no muestra imágenes rotas.
  */
 import { IMAGE_DIMENSIONS } from '../lib/imageDimensions';
-import { blogPosts } from './blogPosts';
 import { portfolioItems } from '../translations';
 import { proyectos } from './proyectos';
+
+/** Metadatos mínimos de los 4 artículos destacados en Bento para evitar arrastrar
+ *  los 624 artículos de blogPosts.ts al bundle inicial de la home. */
+const BENTO_BLOG_META: Record<string, { titleEs: string; excerptEs: string; categoryEs: string; date: string; imageUrl: string }> = {
+  'photocraft-vs-photoshop-editar-imagenes-ia': {
+    titleEs: 'PhotoCraft: editar un PSD como en Photoshop, sin suscripción y con IA al lado',
+    excerptEs: 'PhotoCraft abre PSD y PSB, trabaja con capas, máscaras, 16 capas de ajuste y más de 70 filtros, y está escrito en Rust. Guía paso a paso y flujo con ArtCraft Studio.',
+    categoryEs: 'Tecnología y Creación',
+    date: '2026-11-04',
+    imageUrl: '/images/blog/tutoriales-ia-2026/photocraft-vs-photoshop-editar-imagenes-ia.jpg',
+  },
+  'smartsub-subtitulos-traduccion-doblaje-ia-open-source': {
+    titleEs: 'SmartSub: la cadena completa de subtítulos, traducción y doblaje con IA en una sola app open source',
+    excerptEs: 'Aplicación de escritorio gratuita y multiplataforma que integra transcripción con modelos locales, traducción en 20 servicios, doblaje con clonación de voz y quemado de subtítulos.',
+    categoryEs: 'Análisis y Tecnología',
+    date: '2026-07-31',
+    imageUrl: '/images/blog/smartsub/home-en.webp',
+  },
+  'motion-graphics-con-agentes-ia-guia-inicio': {
+    titleEs: 'Motion graphics con agentes de IA: por dónde empezar',
+    excerptEs: 'Un agente de IA no anima por arte de magia: traduce una intención en capas, keyframes y una exportación. Guía práctica para integrar agentes en producción audiovisual.',
+    categoryEs: 'Tutoriales',
+    date: '2026-11-21',
+    imageUrl: '/images/blog/tutoriales-ia-2026/artcraft-estudio-ia-guia-completa.jpg',
+  },
+  'artcraft-estudio-ia-guia-completa': {
+    titleEs: 'ArtCraft: la suite de IA que cabe en tu escritorio y no te cobra por abrirla',
+    excerptEs: 'ArtCraft Studio y las 16 Crafting Apps: cabina de generación 2D/3D y herramientas open source en Rust para imagen, video y motion graphics.',
+    categoryEs: 'Tecnología y Creación',
+    date: '2026-11-04',
+    imageUrl: '/images/blog/tutoriales-ia-2026/artcraft-estudio-ia-guia-completa.jpg',
+  },
+};
 
 export type BentoGroup = 'audiovisual' | 'branding' | 'ia';
 export type BentoDetail = 'video' | 'document' | 'image' | 'article';
@@ -190,8 +222,8 @@ interface BlogBentoInput {
 }
 
 function fromBlogPost(input: BlogBentoInput): BentoProject {
-  const post = blogPosts.find((candidate) => candidate.slug === input.slug);
-  if (!post) throw new Error(`Artículo no encontrado: ${input.slug}`);
+  const post = BENTO_BLOG_META[input.slug];
+  if (!post) throw new Error(`Artículo no encontrado en BENTO_BLOG_META: ${input.slug}`);
 
   const image = input.image ?? post.imageUrl;
   const { width, height } = dimensionsOf(image);
@@ -199,7 +231,7 @@ function fromBlogPost(input: BlogBentoInput): BentoProject {
   const description = post.excerptEs;
 
   return {
-    id: `bento-${post.slug}`,
+    id: `bento-${input.slug}`,
     group: 'ia',
     featured: input.featured,
     title,
@@ -214,8 +246,8 @@ function fromBlogPost(input: BlogBentoInput): BentoProject {
     imageWidth: width,
     imageHeight: height,
     surfaceColor: '#0a0a0a',
-    accentColor: ACCENTS_BY_ID[post.slug] ?? GROUP_ACCENTS.ia,
-    href: `/blog/${post.slug}`,
+    accentColor: ACCENTS_BY_ID[input.slug] ?? GROUP_ACCENTS.ia,
+    href: `/blog/${input.slug}`,
     detail: 'article',
     replacementImage: input.replacementImage,
   };

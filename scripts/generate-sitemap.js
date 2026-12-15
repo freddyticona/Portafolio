@@ -35,21 +35,118 @@ const allArticles = extractArticles();
 const articles = allArticles.filter(a => !a.draft && !a.noindex);
 const hasTurismoPublished = articles.some(a => a.categoryEs === 'Turismo en Bolivia');
 const sections = [
-  { path: '', priority: '1.0', changefreq: 'weekly' },
+  {
+    path: '',
+    priority: '1.0',
+    changefreq: 'weekly',
+    alternates: [
+      { lang: 'es', href: `${SITE}/` },
+      { lang: 'en', href: `${SITE}/en` },
+      { lang: 'x-default', href: `${SITE}/` },
+    ],
+  },
+  {
+    path: 'en',
+    priority: '0.95',
+    changefreq: 'weekly',
+    alternates: [
+      { lang: 'es', href: `${SITE}/` },
+      { lang: 'en', href: `${SITE}/en` },
+      { lang: 'x-default', href: `${SITE}/` },
+    ],
+  },
+  {
+    path: 'fixer-bolivia',
+    priority: '0.95',
+    changefreq: 'monthly',
+    alternates: [
+      { lang: 'es', href: `${SITE}/fixer-bolivia` },
+      { lang: 'en', href: `${SITE}/en/fixer-bolivia` },
+      { lang: 'x-default', href: `${SITE}/en/fixer-bolivia` },
+    ],
+  },
+  {
+    path: 'en/fixer-bolivia',
+    priority: '0.95',
+    changefreq: 'monthly',
+    alternates: [
+      { lang: 'es', href: `${SITE}/fixer-bolivia` },
+      { lang: 'en', href: `${SITE}/en/fixer-bolivia` },
+      { lang: 'x-default', href: `${SITE}/en/fixer-bolivia` },
+    ],
+  },
   { path: 'sobre-mi', priority: '0.9', changefreq: 'monthly' },
   { path: 'portafolio', priority: '0.9', changefreq: 'weekly' },
+  { path: 'portafolio/world-atomic-week-2025', priority: '0.85', changefreq: 'monthly' },
+  { path: 'portafolio/documental-tipnis-el-placer-de-servir', priority: '0.85', changefreq: 'monthly' },
+  { path: 'portafolio/documental-tipnis-arte-salvar-vidas', priority: '0.85', changefreq: 'monthly' },
+  { path: 'portafolio/documental-tipnis-reconocimiento', priority: '0.85', changefreq: 'monthly' },
   { path: 'cv', priority: '0.8', changefreq: 'monthly' },
   { path: 'blog', priority: '0.8', changefreq: 'weekly' },
   { path: 'guias', priority: '0.8', changefreq: 'weekly' },
   { path: 'galeria', priority: '0.7', changefreq: 'monthly' },
   { path: 'eclipse-2026', priority: '0.9', changefreq: 'weekly' },
-  { path: 'servicios', priority: '0.9', changefreq: 'monthly' },
-  { path: 'en/services', priority: '0.9', changefreq: 'monthly' },
-  { path: 'servicios/turismo', priority: '0.8', changefreq: 'monthly' },
-  { path: 'en/tourism', priority: '0.8', changefreq: 'monthly' },
+  {
+    path: 'servicios',
+    priority: '0.9',
+    changefreq: 'monthly',
+    alternates: [
+      { lang: 'es', href: `${SITE}/servicios` },
+      { lang: 'en', href: `${SITE}/en/services` },
+      { lang: 'x-default', href: `${SITE}/servicios` },
+    ],
+  },
+  {
+    path: 'en/services',
+    priority: '0.9',
+    changefreq: 'monthly',
+    alternates: [
+      { lang: 'es', href: `${SITE}/servicios` },
+      { lang: 'en', href: `${SITE}/en/services` },
+      { lang: 'x-default', href: `${SITE}/servicios` },
+    ],
+  },
+  {
+    path: 'servicios/turismo',
+    priority: '0.8',
+    changefreq: 'monthly',
+    alternates: [
+      { lang: 'es', href: `${SITE}/servicios/turismo` },
+      { lang: 'en', href: `${SITE}/en/tourism` },
+      { lang: 'x-default', href: `${SITE}/servicios/turismo` },
+    ],
+  },
+  {
+    path: 'en/tourism',
+    priority: '0.8',
+    changefreq: 'monthly',
+    alternates: [
+      { lang: 'es', href: `${SITE}/servicios/turismo` },
+      { lang: 'en', href: `${SITE}/en/tourism` },
+      { lang: 'x-default', href: `${SITE}/servicios/turismo` },
+    ],
+  },
   ...(hasTurismoPublished ? [
-    { path: 'turismo-bolivia', priority: '0.7', changefreq: 'weekly' },
-    { path: 'en/bolivia-travel', priority: '0.7', changefreq: 'weekly' },
+    {
+      path: 'turismo-bolivia',
+      priority: '0.7',
+      changefreq: 'weekly',
+      alternates: [
+        { lang: 'es', href: `${SITE}/turismo-bolivia` },
+        { lang: 'en', href: `${SITE}/en/bolivia-travel` },
+        { lang: 'x-default', href: `${SITE}/turismo-bolivia` },
+      ],
+    },
+    {
+      path: 'en/bolivia-travel',
+      priority: '0.7',
+      changefreq: 'weekly',
+      alternates: [
+        { lang: 'es', href: `${SITE}/turismo-bolivia` },
+        { lang: 'en', href: `${SITE}/en/bolivia-travel` },
+        { lang: 'x-default', href: `${SITE}/turismo-bolivia` },
+      ],
+    },
   ] : []),
   { path: 'reservas', priority: '0.7', changefreq: 'monthly' },
   { path: 'contacto', priority: '0.7', changefreq: 'monthly' },
@@ -85,11 +182,14 @@ for (const section of sections) {
   const sectionSlug = section.path || 'inicio';
   const sectionDate = (sectionSlug !== 'inicio') ? maxDate(articles, sectionSlug, SITE_MAX_DATE) : SITE_MAX_DATE;
   const clampedSectionDate = clampDate(sectionDate);
+  const altXml = section.alternates
+    ? section.alternates.map(a => `\n    <xhtml:link rel="alternate" hreflang="${a.lang}" href="${a.href}"/>`).join('')
+    : '';
   xml += `  <url>
     <loc>${loc}</loc>
     <lastmod>${clampedSectionDate}</lastmod>
     <changefreq>${section.changefreq}</changefreq>
-    <priority>${section.priority}</priority>
+    <priority>${section.priority}</priority>${altXml}
   </url>\n`;
 }
 

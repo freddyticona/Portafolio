@@ -10,6 +10,7 @@ import { createPortal } from 'react-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { ArrowUpRight, Download, ExternalLink, Play, X } from 'lucide-react';
 import SizedImg from '../SizedImg';
+import LiteYouTubeEmbed from '../LiteYouTubeEmbed';
 import ShowreelBlock from './ShowreelBlock';
 import {
   BENTO_FILTERS,
@@ -243,7 +244,6 @@ export default function BentoShowcase({ lang = 'es', onNavigate }: BentoShowcase
                       <SizedImg
                         src={project.image}
                         alt={project.imageAlt}
-                        aria-label={project.imageAlt}
                         width={project.imageWidth}
                         height={project.imageHeight}
                         loading={index < 3 ? 'eager' : 'lazy'}
@@ -393,14 +393,12 @@ export default function BentoShowcase({ lang = 'es', onNavigate }: BentoShowcase
                   </header>
 
                   {active.detail === 'video' && active.videoUrl ? (
-                    <div className="aspect-video overflow-hidden rounded-lg border border-white/10 bg-black">
-                      <iframe
-                        src={active.videoUrl}
+                    <div className="overflow-hidden rounded-lg border border-white/10 bg-black">
+                      <LiteYouTubeEmbed
+                        videoUrlOrId={active.videoUrl}
                         title={active.title}
-                        loading="lazy"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        allowFullScreen
-                        className="h-full w-full"
+                        posterUrl={active.image}
+                        lang={lang}
                       />
                     </div>
                   ) : (
@@ -411,7 +409,6 @@ export default function BentoShowcase({ lang = 'es', onNavigate }: BentoShowcase
                       <SizedImg
                         src={mediaSrc}
                         alt={active.imageAlt}
-                        aria-label={active.imageAlt}
                         decoding="async"
                         sizes="(max-width: 768px) 100vw, 900px"
                         className="max-h-[60vh] w-full object-contain"

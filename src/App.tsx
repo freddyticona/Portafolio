@@ -67,6 +67,7 @@ const PrivacyPage = lazy(() => import('./pages/PrivacyPage'));
 const TermsPage = lazy(() => import('./pages/TermsPage'));
 const TourismServicePage = lazy(() => import('./pages/TourismServicePage'));
 const TurismoBoliviaPage = lazy(() => import('./pages/TurismoBoliviaPage'));
+const FixerBoliviaPage = lazy(() => import('./pages/FixerBoliviaPage'));
 
 // Componentes flotantes globales - lazy loaded
 const WhatsAppButton = lazy(() => import('./components/WhatsAppButton'));
@@ -78,21 +79,24 @@ const Chatbot = lazy(() => import('./components/Chatbot'));
 // o a /servicios) y para validar el popstate.
 const VALID_PAGES: PageId[] = [
   'inicio', 'sobre-mi', 'portafolio', 'cv',
-  'blog', 'guias', 'galeria', 'contacto', 'reservas', 'servicios', 'tienda', 'admin', 'privacidad', 'terminos',
+  'blog', 'guias', 'galeria', 'contacto', 'reservas', 'servicios', 'fixer-bolivia', 'tienda', 'admin', 'privacidad', 'terminos',
   'eclipse-2026',
   'turismo',
   'turismo-bolivia',
 ];
 
 /** El botón flotante de WhatsApp solo aparece en páginas comerciales. */
-const WHATSAPP_PAGES: PageId[] = ['inicio', 'servicios', 'portafolio', 'contacto'];
+const WHATSAPP_PAGES: PageId[] = ['inicio', 'servicios', 'fixer-bolivia', 'portafolio', 'contacto'];
 
 /** Resuelve la sección de la SPA a partir del pathname actual. */
 function pageFromPath(pathname: string): PageId {
   const parts = pathname.split('/').filter(Boolean);
+  if (parts[0] === 'en' && !parts[1]) return 'inicio';
   if (parts[0] === 'en' && parts[1] === 'tourism') return 'turismo';
   if (parts[0] === 'en' && parts[1] === 'services') return 'servicios';
+  if (parts[0] === 'en' && parts[1] === 'fixer-bolivia') return 'fixer-bolivia';
   if (parts[0] === 'en' && parts[1] === 'bolivia-travel') return 'turismo-bolivia';
+  if (parts[0] === 'fixer-bolivia') return 'fixer-bolivia';
   if (parts[0] === 'servicios' && parts[1] === 'turismo') return 'turismo';
   if (parts[0] === 'turismo-bolivia') return 'turismo-bolivia';
   const pageStr = parts[0] || 'inicio';
@@ -120,6 +124,15 @@ function isServicePath(pathname: string = window.location.pathname): boolean {
 /** El detalle de producto gestiona su propio <title>, canonical y JSON-LD Product. */
 function isStorePath(pathname: string = window.location.pathname): boolean {
   return /^\/tienda\/[^/]+\/?$/.test(pathname);
+}
+
+/** Los casos de estudio (/portafolio/:slug) y la landing Fixer gestionan su propio SEO. */
+function isCaseStudyPath(pathname: string = window.location.pathname): boolean {
+  return /^\/portafolio\/[^/]+\/?$/.test(pathname);
+}
+
+function isFixerPath(pathname: string = window.location.pathname): boolean {
+  return /^\/(?:en\/)?fixer-bolivia\/?$/.test(pathname);
 }
 
 // ─── Skeleton loaders por tipo de página ─────────────────────────────────
@@ -183,7 +196,7 @@ export default function App() {
   const [lang, setLang] = useState<'es' | 'en'>(() => {
     if (typeof window !== 'undefined') {
       const p = window.location.pathname;
-      if (p.startsWith('/en/tourism') || p.startsWith('/en/services') || p.startsWith('/en/bolivia-travel')) return 'en';
+      if (p === '/en' || p === '/en/' || p.startsWith('/en/tourism') || p.startsWith('/en/services') || p.startsWith('/en/fixer-bolivia') || p.startsWith('/en/bolivia-travel')) return 'en';
       if (p === '/servicios/turismo' || p.startsWith('/servicios/turismo/')) return 'es';
       if (p.startsWith('/turismo-bolivia')) return 'es';
       const saved = localStorage.getItem('lang');
@@ -222,8 +235,16 @@ export default function App() {
   const blogPostsRef = useRef(blogPosts);
   blogPostsRef.current = blogPosts;
 
-  // ─── Carga diferida del contenido editorial (624 artículos) ───────────────
+  // ─── Carga diferida del contenido editorial (solo cuando la ruta lo necesita) ──
+  const needsBlogPosts =
+    activePage === 'inicio' ||
+    activePage === 'blog' ||
+    activePage === 'guias' ||
+    activePage === 'turismo-bolivia' ||
+    activePage === 'eclipse-2026';
+
   useEffect(() => {
+    if (!needsBlogPosts || postsReady) return;
     let alive = true;
 
     const load = async () => {
@@ -238,10 +259,20 @@ export default function App() {
       if (alive) setPostsReady(true);
     };
 
-    load();
+    // En la home diferimos ligeramente para priorizar LCP e interactividad del Hero
+    if (activePage === 'inicio' && typeof window !== 'undefined' && 'requestIdleCallback' in window) {
+      const idleId = (window as unknown as { requestIdleCallback: (cb: () => void, opts?: { timeout: number }) => number })
+        .requestIdleCallback(() => { void load(); }, { timeout: 1500 });
+      return () => {
+        alive = false;
+        (window as unknown as { cancelIdleCallback?: (id: number) => void }).cancelIdleCallback?.(idleId);
+      };
+    }
+
+    void load();
 
     return () => { alive = false; };
-  }, []);
+  }, [needsBlogPosts, postsReady, activePage]);
 
   // ─── Persistir idioma en localStorage ─────────────────────────────────────
   const handleSetLang = (next: 'es' | 'en') => {
@@ -255,6 +286,15 @@ export default function App() {
       const pathname = window.location.pathname;
       const parts = pathname.split('/').filter(Boolean);
 
+      if (parts[0] === 'en' && !parts[1]) {
+        setLang('en');
+        setActivePage('inicio');
+        setActiveCaseStudyId(null);
+        setActiveBlogPostId(null);
+        setActiveServiceId(null);
+        setActiveProductId(null);
+        return;
+      }
       if (parts[0] === 'en' && parts[1] === 'tourism') {
         setLang('en');
         setActivePage('turismo');
@@ -267,6 +307,24 @@ export default function App() {
       if (parts[0] === 'en' && parts[1] === 'services') {
         setLang('en');
         setActivePage('servicios');
+        setActiveCaseStudyId(null);
+        setActiveBlogPostId(null);
+        setActiveServiceId(null);
+        setActiveProductId(null);
+        return;
+      }
+      if (parts[0] === 'en' && parts[1] === 'fixer-bolivia') {
+        setLang('en');
+        setActivePage('fixer-bolivia');
+        setActiveCaseStudyId(null);
+        setActiveBlogPostId(null);
+        setActiveServiceId(null);
+        setActiveProductId(null);
+        return;
+      }
+      if (parts[0] === 'fixer-bolivia') {
+        setLang('es');
+        setActivePage('fixer-bolivia');
         setActiveCaseStudyId(null);
         setActiveBlogPostId(null);
         setActiveServiceId(null);
@@ -331,6 +389,15 @@ export default function App() {
         return;
       }
 
+      if (parts.length === 2 && parts[0] === 'portafolio') {
+        setActivePage('portafolio');
+        setActiveCaseStudyId(parts[1]);
+        setActiveBlogPostId(null);
+        setActiveServiceId(null);
+        setActiveProductId(null);
+        return;
+      }
+
       if (parts.length === 2 && parts[0] === 'servicios' && SERVICES_PRICING.some(s => s.id === parts[1])) {
         setActivePage('servicios');
         setActiveServiceId(parts[1]);
@@ -390,7 +457,7 @@ export default function App() {
     // el <title> del artículo, su canonical y su JSON-LD. Si el shell lo
     // actualizara aquí, sobreescribiría el título del artículo con el de la
     // sección y GA4 registraría la vista con el título incorrecto.
-    if (isArticlePath() || isServicePath() || isStorePath()) return;
+    if (isArticlePath() || isServicePath() || isStorePath() || isCaseStudyPath() || isFixerPath()) return;
 
     updateMetaTags(activePage, lang);
   }, [activePage, lang]);
@@ -464,6 +531,10 @@ export default function App() {
               setActiveCaseStudyId={setActiveCaseStudyId}
               portfolioFilters={portfolioFilters}
               setPortfolioFilters={setPortfolioFilters}
+              onContact={(context?: QuoteRequestContext) => {
+                setQuoteRequest(context ?? null);
+                handleNavToTab('contacto');
+              }}
             />
           );
         case 'cv':
@@ -513,6 +584,34 @@ export default function App() {
           );
         case 'reservas':
           return <BookingPage lang={lang} t={t} />;
+        case 'fixer-bolivia':
+          return (
+            <FixerBoliviaPage
+              lang={lang}
+              onChangeLang={(nextLang) => {
+                handleSetLang(nextLang);
+                const target = nextLang === 'en' ? '/en/fixer-bolivia' : '/fixer-bolivia';
+                if (window.location.pathname !== target) {
+                  window.history.pushState({}, '', target);
+                }
+                scrollToTop();
+              }}
+              onContact={(context?: QuoteRequestContext) => {
+                setQuoteRequest(context ?? null);
+                handleNavToTab('contacto');
+              }}
+              onNavigatePortfolio={(caseStudyId?: string) => {
+                if (caseStudyId) {
+                  setActivePage('portafolio');
+                  setActiveCaseStudyId(caseStudyId);
+                  window.history.pushState(null, '', `/portafolio/${caseStudyId}`);
+                  scrollToTop();
+                } else {
+                  handleNavToTab('portafolio');
+                }
+              }}
+            />
+          );
         case 'turismo':
           return (
             <TourismServicePage

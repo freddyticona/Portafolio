@@ -389,14 +389,14 @@ const GUIDE_COUNT = extractArticles().filter(a => (a.categoryEs || '') === 'Guí
 
 const pages = {
   '': {
-    title: 'Freddy Ticona | Camarógrafo en La Paz, Bolivia',
-    desc: 'Camarógrafo y realizador en La Paz con 15+ años en TV y documentales. Filmación Full HD, edición y cobertura con precios claros. Cotiza por WhatsApp.',
-    ogTitle: 'Freddy Ticona Guzmán | Camarógrafo y Realizador Audiovisual',
+    title: 'Freddy Ticona | Realizador Audiovisual y Fixer en Bolivia',
+    desc: 'Periodista audiovisual, realizador documental y fixer en La Paz, Bolivia (+15 años). Cobertura 4K/Full HD, edición remota e IA local. Cotiza tu proyecto.',
+    ogTitle: 'Freddy Ticona | Realizador Audiovisual y Fixer en Bolivia',
     path: '/'
   },
   'inicio': {
-    title: 'Freddy Ticona | Camarógrafo en La Paz, Bolivia',
-    desc: 'Camarógrafo y realizador en La Paz con 15+ años en TV y documentales. Filmación Full HD, edición y cobertura con precios claros. Cotiza por WhatsApp.',
+    title: 'Freddy Ticona | Realizador Audiovisual y Fixer en Bolivia',
+    desc: 'Periodista audiovisual, realizador documental y fixer en La Paz, Bolivia (+15 años). Cobertura 4K/Full HD, edición remota e IA local. Cotiza tu proyecto.',
     path: '/inicio',
     canonical: 'https://freddydev.net/',
     noindex: true
@@ -1629,6 +1629,128 @@ for (const product of STORE_PRODUCTS) {
   html = injectStatic(html, inner);
   fs.writeFileSync(path.join(enServicesDir, 'index.html'), html, 'utf-8');
   console.log('✅ /en/services');
+}
+
+// /en (home estática en inglés para búsquedas internacionales: filmmaker in Bolivia, documentary producer La Paz)
+{
+  const enHomeDir = path.join(distDir, 'en');
+  fs.mkdirSync(enHomeDir, { recursive: true });
+  let html = cleanIndexHtml;
+  const title = fitTitle('Freddy Ticona | Filmmaker & Documentary Producer in Bolivia');
+  const desc = fitDescription('Filmmaker, documentary producer & local fixer in La Paz, Bolivia (15+ years). 4K/HD filming, remote editing & custom local-AI workflows. Get a fast quote.');
+  html = html.replace(/<html lang="es"/, '<html lang="en"');
+  html = html.replace(/<title>.*?<\/title>/, `<title>${escapeXml(title)}</title>`);
+  html = html.replace(/<meta name="description" content=".*?"/, `<meta name="description" content="${escapeXml(desc)}"`);
+  html = html.replace(/<meta property="og:title" content=".*?"/, `<meta property="og:title" content="${escapeXml(title)}"`);
+  html = html.replace(/<meta property="og:description" content=".*?"/, `<meta property="og:description" content="${escapeXml(desc)}"`);
+  html = html.replace(/<meta property="og:url" content=".*?"/, `<meta property="og:url" content="${SITE}/en"`);
+  html = html.replace(/<meta name="twitter:title" content=".*?"/, `<meta name="twitter:title" content="${escapeXml(title)}"`);
+  html = html.replace(/<meta name="twitter:description" content=".*?"/, `<meta name="twitter:description" content="${escapeXml(desc)}"`);
+  html = html.replace(/<link[^>]+rel=["']alternate["'][^>]*hreflang=["'][^"']+["'][^>]*>\s*/gi, '');
+  html = html.replace(/<link[^>]+hreflang=["'][^"']+["'][^>]*rel=["']alternate["'][^>]*>\s*/gi, '');
+  html = html.replace(/<link[^>]+rel=["']canonical["'][^>]*>\s*/gi, '');
+  const alternatesBlock = [
+    `<link rel="canonical" href="${SITE}/en" />`,
+    `<link rel="alternate" hreflang="es" href="${SITE}/" />`,
+    `<link rel="alternate" hreflang="en" href="${SITE}/en" />`,
+    `<link rel="alternate" hreflang="x-default" href="${SITE}/" />`,
+  ].join('\n    ');
+  html = html.replace('</head>', `    ${alternatesBlock}\n  </head>`);
+  const inner = `<h1>Documentary Producer, 4K Filmmaker &amp; Local Fixer in Bolivia</h1>` +
+    `<p>Freddy Ticona Guzmán — 15+ years in broadcast TV and documentaries across La Paz, the Altiplano, Uyuni, and the Bolivian Amazon (Bolivia TV, Abya Yala TV, Red Uno, RTP). National Journalism Award winner and custom local-AI workflow builder.</p>` +
+    `<p><a href="/en/fixer-bolivia">Local Fixer in Bolivia (USD Rates)</a> · <a href="/en/services">Audiovisual Services</a> · <a href="/portafolio">Portfolio</a></p>`;
+  html = injectStatic(html, inner);
+  fs.writeFileSync(path.join(enHomeDir, 'index.html'), html, 'utf-8');
+  console.log('✅ /en');
+}
+
+// /fixer-bolivia y /en/fixer-bolivia (landings bilingües de Fixer y Producción Documental)
+for (const cfg of [
+  {
+    dir: path.join(distDir, 'fixer-bolivia'),
+    url: `${SITE}/fixer-bolivia`,
+    lang: 'es',
+    title: fitTitle('Fixer en Bolivia y Producción Documental 4K | Freddy Ticona'),
+    desc: fitDescription('Local fixer y periodista audiovisual en La Paz, Bolivia (+15 años). Permisos, logística en Altiplano y Amazonía, cobertura 4K/Full HD y flujos IA locales.'),
+    h1: 'Fixer en Bolivia, Productor Documental y Cobertura 4K',
+    body: 'Soporte integral en terreno para productoras extranjeras, documentales y medios internacionales en La Paz, Uyuni, Altiplano y Amazonía (TIPNIS). Tarifas claras en USD y pagos vía Wise, Payoneer, PayPal o SWIFT.',
+    log: '✅ /fixer-bolivia',
+  },
+  {
+    dir: path.join(distDir, 'en', 'fixer-bolivia'),
+    url: `${SITE}/en/fixer-bolivia`,
+    lang: 'en',
+    title: fitTitle('Bolivia Fixer, Documentary Producer & 4K Filmmaker | Freddy Ticona'),
+    desc: fitDescription('Local fixer, documentary producer & 4K/HD filmmaker in La Paz, Bolivia (15+ years). Permits, Altiplano & Amazon logistics, press coverage & local-AI workflows.'),
+    h1: 'Local Fixer in Bolivia, Documentary Producer & 4K Filmmaker',
+    body: 'Field-tested fixing, permits, location scouting, high-altitude (La Paz, Altiplano, Uyuni) and Amazon (TIPNIS) logistics, 4K/Full HD camera unit, and private local-AI transcription workflows. International USD payments via Wise, Payoneer, PayPal, or SWIFT.',
+    log: '✅ /en/fixer-bolivia',
+  },
+]) {
+  fs.mkdirSync(cfg.dir, { recursive: true });
+  let html = cleanIndexHtml;
+  html = html.replace(/<html lang="es"/, `<html lang="${cfg.lang}"`);
+  html = html.replace(/<title>.*?<\/title>/, `<title>${escapeXml(cfg.title)}</title>`);
+  html = html.replace(/<meta name="description" content=".*?"/, `<meta name="description" content="${escapeXml(cfg.desc)}"`);
+  html = html.replace(/<meta property="og:title" content=".*?"/, `<meta property="og:title" content="${escapeXml(cfg.title)}"`);
+  html = html.replace(/<meta property="og:description" content=".*?"/, `<meta property="og:description" content="${escapeXml(cfg.desc)}"`);
+  html = html.replace(/<meta property="og:url" content=".*?"/, `<meta property="og:url" content="${cfg.url}"`);
+  html = html.replace(/<meta name="twitter:title" content=".*?"/, `<meta name="twitter:title" content="${escapeXml(cfg.title)}"`);
+  html = html.replace(/<meta name="twitter:description" content=".*?"/, `<meta name="twitter:description" content="${escapeXml(cfg.desc)}"`);
+  html = html.replace(/<link[^>]+rel=["']alternate["'][^>]*hreflang=["'][^"']+["'][^>]*>\s*/gi, '');
+  html = html.replace(/<link[^>]+hreflang=["'][^"']+["'][^>]*rel=["']alternate["'][^>]*>\s*/gi, '');
+  html = html.replace(/<link[^>]+rel=["']canonical["'][^>]*>\s*/gi, '');
+  const alternatesBlock = [
+    `<link rel="canonical" href="${cfg.url}" />`,
+    `<link rel="alternate" hreflang="es" href="${SITE}/fixer-bolivia" />`,
+    `<link rel="alternate" hreflang="en" href="${SITE}/en/fixer-bolivia" />`,
+    `<link rel="alternate" hreflang="x-default" href="${SITE}/en/fixer-bolivia" />`,
+  ].join('\n    ');
+  html = html.replace('</head>', `    ${alternatesBlock}\n  </head>`);
+  html = injectStatic(html, `<h1>${escapeXml(cfg.h1)}</h1><p>${escapeXml(cfg.body)}</p><p><a href="/portafolio">Ver portafolio / Portfolio</a> · <a href="/contacto">Contacto / Contact</a></p>`);
+  fs.writeFileSync(path.join(cfg.dir, 'index.html'), html, 'utf-8');
+  console.log(cfg.log);
+}
+
+// Casos de estudio individuales (/portafolio/:slug) para evitar 404 directo en Vercel
+const staticCaseStudies = [
+  {
+    slug: 'world-atomic-week-2025',
+    title: 'World Atomic Week 2025 — Cobertura en Moscú | Freddy Ticona',
+    desc: 'Cobertura periodística internacional para Bolivia TV desde el complejo VDNKh en Moscú. Caso de estudio completo con retos, flujo técnico y video.',
+  },
+  {
+    slug: 'documental-tipnis-el-placer-de-servir',
+    title: 'El placer de servir — Médicos en el TIPNIS | Freddy Ticona',
+    desc: 'Documental de campo en el Territorio Indígena Isiboro Sécure (TIPNIS) para Abya Yala Televisión. Caso de estudio y ficha técnica.',
+  },
+  {
+    slug: 'documental-tipnis-arte-salvar-vidas',
+    title: 'El arte de salvar vidas — Médicos en el TIPNIS | Freddy Ticona',
+    desc: 'Segundo documental de la trilogía en el Parque Nacional Isiboro Sécure (TIPNIS). Retos de rodaje en selva, postproducción y video completo.',
+  },
+  {
+    slug: 'documental-tipnis-reconocimiento',
+    title: 'Reconocimiento al sacrificio — TIPNIS | Freddy Ticona',
+    desc: 'Tercer documental de la trilogía Médicos en el TIPNIS con testimonios comunitarios, médicos y OPS/OMS. Caso de estudio y ficha técnica.',
+  },
+];
+for (const cs of staticCaseStudies) {
+  const csDir = path.join(distDir, 'portafolio', cs.slug);
+  fs.mkdirSync(csDir, { recursive: true });
+  let html = cleanIndexHtml;
+  const title = fitTitle(cs.title);
+  const desc = fitDescription(cs.desc);
+  const url = `${SITE}/portafolio/${cs.slug}`;
+  html = html.replace(/<title>.*?<\/title>/, `<title>${escapeXml(title)}</title>`);
+  html = html.replace(/<meta name="description" content=".*?"/, `<meta name="description" content="${escapeXml(desc)}"`);
+  html = html.replace(/<meta property="og:title" content=".*?"/, `<meta property="og:title" content="${escapeXml(title)}"`);
+  html = html.replace(/<meta property="og:description" content=".*?"/, `<meta property="og:description" content="${escapeXml(desc)}"`);
+  html = html.replace(/<meta property="og:url" content=".*?"/, `<meta property="og:url" content="${url}"`);
+  html = html.replace(/<link rel="canonical" href=".*?"/, `<link rel="canonical" href="${url}"`);
+  html = injectStatic(html, `<h1>${escapeXml(cs.title)}</h1><p>${escapeXml(cs.desc)}</p><p><a href="/portafolio">Volver al portafolio</a> · <a href="/fixer-bolivia">Contratar producción / Fixer</a></p>`);
+  fs.writeFileSync(path.join(csDir, 'index.html'), html, 'utf-8');
+  console.log(`✅ /portafolio/${cs.slug}`);
 }
 
 // que la eliminación del rewrite catch-all no las convierta en 404.

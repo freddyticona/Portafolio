@@ -6,6 +6,7 @@
 import React, { Suspense, lazy, useState, useEffect } from 'react';
 import { ArrowUpRight, Clapperboard, Code2, Cpu, ExternalLink, Film, Sparkles } from 'lucide-react';
 import { TranslationT } from '../types.translation';
+import type { QuoteRequestContext } from '../types';
 import { portfolioItems, caseStudies } from '../translations';
 import { WEB_AI_PROJECTS } from '../data/webAiProjects';
 import PortfolioFilters, { FilterState } from '../components/PortfolioFilters';
@@ -32,6 +33,7 @@ interface PortfolioPageProps {
   setActiveCaseStudyId: (id: string | null) => void;
   portfolioFilters: FilterState;
   setPortfolioFilters: (f: FilterState) => void;
+  onContact?: (context?: QuoteRequestContext) => void;
 }
 
 export default function PortfolioPage({
@@ -41,8 +43,19 @@ export default function PortfolioPage({
   setActiveCaseStudyId,
   portfolioFilters,
   setPortfolioFilters,
+  onContact,
 }: PortfolioPageProps) {
   const activeCaseStudy = activeCaseStudyId ? caseStudies[activeCaseStudyId] : null;
+  const openCaseStudy = (id: string) => {
+    setActiveCaseStudyId(id);
+    window.history.pushState(null, '', `/portafolio/${id}`);
+    scrollToTop();
+  };
+  const closeCaseStudy = () => {
+    setActiveCaseStudyId(null);
+    window.history.pushState(null, '', '/portafolio');
+    scrollToTop();
+  };
   const [division, setDivision] = useState<'audiovisual' | 'web-ia'>(() =>
     typeof window !== 'undefined' && window.location.hash === '#web-ia' ? 'web-ia' : 'audiovisual'
   );
@@ -71,10 +84,8 @@ export default function PortfolioPage({
             caseStudy={activeCaseStudy}
             lang={lang}
             t={t}
-            onBack={() => {
-              setActiveCaseStudyId(null);
-              scrollToTop();
-            }}
+            onBack={closeCaseStudy}
+            onContact={onContact}
           />
         </Suspense>
       ) : (
@@ -292,10 +303,7 @@ export default function PortfolioPage({
                   <button
                     key={cs.id}
                     type="button"
-                    onClick={() => {
-                      setActiveCaseStudyId(cs.id);
-                      scrollToTop();
-                    }}
+                    onClick={() => openCaseStudy(cs.id)}
                     className="group text-left bg-white/[0.02] border border-white/10 hover:border-gold/50 rounded-sm overflow-hidden transition-all duration-300 flex flex-col cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
                   >
                     <div className="aspect-[16/9] w-full overflow-hidden bg-[#0a0a0a] relative">
@@ -350,10 +358,7 @@ export default function PortfolioPage({
                 t={t}
                 filters={portfolioFilters}
                 onFilterChange={setPortfolioFilters}
-                onViewCaseStudy={(id) => {
-                  setActiveCaseStudyId(id);
-                  scrollToTop();
-                }}
+                onViewCaseStudy={openCaseStudy}
               />
             </Suspense>
           </div>
@@ -383,8 +388,8 @@ export default function PortfolioPage({
                   icon: Film,
                   titleEs: 'Rodaje en Terreno',
                   titleEn: 'Field Production',
-                  descEs: 'Captura multicámara Full HD (doble Nikon D5100 o cine Sony FX9/FS7 según escala) y audio inalámbrico limpio con respaldo.',
-                  descEn: 'Multi-camera Full HD capture (dual Nikon D5100 or Sony FX9/FS7 by scale) and clean wireless audio with backup.',
+                  descEs: 'Captura 4K y Full HD multicámara propia (o gestión de renta local de cámaras cine según escala) y audio inalámbrico Rode Wireless GO 3 con respaldo.',
+                  descEn: 'In-house 4K and multi-camera Full HD capture (or local cinema gear rental on request) plus clean Rode Wireless GO 3 wireless audio with backup.',
                 },
                 {
                   num: '03',

@@ -62,30 +62,40 @@ export default function CinematicHero({ onPortfolioClick, onCvClick, onWhatsAppC
 
   const heroContent = {
     es: {
-      badge: 'Premio Eduardo Abaroa 2017',
-      title: 'Freddy Ticona Guzmán',
-      subtitle: 'Camarógrafo • Realizador Audiovisual',
-      experience: '+15 años de experiencia',
-      slogan: 'Capturando la esencia de Bolivia a través del lente. Documentales, televisión y contenido visual con impacto humano.',
-      ctaPortfolio: 'Ver Portafolio',
-      ctaWhatsApp: 'Cotizar por WhatsApp',
-      ctaCv: 'Mi Trayectoria',
+      badge: 'La Paz, Bolivia · Premio Nacional Eduardo Abaroa 2017',
+      title: 'Producción Documental, Cobertura 4K y Fixer en Bolivia',
+      subtitle: 'Freddy Ticona Guzmán · Periodista Audiovisual & Workflow Lab IA',
+      experience: '+15 años en TV, documentales y terreno',
+      slogan: 'Ayudo a productoras extranjeras, medios y organizaciones a filmar en los Andes, el Altiplano y la Amazonía con rigor periodístico, cobertura 4K/Full HD y herramientas propias de IA local para entregas rápidas y privadas.',
+      ctaPortfolio: 'Ver Portafolio y Showreel',
+      ctaWhatsApp: 'Cotizar Rodaje / Fixer',
+      ctaCv: 'Trayectoria y CV',
+      trustedLabel: 'Trayectoria en medios',
       explore: 'Explorar'
     },
     en: {
-      badge: 'Eduardo Abaroa Award 2017',
-      title: 'Freddy Ticona Guzmán',
-      subtitle: 'Cameraman • Video Producer',
-      experience: '+15 years experience',
-      slogan: 'Capturing the essence of Bolivia through the lens. Documentaries, television and visual content with human impact.',
-      ctaPortfolio: 'View Portfolio',
-      ctaWhatsApp: 'Get a quote on WhatsApp',
-      ctaCv: 'My Journey',
+      badge: 'La Paz, Bolivia · National Journalism Award Winner',
+      title: 'Documentary Producer, 4K Filmmaker & Local Fixer in Bolivia',
+      subtitle: 'Freddy Ticona Guzmán · Audiovisual Journalist & AI Workflow Lab',
+      experience: '15+ years in broadcast TV & field production',
+      slogan: 'I help international crews, media outlets, and NGOs film across the Andes, Altiplano, and Bolivian Amazon with field-tested logistics, 4K/HD capture, and custom local-AI post-production pipelines.',
+      ctaPortfolio: 'View Portfolio & Showreel',
+      ctaWhatsApp: 'Quote Shoot / Fixer',
+      ctaCv: 'Resume & Credentials',
+      trustedLabel: 'Broadcast track record',
       explore: 'Explore'
     }
   };
 
   const content = heroContent[lang];
+
+  const broadcastCredentials = [
+    'Bolivia TV',
+    'Abya Yala TV',
+    'Red Uno',
+    'RTP',
+    lang === 'es' ? 'Cobertura 4K / Full HD' : '4K / Full HD Crew',
+  ];
 
   const heroServices = ['reel-vertical', 'cobertura-evento', 'reportaje-impacto']
     .map(id => SERVICES_PRICING.find(service => service.id === id))
@@ -95,13 +105,13 @@ export default function CinematicHero({ onPortfolioClick, onCvClick, onWhatsAppC
   return (
     <div
       ref={heroRef}
-      className="relative min-h-[95vh] flex items-center justify-center overflow-hidden"
+      className="relative min-h-[92vh] flex items-center justify-center overflow-hidden py-16 md:py-20"
       style={{
         perspective: '1000px'
       }}
     >
       {/* Background cinematográfico sin re-renders en scroll/mousemove */}
-      <div className="absolute inset-0 z-0 brightness-[0.38] saturate-[0.95]">
+      <div className="absolute inset-0 z-0 brightness-[0.35] saturate-[0.95]">
         {heroPhotos.map((photo, index) => (
           <SizedImg
             key={photo.src}
@@ -117,41 +127,55 @@ export default function CinematicHero({ onPortfolioClick, onCvClick, onWhatsAppC
           />
         ))}
 
-
         {/* Gradientes superpuestos */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/60 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#050505]/30 via-transparent to-[#050505]/80" />
-
+        <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/65 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#050505]/40 via-transparent to-[#050505]/85" />
       </div>
 
-      {/* Hero Content */}
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-8">
-        {/* Award Badge sobrio */}
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-sm bg-gold/10 border border-gold/25 text-gold text-xs font-mono font-bold tracking-widest uppercase shadow-xl backdrop-blur-sm">
-          <Sparkles className="w-4 h-4" aria-hidden="true" />
+      {/* Hero Content — jerarquía clara: Badge -> H1 -> Subtítulo + Slogan -> CTAs -> Credenciales */}
+      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-7">
+        {/* Award & Location Badge */}
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-sm bg-gold/10 border border-gold/30 text-gold text-xs font-mono font-bold tracking-widest uppercase shadow-xl backdrop-blur-sm">
+          <Sparkles className="w-4 h-4 shrink-0" aria-hidden="true" />
           <span>{content.badge}</span>
         </div>
 
-        {/* Título principal visible inmediatamente (óptimo para LCP) */}
+        {/* Título principal orientado a intención de búsqueda y propuesta de valor */}
         <div className="space-y-4">
-          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-white font-display">
+          <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white font-display leading-[1.08] text-balance">
             {content.title}
           </h1>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 font-mono text-sm md:text-lg text-gold font-bold tracking-widest uppercase">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-3 font-mono text-xs sm:text-sm md:text-base text-gold font-bold tracking-wider uppercase">
             <span>{content.subtitle}</span>
-            <span className="hidden sm:inline text-stone-600" aria-hidden="true">•</span>
-            <span className="text-stone-300 font-normal text-xs md:text-sm normal-case tracking-normal">
+            <span className="hidden sm:inline text-stone-500" aria-hidden="true">•</span>
+            <span className="text-stone-200 font-normal text-xs md:text-sm normal-case tracking-normal">
               {content.experience}
             </span>
           </div>
 
+          {/* Propuesta de valor visible inmediatamente (sin opacity: 0 ni retrasos) */}
+          <p className="max-w-3xl mx-auto text-stone-200 text-sm sm:text-base md:text-lg leading-relaxed font-light font-sans text-pretty">
+            {content.slogan}
+          </p>
+        </div>
+
         {/* CTA principal con jerarquía de agencia */}
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 pt-1">
+          <button
+            type="button"
+            onClick={onPortfolioClick}
+            className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-gold hover:bg-gold-hover text-black font-bold rounded-sm text-sm transition-colors duration-200 cursor-pointer shadow-lg shadow-gold/15"
+          >
+            <Play className="w-4 h-4 fill-current" aria-hidden="true" />
+            {content.ctaPortfolio}
+          </button>
+
           {onWhatsAppClick && (
             <button
+              type="button"
               onClick={onWhatsAppClick}
-              className="inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#25D366] hover:bg-[#1FB855] text-black font-bold rounded-sm text-sm transition-colors duration-200 cursor-pointer shadow-lg shadow-emerald-950/30"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#25D366] hover:bg-[#1FB855] text-black font-bold rounded-sm text-sm transition-colors duration-200 cursor-pointer shadow-lg shadow-emerald-950/30"
             >
               <MessageCircle className="w-4 h-4" aria-hidden="true" />
               {content.ctaWhatsApp}
@@ -159,57 +183,41 @@ export default function CinematicHero({ onPortfolioClick, onCvClick, onWhatsAppC
           )}
 
           <button
-            onClick={onPortfolioClick}
-            className="inline-flex items-center justify-center gap-2 px-5 py-3 bg-white/[0.06] hover:bg-white/[0.12] text-white font-semibold rounded-sm text-sm border border-white/15 hover:border-gold/50 transition-colors duration-200 cursor-pointer backdrop-blur-sm"
-          >
-            <Play className="w-4 h-4 fill-current" aria-hidden="true" />
-            {content.ctaPortfolio}
-          </button>
-
-          <button
+            type="button"
             onClick={onCvClick}
-            className="inline-flex items-center justify-center px-4 py-3 text-stone-300 hover:text-gold font-semibold rounded-sm text-sm underline underline-offset-4 decoration-white/20 hover:decoration-gold/60 transition-colors duration-200 cursor-pointer"
+            className="inline-flex items-center justify-center px-4 py-3 text-stone-200 hover:text-gold font-semibold rounded-sm text-sm border border-white/15 hover:border-gold/50 bg-black/30 backdrop-blur-sm transition-colors duration-200 cursor-pointer"
           >
             {content.ctaCv}
           </button>
         </div>
 
-        {/* Trusted By Logos: en móvil la etiqueta va sola y los logos se envuelven */}
-        <div
-          className="flex flex-col items-center justify-center gap-3 pt-4 hover:opacity-60 transition-opacity sm:flex-row sm:gap-6"
-          style={{
-            animation: 'fadeInLogo 1s ease-out forwards',
-            opacity: 0,
-            animationDelay: '1.2s'
-          }}
-        >
-          <span className="text-center text-xs font-mono tracking-widest text-stone-500 uppercase">{lang === 'es' ? 'Certificado por' : 'Certified by'}</span>
-          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-3 sm:gap-x-6">
-            <SizedImg src="/images/cisco-logo.svg" alt="Cisco" className="h-5 w-auto max-w-[70px] object-contain brightness-0 invert sm:h-6" />
-            <SizedImg src="/images/alura-logo.svg" alt="Alura Latam" className="h-5 w-auto max-w-[70px] object-contain" />
-            <SizedImg src="/images/google-activate-logo.svg" alt="Google Actívate" className="h-5 w-auto max-w-[110px] object-contain brightness-0 invert" />
-            <SizedImg src="/images/coursera-logo.svg" alt="Coursera" className="h-5 w-auto max-w-[90px] object-contain brightness-0 invert" />
+        {/* Credenciales reales de televisión y producción (alto contraste WCAG AA) */}
+        <div className="flex flex-col items-center justify-center gap-2.5 pt-3 sm:flex-row sm:gap-4">
+          <span className="text-[11px] font-mono tracking-widest text-stone-300 uppercase">
+            {content.trustedLabel}:
+          </span>
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            {broadcastCredentials.map((cred) => (
+              <span
+                key={cred}
+                className="px-2.5 py-1 rounded-sm bg-black/50 border border-white/15 text-[11px] font-mono font-semibold text-stone-200 backdrop-blur-sm"
+              >
+                {cred}
+              </span>
+            ))}
           </div>
         </div>
-      </div>
 
-        {/* Servicios visibles desde el primer pantallazo */}
-        <div
-          className="flex flex-wrap items-center justify-center gap-2"
-          style={{
-            animation: 'fadeIn 1s ease-out forwards',
-            opacity: 0,
-            animationDelay: '1.1s'
-          }}
-        >
-          <span className="text-xs font-mono uppercase tracking-widest text-stone-500 mr-1">
-            {lang === 'es' ? 'Servicios' : 'Services'}
+        {/* Accesos rápidos a paquetes */}
+        <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+          <span className="text-xs font-mono uppercase tracking-widest text-stone-300 mr-1">
+            {lang === 'es' ? 'Desde:' : 'Starting at:'}
           </span>
           {heroServices.map(service => (
             <a
               key={service.id}
               href={`/servicios/${service.id}`}
-              className="flex items-center gap-2 px-2.5 py-1.5 rounded-sm bg-black/40 border border-white/10 backdrop-blur-sm hover:border-gold/40 transition-colors"
+              className="flex items-center gap-2 px-2.5 py-1.5 rounded-sm bg-black/50 border border-white/15 backdrop-blur-sm hover:border-gold/50 transition-colors"
             >
               <span className="text-xs text-stone-200">
                 {lang === 'es' ? service.nameEs : service.nameEn}
@@ -220,83 +228,17 @@ export default function CinematicHero({ onPortfolioClick, onCvClick, onWhatsAppC
             </a>
           ))}
         </div>
-
-        {/* Slogan narrativo */}
-        <p
-          className="max-w-2xl mx-auto text-stone-300 text-sm sm:text-base md:text-lg leading-relaxed font-light font-sans"
-          style={{
-            animation: 'fadeIn 1s ease-out forwards',
-            opacity: 0,
-            animationDelay: '0.8s'
-          }}
-        >
-          {content.slogan}
-        </p>
-
       </div>
 
-      {/* Scroll indicator animado */}
-      <div
-        className="absolute bottom-4 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 z-10"
-        style={{
-          animation: 'fadeIn 1.5s ease-out forwards',
-          opacity: 0,
-          animationDelay: '1.5s'
-        }}
-      >
-        <span className="text-xs font-mono tracking-widest text-stone-500 uppercase">
+      {/* Scroll indicator discreto */}
+      <div className="hidden md:flex absolute bottom-4 left-1/2 -translate-x-1/2 flex-col items-center gap-1.5 z-10 opacity-80">
+        <span className="text-[10px] font-mono tracking-widest text-stone-300 uppercase">
           {content.explore}
         </span>
-        <div className="relative w-6 h-10 border-2 border-gold/30 rounded-full flex justify-center pt-2">
-          <div className="w-1.5 h-1.5 bg-gold rounded-full animate-bounce" />
+        <div className="relative w-5 h-8 border border-gold/40 rounded-full flex justify-center pt-1.5">
+          <div className="w-1 h-1.5 bg-gold rounded-full animate-bounce" />
         </div>
       </div>
-
-      {/* Estilos globales para animaciones */}
-      <style>{`
-        @keyframes slideInLeft {
-          from {
-            opacity: 0;
-            transform: translateX(-50px);
-          }
-          to {
-            opacity: 1;
-            transform: translateX(0);
-          }
-        }
-
-        @keyframes fadeIn {
-          from {
-            opacity: 0;
-            transform: translateY(20px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-
-        @keyframes fadeInLogo {
-          from {
-            opacity: 0;
-            transform: translateY(20px);
-          }
-          to {
-            opacity: 0.4;
-            transform: translateY(0);
-          }
-        }
-
-        @keyframes shine {
-          to {
-            transform: translateX(100%);
-          }
-        }
-
-        .animate-shine {
-          animation: shine 0.6s ease-out;
-        }
-      `}</style>
     </div>
   );
 }

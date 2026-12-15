@@ -6,12 +6,12 @@
 import React, { useEffect } from 'react';
 import { BlogPost, PortfolioItem, PageId } from '../types';
 import { TranslationT } from '../types.translation';
-import { ChevronRight, Calendar, Image as ImageIcon, Newspaper, MapPin, Camera as CameraIcon, MessageCircle, CheckCircle2 } from 'lucide-react';
-import { SERVICES_PRICING, CONTACT_INFO } from '../config';
+import { ChevronRight, Calendar, Newspaper, MapPin, Camera as CameraIcon, MessageCircle, CheckCircle2, Cpu, HardDrive, Languages, ShieldCheck } from 'lucide-react';
+import { SERVICES_PRICING, CONTACT_INFO, formatServicePrice } from '../config';
 import { PortfolioEvents } from '../lib/analytics';
 import CinematicHero from '../components/CinematicHero';
-import BlogCard from '../components/BlogCard';
 import BentoShowcase from '../components/sections/BentoShowcase';
+import LocalAITrust from '../components/LocalAIDemo';
 
 interface HomePageProps {
   lang: 'es' | 'en';
@@ -182,8 +182,15 @@ export default function HomePage({
                   <h3 className="text-lg font-bold text-white">{name}</h3>
                   <p className="text-xs text-stone-500 font-mono">{service.duration}</p>
                 </div>
-                <div className="text-3xl font-black text-gold font-display">
-                  Bs. {service.basePrice.toLocaleString('es-BO')}
+                <div className="space-y-0.5">
+                  <div className="text-3xl font-black text-gold font-display">
+                    {formatServicePrice(service.basePrice, service.currency, lang).primary}
+                  </div>
+                  {formatServicePrice(service.basePrice, service.currency, lang).secondary && (
+                    <p className="text-xs font-mono text-stone-400">
+                      {formatServicePrice(service.basePrice, service.currency, lang).secondary}
+                    </p>
+                  )}
                 </div>
                 <ul className="space-y-2 flex-1">
                   {features.map((feature, idx) => (
@@ -232,40 +239,88 @@ export default function HomePage({
         </div>
       </section>
 
-      {/* 4. PREVIEW OF LATEST BLOG POSTS */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 gsap-fade">
-        <div className="text-center space-y-3 animate-fade-in-up">
-          <span className="text-gold font-mono text-xs font-bold uppercase tracking-widest">
-            {lang === 'es' ? 'Nuestras Reflexiones' : 'Our Thoughts'}
-          </span>
-          <h2 className="text-2xl md:text-4xl font-extrabold text-white tracking-tight font-display">
-            {t.latestBlogTitle}
-          </h2>
-          <p className="max-w-2xl mx-auto text-sm text-stone-400 leading-relaxed font-light">
-            {t.latestBlogSubtitle}
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 gsap-stagger">
-          {personalPosts.slice(0, 2).map((post) => (
-            <BlogCard
-              key={post.id}
-              post={post}
-              lang={lang}
-              t={t}
-              onClick={() => handleArticleClick(post)}
-            />
-          ))}
-        </div>
-
-        <div className="text-center pt-2">
-          <button
-            onClick={() => handleNavToTab('blog')}
-            id="view-all-blog-posts-button"
-            className="px-6 py-3.5 border border-white/5 hover:border-gold bg-white/[0.02] hover:bg-gold text-stone-300 hover:text-black rounded-sm text-xs font-mono font-bold tracking-widest uppercase transition-all duration-300 cursor-pointer"
+      {/* 4. WORKFLOW LAB IA — Ventaja tecnológica aplicada a producción audiovisual */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 gsap-fade" aria-labelledby="workflow-lab-heading">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-white/10 pb-6">
+          <div className="space-y-2 max-w-2xl">
+            <span className="inline-flex items-center gap-1.5 text-gold font-mono text-xs font-bold uppercase tracking-widest">
+              <Cpu className="w-3.5 h-3.5" aria-hidden="true" />
+              {lang === 'es' ? 'Workflow Lab IA · Ventaja Operativa' : 'AI Workflow Lab · Production Edge'}
+            </span>
+            <h2 id="workflow-lab-heading" className="text-2xl md:text-4xl font-extrabold text-white tracking-tight font-display">
+              {lang === 'es'
+                ? 'Tecnología propia para rodajes más rápidos y privados'
+                : 'Custom media tech for faster, private productions'}
+            </h2>
+            <p className="text-sm text-stone-400 leading-relaxed font-light">
+              {lang === 'es'
+                ? 'Además de cámara y realización documental, desarrollo mis propias herramientas de software e IA local para resolver cuellos de botella reales en campo y postproducción.'
+                : 'Beyond camera and documentary directing, I build custom software and local-AI tools to remove real bottlenecks in field backup, transcription, and post-production.'}
+            </p>
+          </div>
+          <a
+            href="/portafolio#web-ia"
+            onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+              e.preventDefault();
+              window.history.pushState({}, '', '/portafolio#web-ia');
+              window.dispatchEvent(new PopStateEvent('popstate'));
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            className="inline-flex items-center gap-1 text-xs font-mono font-bold uppercase tracking-widest text-gold hover:text-gold-hover shrink-0"
           >
-            {lang === 'es' ? 'Ver todos los artículos' : 'View all articles'}
-          </button>
+            <span>{lang === 'es' ? 'Ver división Web & IA' : 'View Web & AI division'}</span>
+            <ChevronRight className="w-4 h-4" aria-hidden="true" />
+          </a>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="bg-white/[0.02] border border-white/10 hover:border-gold/30 rounded-sm p-6 space-y-3 transition-colors">
+            <div className="w-10 h-10 rounded-sm bg-gold/10 flex items-center justify-center text-gold">
+              <HardDrive className="w-5 h-5" aria-hidden="true" />
+            </div>
+            <h3 className="text-base font-bold text-white font-display">
+              {lang === 'es' ? 'Catalogación Offline-First en Campo' : 'Offline-First Field Cataloging'}
+            </h3>
+            <p className="text-xs md:text-sm text-stone-400 leading-relaxed">
+              {lang === 'es'
+                ? 'Consola propia para ingesta, respaldo verificado y búsqueda instantánea de tomas en el Altiplano o la selva sin depender de internet.'
+                : 'Custom console for verified ingest, backup tracking, and instant clip lookup in remote Andes or Amazon shoots with zero internet.'}
+            </p>
+          </div>
+
+          <div className="bg-white/[0.02] border border-white/10 hover:border-gold/30 rounded-sm p-6 space-y-3 transition-colors">
+            <div className="w-10 h-10 rounded-sm bg-gold/10 flex items-center justify-center text-gold">
+              <Languages className="w-5 h-5" aria-hidden="true" />
+            </div>
+            <h3 className="text-base font-bold text-white font-display">
+              {lang === 'es' ? 'Subtitulado y Traducción 80% Más Rápida' : '80% Faster Subtitling & Translation'}
+            </h3>
+            <p className="text-xs md:text-sm text-stone-400 leading-relaxed">
+              {lang === 'es'
+                ? 'Pipeline SmartSub open-source para transcribir entrevistas y entregar subtítulos SRT sincronizados listos para Premiere y DaVinci Resolve.'
+                : 'Open-source SmartSub pipeline to transcribe interviews and export synced SRT subtitles ready for Premiere and DaVinci Resolve.'}
+            </p>
+          </div>
+
+          <div className="bg-white/[0.02] border border-gold/25 rounded-sm p-6 space-y-4 flex flex-col justify-between">
+            <div className="space-y-3">
+              <div className="w-10 h-10 rounded-sm bg-gold/10 flex items-center justify-center text-gold">
+                <ShieldCheck className="w-5 h-5" aria-hidden="true" />
+              </div>
+              <h3 className="text-base font-bold text-white font-display">
+                {lang === 'es' ? 'IA 100% Local y Privada (Whisper + OCR)' : '100% Local Private AI (Whisper + OCR)'}
+              </h3>
+              <p className="text-xs md:text-sm text-stone-400 leading-relaxed">
+                {lang === 'es'
+                  ? 'Entrevistas confidenciales y documentos periodísticos se procesan en local, sin subir material sensible a servidores de terceros.'
+                  : 'Confidential interviews and journalistic records are processed locally—never uploaded to third-party cloud servers.'}
+              </p>
+            </div>
+            <div className="pt-1">
+              <LocalAITrust lang={lang} />
+            </div>
+          </div>
         </div>
       </section>
 
@@ -346,18 +401,15 @@ export default function HomePage({
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {blogPreview.slice(0, 4).map((post) => (
-            <div
+            <a
               key={post.id}
-              onClick={() => handleArticleClick(post)}
-              role="button"
-              tabIndex={0}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  if (e.key === ' ') e.preventDefault();
-                  handleArticleClick(post);
-                }
+              href={`/blog/${post.slug}`}
+              onClick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                e.preventDefault();
+                handleArticleClick(post);
               }}
-              className="group cursor-pointer bg-white/[0.02] border border-white/5 rounded-sm overflow-hidden hover:border-gold/30 transition-all duration-300 tilt-card"
+              className="group block cursor-pointer bg-white/[0.02] border border-white/5 rounded-sm overflow-hidden hover:border-gold/30 transition-all duration-300 tilt-card"
             >
               <div className="aspect-[16/10] overflow-hidden bg-[#0a0a0a] relative">
                 <img
@@ -380,8 +432,26 @@ export default function HomePage({
                   {lang === 'es' ? post.titleEs : post.titleEn}
                 </h3>
               </div>
-            </div>
+            </a>
           ))}
+        </div>
+
+        <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
+          <button
+            type="button"
+            onClick={() => handleNavToTab('blog')}
+            id="view-all-blog-posts-button"
+            className="px-6 py-3.5 border border-white/10 hover:border-gold bg-white/[0.02] hover:bg-gold text-stone-300 hover:text-black rounded-sm text-xs font-mono font-bold tracking-widest uppercase transition-all duration-300 cursor-pointer"
+          >
+            {lang === 'es' ? 'Ver todos los artículos' : 'View all articles'}
+          </button>
+          <button
+            type="button"
+            onClick={() => handleNavToTab('guias')}
+            className="px-5 py-3.5 text-stone-400 hover:text-gold rounded-sm text-xs font-mono font-bold tracking-widest uppercase transition-colors cursor-pointer"
+          >
+            {lang === 'es' ? 'Guías de Trámites Bolivia →' : 'Bolivia Procedures Guides →'}
+          </button>
         </div>
       </section>
 

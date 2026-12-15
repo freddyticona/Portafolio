@@ -3,20 +3,87 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import SizedImg from './SizedImg';
 import LiteYouTubeEmbed from './LiteYouTubeEmbed';
-import { CaseStudy } from '../types';
-import { ArrowLeft, Award, Cpu, Heart, CheckCircle2, ShieldAlert, Compass, Image, MonitorPlay } from 'lucide-react';
+import { CaseStudy, QuoteRequestContext } from '../types';
+import { CONTACT_INFO } from '../config';
+import { PortfolioEvents } from '../lib/analytics';
+import { fitTitle, fitDescription } from '../lib/seo';
+import { injectStructuredData } from '../lib/structuredData';
+import { ArrowLeft, Award, Cpu, CheckCircle2, ShieldAlert, Compass, Image, MonitorPlay, MessageCircle, Mail } from 'lucide-react';
 
 interface CaseStudyDetailProps {
   caseStudy: CaseStudy;
   lang: 'es' | 'en';
   t: any;
   onBack: () => void;
+  onContact?: (context?: QuoteRequestContext) => void;
 }
 
-export default function CaseStudyDetail({ caseStudy, lang, t, onBack }: CaseStudyDetailProps) {
+export default function CaseStudyDetail({ caseStudy, lang, t, onBack, onContact }: CaseStudyDetailProps) {
+  const isEs = lang === 'es';
+  const waNumber = CONTACT_INFO.phoneNumber.replace(/\D/g, '');
+  const titleText = isEs ? caseStudy.title : caseStudy.titleEn;
+  const subtitleText = isEs ? caseStudy.subtitleEs : caseStudy.subtitleEn;
+
+  useEffect(() => {
+    const url = `https://freddydev.net/portafolio/${caseStudy.id}`;
+    const seoTitle = fitTitle(`${titleText} | Freddy Ticona`);
+    const seoDesc = fitDescription(subtitleText);
+    document.title = seoTitle;
+
+    const setMeta = (attr: 'name' | 'property', key: string, value: string) => {
+      let el = document.querySelector(`meta[${attr}="${key}"]`) as HTMLMetaElement | null;
+      if (!el) {
+        el = document.createElement('meta');
+        el.setAttribute(attr, key);
+        document.head.appendChild(el);
+      }
+      el.content = value;
+    };
+    setMeta('name', 'description', seoDesc);
+    setMeta('property', 'og:title', seoTitle);
+    setMeta('property', 'og:description', seoDesc);
+    setMeta('property', 'og:url', url);
+
+    let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.rel = 'canonical';
+      document.head.appendChild(canonical);
+    }
+    canonical.href = url;
+
+    injectStructuredData({
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'CreativeWork',
+          '@id': `${url}#case-study`,
+          name: titleText,
+          description: seoDesc,
+          url,
+          image: `https://freddydev.net${caseStudy.imageUrl}`,
+          creator: { '@id': 'https://freddydev.net/#person' },
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: isEs ? 'Inicio' : 'Home', item: 'https://freddydev.net/' },
+            { '@type': 'ListItem', position: 2, name: isEs ? 'Portafolio' : 'Portfolio', item: 'https://freddydev.net/portafolio' },
+            { '@type': 'ListItem', position: 3, name: titleText, item: url },
+          ],
+        },
+      ],
+    });
+  }, [caseStudy.id, caseStudy.imageUrl, isEs, titleText, subtitleText]);
+
+  const waQuoteHref = `https://wa.me/${waNumber}?text=${encodeURIComponent(
+    isEs
+      ? `Hola Freddy, vi tu caso de estudio "${caseStudy.title}" y me interesa cotizar una producción o cobertura similar.`
+      : `Hi Freddy, I saw your "${caseStudy.titleEn}" case study and would like to quote a similar production or field coverage in Bolivia.`
+  )}`;
   return (
     <article className="space-y-12 animate-fadeIn max-w-5xl mx-auto text-left">
       {/* Back button */}
@@ -197,6 +264,53 @@ export default function CaseStudyDetail({ caseStudy, lang, t, onBack }: CaseStud
           </div>
         </section>
       )}
+
+      {/* Contextual Conversion CTA */}
+      <section className="bg-gradient-to-br from-gold/[0.06] via-[#050505] to-white/[0.02] border border-gold/25 rounded-sm p-6 md:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div className="space-y-2 max-w-xl">
+          <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-gold">
+            {isEs ? '¿Planeas un rodaje o cobertura similar?' : 'Planning a similar shoot or coverage?'}
+          </span>
+          <h2 className="text-xl md:text-2xl font-bold text-white font-display">
+            {isEs
+              ? 'Producción documental 4K/HD y Local Fixer en toda Bolivia'
+              : '4K/HD Documentary Production & Local Fixer across Bolivia'}
+          </h2>
+          <p className="text-xs md:text-sm text-stone-300 leading-relaxed">
+            {isEs
+              ? 'Cuéntame fechas, locación y alcance. Respondo en menos de 24 horas con propuesta clara en BOB o USD.'
+              : 'Share your dates, locations, and scope. I reply within 24 hours with a clear USD or BOB production quote.'}
+          </p>
+        </div>
+        <div className="flex flex-col sm:flex-row gap-3 shrink-0">
+          <a
+            href={waQuoteHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => PortfolioEvents.whatsappClick()}
+            className="inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#25D366] hover:bg-[#1FB855] text-black font-bold rounded-sm text-xs font-mono uppercase tracking-widest transition-colors"
+          >
+            <MessageCircle className="w-4 h-4" aria-hidden="true" />
+            {isEs ? 'Cotizar por WhatsApp' : 'Quote on WhatsApp'}
+          </a>
+          {onContact && (
+            <button
+              type="button"
+              onClick={() =>
+                onContact({
+                  serviceId: 'reportaje-impacto',
+                  serviceName: isEs ? `Producción similar a: ${caseStudy.title}` : `Production similar to: ${caseStudy.titleEn}`,
+                  price: 0,
+                })
+              }
+              className="inline-flex items-center justify-center gap-2 px-5 py-3 bg-gold hover:bg-gold-hover text-black font-bold rounded-sm text-xs font-mono uppercase tracking-widest transition-colors cursor-pointer"
+            >
+              <Mail className="w-4 h-4" aria-hidden="true" />
+              {isEs ? 'Solicitar propuesta' : 'Request proposal'}
+            </button>
+          )}
+        </div>
+      </section>
 
       {/* Bottom Back Button */}
       <div className="pt-8 text-center border-t border-white/5">

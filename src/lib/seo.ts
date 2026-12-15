@@ -14,9 +14,9 @@
 
 import { updatePageStructuredData } from './structuredData';
 import { trackPageView } from './analytics';
-import { blogPosts } from '../data/blogPosts';
 
-const GUIDE_COUNT = blogPosts.filter(p => p.categoryEs === 'Guías y Trámites').length;
+// Conteo estático para evitar arrastrar los 624 artículos de blogPosts.ts al bundle inicial
+const GUIDE_COUNT = 48;
 
 export interface SEOMetadata {
   title: string;
@@ -166,14 +166,14 @@ export function fitDescription(value: string, hook = ' Cotiza tus servicios audi
 export const PAGE_METADATA: Record<string, { es: SEOMetadata; en: SEOMetadata }> = {
   inicio: {
     es: {
-      title: 'Freddy Ticona | Camarógrafo en La Paz, Bolivia',
-      description: 'Camarógrafo y realizador en La Paz con 15+ años en TV y documentales. Filmación Full HD, edición y cobertura con precios claros. Cotiza por WhatsApp.',
-      keywords: ['camarógrafo La Paz', 'camarógrafo Bolivia', 'filmación profesional La Paz', 'realizador audiovisual Bolivia', 'edición de video profesional', 'documentales Bolivia', 'cobertura periodística', 'productor de video'],
+      title: 'Freddy Ticona | Realizador Audiovisual y Fixer en Bolivia',
+      description: 'Periodista audiovisual, realizador documental y fixer en La Paz, Bolivia (+15 años). Cobertura 4K/Full HD, edición remota e IA local. Cotiza tu proyecto.',
+      keywords: ['realizador audiovisual Bolivia', 'periodista audiovisual', 'fixer en Bolivia', 'camarógrafo La Paz', 'producción documental 4K', 'edición de video profesional', 'cobertura periodística Bolivia', 'flujos IA video'],
     },
     en: {
-      title: 'Freddy Ticona | Cameraman in La Paz, Bolivia',
-      description: 'Cameraman and producer in La Paz with 15+ years in TV and documentaries. Full HD filming, editing and coverage with clear prices. Quote on WhatsApp.',
-      keywords: ['cameraman La Paz', 'video producer Bolivia', 'event filming', 'video editing', 'documentaries Bolivia', 'journalistic coverage'],
+      title: 'Freddy Ticona | Filmmaker & Documentary Producer in Bolivia',
+      description: 'Filmmaker, documentary producer & local fixer in La Paz, Bolivia (15+ years). 4K/HD filming, remote editing & custom local-AI workflows. Get a fast quote.',
+      keywords: ['filmmaker in Bolivia', 'documentary producer La Paz', 'Bolivia fixer', 'local fixer La Paz', '4K camera crew Bolivia', 'remote video editing', 'AI media workflows'],
     }
   },
   'sobre-mi': {
@@ -343,7 +343,9 @@ export function updateMetaTags(pageId: string, lang: 'es' | 'en', additionalData
   updateOrCreateMetaTag('name', 'twitter:image', ogImage);
 
   // Actualizar canonical y Open Graph URL
-  const pagePath = pageId === 'inicio' ? '/' : (pageId === 'turismo-bolivia' ? window.location.pathname : `/${pageId}`);
+  const currentPathname = typeof window !== 'undefined' ? window.location.pathname : '/';
+  const isEnHome = pageId === 'inicio' && (currentPathname === '/en' || currentPathname === '/en/');
+  const pagePath = isEnHome ? '/en' : (pageId === 'inicio' ? '/' : (pageId === 'turismo-bolivia' || pageId === 'servicios' ? currentPathname : `/${pageId}`));
   const canonicalUrl = metadata.canonical || `${SITE_CONFIG.url}${pagePath.startsWith('/') ? pagePath : `/${pagePath}`}`;
   let canonicalLink = document.querySelector('link[rel="canonical"]') as HTMLLinkElement;
   if (!canonicalLink) {
@@ -355,7 +357,11 @@ export function updateMetaTags(pageId: string, lang: 'es' | 'en', additionalData
   updateOrCreateMetaTag('property', 'og:url', canonicalUrl);
 
   // hreflang
-  if (pageId === 'turismo-bolivia') {
+  if (pageId === 'inicio') {
+    updateOrCreateLinkTag('link', 'alternate', 'hreflang', 'es', `${SITE_CONFIG.url}/`);
+    updateOrCreateLinkTag('link', 'alternate', 'hreflang', 'en', `${SITE_CONFIG.url}/en`);
+    updateOrCreateLinkTag('link', 'alternate', 'hreflang', 'x-default', `${SITE_CONFIG.url}/`);
+  } else if (pageId === 'turismo-bolivia') {
     updateOrCreateLinkTag('link', 'alternate', 'hreflang', 'es', `${SITE_CONFIG.url}/turismo-bolivia`);
     updateOrCreateLinkTag('link', 'alternate', 'hreflang', 'en', `${SITE_CONFIG.url}/en/bolivia-travel`);
     updateOrCreateLinkTag('link', 'alternate', 'hreflang', 'x-default', `${SITE_CONFIG.url}/turismo-bolivia`);

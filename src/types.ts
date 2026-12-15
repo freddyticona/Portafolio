@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-export type PageId = 'inicio' | 'sobre-mi' | 'portafolio' | 'cv' | 'blog' | 'guias' | 'galeria' | 'contacto' | 'reservas' | 'servicios' | 'tienda' | 'admin' | 'privacidad' | 'terminos' | 'eclipse-2026' | 'turismo' | 'turismo-bolivia';
+export type PageId = 'inicio' | 'sobre-mi' | 'portafolio' | 'cv' | 'blog' | 'guias' | 'galeria' | 'contacto' | 'reservas' | 'servicios' | 'fixer-bolivia' | 'tienda' | 'admin' | 'privacidad' | 'terminos' | 'eclipse-2026' | 'turismo' | 'turismo-bolivia';
 
 /**
  * Servicio preseleccionado que viaja de /servicios al formulario de

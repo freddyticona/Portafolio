@@ -85,7 +85,7 @@ export default function Navbar({ activePage, handleNavToTab, lang, setLang, t, i
       if (e.key === 'Escape') setMobileMenuOpen(false);
     };
     // Si se pasa a escritorio con el panel abierto, hay que liberar el scroll.
-    const desktopQuery = window.matchMedia('(min-width: 1280px)');
+    const desktopQuery = window.matchMedia('(min-width: 1024px)');
     const onDesktop = (e: MediaQueryListEvent) => {
       if (e.matches) setMobileMenuOpen(false);
     };
@@ -182,7 +182,7 @@ export default function Navbar({ activePage, handleNavToTab, lang, setLang, t, i
           </a>
 
           {/* Desktop Navigation */}
-          <div className="hidden xl:flex items-center space-x-1">
+          <div className="hidden lg:flex items-center space-x-1">
             {primaryItems.map((item) => {
               const isActive = activePage === item.id;
               return (
@@ -326,7 +326,7 @@ export default function Navbar({ activePage, handleNavToTab, lang, setLang, t, i
           </div>
 
           {/* Language Switcher and Actions */}
-          <div className="hidden xl:flex items-center gap-2">
+          <div className="hidden lg:flex items-center gap-2">
             <button
               type="button"
               onClick={onToggleTheme}
@@ -354,7 +354,7 @@ export default function Navbar({ activePage, handleNavToTab, lang, setLang, t, i
           </div>
 
           {/* Mobile menu button */}
-          <div className="flex xl:hidden items-center gap-2">
+          <div className="flex lg:hidden items-center gap-2">
             <button
               type="button"
               onClick={onToggleTheme}
@@ -399,7 +399,7 @@ export default function Navbar({ activePage, handleNavToTab, lang, setLang, t, i
         <div
           ref={mobileMenuRef}
           id="mobile-menu"
-          className="xl:hidden bg-[#050505] border-b border-white/5 py-3 px-4 animate-fadeIn max-h-[calc(100vh-5rem)] overflow-y-auto"
+          className="lg:hidden bg-[#050505] border-b border-white/5 py-3 px-4 animate-fadeIn max-h-[calc(100vh-5rem)] overflow-y-auto"
           role="menu"
           aria-label={lang === 'es' ? 'Menú de navegación móvil' : 'Mobile navigation menu'}
         >
