@@ -7,14 +7,16 @@
  * que necesitan local fixer, cobertura 4K/Full HD y logística en Bolivia.
  */
 
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Camera,
   CheckCircle2,
   Compass,
   Cpu,
+  Download,
   FileCheck2,
   Globe,
+  Loader2,
   MapPin,
   MessageCircle,
   Mountain,
@@ -56,8 +58,20 @@ export default function FixerBoliviaPage({
   onNavigatePortfolio,
 }: FixerBoliviaPageProps) {
   const isEs = lang === 'es';
+  const [downloadingPdf, setDownloadingPdf] = useState(false);
   const waNumber = CONTACT_INFO.phoneNumber.replace(/\D/g, '');
   const canonicalUrl = isEs ? CANONICAL_ES : CANONICAL_EN;
+
+  const handleDownloadPdf = async () => {
+    if (downloadingPdf) return;
+    setDownloadingPdf(true);
+    try {
+      const { downloadProductionSheetPdf } = await import('../lib/productionSheetPdf');
+      await downloadProductionSheetPdf(lang);
+    } finally {
+      setDownloadingPdf(false);
+    }
+  };
 
   const faqs = [
     {
@@ -303,6 +317,19 @@ export default function FixerBoliviaPage({
           >
             <Mail className="w-4 h-4" aria-hidden="true" />
             {isEs ? 'Enviar brief por correo' : 'Send production brief'}
+          </button>
+          <button
+            type="button"
+            disabled={downloadingPdf}
+            onClick={() => void handleDownloadPdf()}
+            className="inline-flex items-center gap-2 px-5 py-3.5 bg-white/[0.04] hover:bg-white/[0.1] disabled:opacity-60 border border-white/15 hover:border-gold/50 text-white rounded-sm text-xs font-mono font-bold uppercase tracking-widest transition-colors cursor-pointer"
+          >
+            {downloadingPdf ? (
+              <Loader2 className="w-4 h-4 animate-spin text-gold" aria-hidden="true" />
+            ) : (
+              <Download className="w-4 h-4 text-gold" aria-hidden="true" />
+            )}
+            {isEs ? 'Ficha de Producción (PDF 1 pág.)' : '1-Page Production Sheet (PDF)'}
           </button>
         </div>
 

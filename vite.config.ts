@@ -94,6 +94,17 @@ export default defineConfig(({mode}) => {
             if (id.includes('node_modules/marked')) {
               return 'marked';
             }
+            if (
+              id.includes('node_modules/jspdf') ||
+              id.includes('node_modules/html2canvas') ||
+              id.includes('node_modules/canvg') ||
+              id.includes('node_modules/dompurify') ||
+              id.includes('node_modules/fflate') ||
+              id.includes('node_modules/fast-png') ||
+              id.includes('node_modules/pako')
+            ) {
+              return 'pdf-export';
+            }
             if (id.includes('node_modules/react') || id.includes('node_modules/react-dom') || id.includes('node_modules/react-router')) {
               return 'react-vendor';
             }
