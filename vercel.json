@@ -61,6 +61,11 @@
       "permanent": true
     },
     {
+      "source": "/guias/firma-digital-adsib-2026-token-245-software-70",
+      "destination": "/guias/firma-digital-bolivia-2026-certificado-agetic-token",
+      "permanent": true
+    },
+    {
       "source": "/guias/guia-antecedentes-policiales-reap-bolivia-2026",
       "destination": "/guias/guia-antecedentes-penales-rejap-policiales-bolivia",
       "permanent": true
