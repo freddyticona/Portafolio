@@ -359,14 +359,16 @@ export default function HomePage({
                     <span>{lang === 'es' ? 'Cobertura en todo Bolivia' : 'Coverage throughout Bolivia'}</span>
                   </div>
                 </div>
-                <div className="flex items-center gap-3 pt-2">
+                <div className="flex flex-wrap items-center gap-3 pt-2">
                   <button
-                    onClick={() => handleNavToTab('servicios')}
+                    type="button"
+                    onClick={() => handleNavToTab('fixer-bolivia')}
                     className="px-6 py-3 bg-gold hover:bg-gold-hover text-black text-xs font-mono font-bold tracking-widest uppercase rounded-sm transition-all duration-300 cursor-pointer"
                   >
-                    {lang === 'es' ? 'Contratar Cobertura' : 'Hire for Coverage'}
+                    {lang === 'es' ? 'Ver servicios Fixer Bolivia (USD)' : 'View Bolivia Fixer Services (USD)'}
                   </button>
                   <button
+                    type="button"
                     onClick={() => handleNavToTab('contacto')}
                     className="px-6 py-3 border border-white/10 hover:border-gold/50 bg-white/[0.02] hover:bg-gold/10 text-stone-300 hover:text-white text-xs font-mono font-bold tracking-widest uppercase rounded-sm transition-all duration-300 cursor-pointer"
                   >

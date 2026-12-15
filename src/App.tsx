@@ -468,15 +468,21 @@ export default function App() {
     if (activePage === 'servicios') PortfolioEvents.viewServices();
   }, [activePage]);
 
-  // ─── GSAP Animations (scroll reveal, counters, etc.) ────────────────────
-  useGsapAnimations();
+  // ─── Animaciones ligeras (scroll reveal, counters) ──────────────────────
+  useGsapAnimations(activePage);
 
   // ─── Helpers de navegación ────────────────────────────────────────────────
   const t = translations[lang];
 
   const handleNavToTab = (pageId: PageId) => {
     setActivePage(pageId);
-    window.history.pushState(null, '', pageId === 'inicio' ? '/' : `/${pageId}`);
+    const targetPath =
+      pageId === 'inicio'
+        ? (lang === 'en' && window.location.pathname.startsWith('/en') ? '/en' : '/')
+        : pageId === 'fixer-bolivia'
+          ? (lang === 'en' ? '/en/fixer-bolivia' : '/fixer-bolivia')
+          : `/${pageId}`;
+    window.history.pushState(null, '', targetPath);
     scrollToTop();
     setActiveCaseStudyId(null);
     setActiveBlogPostId(null);

@@ -4,7 +4,7 @@
  */
 
 import React, { useState, useEffect } from 'react';
-import { Mail, Phone, MapPin, Send, CheckCircle2, AlertCircle, Youtube, Linkedin, MessageSquare, Compass, ShieldCheck } from 'lucide-react';
+import { Mail, Phone, MapPin, Send, CheckCircle2, AlertCircle, MessageSquare, Compass, ShieldCheck, Award } from 'lucide-react';
 import { CONTACT_INFO, CONTACT_FORM, formatServicePrice } from '../config';
 import { PortfolioEvents } from '../lib/analytics';
 import { QuoteRequestContext } from '../types';
@@ -378,6 +378,28 @@ export default function ContactForm({ lang, t, quoteRequest, onQuoteConsumed }: 
               </div>
             </div>
           </div>
+        </div>
+
+        {/* Authority & Trust Proof Card */}
+        <div className="bg-gold/[0.04] border border-gold/20 p-5 rounded-sm text-left space-y-3">
+          <div className="flex items-center gap-2 text-[11px] font-mono font-bold uppercase tracking-widest text-gold">
+            <Award className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <span>{lang === 'es' ? 'Respaldo verificable' : 'Verifiable track record'}</span>
+          </div>
+          <ul className="space-y-2 text-xs text-stone-300 leading-relaxed">
+            <li className="flex items-start gap-2">
+              <CheckCircle2 className="w-3.5 h-3.5 text-gold shrink-0 mt-0.5" aria-hidden="true" />
+              <span>{lang === 'es' ? '+15 años en Bolivia TV, Abya Yala TV, Red Uno y RTP' : '15+ years at Bolivia TV, Abya Yala TV, Red Uno & RTP'}</span>
+            </li>
+            <li className="flex items-start gap-2">
+              <CheckCircle2 className="w-3.5 h-3.5 text-gold shrink-0 mt-0.5" aria-hidden="true" />
+              <span>{lang === 'es' ? 'Premio Nacional Eduardo Abaroa 2017 · Enviado Especial Moscú 2025' : 'National Journalism Award 2017 · Moscow Special Envoy 2025'}</span>
+            </li>
+            <li className="flex items-start gap-2">
+              <CheckCircle2 className="w-3.5 h-3.5 text-gold shrink-0 mt-0.5" aria-hidden="true" />
+              <span>{lang === 'es' ? 'Cobertura 4K/Full HD · Pagos locales (QR) e internacionales (USD)' : '4K/Full HD crew · Local & international USD payments (Wise, SWIFT)'}</span>
+            </li>
+          </ul>
         </div>
 
         {/* Custom Location Map Representation */}

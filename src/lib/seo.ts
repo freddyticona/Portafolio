@@ -32,7 +32,7 @@ const SITE_CONFIG = {
   name: 'Freddy Ticona Guzmán',
   url: 'https://freddydev.net',
   locale: 'es_BO',
-  ogImageDefault: 'https://freddydev.net/images/OG/OG_HOME.webp',
+  ogImageDefault: 'https://freddydev.net/images/OG/OG_HOME.jpg',
 };
 
 /** Open Graph/Twitter exigen URLs absolutas incluso si la imagen viene como /images/... */
@@ -301,7 +301,7 @@ export const PAGE_METADATA: Record<string, { es: SEOMetadata; en: SEOMetadata }>
 
 /** Open Graph diferenciado por sección (1200x630 WebP, nombres en mayúsculas). */
 const OG_BY_PAGE: Record<string, string> = {
-  inicio: 'https://freddydev.net/images/OG/OG_HOME.webp',
+  inicio: 'https://freddydev.net/images/OG/OG_HOME.jpg',
   servicios: 'https://freddydev.net/images/OG/OG_SERVICIOS.webp',
   blog: 'https://freddydev.net/images/OG/OG_BLOG.webp',
   guias: 'https://freddydev.net/images/OG/OG_GUIAS.webp',

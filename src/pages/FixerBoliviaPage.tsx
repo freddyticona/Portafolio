@@ -59,6 +59,33 @@ export default function FixerBoliviaPage({
   const waNumber = CONTACT_INFO.phoneNumber.replace(/\D/g, '');
   const canonicalUrl = isEs ? CANONICAL_ES : CANONICAL_EN;
 
+  const faqs = [
+    {
+      q: isEs ? '¿Qué incluye el servicio de Local Fixer en Bolivia?' : 'What does your Local Fixer service in Bolivia include?',
+      a: isEs
+        ? 'Investigación periodística previa, gestión de permisos y acreditaciones de prensa, scouting de locaciones en La Paz, Altiplano, Salar de Uyuni y Amazonía (TIPNIS), coordinación de transporte 4x4, acceso a entrevistados locales y soporte técnico de cámara 4K/Full HD.'
+        : 'Pre-shoot journalistic research, filming permits and press credentials, location scouting across La Paz, Altiplano, Uyuni Salt Flats and the Amazon (TIPNIS), 4x4 field transport coordination, local interview access, and 4K/Full HD camera support.',
+    },
+    {
+      q: isEs ? '¿Puedes ayudar con permisos de rodaje, drones o ingreso de equipos?' : 'Can you help with filming permits, drones, or gear customs?',
+      a: isEs
+        ? 'Sí. Oriento sobre requisitos de permisos municipales, acceso a comunidades y áreas protegidas, coordinación con operadores locales de dron con registro DGAC, y opciones para evitar trámites lentos de internación temporal alquilando equipo local en La Paz cuando conviene.'
+        : 'Yes. I advise on municipal and community filming permits, protected-area access, vetted local DGAC-registered drone operators, and practical ways to avoid slow temporary customs clearance by sourcing local rental gear in La Paz when appropriate.',
+    },
+    {
+      q: isEs ? '¿Trabajas también de forma remota si nuestro equipo no viaja a Bolivia?' : 'Can you shoot remotely if our crew cannot travel to Bolivia?',
+      a: isEs
+        ? 'Sí. Puedo cubrir entrevistas, reportajes y B-roll en 4K o Full HD en La Paz y el resto del país, y entregarte el material bruto o editado por Google Drive / Frame.io junto con transcripciones y subtítulos SRT en español/inglés generados con IA local privada.'
+        : 'Yes. I can film interviews, news dispatches, and 4K/Full HD B-roll across Bolivia and deliver raw rushes or edited packages via Google Drive / Frame.io, including private local-AI Spanish/English SRT transcripts.',
+    },
+    {
+      q: isEs ? '¿Cómo se realizan los pagos desde el extranjero?' : 'How can international production companies pay?',
+      a: isEs
+        ? 'Acepto pagos internacionales en USD vía Wise, Payoneer, PayPal o transferencia bancaria SWIFT, con cotización formal y cronograma de entregas claro. En Bolivia también acepto transferencia bancaria y QR.'
+        : 'I accept international USD payments via Wise, Payoneer, PayPal, or SWIFT wire transfer, with a clear written scope and delivery schedule. Local bank transfer and QR are also available inside Bolivia.',
+    },
+  ];
+
   useEffect(() => {
     const title = fitTitle(
       isEs
@@ -143,28 +170,14 @@ export default function FixerBoliviaPage({
         },
         {
           '@type': 'FAQPage',
-          mainEntity: [
-            {
-              '@type': 'Question',
-              name: isEs ? '¿Qué incluye el servicio de Local Fixer en Bolivia?' : 'What does your Local Fixer service in Bolivia include?',
-              acceptedAnswer: {
-                '@type': 'Answer',
-                text: isEs
-                  ? 'Investigación periodística, gestión de permisos y acreditaciones, scouting de locaciones en La Paz, Altiplano, Uyuni y Amazonía, transporte 4x4, coordinación de entrevistas locales y soporte técnico de cámara 4K/Full HD.'
-                  : 'Journalistic research, filming permits and press credentials, location scouting across La Paz, Altiplano, Uyuni and the Amazon, 4x4 field logistics, local interview coordination, and 4K/Full HD camera support.',
-              },
+          mainEntity: faqs.map((item) => ({
+            '@type': 'Question',
+            name: item.q,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: item.a,
             },
-            {
-              '@type': 'Question',
-              name: isEs ? '¿Cómo se realizan los pagos desde el extranjero?' : 'How can international production companies pay?',
-              acceptedAnswer: {
-                '@type': 'Answer',
-                text: isEs
-                  ? 'Acepto pagos internacionales en USD vía Wise, Payoneer, PayPal o transferencia bancaria SWIFT, con cotización formal y cronograma de entregas claro.'
-                  : 'I accept international USD payments via Wise, Payoneer, PayPal, or SWIFT bank transfer, with a clear written scope and delivery schedule.',
-              },
-            },
-          ],
+          })),
         },
       ],
     });
@@ -412,6 +425,34 @@ export default function FixerBoliviaPage({
                 {isEs ? 'Solicitar cotización' : 'Request quote'}
               </button>
             </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Visible FAQ Section (synced 1:1 with FAQPage JSON-LD) */}
+      <section className="border-t border-white/10 pt-10 space-y-6" aria-labelledby="fixer-faq-heading">
+        <div className="space-y-2">
+          <span className="text-gold font-mono text-xs font-bold uppercase tracking-widest">
+            {isEs ? 'Preguntas frecuentes' : 'Frequently asked questions'}
+          </span>
+          <h2 id="fixer-faq-heading" className="text-2xl md:text-3xl font-bold text-white font-display">
+            {isEs ? 'Logística, permisos y pagos en Bolivia' : 'Logistics, permits & payments in Bolivia'}
+          </h2>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {faqs.map((item) => (
+            <details
+              key={item.q}
+              open
+              className="bg-white/[0.02] border border-white/10 rounded-sm p-5 space-y-2.5 group"
+            >
+              <summary className="text-sm md:text-base font-bold text-white font-display cursor-pointer list-none flex items-start justify-between gap-3">
+                <span>{item.q}</span>
+              </summary>
+              <p className="text-xs md:text-sm text-stone-300 leading-relaxed pt-1">
+                {item.a}
+              </p>
+            </details>
           ))}
         </div>
       </section>

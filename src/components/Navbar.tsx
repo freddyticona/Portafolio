@@ -109,6 +109,7 @@ export default function Navbar({ activePage, handleNavToTab, lang, setLang, t, i
     { id: 'inicio', label: t.navHome },
     { id: 'portafolio', label: t.navPortfolio },
     { id: 'servicios', label: lang === 'es' ? 'Servicios' : 'Services' },
+    { id: 'fixer-bolivia', label: 'Fixer Bolivia' },
   ];
 
   const contentItems: { id: PageId; label: string }[] = [
@@ -132,7 +133,11 @@ export default function Navbar({ activePage, handleNavToTab, lang, setLang, t, i
   const contentActive = contentItems.some((item) => item.id === activePage);
   const moreActive = moreItems.some((item) => item.id === activePage);
 
-  const getPageHref = (pageId: PageId) => (pageId === 'inicio' ? '/' : `/${pageId}`);
+  const getPageHref = (pageId: PageId) => {
+    if (pageId === 'inicio') return '/';
+    if (pageId === 'fixer-bolivia') return lang === 'en' ? '/en/fixer-bolivia' : '/fixer-bolivia';
+    return `/${pageId}`;
+  };
 
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, pageId: PageId) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
