@@ -42,7 +42,7 @@ const PERSON_DATA = {
     addressCountry: 'BO'
   },
   telephone: '+59162408420',
-  email: 'mailto:freddyticona62@gmail.com',
+  email: 'mailto:contacto@freddydev.net',
   knowsLanguage: ['Spanish', 'English'],
   hasCredential: [
     { '@type': 'EducationalOccupationalCredential', name: "Licenciatura en Comunicación (Título en Provisión Nacional)", credentialCategory: 'certificate', dateCreated: '2018 - 2022', recognizedBy: { '@type': 'Organization', name: "Universidad de Aquino Bolivia (UDABOL)" } },
@@ -89,7 +89,7 @@ const BUSINESS_DATA = {
   url: BASE_URL,
   founder: { '@id': `${BASE_URL}/#person` },
   telephone: '+59162408420',
-  email: 'mailto:freddyticona62@gmail.com',
+  email: 'mailto:contacto@freddydev.net',
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'La Paz',
@@ -345,7 +345,7 @@ export function generateContactStructuredData(): object {
           '@type': 'ContactPoint',
           contactType: 'sales',
           telephone: '+59162408420',
-          email: 'freddyticona62@gmail.com',
+          email: 'contacto@freddydev.net',
           areaServed: 'BO',
           availableLanguage: ['Spanish', 'English']
         }
@@ -423,7 +423,7 @@ export function generateFAQStructuredData(): object {
         name: '¿Cómo puedo contratar sus servicios?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Por WhatsApp al +591 62408420, por email a freddyticona62@gmail.com, o con el formulario de contacto del sitio. Atiendo de lunes a viernes de 09:00 a 19:00 y los sábados de 09:00 a 14:00.'
+          text: 'Por WhatsApp al +591 62408420, por email a contacto@freddydev.net, o con el formulario de contacto del sitio. Atiendo de lunes a viernes de 09:00 a 19:00 y los sábados de 09:00 a 14:00.'
         }
       }
     ]

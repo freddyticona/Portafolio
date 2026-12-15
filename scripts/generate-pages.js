@@ -1007,7 +1007,7 @@ for (const [key, meta] of Object.entries(pages)) {
           <h2>Contacto directo</h2>
           <ul>
             <li>WhatsApp: <a href="https://wa.me/59162408420">+591 62408420</a></li>
-            <li>Email: <a href="mailto:freddyticona62@gmail.com">freddyticona62@gmail.com</a></li>
+            <li>Email: <a href="mailto:contacto@freddydev.net">contacto@freddydev.net</a></li>
             <li>Horario: lunes a viernes 09:00-19:00, sábados 09:00-14:00 (hora Bolivia)</li>
             <li>Ubicación: La Paz, Bolivia - coberturas en todo el país</li>
           </ul>`;

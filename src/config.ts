@@ -22,7 +22,7 @@ export const CONTACT_INFO = {
   phoneNumber: '+591 62408420',  // O alternativamente: +591 70139357
 
   // Correo electrónico
-  email: 'freddyticona62@gmail.com',
+  email: 'contacto@freddydev.net',
 
   // Ubicación
   location: 'La Paz, Bolivia',

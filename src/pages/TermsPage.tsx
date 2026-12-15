@@ -172,8 +172,8 @@ export default function TermsPage() {
           </h2>
           <p>
             Para consultas sobre estos términos, escribe a:
-            <a href="mailto:freddyticona62@gmail.com" className="text-gold hover:underline">
-              freddyticona62@gmail.com
+            <a href="mailto:contacto@freddydev.net" className="text-gold hover:underline">
+              contacto@freddydev.net
             </a> o por WhatsApp al
             <a href="https://wa.me/59162408420" className="text-gold hover:underline">
               +591 62408420

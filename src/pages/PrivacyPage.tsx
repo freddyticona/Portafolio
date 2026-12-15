@@ -94,7 +94,7 @@ export default function PrivacyPage() {
             camarógrafo y realizador audiovisual con domicilio en La Paz, Bolivia.
             <br />
             <br />
-            Correo: <a href="mailto:freddyticona62@gmail.com" className="text-gold hover:underline">freddyticona62@gmail.com</a> ·
+            Correo: <a href="mailto:contacto@freddydev.net" className="text-gold hover:underline">contacto@freddydev.net</a> ·
             Teléfono/WhatsApp: <a href="https://wa.me/59162408420" className="text-gold hover:underline">+591 62408420</a>
           </p>
         </section>
@@ -202,8 +202,8 @@ export default function PrivacyPage() {
           </ul>
           <p>
             Para ejercer estos derechos, contáctanos a:
-            <a href="mailto:freddyticona62@gmail.com" className="text-gold hover:underline">
-              freddyticona62@gmail.com
+            <a href="mailto:contacto@freddydev.net" className="text-gold hover:underline">
+              contacto@freddydev.net
             </a>
           </p>
         </section>

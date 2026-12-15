@@ -51,7 +51,7 @@ export async function downloadProductionSheetPdf(lang: 'es' | 'en'): Promise<voi
   doc.setFontSize(8.5);
   doc.setTextColor(180, 180, 180);
   doc.text(
-    'Web: https://freddydev.net/en/fixer-bolivia   |   WhatsApp: +591 62408420   |   Email: freddyticona62@gmail.com',
+    'Web: https://freddydev.net/en/fixer-bolivia   |   WhatsApp: +591 62408420   |   Email: contacto@freddydev.net',
     margin,
     38
   );
