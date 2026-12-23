@@ -6,7 +6,7 @@
   <!-- Secciones Principales -->
   <url>
     <loc>https://freddydev.net</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://freddydev.net/"/>
@@ -15,7 +15,7 @@
   </url>
   <url>
     <loc>https://freddydev.net/en</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://freddydev.net/"/>
@@ -24,7 +24,7 @@
   </url>
   <url>
     <loc>https://freddydev.net/fixer-bolivia</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.95</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://freddydev.net/fixer-bolivia"/>
@@ -33,7 +33,7 @@
   </url>
   <url>
     <loc>https://freddydev.net/en/fixer-bolivia</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.95</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://freddydev.net/fixer-bolivia"/>
@@ -42,73 +42,73 @@
   </url>
   <url>
     <loc>https://freddydev.net/sobre-mi</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://freddydev.net/portafolio</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://freddydev.net/portafolio/world-atomic-week-2025</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://freddydev.net/portafolio/documental-tipnis-el-placer-de-servir</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://freddydev.net/portafolio/documental-tipnis-arte-salvar-vidas</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://freddydev.net/portafolio/documental-tipnis-reconocimiento</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://freddydev.net/cv</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://freddydev.net/blog</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://freddydev.net/guias</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://freddydev.net/galeria</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://freddydev.net/eclipse-2026</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://freddydev.net/servicios</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://freddydev.net/servicios"/>
@@ -117,7 +117,7 @@
   </url>
   <url>
     <loc>https://freddydev.net/en/services</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://freddydev.net/servicios"/>
@@ -126,7 +126,7 @@
   </url>
   <url>
     <loc>https://freddydev.net/servicios/turismo</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://freddydev.net/servicios/turismo"/>
@@ -135,7 +135,7 @@
   </url>
   <url>
     <loc>https://freddydev.net/en/tourism</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://freddydev.net/servicios/turismo"/>
@@ -153,7 +153,7 @@
   </url>
   <url>
     <loc>https://freddydev.net/en/bolivia-travel</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://freddydev.net/turismo-bolivia"/>
@@ -162,30 +162,54 @@
   </url>
   <url>
     <loc>https://freddydev.net/reservas</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://freddydev.net/contacto</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://freddydev.net/privacidad</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://freddydev.net/terminos</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
 
   <!-- Artículos (cada uno en su ruta primaria) -->
+  <url>
+    <loc>https://freddydev.net/guias/guia-soat-bolivia-2026</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://freddydev.net/blog/tutorial-correccion-color-davinci-resolve</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://freddydev.net/guias/guia-renovacion-licencia-conducir-bolivia-2026</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://freddydev.net/guias/guia-antecedentes-penales-rejap-policiales-bolivia</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
   <url>
     <loc>https://freddydev.net/guias/guia-aguinaldo-bolivia-2026</loc>
     <lastmod>2026-12-15</lastmod>
@@ -319,12 +343,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://freddydev.net/guias/guia-antecedentes-penales-rejap-policiales-bolivia</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://freddydev.net/guias/guia-certificados-sereci-nacimiento-solteria-bolivia</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
@@ -350,12 +368,6 @@
   </url>
   <url>
     <loc>https://freddydev.net/guias/guia-certificado-domicilio-bolivia-2026</loc>
-    <lastmod>2026-11-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://freddydev.net/guias/guia-renovacion-licencia-conducir-bolivia-2026</loc>
     <lastmod>2026-11-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -871,12 +883,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://freddydev.net/blog/tutorial-correccion-color-davinci-resolve</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://freddydev.net/blog/tutorial-grabar-entrevistas-campo-periodismo</loc>
     <lastmod>2026-08-01</lastmod>
     <changefreq>monthly</changefreq>
@@ -920,12 +926,6 @@
   </url>
   <url>
     <loc>https://freddydev.net/guias/guia-cedula-identidad-segip-bolivia-2026</loc>
-    <lastmod>2026-07-24</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://freddydev.net/guias/guia-soat-bolivia-2026</loc>
     <lastmod>2026-07-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -976,103 +976,103 @@
   <!-- Fichas de servicio -->
   <url>
     <loc>https://freddydev.net/servicios/video-historia-de-vida</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://freddydev.net/servicios/cobertura-evento</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://freddydev.net/servicios/video-noticioso</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://freddydev.net/servicios/noticiero-corporativo</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://freddydev.net/servicios/reportaje-impacto</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://freddydev.net/servicios/edicion-preexistente</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://freddydev.net/servicios/cobertura-fotografica</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://freddydev.net/servicios/fotoreportaje-impacto</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://freddydev.net/servicios/reel-vertical</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://freddydev.net/servicios/pack-reels-mensual</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://freddydev.net/servicios/animacion-ia</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://freddydev.net/servicios/pack-animaciones-ia</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://freddydev.net/servicios/plan-capsulas-difusion</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://freddydev.net/servicios/plan-cobertura-impacto</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://freddydev.net/servicios/plan-campana-completa</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://freddydev.net/servicios/plan-redes-animaciones</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://freddydev.net/servicios/transcripcion-ia-local-gratis</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -1080,25 +1080,25 @@
   <!-- Tienda digital -->
   <url>
     <loc>https://freddydev.net/tienda</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://freddydev.net/tienda/pack-guiones-hooks-reels</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://freddydev.net/tienda/pack-luts-cinematograficos</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://freddydev.net/tienda/compendio-guias-bolivia-2026</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
