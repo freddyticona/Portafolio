@@ -1496,10 +1496,32 @@ for (const product of STORE_PRODUCTS) {
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': 'Product', '@id': `${url}#product`, name: product.nameEs,
+        '@type': 'CreativeWork', '@id': `${url}#work`, name: product.nameEs,
         description: product.descriptionEs, image: `${SITE}${product.preview}`,
-        sku: product.id, brand: { '@type': 'Brand', name: 'Freddy Ticona' },
-        offers: { '@type': 'Offer', price: String(product.priceUsd), priceCurrency: 'USD', availability: 'https://schema.org/InStock', url },
+        identifier: product.id, author: { '@type': 'Person', name: 'Freddy Ticona Guzmán', url: SITE },
+        offers: {
+          '@type': 'Offer',
+          price: String(product.priceUsd),
+          priceCurrency: 'USD',
+          priceValidUntil: '2027-12-31',
+          availability: 'https://schema.org/InStock',
+          url,
+          shippingDetails: {
+            '@type': 'OfferShippingDetails',
+            shippingRate: { '@type': 'MonetaryAmount', value: '0', currency: 'USD' },
+            shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'BO' },
+            deliveryTime: {
+              '@type': 'ShippingDeliveryTime',
+              handlingTime: { '@type': 'QuantitativeValue', minValue: 0, maxValue: 0, unitCode: 'DAY' },
+              transitTime: { '@type': 'QuantitativeValue', minValue: 0, maxValue: 0, unitCode: 'DAY' },
+            },
+          },
+          hasMerchantReturnPolicy: {
+            '@type': 'MerchantReturnPolicy',
+            applicableCountry: 'BO',
+            returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted',
+          },
+        },
       },
       {
         '@type': 'BreadcrumbList',
