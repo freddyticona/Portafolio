@@ -2899,7 +2899,7 @@ export const blogPosts: BlogPost[] = [
     dateModified: "2026-12-13",
     readTimeEs: "8 min de lectura",
     readTimeEn: "8 min read",
-    imageUrl: "/images/tourism/hero-illimani-panoramica.webp",
+    imageUrl: "/images/tourism/gal-lapaz-1.webp",
     imageCaption: "Fotografías de Freddy Ticona (freddydev.net)",
     categoryEs: "Turismo en Bolivia",
     categoryEn: "Bolivia Travel",

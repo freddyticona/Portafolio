@@ -65,21 +65,23 @@ export default function BlogCard({ post, lang, t, onClick }: BlogCardProps) {
             alt={lang === 'es' ? post.titleEs : post.titleEn}
             className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-500"
           />
-          <div className="absolute top-3 left-3 flex gap-1.5">
-            <span className="bg-[#050505]/90 backdrop-blur-sm border border-white/10 text-xs font-mono tracking-wider font-bold uppercase text-gold px-2.5 py-1 rounded-sm">
-              {lang === 'es' ? post.categoryEs : post.categoryEn}
-            </span>
-            {post.contentType && (
-              <span className={`bg-[#050505]/90 backdrop-blur-sm text-xs font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded-sm border ${contentTypeColors[post.contentType]}`}>
-                {lang === 'es' ? contentTypeLabels[post.contentType].es : contentTypeLabels[post.contentType].en}
+          <div className="absolute top-3 left-3 right-3 flex items-start justify-between gap-2">
+            <div className="flex flex-wrap gap-1.5 min-w-0">
+              <span className="bg-[#050505]/90 backdrop-blur-sm border border-white/10 text-[11px] sm:text-xs font-mono tracking-wider font-bold uppercase text-gold px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-sm">
+                {lang === 'es' ? post.categoryEs : post.categoryEn}
+              </span>
+              {post.contentType && (
+                <span className={`bg-[#050505]/90 backdrop-blur-sm text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wider px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-sm border ${contentTypeColors[post.contentType]}`}>
+                  {lang === 'es' ? contentTypeLabels[post.contentType].es : contentTypeLabels[post.contentType].en}
+                </span>
+              )}
+            </div>
+            {isNew && (
+              <span className="shrink-0 bg-gold text-black text-[11px] sm:text-xs font-mono font-bold uppercase tracking-widest px-2 py-0.5 sm:py-1 rounded-sm shadow-md">
+                {lang === 'es' ? 'NUEVO' : 'NEW'}
               </span>
             )}
           </div>
-          {isNew && (
-            <span className="absolute top-3 right-3 bg-gold text-black text-xs font-mono font-bold uppercase tracking-widest px-2 py-0.5 rounded-sm shadow-md">
-              {lang === 'es' ? 'NUEVO' : 'NEW'}
-            </span>
-          )}
         </div>
 
         {/* Post content */}

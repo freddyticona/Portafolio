@@ -172,18 +172,18 @@ export default function Navbar({ activePage, handleNavToTab, lang, setLang, t, i
           {/* Logo & Brand Name */}
           <a
             href="/"
-            className="flex-shrink-0 flex items-center gap-3 cursor-pointer"
+            className="min-w-0 flex items-center gap-2 sm:gap-3 cursor-pointer"
             onClick={(e) => handleLinkClick(e, 'inicio')}
             aria-label={lang === 'es' ? 'Freddy Ticona — Inicio' : 'Freddy Ticona — Home'}
           >
-            <div className={`bg-gold rounded-sm flex items-center justify-center font-black text-[#050505] tracking-tighter transition-all duration-300 ${scrolled ? 'w-7 h-7 text-sm' : 'w-10 h-10 text-lg'}`}>
+            <div className={`shrink-0 bg-gold rounded-sm flex items-center justify-center font-black text-[#050505] tracking-tighter transition-all duration-300 ${scrolled ? 'w-7 h-7 text-sm' : 'w-9 h-9 sm:w-10 sm:h-10 text-base sm:text-lg'}`}>
               FT
             </div>
-            <div className="leading-none">
-              <span className={`font-display font-bold tracking-[0.12em] text-white uppercase block transition-all duration-300 ${scrolled ? 'text-xs' : 'text-sm sm:text-base'}`}>
+            <div className="leading-none min-w-0">
+              <span className={`font-display font-bold tracking-[0.08em] sm:tracking-[0.12em] text-white uppercase block truncate transition-all duration-300 ${scrolled ? 'text-xs' : 'text-sm sm:text-base'}`}>
                 Freddy Ticona
               </span>
-              <span className={`font-mono text-gold/80 tracking-[0.12em] block uppercase font-bold transition-all duration-300 ${scrolled ? 'text-[9px]' : 'text-[11px]'}`}>
+              <span className={`font-mono text-gold/80 tracking-[0.06em] sm:tracking-[0.12em] block uppercase font-bold truncate transition-all duration-300 ${scrolled ? 'text-[8px] sm:text-[9px]' : 'text-[9px] sm:text-[11px]'}`}>
                 {lang === 'es' ? 'Realizador Audiovisual' : 'Filmmaker & Cinematographer'}
               </span>
             </div>
@@ -364,7 +364,7 @@ export default function Navbar({ activePage, handleNavToTab, lang, setLang, t, i
           </div>
 
           {/* Mobile menu button */}
-          <div className="flex lg:hidden items-center gap-2">
+          <div className="flex lg:hidden items-center gap-1.5 sm:gap-2 shrink-0">
             {showEditorialThemeToggle && (
               <button
                 type="button"

@@ -110,7 +110,7 @@ export default function CinematicHero({ onPortfolioClick, onCvClick, onWhatsAppC
   return (
     <div
       ref={heroRef}
-      className="relative min-h-[92vh] flex items-center justify-center overflow-hidden py-16 md:py-20"
+      className="relative min-h-[92vh] flex items-center justify-center overflow-hidden pt-12 pb-20 sm:py-16 md:py-20"
       style={{
         perspective: '1000px'
       }}
@@ -140,7 +140,7 @@ export default function CinematicHero({ onPortfolioClick, onCvClick, onWhatsAppC
       </div>
 
       {/* Hero Content — jerarquía clara: Badge -> H1 -> Subtítulo + Slogan -> CTAs -> Credenciales */}
-      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-7">
+      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-5 sm:space-y-7">
         {/* Award & Location Badge */}
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-sm bg-gold/10 border border-gold/30 text-gold text-xs font-mono font-bold tracking-widest uppercase shadow-xl backdrop-blur-sm">
           <Sparkles className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -153,10 +153,9 @@ export default function CinematicHero({ onPortfolioClick, onCvClick, onWhatsAppC
             {content.title}
           </h1>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-3 font-mono text-xs sm:text-sm md:text-base text-gold font-bold tracking-wider uppercase">
-            <span>{content.subtitle}</span>
-            <span className="hidden sm:inline text-stone-500" aria-hidden="true">•</span>
-            <span className="text-stone-200 font-normal text-xs md:text-sm normal-case tracking-normal">
+          <div className="flex flex-col items-center justify-center gap-1.5 font-mono text-xs sm:text-sm md:text-base text-gold font-bold tracking-wider uppercase">
+            <span className="text-balance">{content.subtitle}</span>
+            <span className="text-stone-200 font-normal text-xs md:text-sm normal-case tracking-normal text-balance">
               {content.experience}
             </span>
           </div>

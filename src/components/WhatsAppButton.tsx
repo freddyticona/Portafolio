@@ -41,7 +41,7 @@ export default function WhatsAppButton({ lang = 'es' }: WhatsAppButtonProps) {
         rel="noopener noreferrer"
         onClick={() => PortfolioEvents.whatsappClick()}
         aria-label={lang === 'es' ? 'Contactar por WhatsApp' : 'Contact via WhatsApp'}
-        className="whatsapp-float fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg shadow-black/30 transition-transform duration-200 hover:scale-105 hover:bg-[#128C7E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#050505]"
+        className="whatsapp-float fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg shadow-black/30 transition-transform duration-200 hover:scale-105 hover:bg-[#128C7E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#050505]"
       >
         <MessageCircle aria-hidden="true" className="h-6 w-6" />
         <span className="whatsapp-float-ring absolute inset-0 rounded-full" aria-hidden="true" />

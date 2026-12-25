@@ -497,7 +497,7 @@ export default function BlogDetail({ post, lang, t, onBack, onNavigate, allPosts
 
       {/* Article Header */}
       <header className="space-y-6">
-        <div className="flex items-center gap-4 text-xs font-mono text-gold/80">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-mono text-gold/80">
           <span className="px-3 py-1 bg-gold/10 border border-gold/20 rounded">
             {lang === 'es' ? post.categoryEs : post.categoryEn}
           </span>
